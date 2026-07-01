@@ -1,0 +1,47 @@
+# wabt-2022-43282 dev_vs_smola-5.2: v1 vs v2 = dev / smola-5.2
+#
+# dev_patch calls validator_.OnReturnCallIndirect twice per instruction;
+
+[target]
+v1_bin  = "/work/v1/wasm-interp"
+v2_bin  = "/work/v2/wasm-interp"
+v1_args = ["--enable-tail-call", "{input}"]
+v2_args = ["--enable-tail-call", "{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 131072
+timeout_ms       = 5000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 4
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "v1_signal_killed"
+condition = "v1_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-dev-smola-5.2"
+file_extension = "wasm"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

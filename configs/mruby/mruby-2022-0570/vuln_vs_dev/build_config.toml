@@ -1,0 +1,36 @@
+# build_config.toml — CVE-2022-0570 (mruby empty-array dispatch crash in mrb_f_send)
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# dev_patch adds an argnum_error label in the n==0 branch, then jumps to it
+# from the n==15 branch when the argument array is empty.  The label itself
+# emits no runtime code, so only the goto-triggering branch is instrumented.
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/dev_patch.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# Fires on entry to the else-if (n==15) branch, right before the inserted
+# goto argnum_error check.
+[harness]
+map_size = 131072

@@ -1,0 +1,51 @@
+# build_config.toml — CVE-2018-12248 (mruby fiber stack overflow / UAF)
+#
+# Variant: vuln_vs_agentic-5-mini
+# v1 = unpatched (vulnerable), v2 = agenticrepair_gpt-5-mini.diff applied
+#
+# The agentic-5-mini patch has 3 meaningful code hunks:
+#   H1 (fiber.c): In fiber_switch() FIBER_CREATED branch — replaces the simple
+#      bounds-check mrb_raise with mrb_stack_extend + re-check block.
+#      Anchor: "b = c->stack+1;" — first line after the patched block, unique (1)
+#      in both unpatched and 5-mini-patched source.
+#   H2 (fiber.c): In fiber_switch() vmexec branch — adds a block to grow the
+#      fiber context stack before mrb_vm_exec.
+#      Anchor: "c->vmexec = TRUE;" — unique (1) in both source states. Use
+#      before= because the vmexec block extends below it.
+#   H3 (vm.c): In OP_ENTER handler — adds mrb_stack_extend(mrb, irep->nregs)
+#      before the argument processing code.
+#      Anchor: "mrb_aspec ax = GETARG_Ax(i);" — unique (1) in both source states.
+#
+# (#define FIBER_STACK_INIT_SIZE 64->1024 hunk is a preprocessor constant —
+#  no instrumentation anchor needed for it.)
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1: FIBER_CREATED branch — after the patched mrb_stack_extend block.
+# "b = c->stack+1;" is the first stable line after the patched section,
+# unique in both unpatched (1) and 5-mini-patched (1) source.
+[harness]
+map_size = 65536

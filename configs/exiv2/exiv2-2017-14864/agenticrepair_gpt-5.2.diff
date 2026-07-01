@@ -1,0 +1,153 @@
+diff --git a/src/futils.cpp b/src/futils.cpp
+index d142718..7c8343e 100644
+--- a/src/futils.cpp
++++ b/src/futils.cpp
+@@ -53,7 +53,7 @@ EXIV2_RCSID("@(#) $Id$")
+ # ifdef EXV_STRERROR_R_CHAR_P
+ extern char *strerror_r(int errnum, char *buf, size_t n);
+ # else
+-extern int strerror_r(int errnum, char *buf, size_t n);
++extern char *strerror_r(int errnum, char *buf, size_t n);
+ # endif
+ #endif
+ 
+@@ -241,8 +241,8 @@ namespace Exiv2 {
+     Protocol fileProtocol(const std::string& path) {
+         Protocol result = pFile ;
+         struct {
+-        	std::string name ;
+-        	Protocol    prot ;
++                std::string name ;
++                Protocol    prot ;
+         } prots[] =
+         { { "http://"   ,pHttp     }
+         , { "https://"  ,pHttps    }
+@@ -254,8 +254,8 @@ namespace Exiv2 {
+         , { "-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( path.find(prots[i].name) == 0 )
+-        		result = prots[i].prot;
++                if ( path.find(prots[i].name) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+@@ -263,8 +263,8 @@ namespace Exiv2 {
+     Protocol fileProtocol(const std::wstring& wpath) {
+         Protocol result = pFile ;
+         struct {
+-        	std::wstring wname ;
+-        	Protocol      prot ;
++                std::wstring wname ;
++                Protocol      prot ;
+         } prots[] =
+         { { L"http://"   ,pHttp     }
+         , { L"https://"  ,pHttps    }
+@@ -276,21 +276,21 @@ namespace Exiv2 {
+         , { L"-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( wpath.find(prots[i].wname) == 0 )
+-        		result = prots[i].prot;
++                if ( wpath.find(prots[i].wname) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+ #endif
+     bool fileExists(const std::string& path, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (path.compare("-") == 0 || fileProtocol(path)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct stat buf;
+-		int ret = ::stat(path.c_str(), &buf);
++                int ret = ::stat(path.c_str(), &buf);
+         if (0 != ret)                    return false;
+         if (ct && !S_ISREG(buf.st_mode)) return false;
+         return true;
+@@ -299,9 +299,9 @@ namespace Exiv2 {
+ #ifdef EXV_UNICODE_PATH
+     bool fileExists(const std::wstring& wpath, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (wpath.compare(L"-") == 0 || fileProtocol(wpath)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct _stat buf;
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..d66eb99 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1493,16 +1493,25 @@ namespace Exiv2 {
+             return;
+         }
+         p += 4;
+-        uint32_t isize= 0; // size of Exif.Sony1.PreviewImage
+-        uint32_t size = typeSize * count;
+-        uint32_t offset = getLong(p, byteOrder());
++        uint32_t isize = 0; // size of Exif.Sony1.PreviewImage
++
++        // Compute size using a wide type to avoid integer overflow.
++        const uint64_t size64 = static_cast<uint64_t>(typeSize) * static_cast<uint64_t>(count);
++        uint32_t size = size64 > 0xffffffffULL ? 0U : static_cast<uint32_t>(size64);
++
++        // The TIFF entry stores an offset as a signed 32-bit value. Storing it in an
++        // unsigned type can turn negative offsets into huge positive values which may
++        // bypass bounds checks and lead to invalid pointer dereferences later.
++        const int32_t offset = getLong(p, byteOrder());
+         byte* pData = p;
++
++        const int64_t absOffset = static_cast<int64_t>(baseOffset()) + static_cast<int64_t>(offset);
+         if (   size > 4
+-            && (   baseOffset() + offset >= size_
+-                || static_cast<int32_t>(baseOffset()) + offset <= 0)) {
++            && (   absOffset <= 0
++                || absOffset >= static_cast<int64_t>(size_))) {
+                 // #1143
+                 if ( object->tag() == 0x2001 && std::string(groupName(object->group())) == "Sony1" ) {
+-                	isize=size;
++                    isize = size;
+                 } else {
+ #ifndef SUPPRESS_WARNINGS
+             EXV_ERROR << "Offset of directory " << groupName(object->group())
+@@ -1510,15 +1519,18 @@ namespace Exiv2 {
+                       << std::setfill('0') << std::hex << object->tag()
+                       << " is out of bounds: "
+                       << "Offset = 0x" << std::setw(8)
+-                      << std::setfill('0') << std::hex << offset
++                      << std::setfill('0') << std::hex << static_cast<uint32_t>(offset)
+                       << "; truncating the entry\n";
+ #endif
+-				}
++                    }
+                 size = 0;
+         }
+         if (size > 4) {
+-            pData = const_cast<byte*>(pData_) + baseOffset() + offset;
+-            if (size > static_cast<uint32_t>(pLast_ - pData)) {
++            // absOffset is validated above for size_ bounds.
++            pData = const_cast<byte*>(pData_) + static_cast<size_t>(absOffset);
++            // Ensure upper bound is within the data buffer.
++            if (static_cast<uint64_t>(absOffset) + static_cast<uint64_t>(size) > static_cast<uint64_t>(size_)
++                || size > static_cast<uint32_t>(pLast_ - pData)) {
+ #ifndef SUPPRESS_WARNINGS
+                 EXV_ERROR << "Upper boundary of data for "
+                           << "directory " << groupName(object->group())
+@@ -1526,7 +1538,7 @@ namespace Exiv2 {
+                           << std::setfill('0') << std::hex << object->tag()
+                           << " is out of bounds: "
+                           << "Offset = 0x" << std::setw(8)
+-                          << std::setfill('0') << std::hex << offset
++                          << std::setfill('0') << std::hex << static_cast<uint32_t>(offset)
+                           << ", size = " << std::dec << size
+                           << ", exceeds buffer size by "
+                           // cast to make MSVC happy

@@ -1,0 +1,37 @@
+diff --git a/MagickCore/statistic.c b/MagickCore/statistic.c
+index a649880..6d89c3e 100644
+--- a/MagickCore/statistic.c
++++ b/MagickCore/statistic.c
+@@ -172,11 +180,12 @@
+     register ssize_t
+       j;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     pixels[i]=(PixelChannels *) AcquireQuantumMemory(image->columns,
+       sizeof(**pixels));
+     if (pixels[i] == (PixelChannels *) NULL)
+       return(DestroyPixelThreadSet(pixels));
+     for (j=0; j < (ssize_t) image->columns; j++)
+     {
+       register ssize_t
+         k;
+@@ -490,7 +498,10 @@
+       return((Image *) NULL);
+     }
+   number_images=GetImageListLength(images);
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   evaluate_pixels=AcquirePixelThreadSet(images);
++}
+   if (evaluate_pixels == (PixelChannels **) NULL)
+     {
+       image=DestroyImage(image);
+@@ -2209,7 +2231,8 @@
+       return((Image *) NULL);
+     }
+   number_images=GetImageListLength(images);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   polynomial_pixels=AcquirePixelThreadSet(images);
+   if (polynomial_pixels == (PixelChannels **) NULL)
+     {
+       image=DestroyImage(image);

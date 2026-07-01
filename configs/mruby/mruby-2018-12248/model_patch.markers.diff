@@ -1,0 +1,13 @@
+diff --git a/mrbgems/mruby-fiber/src/fiber.c b/mrbgems/mruby-fiber/src/fiber.c
+index 83153a9..0bc9f46 100644
+--- a/mrbgems/mruby-fiber/src/fiber.c
++++ b/mrbgems/mruby-fiber/src/fiber.c
+@@ -215,7 +215,8 @@
+   else {
+     value = fiber_result(mrb, a, len);
+   }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   fiber_switch_context(mrb, c);
+ 
+   if (vmexec) {
+     c->vmexec = TRUE;

@@ -1,0 +1,12 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..1febcbd 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -180,6 +180,7 @@
+ 
+     uint16_t nflat_ls = (nlong-nshort)/2;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ #ifdef PROFILE
+     int64_t count = faad_get_ts();
+ #endif

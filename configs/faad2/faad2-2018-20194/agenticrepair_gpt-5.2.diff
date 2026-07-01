@@ -1,0 +1,80 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..ddc3350 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -485,6 +485,20 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -949,6 +963,20 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1193,6 +1221,20 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1311,7 +1353,11 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                     Q_M_lim[m] = Q_M;
+                     G_lim[m] = G;
+                 } else {
+-                    Q_M_lim[m] = Q_M * G_max / G;
++                    /* Guard against divide-by-zero/NaN for crafted streams. */
++                    if (G > EPS)
++                        Q_M_lim[m] = Q_M * G_max / G;
++                    else
++                        Q_M_lim[m] = 0;
+                     G_lim[m] = G_max;
+                 }
+ 

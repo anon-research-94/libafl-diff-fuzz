@@ -1,0 +1,53 @@
+diff --git a/MagickWand/montage.c b/MagickWand/montage.c
+index 5bf6771..d1f09d1 100644
+--- a/MagickWand/montage.c
++++ b/MagickWand/montage.c
+@@ -1794,7 +1794,8 @@
+       if (*montage_image->magick == '\0')
+         (void) CopyMagickString(montage_image->magick,image->magick,
+           MagickPathExtent);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       status&=WriteImages(image_info,montage_image,argv[argc-1],exception);
+       if (metadata != (char **) NULL)
+         {
+           char
+diff --git a/coders/rla.c b/coders/rla.c
+index 548fec3..0868a4b 100644
+--- a/coders/rla.c
++++ b/coders/rla.c
+@@ -267,7 +267,10 @@
+     }
+   status=SetImageExtent(image,image->columns,image->rows,exception);
+   if (status == MagickFalse)
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     return(DestroyImageList(image));
++}
+   scanlines=(MagickOffsetType *) AcquireQuantumMemory(image->rows,
+     sizeof(*scanlines));
+   if (scanlines == (MagickOffsetType *) NULL)
+@@ -287,7 +290,10 @@
+   {
+     offset=SeekBlob(image,scanlines[image->rows-y-1],SEEK_SET);
+     if (offset < 0)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       ThrowReaderException(CorruptImageError,"ImproperImageHeader");
++}
+     for (channel=0; channel < (int) rla_info.number_channels; channel++)
+     {
+       length=ReadBlobMSBSignedShort(image);
+@@ -387,12 +399,13 @@
+     if (status == MagickFalse)
+       break;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   if (EOFBlob(image) != MagickFalse)
+     ThrowFileException(exception,CorruptImageError,"UnexpectedEndOfFile",
+       image->filename);
+   scanlines=(MagickOffsetType *) RelinquishMagickMemory(scanlines);
+   (void) CloseBlob(image);
+   return(GetFirstImageInList(image));
+ }
+ 
+ /*

@@ -1,0 +1,58 @@
+diff --git a/src/bifs/unquantize.c b/src/bifs/unquantize.c
+index 008a830..6976d53 100644
+--- a/src/bifs/unquantize.c
++++ b/src/bifs/unquantize.c
+@@ -225,9 +225,14 @@ Bool Q_IsTypeOn(M_QuantizationParameter *qp, u32 q_type, u32 *NbBits, SFVec3f *b
+ //Linear inverse Quantization for floats
+ Fixed Q_InverseQuantize(Fixed Min, Fixed Max, u32 NbBits, u32 value)
+ {
++	u32 maxv;
++	if (!NbBits) return Min;
++	/* Avoid undefined behavior for large shifts and keep denominators in range. */
++	if (NbBits >= 31) maxv = 0x7FFFFFFF;
++	else maxv = (1U << NbBits) - 1;
+ 	if (!value) return Min;
+-	if (value == (u32) ((1 << NbBits) - 1) ) return Max;
+-	return Min + gf_muldiv(Max - Min, INT2FIX(value), INT2FIX( (1 << NbBits) - 1) );
++	if (value >= maxv) return Max;
++	return Min + gf_muldiv(Max - Min, INT2FIX(value), INT2FIX(maxv));
+ }
+ 
+ 
+@@ -294,11 +299,34 @@ GF_Err Q_DecCoordOnUnitSphere(GF_BifsDecoder *codec, GF_BitStream *bs, u32 NbBit
+ 	orient = gf_bs_read_int(bs, 2);
+ 	if ((orient==3) && (NbComp==2)) return GF_NON_COMPLIANT_BITSTREAM;
+ 
++	/* NbBits is bitstream-controlled. Values smaller than 2 make the signed
++	 * midpoint/quantization mapping ill-defined (NbBits-1 would underflow or
++	 * become zero). For robustness, consume the encoded values and fall back to
++	 * a neutral (0) tangent before reconstructing the unit vector.
++	 */
++	if (NbBits < 2) {
++		for (i=0; i<NbComp; i++) {
++			(void) gf_bs_read_int(bs, NbBits);
++			m_ft[i] = 0;
++		}
++		goto compute_delta;
++	}
++
+ 	for(i=0; i<NbComp; i++) {
+-		value = gf_bs_read_int(bs, NbBits) - (1 << (NbBits-1) );
++		/* NbBits is bitstream-controlled. Protect against NbBits==0 causing
++		 * NbBits-1 underflow and undefined shifts. Also compute the midpoint
++		 * using wide arithmetic to keep shifts well-defined.
++		 */
++		u32 raw = gf_bs_read_int(bs, NbBits);
++		s64 bias = (s64) (1ULL << (NbBits-1));
++		s64 sval = (s64) raw - bias;
++		u32 aval;
++		value = (s32) sval;
+ 		sign = (value >= 0) ? 1 : -1;
+-		m_ft[i] = sign * Q_InverseQuantize(0, 1, NbBits-1, sign*value);
++		aval = (u32) (sval >= 0 ? sval : -sval);
++		m_ft[i] = sign * Q_InverseQuantize(0, 1, NbBits-1, aval);
+ 	}
++compute_delta:
+ 	delta = 1;
+ 	for (i=0; i<NbComp; i++) {
+ 		tang[i] = gf_tan(gf_mulfix(GF_PI/4, m_ft[i]) );

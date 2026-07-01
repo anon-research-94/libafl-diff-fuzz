@@ -1,0 +1,46 @@
+diff --git a/src/njs_iterator.c b/src/njs_iterator.c
+index 9309677..641c6ce 100644
+--- a/src/njs_iterator.c
++++ b/src/njs_iterator.c
+@@ -569,7 +569,8 @@
+             }
+ 
+             while (i-- > to) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                 pos = njs_utf8_prev(p);
+ 
+                 /* This cannot fail. */
+                 (void) njs_string_new(vm, &character, pos, p - pos , 1);
+diff --git a/src/njs_string.c b/src/njs_string.c
+index 83cede5..a36f978 100644
+--- a/src/njs_string.c
++++ b/src/njs_string.c
+@@ -2308,15 +2308,19 @@
+ 
+         p = njs_string_offset(string.start, end, index);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         for (; p >= string.start; p = njs_utf8_prev(p)) {
+             if ((p + s.size) <= end && memcmp(p, s.start, s.size) == 0) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                 goto done;
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             index--;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         index = -1;
+     }
+ 
+ done:
+@@ -2852,7 +2862,8 @@
+                     break;
+                 }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 prev = njs_utf8_prev(prev);
+                 p = prev;
+                 cp = njs_utf8_decode(&ctx, &p, end);
+ 

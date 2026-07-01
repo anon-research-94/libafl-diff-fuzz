@@ -1,0 +1,64 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..ecc0a9d 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -321,13 +321,15 @@
+   register U_CHAR *bufferptr;
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     *ptr++ = rescale[UCH(*bufferptr++)];
+   }
+   return 1;
+ }
+@@ -360,10 +364,11 @@
+     else
+       GRAY_RGB_READ_LOOP(*bufferptr++,)
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if (aindex >= 0)
+       GRAY_RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+     else
+       GRAY_RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
+   }
+   return 1;
+ }
+@@ -393,7 +402,8 @@
+     }
+   } else {
+     for (col = cinfo->image_width; col > 0; col--) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+       JSAMPLE gray = rescale[UCH(*bufferptr++)];
+       rgb_to_cmyk(gray, gray, gray, ptr, ptr + 1, ptr + 2, ptr + 3);
+       ptr += 4;
+     }
+@@ -428,10 +441,11 @@
+     else
+       RGB_READ_LOOP(*bufferptr++,)
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     if (aindex >= 0)
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
+   }
+   return 1;
+ }
+@@ -463,9 +494,10 @@
+     }
+   } else {
+     for (col = cinfo->image_width; col > 0; col--) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       JSAMPLE r = rescale[UCH(*bufferptr++)];
+       JSAMPLE g = rescale[UCH(*bufferptr++)];
+       JSAMPLE b = rescale[UCH(*bufferptr++)];
+       rgb_to_cmyk(r, g, b, ptr, ptr + 1, ptr + 2, ptr + 3);
+       ptr += 4;
+     }

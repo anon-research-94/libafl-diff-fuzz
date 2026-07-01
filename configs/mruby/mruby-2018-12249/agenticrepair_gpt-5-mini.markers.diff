@@ -1,0 +1,33 @@
+diff --git a/src/class.c b/src/class.c
+index c761f46..391805b 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -227,7 +237,8 @@
+   if (mrb_const_defined_at(mrb, mrb_obj_value(outer), name)) {
+     c = class_from_sym(mrb, outer, name);
+     MRB_CLASS_ORIGIN(c);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (super && mrb_class_real(c->super) != super) {
+       mrb_raisef(mrb, E_TYPE_ERROR, "superclass mismatch for Class %S (%S not %S)",
+                  mrb_sym2str(mrb, name),
+                  mrb_obj_value(c->super), mrb_obj_value(super));
+@@ -311,7 +321,8 @@
+     c = mrb_class_ptr(old);
+     if (s) {
+       /* check super class */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       if (mrb_class_real(c->super) != s) {
+         mrb_raisef(mrb, E_TYPE_ERROR, "superclass mismatch for class %S", old);
+       }
+     }
+@@ -1763,9 +1773,10 @@
+ MRB_API struct RClass*
+ mrb_class_real(struct RClass* cl)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   if (cl == 0)
+     return NULL;
+   while ((cl->tt == MRB_TT_SCLASS) || (cl->tt == MRB_TT_ICLASS)) {
+     cl = cl->super;
+   }
+   return cl;

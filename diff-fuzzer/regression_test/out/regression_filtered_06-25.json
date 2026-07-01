@@ -1,0 +1,4309 @@
+{
+  "input": "../data/regression_summary_06-25.json",
+  "generated_at": "2026-06-25T18:35:24+00:00",
+  "filter": {
+    "instrumentation": "clean",
+    "build": "native",
+    "confidence": "high",
+    "balanced_panel_all_sources": true,
+    "excluded_patches": [
+      "agent_patch",
+      "agentmem_patch"
+    ]
+  },
+  "sources": [
+    "dev_patch",
+    "model_patch",
+    "agenticrepair_gpt-5-mini",
+    "agenticrepair_gpt-5.2",
+    "smola_gpt-5-mini",
+    "smola_gpt-5.2"
+  ],
+  "n_cves": 68,
+  "n_rows": 408,
+  "n_projects": 13,
+  "dropped_cves": [
+    "gpac/2021-32438",
+    "gpac/2021-32439",
+    "gpac/2021-32440",
+    "mruby/2022-0570",
+    "mruby/2022-0631"
+  ],
+  "cves_without_clean_native": [],
+  "regressed_cves": [
+    "exiv2/2017-14859",
+    "exiv2/2017-14864",
+    "gpac/2023-0760",
+    "gpac/2024-50665",
+    "jq/2023-50246",
+    "libheif/2023-49460",
+    "mruby/2018-12248",
+    "mruby/2022-0240",
+    "mruby/2022-0717",
+    "mruby/2022-1201",
+    "mruby/2022-1427",
+    "mruby/2022-1934",
+    "njs/2022-29780",
+    "wabt/2022-43282"
+  ],
+  "faithfulness": [
+    {
+      "source": "dev_patch",
+      "source_label": "dev",
+      "n": 68,
+      "clean": 68,
+      "regressed_cves": 0,
+      "total_regressions": 0,
+      "total_improvements": 0,
+      "faithful_pct": 100.0
+    },
+    {
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "n": 68,
+      "clean": 67,
+      "regressed_cves": 1,
+      "total_regressions": 13,
+      "total_improvements": 0,
+      "faithful_pct": 98.5
+    },
+    {
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "n": 68,
+      "clean": 62,
+      "regressed_cves": 6,
+      "total_regressions": 19,
+      "total_improvements": 15,
+      "faithful_pct": 91.2
+    },
+    {
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "n": 68,
+      "clean": 58,
+      "regressed_cves": 10,
+      "total_regressions": 31,
+      "total_improvements": 3,
+      "faithful_pct": 85.3
+    },
+    {
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "n": 68,
+      "clean": 65,
+      "regressed_cves": 3,
+      "total_regressions": 3,
+      "total_improvements": 1,
+      "faithful_pct": 95.6
+    },
+    {
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "n": 68,
+      "clean": 66,
+      "regressed_cves": 2,
+      "total_regressions": 2,
+      "total_improvements": 0,
+      "faithful_pct": 97.1
+    }
+  ],
+  "rows": [
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "bugfixes-test.sh"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14859",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "bugfixes-test.sh"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "bugfixes-test.sh"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-14864",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2017-18005",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "exiv2",
+      "cve": "2020-18899",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40566",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2021-40575",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 1,
+      "regressions": [],
+      "improvements": [
+        "dovi-cenc-dash"
+      ]
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 1,
+      "regressions": [],
+      "improvements": [
+        "dovi-cenc-dash"
+      ]
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 1,
+      "regressions": [],
+      "improvements": [
+        "dovi-cenc-dash"
+      ]
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2453",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-2454",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2022-3178",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0358",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "bifs-all-isom"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0760",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0770",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0841",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-0866",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-3291",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-42298",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46001",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46927",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46928",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-46930",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4721",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-4755",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 10,
+      "regressions": [],
+      "improvements": [
+        "counter_cues_cts-edits",
+        "counter_cues_cts-negctts",
+        "counter_cues_cts_broken-edits",
+        "counter_cues_cts_broken-negctts",
+        "counter_cues_dts-edits",
+        "counter_cues_dts-negctts",
+        "counter_cues_pres_time-edits",
+        "counter_cues_pres_time-negctts",
+        "counter_cues_sn-edits",
+        "counter_cues_sn-negctts"
+      ]
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-48014",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2023-5586",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0321",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-0322",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "filelist-load-error"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "filelist-load-error"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "gpac",
+      "cve": "2024-50665",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "filelist-load-error"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2017-14400",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5246",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-5247",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2018-6405",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2019-17541",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "imagemagick",
+      "cve": "2021-3962",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 2,
+      "improvement_count": 0,
+      "regressions": [
+        "tests/jqtest",
+        "tests/mantest"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "jq",
+      "cve": "2023-50246",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libarchive",
+      "cve": "2020-21674",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-32200",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libdwarf",
+      "cve": "2022-34299",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 2,
+      "improvement_count": 0,
+      "regressions": [
+        "uncompressed_decode",
+        "uncompressed_encode"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49460",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libheif",
+      "cve": "2023-49464",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libplist",
+      "cve": "2017-5545",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21816",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-21827",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6614",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2020-6615",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "libredwg",
+      "cve": "2021-42586",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9036",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "matio",
+      "cve": "2019-9037",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-10199",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-11743",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 13,
+      "improvement_count": 0,
+      "regressions": [
+        "Break nested fiber with root fiber transfer (mrbgems: mruby-fiber)",
+        "CRuby Fiber#transfer test. (mrbgems: mruby-fiber)",
+        "Double resume of Fiber (mrbgems: mruby-fiber)",
+        "Fiber iteration (mrbgems: mruby-fiber)",
+        "Fiber raises on resume when dead (mrbgems: mruby-fiber)",
+        "Fiber#alive? (mrbgems: mruby-fiber)",
+        "Fiber#resume (mrbgems: mruby-fiber)",
+        "Fiber#transfer (mrbgems: mruby-fiber)",
+        "Fiber.yield (mrbgems: mruby-fiber)",
+        "Recursive resume of Fiber (mrbgems: mruby-fiber)",
+        "Root fiber resume (mrbgems: mruby-fiber)",
+        "Root fiber transfer. (mrbgems: mruby-fiber)",
+        "Transfer to self. (mrbgems: mruby-fiber)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12248",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2018-12249",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0240",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0326",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0623",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0717",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-0890",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1201",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1276",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1427",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 5,
+      "improvement_count": 0,
+      "regressions": [
+        "codegen error (mrbgems: mruby-bin-mruby)",
+        "mruby -c option (mrbgems: mruby-bin-mruby)",
+        "regression for #1564 (mrbgems: mruby-bin-mruby)",
+        "top level local variables are in file scope (mrbgems: mruby-bin-mruby)",
+        "unhandled exception (mrbgems: mruby-bin-mruby)"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "mruby",
+      "cve": "2022-1934",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-28049",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 2,
+      "regressions": [],
+      "improvements": [
+        "test/fs/methods.t.js",
+        "test/fs/promises_05.t.js"
+      ]
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "test/js/import_very_long_path.t.js"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "test/js/import_very_long_path.t.js"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-29780",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "test/js/import_very_long_path.t.js"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31306",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-31307",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 2,
+      "regressions": [],
+      "improvements": [
+        "test/fs/methods.t.js",
+        "test/fs/promises_05.t.js"
+      ]
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 2,
+      "regressions": [],
+      "improvements": [
+        "test/fs/methods.t.js",
+        "test/fs/promises_05.t.js"
+      ]
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-34029",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2022-43284",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "njs",
+      "cve": "2023-27727",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "dev_patch",
+      "source_label": "dev",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "model_patch",
+      "source_label": "SEC-bench",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "agenticrepair_gpt-5-mini",
+      "source_label": "AgenticRepair-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "agenticrepair_gpt-5.2",
+      "source_label": "AgenticRepair-5.2",
+      "regression_count": 1,
+      "improvement_count": 0,
+      "regressions": [
+        "test/interp/start-failure.txt"
+      ],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "smola_gpt-5-mini",
+      "source_label": "Smola-mini",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    },
+    {
+      "project": "wabt",
+      "cve": "2022-43282",
+      "source": "smola_gpt-5.2",
+      "source_label": "Smola-5.2",
+      "regression_count": 0,
+      "improvement_count": 0,
+      "regressions": [],
+      "improvements": []
+    }
+  ]
+}

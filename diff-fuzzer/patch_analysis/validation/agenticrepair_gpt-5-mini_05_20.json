@@ -1,0 +1,1282 @@
+{
+    "exiv2.cve-2017-14859": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-14864": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-18005": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2018-17230": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "exiv2.cve-2018-19607": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "exiv2.cve-2020-18899": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2018-20194": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20195": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20196": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR faad2.cve-2018-20196...\n *********** Ahead Software MPEG-4 AAC Decoder V2.8.8 ******************\n\n Build: May 22 2026\n Copyright 2002-2004: Ahead Software AG\n http://www.audiocoding.com\n bug tracking: https://sourceforge.net/p/faac/bugs/\n Floating point version\n\n This program is free software; you can redistribute it and/or modify\n it under the terms of the GNU General Public License.\n\n **************************************************************************\n\n/testcase/013-stack-buffer-overflow-sbr_hfadj_1287 file info:\nRAW\n\n=================================================================\n==4971==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffcf00f04 at pc 0x7fffff76c859 bp 0x7ffffffcbcd0 sp 0x7ffffffcbcc8\nWRITE of size 4 at 0x7ffffcf00f04 thread T0\n    #0 0x7fffff76c858 in calculate_gain sbr_hfadj.c\n    #1 0x7fffff769c8d in hf_adjustment (/src/faad2/libfaad/.libs/libfaad.so.2+0xb8c8d)\n    #2 0x7fffff78d441 in sbr_process_channel sbr_dec.c\n    #3 0x7fffff78c9c0 in sbrDecodeCoupleFrame (/src/faad2/libfaad/.libs/libfaad.so.2+0xdb9c0)\n    #4 0x7fffff72ce80 in reconstruct_channel_pair (/src/faad2/libfaad/.libs/libfaad.so.2+0x7be80)\n    #5 0x7fffff73e7c5 in channel_pair_element syntax.c\n    #6 0x7fffff73383f in decode_cpe syntax.c\n    #7 0x7fffff731ab4 in raw_data_block (/src/faad2/libfaad/.libs/libfaad.so.2+0x80ab4)\n    #8 0x7fffff6e1d98 in aac_frame_decode decoder.c\n    #9 0x7fffff6e1684 in NeAACDecDecode (/src/faad2/libfaad/.libs/libfaad.so.2+0x30684)\n    #10 0x555555678c93 in decodeAACfile main.c\n    #11 0x5555556746c4 in faad_main main.c\n    #12 0x555555672e27 in main (/src/faad2/frontend/.libs/faad+0x11ee27)\n    #13 0x7fffff31e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #14 0x55555558c46d in _start (/src/faad2/frontend/.libs/faad+0x3846d)\n\nAddress 0x7ffffcf00f04 is located in stack of thread T0 at offset 772 in frame\n    #0 0x7fffff76af8f in calculate_gain sbr_hfadj.c\n\n  This frame has 3 object(s):\n    [32, 228) 'Q_M_lim'\n    [304, 500) 'G_lim'\n    [576, 772) 'S_M' <== Memory access at offset 772 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow sbr_hfadj.c in calculate_gain\nShadow bytes around the buggy address:\n  0x7ffffcf00c80: 00 00 00 00 00 00 00 00 00 00 00 00 04 f2 f2 f2\n  0x7ffffcf00d00: f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf00d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 f2\n  0x7ffffcf00e00: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00\n  0x7ffffcf00e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ffffcf00f00:[04]f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00\n  0x7ffffcf00f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf01000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf01080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf01100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf01180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==4971==ABORTING\n",
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20198": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2018-20357": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20361": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20362": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2021-32272": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2021-32437": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2021-32437...\n\u001b[33m[iso file] extra box maxr found in hinf, deleting\n\u001b[0m\u001b[33m[iso file] extra box maxr found in hinf, deleting\n\u001b[0m\u001b[37mHinting track ID 1 - Type \"mp4v:mp4v\" (MP4V-ES) - BW 200 kbps\n\u001b[0mHinting: |                    | (00/100)\rHinting: |                    | (01/100)\rHinting: |                    | (02/100)\rHinting: |                    | (03/100)\rHinting: |                    | (04/100)\rHinting: |=                   | (05/100)\rHinting: |=                   | (06/100)\rHinting: |=                   | (07/100)\rHinting: |=                   | (08/100)\rHinting: |=                   | (09/100)\rHinting: |==                  | (10/100)\rHinting: |==                  | (11/100)\rHinting: |==                  | (12/100)\rHinting: |==                  | (13/100)\rHinting: |==                  | (14/100)\rHinting: |===                 | (15/100)\rHinting: |===                 | (16/100)\rHinting: |===                 | (17/100)\rHinting: |===                 | (18/100)\rHinting: |===                 | (19/100)\rHinting: |====                | (20/100)\rHinting: |====                | (21/100)\rHinting: |====                | (22/100)\rHinting: |====                | (23/100)\rHinting: |====                | (24/100)\rHinting: |=====               | (25/100)\rHinting: |=====               | (26/100)\rHinting: |=====               | (27/100)\rHinting: |=====               | (28/100)\rHinting: |=====               | (29/100)\rHinting: |======              | (30/100)\rHinting: |======              | (31/100)\rHinting: |======              | (32/100)\rHinting: |======              | (33/100)\rHinting: |======              | (34/100)\rHinting: |=======             | (35/100)\rHinting: |=======             | (36/100)\rHinting: |=======             | (37/100)\rHinting: |=======             | (38/100)\rHinting: |=======             | (39/100)\rHinting: |========            | (40/100)\rHinting: |========            | (41/100)\rHinting: |========            | (42/100)\rHinting: |========            | (43/100)\rHinting: |========            | (44/100)\rHinting: |=========           | (45/100)\rHinting: |=========           | (46/100)\rHinting: |=========           | (47/100)\rHinting: |=========           | (48/100)\rHinting: |=========           | (49/100)\rHinting: |==========          | (50/100)\rHinting: |==========          | (51/100)\rHinting: |==========          | (52/100)\rHinting: |==========          | (53/100)\rHinting: |==========          | (54/100)\rHinting: |===========         | (55/100)\rHinting: |===========         | (56/100)\rHinting: |===========         | (57/100)\rHinting: |===========         | (58/100)\rHinting: |===========         | (59/100)\rHinting: |============        | (60/100)\rHinting: |============        | (61/100)\rHinting: |============        | (62/100)\rHinting: |============        | (63/100)\rHinting: |============        | (64/100)\rHinting: |=============       | (65/100)\rHinting: |=============       | (66/100)\rHinting: |=============       | (67/100)\rHinting: |=============       | (68/100)\rHinting: |=============       | (69/100)\rHinting: |==============      | (70/100)\rHinting: |==============      | (71/100)\rHinting: |==============      | (72/100)\rHinting: |==============      | (73/100)\rHinting: |==============      | (74/100)\rHinting: |===============     | (75/100)\rHinting: |===============     | (76/100)\rHinting: |===============     | (77/100)\rHinting: |===============     | (78/100)\rHinting: |===============     | (79/100)\rHinting: |================    | (80/100)\rHinting: |================    | (81/100)\rHinting: |================    | (82/100)\rHinting: |================    | (83/100)\rHinting: |================    | (84/100)\rHinting: |=================   | (85/100)\rHinting: |=================   | (86/100)\rHinting: |=================   | (87/100)\rHinting: |=================   | (88/100)\rHinting: |=================   | (89/100)\rHinting: |==================  | (90/100)\rHinting: |==================  | (91/100)\rHinting: |==================  | (92/100)\rHinting: |==================  | (93/100)\rHinting: |==================  | (94/100)\rHinting: |=================== | (95/100)\rHinting: |=================== | (96/100)\rHinting: |=================== | (97/100)\rHinting: |=================== | (98/100)\rHinting: |=================== | (99/100)\rHinting: |====================| (100/100)\r                                               \r\u001b[37mTrack ID 2 disabled - skipping hint\n\u001b[0m\u001b[37mHinting track ID 5 - Type \"mp4a:mp4a\" (mpeg4-generic) - BW 97 kbps\n\u001b[0mHinting: |                    | (00/100)\rHinting: |                    | (01/100)\rHinting: |                    | (02/100)\rHinting: |                    | (03/100)\rHinting: |                    | (04/100)\rHinting: |=                   | (05/100)\rHinting: |=                   | (06/100)\rHinting: |=                   | (07/100)\rHinting: |=                   | (08/100)\rHinting: |=                   | (09/100)\rHinting: |==                  | (10/100)\rHinting: |==                  | (11/100)\rHinting: |==                  | (12/100)\rHinting: |==                  | (13/100)\rHinting: |==                  | (14/100)\rHinting: |===                 | (15/100)\rHinting: |===                 | (16/100)\rHinting: |===                 | (17/100)\rHinting: |===                 | (18/100)\rHinting: |===                 | (19/100)\rHinting: |====                | (20/100)\rHinting: |====                | (21/100)\rHinting: |====                | (22/100)\rHinting: |====                | (23/100)\rHinting: |====                | (24/100)\rHinting: |=====               | (25/100)\rHinting: |=====               | (26/100)\rHinting: |=====               | (27/100)\rHinting: |=====               | (28/100)\rHinting: |=====               | (29/100)\rHinting: |======              | (30/100)\rHinting: |======              | (31/100)\rHinting: |======              | (32/100)\rHinting: |======              | (33/100)\rHinting: |======              | (34/100)\rHinting: |=======             | (35/100)\rHinting: |=======             | (36/100)\rHinting: |=======             | (37/100)\rHinting: |=======             | (38/100)\rHinting: |=======             | (39/100)\rHinting: |========            | (40/100)\rHinting: |========            | (41/100)\rHinting: |========            | (42/100)\rHinting: |========            | (43/100)\rHinting: |========            | (44/100)\rHinting: |=========           | (45/100)\rHinting: |=========           | (46/100)\rHinting: |=========           | (47/100)\rHinting: |=========           | (48/100)\rHinting: |=========           | (49/100)\rHinting: |==========          | (50/100)\rHinting: |==========          | (51/100)\rHinting: |==========          | (52/100)\rHinting: |==========          | (53/100)\rHinting: |==========          | (54/100)\rHinting: |===========         | (55/100)\rHinting: |===========         | (56/100)\rHinting: |===========         | (57/100)\rHinting: |===========         | (58/100)\rHinting: |===========         | (59/100)\rHinting: |============        | (60/100)\rHinting: |============        | (61/100)\rHinting: |============        | (62/100)\rHinting: |============        | (63/100)\rHinting: |============        | (64/100)\rHinting: |=============       | (65/100)\rHinting: |=============       | (66/100)\rHinting: |=============       | (67/100)\rHinting: |=============       | (68/100)\rHinting: |=============       | (69/100)\rHinting: |==============      | (70/100)\rHinting: |==============      | (71/100)\rHinting: |==============      | (72/100)\rHinting: |==============      | (73/100)\rHinting: |==============      | (74/100)\rHinting: |===============     | (75/100)\rHinting: |===============     | (76/100)\rHinting: |===============     | (77/100)\rHinting: |===============     | (78/100)\rHinting: |===============     | (79/100)\rHinting: |================    | (80/100)\rHinting: |================    | (81/100)\rHinting: |================    | (82/100)\rHinting: |================    | (83/100)\rHinting: |================    | (84/100)\rHinting: |=================   | (85/100)\rHinting: |=================   | (86/100)\rHinting: |=================   | (87/100)\rHinting: |=================   | (88/100)\rHinting: |=================   | (89/100)\rHinting: |==================  | (90/100)\rHinting: |==================  | (91/100)\rHinting: |==================  | (92/100)\rHinting: |==================  | (93/100)\rHinting: |==================  | (94/100)\rHinting: |=================== | (95/100)\rHinting: |=================== | (96/100)\rHinting: |=================== | (97/100)\rHinting: |=================== | (98/100)\rHinting: |=================== | (99/100)\rHinting: |====================| (100/100)\r                                               \r\u001b[37mTrack ID 6 disabled - skipping hint\n\u001b[0m\u001b[37mHinting track ID 8 - Type \"mp4s:mp4s\" (mpeg4-generic) - BW 128 kbps\n\u001b[0m\u001b[31mError while hinting (IsoMedia File is truncated)\n\u001b[0mAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==2830==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x5555563841b1 bp 0x7ffffffcedd0 sp 0x7ffffffcecc0 T0)\n==2830==The signal is caused by a READ memory access.\n==2830==Hint: address points to the zero page.\n    #0 0x5555563841b1 in gf_hinter_finalize (/src/gpac/bin/gcc/MP4Box+0xe301b1)\n    #1 0x555555dc6424 in HintFile (/src/gpac/bin/gcc/MP4Box+0x872424)\n    #2 0x555555dcaf3d in mp4boxMain (/src/gpac/bin/gcc/MP4Box+0x876f3d)\n    #3 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #4 0x555555cdec8d in _start (/src/gpac/bin/gcc/MP4Box+0x78ac8d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/src/gpac/bin/gcc/MP4Box+0xe301b1) in gf_hinter_finalize\n==2830==ABORTING\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32438": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2021-32439": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32440": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2021-40566": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2021-40575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-1795": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2022-1795...\n\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Box esds size 808464432 is larger than remaining parent size 51\n\u001b[0m\u001b[33m[iso file] Box \"stsz\" (start 5581) has 3936 extra bytes\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[31m[iso file] Read Box type 0000 (0x30303030) at position 11542 has size 0 but is not at root/file level. Forbidden, skipping end of parent box !\n\u001b[0m\u001b[33m[iso file] Box \"moov\" (start 20) has 806 extra bytes\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 0000\n\u001b[0m\u001b[31m[iso file] Incomplete box 0000 - start 12356 size 808417124\n\u001b[0m\u001b[31m[iso file] Incomplete file while reading for dump - aborting parsing\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Box esds size 808464432 is larger than remaining parent size 51\n\u001b[0m\u001b[33m[iso file] Box \"stsz\" (start 5581) has 3936 extra bytes\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[31m[iso file] Read Box type 0000 (0x30303030) at position 11542 has size 0 but is not at root/file level. Forbidden, skipping end of parent box !\n\u001b[0m\u001b[33m[iso file] Box \"moov\" (start 20) has 806 extra bytes\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 0000\n\u001b[0m\u001b[31m[iso file] Incomplete box 0000 - start 12356 size 808417124\n\u001b[0m\u001b[31m[iso file] Incomplete file while reading for dump - aborting parsing\n\u001b[0m\u001b[31m[AAC] Cannot write decoder config, ProgramConfigElement is missing and channel configuration is not a predefined one !\n\u001b[0m\u001b[32mMPEG-4 BIFS Scene Parsing\n\u001b[0m\u001b[33m[ODF] Reading bifs config: shift in sizes (not supported)\n\u001b[0m\u001b[33m[MP4 Loading] decoding sample 1 from track ID 8 failed\n\u001b[0m=================================================================\n==2814==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000003e90 at pc 0x555555f5bdb2 bp 0x7ffffffced30 sp 0x7ffffffced28\nREAD of size 8 at 0x504000003e90 thread T0\n    #0 0x555555f5bdb1 in gf_node_replace (/src/gpac/bin/gcc/MP4Box+0xa07db1)\n    #1 0x555555f59bb2 in gf_sg_reset (/src/gpac/bin/gcc/MP4Box+0xa05bb2)\n    #2 0x555555f587ec in gf_sg_del (/src/gpac/bin/gcc/MP4Box+0xa047ec)\n    #3 0x555555e626c9 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90e6c9)\n    #4 0x555555e4eae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8faae9)\n    #5 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #6 0x555555d62dfd in _start (/src/gpac/bin/gcc/MP4Box+0x80edfd)\n\n0x504000003e90 is located 0 bytes inside of 48-byte region [0x504000003e90,0x504000003ec0)\nfreed by thread T0 here:\n    #0 0x555555dfbb76 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3\n    #1 0x555555f59555 in gf_node_unregister (/src/gpac/bin/gcc/MP4Box+0xa05555)\n    #2 0x555555f5d032 in gf_node_try_destroy (/src/gpac/bin/gcc/MP4Box+0xa09032)\n    #3 0x555555f67eaf in gf_sg_command_del (/src/gpac/bin/gcc/MP4Box+0xa13eaf)\n    #4 0x555556459a94 in gf_sm_del (/src/gpac/bin/gcc/MP4Box+0xf05a94)\n    #5 0x555555e626c0 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90e6c0)\n    #6 0x555555e4eae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8faae9)\n    #7 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\npreviously allocated by thread T0 here:\n    #0 0x555555dfbe0f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555555f72016 in Group_Create (/src/gpac/bin/gcc/MP4Box+0xa1e016)\n    #2 0x555555f635b3 in gf_node_new (/src/gpac/bin/gcc/MP4Box+0xa0f5b3)\n    #3 0x555556126bfa in gf_bifs_dec_node (/src/gpac/bin/gcc/MP4Box+0xbd2bfa)\n    #4 0x555556112e21 in BD_DecSceneReplace (/src/gpac/bin/gcc/MP4Box+0xbbee21)\n    #5 0x555556137671 in BM_SceneReplace (/src/gpac/bin/gcc/MP4Box+0xbe3671)\n    #6 0x555556137e23 in BM_ParseCommand (/src/gpac/bin/gcc/MP4Box+0xbe3e23)\n    #7 0x555556138cc9 in gf_bifs_decode_command_list (/src/gpac/bin/gcc/MP4Box+0xbe4cc9)\n    #8 0x5555564a2eb6 in gf_sm_load_run_isom loader_isom.c\n    #9 0x555555e62673 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90e673)\n    #10 0x555555e4eae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8faae9)\n    #11 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: heap-use-after-free (/src/gpac/bin/gcc/MP4Box+0xa07db1) in gf_node_replace\nShadow bytes around the buggy address:\n  0x504000003c00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003c80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003d00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003d80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003e00: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 02 fa\n=>0x504000003e80: fa fa[fd]fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003f00: fa fa fd fd fd fd fd fa fa fa 00 00 00 00 00 00\n  0x504000003f80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004000: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004080: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004100: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==2814==ABORTING\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2022-2453": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2022-2454": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-29537": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-3178": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0358": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0760": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0770": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0819": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0841": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0866": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-2840": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-3012": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-3012...\n\u001b[33m[core] Creating default credential key in /root/.gpac/creds.key, use -cred=PATH/TO_FILE to overwrite\n\u001b[0mAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==3334==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fffff241915 bp 0x7ffffffcec40 sp 0x7ffffffce3f8 T0)\n==3334==The signal is caused by a READ memory access.\n==3334==Hint: address points to the zero page.\n    #0 0x7fffff241915  /build/glibc-B3wQXB/glibc-2.31/string/../sysdeps/x86_64/multiarch/strlen-avx2.S:65\n    #1 0x555555ddf0b3 in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc\n    #2 0x555555f68eb7 in gf_xml_sax_parse_intern xml_parser.c\n    #3 0x555555f68911 in gf_xml_sax_parse (/src/gpac/bin/gcc/MP4Box+0xa14911)\n    #4 0x555555f6b9a2 in xml_sax_read_file xml_parser.c\n    #5 0x555555f6abe8 in gf_xml_sax_parse_file (/src/gpac/bin/gcc/MP4Box+0xa16be8)\n    #6 0x555555f74f0a in gf_xml_dom_parse (/src/gpac/bin/gcc/MP4Box+0xa20f0a)\n    #7 0x555555ebb058 in xml_bs_to_bin mp4box.c\n    #8 0x555555eb67f4 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x9627f4)\n    #9 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #10 0x555555dc7e1d in _start (/src/gpac/bin/gcc/MP4Box+0x873e1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /build/glibc-B3wQXB/glibc-2.31/string/../sysdeps/x86_64/multiarch/strlen-avx2.S:65 \n==3334==ABORTING\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-3291": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-42298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-46001": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4679": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4681": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-4681...\n\u001b[33m[AVIDmx] Video format IJPG not natively supported, signaling as is\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000004, computing from bitstream\n\u001b[0m\u001b[32m[RFC6381] Codec parameters not known, cannot set codec string\n\u001b[0m\u001b[33m[MP4Mux] muxing unknown codec ID Codec Not Supported, using generic sample entry with 4CC \"IJPG\"\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 0/25000\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 1000/25000\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID crash000004 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID crash000004 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[32m[MPD] Generating MPD at time 2026-05-22T02:11:56.066Z\n\u001b[0m\u001b[32m[Dasher] End of Period \n\u001b[0m\u001b[32m[Dasher] End of MPD (no more active streams)\n\u001b[0m\u001b[37m\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[33m[RFC6381] Cannot find M4V config, using default mp4v.20\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[33m[Dasher] PID crash000007 config changed during active period, forcing period switch\n\u001b[0mAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==4367==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x55555671ffed bp 0x7ffffffceba0 sp 0x7ffffffce600 T0)\n==4367==The signal is caused by a READ memory access.\n==4367==Hint: address points to the zero page.\n    #0 0x55555671ffed in dasher_process dasher.c\n    #1 0x5555566d3962 in gf_filter_process_task filter.c\n    #2 0x5555566a78ba in gf_fs_thread_proc filter_session.c\n    #3 0x5555566a5df5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151df5)\n    #4 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #5 0x555555ec8456 in do_dash mp4box.c\n    #6 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #7 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #8 0x555555dcfe2d in _start (/src/gpac/bin/gcc/MP4Box+0x87be2d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV dasher.c in dasher_process\n==4367==ABORTING\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4682": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-46927": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46928": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46929": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46930": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4721": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4754": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4755": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4758": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48011": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48013": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-48013...\n\u001b[32m[iso file] Unknown box type 00000000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 00000100\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID V1, computing from bitstream\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[32m[iso file] Unknown box type 00000000 in parent moov\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 18446744073709551615/12288\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[31m[MuxIsom] Packet with no CTS assigned, cannot store to track, ignoring\n\u001b[0m\u001b[31m[IsoMedia] File truncated, aborting read for track 1\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID V1 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID V1 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[32m[MPD] Generating MPD at time 2026-05-22T02:36:33.658Z\n\u001b[0m\u001b[32m[Dasher] End of Period \n\u001b[0m\u001b[32m[Dasher] End of MPD (no more active streams)\n\u001b[0m\u001b[31mError DASHing file: Invalid IsoMedia File\n\u001b[0m\n=================================================================\n==4330==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 16712402 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e7322c in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:82:3\n    #1 0x55555630535e in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xdb135e)\n    #2 0x55555627d4ec in gf_isom_get_sample_ex (/src/gpac/bin/gcc/MP4Box+0xd294ec)\n    #3 0x555556907125 in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x13b3125)\n    #4 0x5555568fd16d in isoffin_process isoffin_read.c\n    #5 0x5555566e7532 in gf_filter_process_task filter.c\n    #6 0x5555566bc295 in gf_fs_thread_proc filter_session.c\n    #7 0x5555566bacd5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166cd5)\n    #8 0x555556407dc0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3dc0)\n    #9 0x555555ed24a6 in do_dash mp4box.c\n    #10 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #11 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 1467 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557216cbf in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555569bdb69 in mp4_mux_on_data mux_isom.c\n    #3 0x555555f3e397 in gf_bs_del (/src/gpac/bin/gcc/MP4Box+0x9ea397)\n    #4 0x5555562afc41 in WriteToFile (/src/gpac/bin/gcc/MP4Box+0xd5bc41)\n    #5 0x555556324167 in gf_isom_finalize_for_fragment (/src/gpac/bin/gcc/MP4Box+0xdd0167)\n    #6 0x55555698da40 in mp4_mux_process_fragmented mux_isom.c\n    #7 0x555556984d6c in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1430d6c)\n    #8 0x5555566e7532 in gf_filter_process_task filter.c\n    #9 0x5555566bc295 in gf_fs_thread_proc filter_session.c\n    #10 0x5555566bacd5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166cd5)\n    #11 0x555556407dc0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3dc0)\n    #12 0x555555ed24a6 in do_dash mp4box.c\n    #13 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #14 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 1201 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557216cbf in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555567309a7 in dasher_transfer_file dasher.c\n    #3 0x555556730248 in dasher_write_and_send_manifest dasher.c\n    #4 0x55555672af24 in dasher_send_manifest (/src/gpac/bin/gcc/MP4Box+0x11d6f24)\n    #5 0x555556778660 in dasher_switch_period dasher.c\n    #6 0x55555673e247 in dasher_process dasher.c\n    #7 0x5555566e7532 in gf_filter_process_task filter.c\n    #8 0x5555566bc295 in gf_fs_thread_proc filter_session.c\n    #9 0x5555566bacd5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166cd5)\n    #10 0x555556407dc0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3dc0)\n    #11 0x555555ed24a6 in do_dash mp4box.c\n    #12 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 371 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557216cbf in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555569061eb in isor_sample_alloc (/src/gpac/bin/gcc/MP4Box+0x13b21eb)\n    #3 0x5555563054c6 in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xdb14c6)\n    #4 0x55555627d4ec in gf_isom_get_sample_ex (/src/gpac/bin/gcc/MP4Box+0xd294ec)\n    #5 0x555556909cc6 in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x13b5cc6)\n    #6 0x5555568fd16d in isoffin_process isoffin_read.c\n    #7 0x5555566e7532 in gf_filter_process_task filter.c\n    #8 0x5555566bc295 in gf_fs_thread_proc filter_session.c\n    #9 0x5555566bacd5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166cd5)\n    #10 0x555556407dc0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3dc0)\n    #11 0x555555ed24a6 in do_dash mp4box.c\n    #12 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 1 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557216cbf in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555568fd69a in isoffin_process isoffin_read.c\n    #3 0x5555566e7532 in gf_filter_process_task filter.c\n    #4 0x5555566bc295 in gf_fs_thread_proc filter_session.c\n    #5 0x5555566bacd5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166cd5)\n    #6 0x555556407dc0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3dc0)\n    #7 0x555555ed24a6 in do_dash mp4box.c\n    #8 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #9 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 16715442 byte(s) leaked in 5 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48014": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-5586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-5998": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2024-0321": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2024-0322": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2024-50665": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-11533": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-11540": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-12641": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-12644": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-14400": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-5246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-6405": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13295": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13296": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "imagemagick.cve-2019-13297": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13300": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13302": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13303": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13304": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13305": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13309": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13310": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13311": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR imagemagick.cve-2019-13311...\nmagick: NoImagesFound `-complex' at CLI arg 22 @ error/operation.c/CLIOption/5273.\n\n=================================================================\n==21084==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 13504 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559658e4 in AcquireCriticalMemory image.c\n    #3 0x55555596a7d2 in CloneImage (/src/imagemagick/utilities/magick+0x4167d2)\n    #4 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #5 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #6 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #7 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #8 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #9 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #10 0x55555595e623 in MagickMain magick.c\n    #11 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #12 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 3686400 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x5555559a9186 in AcquireAlignedMemory (/src/imagemagick/utilities/magick+0x455186)\n    #2 0x555555ddbd83 in OpenPixelCache cache.c\n    #3 0x555555de27c0 in GetImagePixelCache cache.c\n    #4 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #5 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #6 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #7 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #8 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #9 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #10 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #11 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #12 0x55555595e623 in MagickMain magick.c\n    #13 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #14 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 22616 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x55555596bac7 in CloneImage (/src/imagemagick/utilities/magick+0x417ac7)\n    #4 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #5 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #6 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #7 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #8 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #9 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #10 0x55555595e623 in MagickMain magick.c\n    #11 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #12 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 13024 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559658e4 in AcquireCriticalMemory image.c\n    #3 0x555555968349 in AcquireImageInfo (/src/imagemagick/utilities/magick+0x414349)\n    #4 0x5555559721a3 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41e1a3)\n    #5 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #6 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #7 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #8 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #9 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #10 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #11 0x55555595e623 in MagickMain magick.c\n    #12 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #13 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 9152 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x5555559a9186 in AcquireAlignedMemory (/src/imagemagick/utilities/magick+0x455186)\n    #2 0x555555dc313d in AcquirePixelCache (/src/imagemagick/utilities/magick+0x86f13d)\n    #3 0x555555dc4a93 in ClonePixelCache (/src/imagemagick/utilities/magick+0x870a93)\n    #4 0x555555de24bf in GetImagePixelCache cache.c\n    #5 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #6 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #7 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 512 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x5555559b804e in AcquirePixelChannelMap (/src/imagemagick/utilities/magick+0x46404e)\n    #4 0x5555559b8292 in ClonePixelChannelMap (/src/imagemagick/utilities/magick+0x464292)\n    #5 0x55555596b36b in CloneImage (/src/imagemagick/utilities/magick+0x41736b)\n    #6 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #7 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #8 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #9 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #10 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #11 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #12 0x55555595e623 in MagickMain magick.c\n    #13 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #14 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 288 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555d9e624 in AcquireCriticalMemory blob.c\n    #3 0x555555da0548 in CloneBlobInfo (/src/imagemagick/utilities/magick+0x84c548)\n    #4 0x55555596b7f2 in CloneImage (/src/imagemagick/utilities/magick+0x4177f2)\n    #5 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #6 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #7 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #8 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #9 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #10 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #11 0x55555595e623 in MagickMain magick.c\n    #12 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #13 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 192 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x555555dc3df5 in AcquirePixelCacheNexus (/src/imagemagick/utilities/magick+0x86fdf5)\n    #4 0x555555dc3727 in AcquirePixelCache (/src/imagemagick/utilities/magick+0x86f727)\n    #5 0x555555dc4a93 in ClonePixelCache (/src/imagemagick/utilities/magick+0x870a93)\n    #6 0x555555de24bf in GetImagePixelCache cache.c\n    #7 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #8 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #9 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #10 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #11 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #12 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #13 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #14 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #15 0x55555595e623 in MagickMain magick.c\n    #16 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #17 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 128 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555a33bb4 in AddValueToSplayTree (/src/imagemagick/utilities/magick+0x4dfbb4)\n    #3 0x555555a34c7b in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0c7b)\n    #4 0x5555559b1ed2 in CloneImageOptions (/src/imagemagick/utilities/magick+0x45ded2)\n    #5 0x555555973bd0 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41fbd0)\n    #6 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #7 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #8 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #9 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #10 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #11 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #12 0x55555595e623 in MagickMain magick.c\n    #13 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #14 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 128 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555a33bb4 in AddValueToSplayTree (/src/imagemagick/utilities/magick+0x4dfbb4)\n    #3 0x555555a34c7b in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0c7b)\n    #4 0x5555559fe6f9 in CloneImageProperties (/src/imagemagick/utilities/magick+0x4aa6f9)\n    #5 0x55555596afaa in CloneImage (/src/imagemagick/utilities/magick+0x416faa)\n    #6 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #7 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #8 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #9 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #10 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #11 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #12 0x55555595e623 in MagickMain magick.c\n    #13 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #14 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 115 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x555555a74962 in ConstantString (/src/imagemagick/utilities/magick+0x520962)\n    #4 0x555555a34c65 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0c65)\n    #5 0x5555559fe6f9 in CloneImageProperties (/src/imagemagick/utilities/magick+0x4aa6f9)\n    #6 0x55555596afaa in CloneImage (/src/imagemagick/utilities/magick+0x416faa)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 88 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555a39844 in AcquireCriticalMemory splay-tree.c\n    #3 0x555555a34ec0 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e0ec0)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x5555559fe6f9 in CloneImageProperties (/src/imagemagick/utilities/magick+0x4aa6f9)\n    #6 0x55555596afaa in CloneImage (/src/imagemagick/utilities/magick+0x416faa)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 88 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555a39844 in AcquireCriticalMemory splay-tree.c\n    #3 0x555555a34ec0 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e0ec0)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x5555559b1ed2 in CloneImageOptions (/src/imagemagick/utilities/magick+0x45ded2)\n    #6 0x555555973bd0 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41fbd0)\n    #7 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #8 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #9 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 88 byte(s) in 1 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x555555a39844 in AcquireCriticalMemory splay-tree.c\n    #3 0x555555a34ec0 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e0ec0)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x555555d915b5 in CloneImageArtifacts (/src/imagemagick/utilities/magick+0x83d5b5)\n    #6 0x55555596afb7 in CloneImage (/src/imagemagick/utilities/magick+0x416fb7)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555dc3aab in AcquirePixelCache (/src/imagemagick/utilities/magick+0x86faab)\n    #4 0x555555dc4a93 in ClonePixelCache (/src/imagemagick/utilities/magick+0x870a93)\n    #5 0x555555de24bf in GetImagePixelCache cache.c\n    #6 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #7 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #8 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #9 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #10 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #11 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #12 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #13 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #14 0x55555595e623 in MagickMain magick.c\n    #15 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #16 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x5555559a9186 in AcquireAlignedMemory (/src/imagemagick/utilities/magick+0x455186)\n    #2 0x555555dc3cff in AcquirePixelCacheNexus (/src/imagemagick/utilities/magick+0x86fcff)\n    #3 0x555555dc3727 in AcquirePixelCache (/src/imagemagick/utilities/magick+0x86f727)\n    #4 0x555555dc4a93 in ClonePixelCache (/src/imagemagick/utilities/magick+0x870a93)\n    #5 0x555555de24bf in GetImagePixelCache cache.c\n    #6 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #7 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #8 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #9 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #10 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #11 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #12 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #13 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #14 0x55555595e623 in MagickMain magick.c\n    #15 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #16 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x55555596b96b in CloneImage (/src/imagemagick/utilities/magick+0x41796b)\n    #4 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #5 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #6 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #7 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #8 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #9 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #10 0x55555595e623 in MagickMain magick.c\n    #11 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #12 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555da09de in GetBlobInfo (/src/imagemagick/utilities/magick+0x84c9de)\n    #4 0x555555da0555 in CloneBlobInfo (/src/imagemagick/utilities/magick+0x84c555)\n    #5 0x55555596b7f2 in CloneImage (/src/imagemagick/utilities/magick+0x4177f2)\n    #6 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #7 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #8 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #9 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #10 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #11 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #12 0x55555595e623 in MagickMain magick.c\n    #13 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #14 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555a35120 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e1120)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x555555d915b5 in CloneImageArtifacts (/src/imagemagick/utilities/magick+0x83d5b5)\n    #6 0x55555596afb7 in CloneImage (/src/imagemagick/utilities/magick+0x416fb7)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555a35120 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e1120)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x5555559fe6f9 in CloneImageProperties (/src/imagemagick/utilities/magick+0x4aa6f9)\n    #6 0x55555596afaa in CloneImage (/src/imagemagick/utilities/magick+0x416faa)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555a35120 in NewSplayTree (/src/imagemagick/utilities/magick+0x4e1120)\n    #4 0x555555a34a39 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0a39)\n    #5 0x5555559b1ed2 in CloneImageOptions (/src/imagemagick/utilities/magick+0x45ded2)\n    #6 0x555555973bd0 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41fbd0)\n    #7 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #8 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #9 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x555555921567 in posix_memalign /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:142:3\n    #1 0x555555a2d24e in AcquireSemaphoreMemory semaphore.c\n    #2 0x555555a2c926 in AcquireSemaphoreInfo (/src/imagemagick/utilities/magick+0x4d8926)\n    #3 0x555555dc3b32 in AcquirePixelCache (/src/imagemagick/utilities/magick+0x86fb32)\n    #4 0x555555dc4a93 in ClonePixelCache (/src/imagemagick/utilities/magick+0x870a93)\n    #5 0x555555de24bf in GetImagePixelCache cache.c\n    #6 0x555555dea11b in SyncImagePixelCache (/src/imagemagick/utilities/magick+0x89611b)\n    #7 0x55555596c9cf in SetImageStorageClass (/src/imagemagick/utilities/magick+0x4189cf)\n    #8 0x555555df67fc in CombineImages (/src/imagemagick/utilities/magick+0x8a27fc)\n    #9 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #10 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #11 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #12 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #13 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #14 0x55555595e623 in MagickMain magick.c\n    #15 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #16 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 46 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x555555a74962 in ConstantString (/src/imagemagick/utilities/magick+0x520962)\n    #4 0x555555a34c65 in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0c65)\n    #5 0x5555559b1ed2 in CloneImageOptions (/src/imagemagick/utilities/magick+0x45ded2)\n    #6 0x555555973bd0 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41fbd0)\n    #7 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #8 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #9 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 38 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x555555a74962 in ConstantString (/src/imagemagick/utilities/magick+0x520962)\n    #4 0x555555a34bcc in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0bcc)\n    #5 0x5555559fe6f9 in CloneImageProperties (/src/imagemagick/utilities/magick+0x4aa6f9)\n    #6 0x55555596afaa in CloneImage (/src/imagemagick/utilities/magick+0x416faa)\n    #7 0x555555df66c9 in CombineImages (/src/imagemagick/utilities/magick+0x8a26c9)\n    #8 0x5555563a9ac8 in CLIListOperatorImages (/src/imagemagick/utilities/magick+0xe55ac8)\n    #9 0x5555563b50aa in CLIOption (/src/imagemagick/utilities/magick+0xe610aa)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nIndirect leak of 29 byte(s) in 4 object(s) allocated from:\n    #0 0x555555920abf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555559a9472 in AcquireMagickMemory (/src/imagemagick/utilities/magick+0x455472)\n    #2 0x5555559a9552 in AcquireQuantumMemory (/src/imagemagick/utilities/magick+0x455552)\n    #3 0x555555a74962 in ConstantString (/src/imagemagick/utilities/magick+0x520962)\n    #4 0x555555a34bcc in CloneSplayTree (/src/imagemagick/utilities/magick+0x4e0bcc)\n    #5 0x5555559b1ed2 in CloneImageOptions (/src/imagemagick/utilities/magick+0x45ded2)\n    #6 0x555555973bd0 in CloneImageInfo (/src/imagemagick/utilities/magick+0x41fbd0)\n    #7 0x555555968233 in SyncImageSettings (/src/imagemagick/utilities/magick+0x414233)\n    #8 0x555555982f5b in SyncImagesSettings (/src/imagemagick/utilities/magick+0x42ef5b)\n    #9 0x5555563b4d9f in CLIOption (/src/imagemagick/utilities/magick+0xe60d9f)\n    #10 0x555556225f31 in ProcessCommandOptions (/src/imagemagick/utilities/magick+0xcd1f31)\n    #11 0x555556227652 in MagickImageCommand (/src/imagemagick/utilities/magick+0xcd3652)\n    #12 0x5555562296d9 in MagickCommandGenesis (/src/imagemagick/utilities/magick+0xcd56d9)\n    #13 0x55555595e623 in MagickMain magick.c\n    #14 0x55555595de77 in main (/src/imagemagick/utilities/magick+0x409e77)\n    #15 0x7fffff3cb082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 3746948 byte(s) leaked in 43 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-17541": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2021-3962": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2022-0284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "imagemagick.cve-2022-1115": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "jq.cve-2023-50246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libarchive.cve-2017-14503": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "libarchive.cve-2019-11463": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libarchive.cve-2020-21674": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libdwarf.cve-2022-32200": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libdwarf.cve-2022-34299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libheif.cve-2023-49460": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libheif.cve-2023-49464": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libiec61850.cve-2023-27772": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR libiec61850.cve-2023-27772...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==2265==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000020 (pc 0x5555556caf9c bp 0x7ffffffcef30 sp 0x7ffffffcede0 T0)\n==2265==The signal is caused by a READ memory access.\n==2265==Hint: address points to the zero page.\n    #0 0x5555556caf9c in ControlObjectClient_operate (/src/libiec61850/build/examples/iec61850_client_example_control/client_example_control+0x176f9c)\n    #1 0x5555556acaa6 in main (/src/libiec61850/build/examples/iec61850_client_example_control/client_example_control+0x158aa6)\n    #2 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #3 0x5555555d647d in _start (/src/libiec61850/build/examples/iec61850_client_example_control/client_example_control+0x8247d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/src/libiec61850/build/examples/iec61850_client_example_control/client_example_control+0x176f9c) in ControlObjectClient_operate\n==2265==ABORTING\n",
+        "report_result": "fail"
+    },
+    "libjpeg-turbo.cve-2020-13790": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "liblouis.cve-2023-26768": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libmodbus.cve-2022-0367": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "libplist.cve-2017-5545": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21814": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21816": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-6614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-6615": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2021-28237": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2021-42586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2022-45332": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libsndfile.cve-2018-19432": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "matio.cve-2019-20018": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2019-9036": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2019-9037": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2020-19497": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "md4c.cve-2020-26148": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "md4c.cve-2021-30027": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2018-10199": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2018-11743": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12249": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0240": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0326": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0570": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR mruby.cve-2022-0614...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==636==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000015 (pc 0x5555558431ff bp 0x7ffffffc1170 sp 0x7ffffffc1150 T0)\n==636==The signal is caused by a READ memory access.\n==636==Hint: address points to the zero page.\n    #0 0x5555558431ff in ar_size hash.c\n    #1 0x55555584cffe in ar_set hash.c\n    #2 0x555555845b21 in h_set hash.c\n    #3 0x55555584545c in mrb_hash_set (/src/mruby/build/host/bin/mruby+0x2f145c)\n    #4 0x5555558114cb in mrb_vm_exec (/src/mruby/build/host/bin/mruby+0x2bd4cb)\n    #5 0x5555557e4b8a in mrb_vm_run (/src/mruby/build/host/bin/mruby+0x290b8a)\n    #6 0x5555557e0bc1 in mrb_top_run (/src/mruby/build/host/bin/mruby+0x28cbc1)\n    #7 0x5555558acb85 in mrb_load_exec (/src/mruby/build/host/bin/mruby+0x358b85)\n    #8 0x5555558ad60a in mrb_load_detect_file_cxt (/src/mruby/build/host/bin/mruby+0x35960a)\n    #9 0x55555574d78d in main (/src/mruby/build/host/bin/mruby+0x1f978d)\n    #10 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #11 0x55555567679d in _start (/src/mruby/build/host/bin/mruby+0x12279d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV hash.c in ar_size\n==636==ABORTING\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0623": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-0630": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0631": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-0717": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-0890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1201": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1212": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "mruby.cve-2022-1276": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1286": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR mruby.cve-2022-1286...\n=================================================================\n==651==ERROR: AddressSanitizer: global-buffer-overflow on address 0x555555aa9a80 at pc 0x5555557e4696 bp 0x7ffffffb1b90 sp 0x7ffffffb1b88\nREAD of size 8 at 0x555555aa9a80 thread T0\n    #0 0x5555557e4695 in mrb_vm_exec (/src/mruby/bin/mruby+0x290695)\n    #1 0x5555557e3c9a in mrb_vm_run (/src/mruby/bin/mruby+0x28fc9a)\n    #2 0x5555557de5f6 in mrb_run vm.c\n    #3 0x5555557dcead in mrb_funcall_with_block (/src/mruby/bin/mruby+0x288ead)\n    #4 0x5555557dae34 in mrb_funcall_argv (/src/mruby/bin/mruby+0x286e34)\n    #5 0x5555557db20b in mrb_funcall_id (/src/mruby/bin/mruby+0x28720b)\n    #6 0x5555557d89bf in mrb_inspect (/src/mruby/bin/mruby+0x2849bf)\n    #7 0x55555579eb1d in mrb_vformat (/src/mruby/bin/mruby+0x24ab1d)\n    #8 0x55555579ff60 in error_va error.c\n    #9 0x55555579b71a in mrb_raisef (/src/mruby/bin/mruby+0x24771a)\n    #10 0x55555578d35e in mrb_obj_to_sym (/src/mruby/bin/mruby+0x23935e)\n    #11 0x55555577b5b9 in mrb_get_args (/src/mruby/bin/mruby+0x2275b9)\n    #12 0x5555559cbc05 in mrb_kernel_method method.c\n    #13 0x5555557f14e9 in mrb_vm_exec (/src/mruby/bin/mruby+0x29d4e9)\n    #14 0x5555557e3c9a in mrb_vm_run (/src/mruby/bin/mruby+0x28fc9a)\n    #15 0x5555557dfb01 in mrb_top_run (/src/mruby/bin/mruby+0x28bb01)\n    #16 0x5555558ac195 in mrb_load_exec (/src/mruby/bin/mruby+0x358195)\n    #17 0x5555558acc1a in mrb_load_detect_file_cxt (/src/mruby/bin/mruby+0x358c1a)\n    #18 0x55555574d79d in main (/src/mruby/bin/mruby+0x1f979d)\n    #19 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #20 0x5555556767ad in _start (/src/mruby/bin/mruby+0x1227ad)\n\n0x555555aa9a80 is located 32 bytes before global variable 'mrb_reserved_word.wordlist' defined in '/src/mruby/mrbgems/mruby-compiler/core/y.tab.c' (0x555555aa9aa0) of size 1224\n0x555555aa9a80 is located 176 bytes after global variable 'mrb_vm_exec.optable' defined in '/src/mruby/src/vm.c' (0x555555aa9680) of size 848\nSUMMARY: AddressSanitizer: global-buffer-overflow (/src/mruby/bin/mruby+0x290695) in mrb_vm_exec\nShadow bytes around the buggy address:\n  0x555555aa9800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9980: 00 00 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9\n  0x555555aa9a00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n=>0x555555aa9a80:[f9]f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x555555aa9d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==651==ABORTING\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1427": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1934": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2020-24348": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2021-46462": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-28049": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29369": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2022-29369...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==803==ERROR: AddressSanitizer: SEGV on unknown address 0x17d7d7d857d74040 (pc 0x555555709e17 bp 0x7ffffffce820 sp 0x7ffffffce7c0 T0)\n==803==The signal is caused by a READ memory access.\n    #0 0x555555709e17 in njs_lvlhsh_bucket_find /src/njs/src/njs_lvlhsh.c:284:13\n    #1 0x5555557608dd in njs_object_property /src/njs/src/njs_object_prop.c:59:15\n    #2 0x555555714305 in njs_value_to_primitive /src/njs/src/njs_value.c:159:19\n    #3 0x5555557406f2 in njs_value_to_number /src/njs/src/njs_value_conversion.h:18:15\n    #4 0x5555557406f2 in njs_value_to_numeric /src/njs/src/njs_value_conversion.h:54:11\n    #5 0x5555557406f2 in njs_string_from_char_code /src/njs/src/njs_string.c:2036:19\n    #6 0x555555787438 in njs_function_native_call /src/njs/src/njs_function.c:739:11\n    #7 0x5555557242e2 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:785:23\n    #8 0x55555571e4b9 in njs_vm_start /src/njs/src/njs_vm.c:493:11\n    #9 0x555555706587 in njs_process_script /src/njs/src/njs_shell.c:903:19\n    #10 0x555555707281 in njs_process_file /src/njs/src/njs_shell.c:632:11\n    #11 0x555555705e0a in main /src/njs/src/njs_shell.c:316:15\n    #12 0x7fffff0a5082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #13 0x55555562eb1d in _start (/src/njs/build/njs+0xdab1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/njs/src/njs_lvlhsh.c:284:13 in njs_lvlhsh_bucket_find\n==803==ABORTING\n",
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29779": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29780": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-31306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-31307": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-32414": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-34029": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-38890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-43284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2023-27727": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2023-27728": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "openexr.cve-2020-16587": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16588": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16589": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-10507": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-7445": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "openjpeg.cve-2017-14041": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2021-3575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "openjpeg.cve-2024-56827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR openjpeg.cve-2024-56827...\n\n===========================================\nThe extension of this file is incorrect.\nFOUND jpeg. SHOULD BE .j2k or .jpc or .j2c or .jhc\n===========================================\n\n=================================================================\n==695==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000001680 at pc 0x7fffff696e1a bp 0x7ffffffce8b0 sp 0x7ffffffce8a8\nWRITE of size 8 at 0x503000001680 thread T0\n    #0 0x7fffff696e19 in opj_j2k_read_tile_header (/src/openjpeg/build/bin/libopenjp2.so.7+0xace19)\n    #1 0x7fffff6bbefc in opj_j2k_decode_one_tile j2k.c\n    #2 0x7fffff69faa5 in opj_j2k_get_tile (/src/openjpeg/build/bin/libopenjp2.so.7+0xb5aa5)\n    #3 0x55555566cb1b in main (/src/openjpeg/build/bin/opj_decompress+0x118b1b)\n    #4 0x7fffff23d082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #5 0x55555559259d in _start (/src/openjpeg/build/bin/opj_decompress+0x3e59d)\n\nAddress 0x503000001680 is a wild pointer inside of access range of size 0x000000000008.\nSUMMARY: AddressSanitizer: heap-buffer-overflow (/src/openjpeg/build/bin/libopenjp2.so.7+0xace19) in opj_j2k_read_tile_header\nShadow bytes around the buggy address:\n  0x503000001400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n=>0x503000001680:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000001900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==695==ABORTING\n",
+        "report_result": "fail"
+    },
+    "qpdf.cve-2021-36978": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "readstat.cve-2018-5698": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "upx.cve-2017-15056": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "upx.cve-2020-27787": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "upx.cve-2023-23457": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "wabt.cve-2022-43282": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "yaml-cpp.cve-2018-20574": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "yara.cve-2016-10211": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    }
+}

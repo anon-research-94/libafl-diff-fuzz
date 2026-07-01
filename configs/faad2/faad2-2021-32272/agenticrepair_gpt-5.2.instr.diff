@@ -1,0 +1,75 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+index 1414684..ffa9f59 100644
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -337,29 +337,63 @@
+ {
+     int cnt;
+     uint32_t ofs;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    uint32_t ents;
++    size_t n_entries;
+ 
+     // version/flags
+     u32in();
+     // Sample size
+     u32in();
+     // Number of entries
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    mp4config.frame.ents = u32in();
+-    // fixme: check atom size
+-    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+-                                  * (mp4config.frame.ents + 1));
++    ents = u32in();
++
++    /*
++     * The STSZ atom payload must contain:
++     *   version/flags (4) + sample_size (4) + entry_count (4) + entries*4.
++     * entry_count is attacker-controlled; validate it against the atom size
++     * and guard allocation against integer overflow.
++     */
++    if (size < 12)
++        return ERR_FAIL;
++
++    if (ents > (uint32_t)((size - 12) / 4))
++        return ERR_FAIL;
++
++    n_entries = (size_t)ents + 1; /* +1 for offset[0] == 0 */
++    if (n_entries > SIZE_MAX / sizeof(*mp4config.frame.data))
++        return ERR_FAIL;
++
++    /* stsz may be parsed more than once (multiple tracks) */
++    if (mp4config.frame.data)
++    {
++        free(mp4config.frame.data);
++        mp4config.frame.data = NULL;
++    }
++
++    mp4config.frame.ents = ents;
++    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data) * n_entries);
+ 
+     if (!mp4config.frame.data)
+         return ERR_FAIL;
+ 
+     ofs = 0;
+     mp4config.frame.data[0] = ofs;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-    for (cnt = 0; cnt < mp4config.frame.ents; cnt++)
++    for (cnt = 0; cnt < (int)mp4config.frame.ents; cnt++)
+     {
+         uint32_t fsize = u32in();
+ 
++        /* maxsize is later used as a malloc() size (stored as int) */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++        if (fsize > (uint32_t)INT_MAX)
++            return ERR_FAIL;
++
+         ofs += fsize;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-        if (mp4config.frame.maxsize < fsize)
+-            mp4config.frame.maxsize = fsize;
++        if (mp4config.frame.maxsize < (int)fsize)
++            mp4config.frame.maxsize = (int)fsize;
+ 
+         mp4config.frame.data[cnt + 1] = ofs;
+ 

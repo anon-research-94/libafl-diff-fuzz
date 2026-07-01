@@ -1,0 +1,14 @@
+diff --git a/src/jp2image.cpp b/src/jp2image.cpp
+index 07afef0..46992b4 100644
+--- a/src/jp2image.cpp
++++ b/src/jp2image.cpp
+@@ -503,8 +503,9 @@
+                             subBox.length = getLong((byte*)&subBox.length, bigEndian);
+                             subBox.type   = getLong((byte*)&subBox.type, bigEndian);
+ 
+                             // subBox.length makes no sense if it is larger than the rest of the file
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                             if (subBox.length > io_->size() - io_->tell()) {
+                                 throw Error(kerCorruptedMetadata);
+                             }
+                             DataBuf data(subBox.length-sizeof(box));

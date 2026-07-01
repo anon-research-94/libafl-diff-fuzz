@@ -1,0 +1,13 @@
+diff --git a/coders/xpm.c b/coders/xpm.c
+index 1469fe4..26c71be 100644
+--- a/coders/xpm.c
++++ b/coders/xpm.c
+@@ -826,7 +826,8 @@
+       symbol[j]='\0';
+       (void) CopyMagickString(buffer,symbol,MagickPathExtent);
+       (void) WriteBlobString(image,buffer);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       p+=GetPixelChannels(image);
+     }
+     (void) FormatLocaleString(buffer,MagickPathExtent,"\"%s\n",
+       y == (ssize_t) (picon->rows-1) ? "" : ",");

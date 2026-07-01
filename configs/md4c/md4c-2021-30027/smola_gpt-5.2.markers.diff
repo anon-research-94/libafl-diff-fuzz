@@ -1,0 +1,31 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 9e720be..4554ae7 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -5707,6 +5707,7 @@
+     OFF hr_killer = 0;
+     int ret = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     line->indent = md_line_indentation(ctx, total_indent, off, &off);
+     total_indent += line->indent;
+     line->beg = off;
+@@ -6316,8 +6326,10 @@
+     }
+ 
+     /* Setup context structure. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     memset(&ctx, 0, sizeof(MD_CTX));
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     ctx.text = text;
+     ctx.size = size;
+     memcpy(&ctx.parser, parser, sizeof(MD_PARSER));
+     ctx.userdata = userdata;
+@@ -6343,6 +6377,7 @@
+     free(ctx.marks);
+     free(ctx.block_bytes);
+     free(ctx.containers);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+     return ret;
+ }

@@ -1,0 +1,73 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..3a9c170 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,51 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /*
++     * Defensive validation:
++     * The SBR bitstream can be malformed and may cause invalid dimensions
++     * (e.g. L_E > MAX_L_E or M > MAX_M). Those values are later used as loop
++     * bounds and array indices into the fixed-size stack object 'adj', which
++     * can lead to stack-buffer-overflows and subsequent crashes.
++     */
++    if (sbr == NULL)
++        return 1;
++
++    if (ch >= 2)
++        return 1;
++
++    if (sbr->L_E[ch] > MAX_L_E)
++        return 1;
++
++    if (sbr->M > MAX_M)
++        return 1;
++
++    if (sbr->bs_limiter_bands >= 4)
++        return 1;
++
++    if (sbr->bs_limiter_gains >= 4)
++        return 1;
++
++    /* Validate limiter table derived indices before using them as array bounds */
++    {
++        uint8_t nL = sbr->N_L[sbr->bs_limiter_bands];
++        uint8_t prev = 0;
++        uint8_t k;
++
++        if (nL == 0 || nL >= 64)
++            return 1;
++
++        for (k = 0; k <= nL; k++)
++        {
++            uint8_t v = sbr->f_table_lim[sbr->bs_limiter_bands][k];
++            if (v > sbr->M || v > MAX_M)
++                return 1;
++            if (k != 0 && v < prev)
++                return 1;
++            prev = v;
++        }
++    }
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -1532,6 +1577,16 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+ 
+     uint8_t h_SL;
+ 
++    /* sbr/adj are dereferenced extensively below; avoid NULL/invalid access */
++    if (sbr == NULL || adj == NULL)
++        return;
++    if (ch >= 2)
++        return;
++    if (sbr->L_E[ch] > MAX_L_E)
++        return;
++    if (sbr->M > MAX_M)
++        return;
++
+ 
+     if (sbr->Reset == 1)
+     {

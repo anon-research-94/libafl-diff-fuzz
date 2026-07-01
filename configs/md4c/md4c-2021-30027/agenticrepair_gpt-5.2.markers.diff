@@ -1,0 +1,57 @@
+diff --git a/md2html/md2html.c b/md2html/md2html.c
+index 1758b0b..0caf9d0 100644
+--- a/md2html/md2html.c
++++ b/md2html/md2html.c
+@@ -66,7 +66,8 @@
+ {
+     buf->size = 0;
+     buf->asize = new_asize;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     buf->data = malloc(buf->asize);
+     if(buf->data == NULL) {
+         fprintf(stderr, "membuf_init: malloc() failed.\n");
+         exit(1);
+@@ -83,11 +83,13 @@
+ static void
+ membuf_grow(struct membuffer* buf, size_t new_asize)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     buf->data = realloc(buf->data, new_asize);
+     if(buf->data == NULL) {
+         fprintf(stderr, "membuf_grow: realloc() failed.\n");
+         exit(1);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     buf->asize = new_asize;
+ }
+ 
+diff --git a/src/md4c.c b/src/md4c.c
+index 9e720be..0f1cf01 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -5707,6 +5715,7 @@
+     OFF hr_killer = 0;
+     int ret = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     line->indent = md_line_indentation(ctx, total_indent, off, &off);
+     total_indent += line->indent;
+     line->beg = off;
+@@ -6084,16 +6098,17 @@
+     /* Recent glibc versions have superbly optimized strcspn(), even using
+      * vectorization if available. */
+     if(ctx->doc_ends_with_newline  &&  off < ctx->size) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         while(TRUE) {
+             off += (OFF) strcspn(STR(off), "\r\n");
+ 
+             /* strcspn() can stop on zero terminator; but that can appear
+              * anywhere in the Markfown input... */
+             if(CH(off) == _T('\0'))
+                 off++;
+             else
+                 break;
+         }
+     } else
+ #endif
+     {

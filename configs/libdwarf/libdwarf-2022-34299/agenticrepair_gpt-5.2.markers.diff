@@ -1,0 +1,25 @@
+diff --git a/src/lib/libdwarf/dwarf_form.c b/src/lib/libdwarf/dwarf_form.c
+index 8e8e230..323cff4 100644
+--- a/src/lib/libdwarf/dwarf_form.c
++++ b/src/lib/libdwarf/dwarf_form.c
+@@ -604,9 +604,11 @@
+     Dwarf_Die  targdie = 0;
+     Dwarf_Bool targ_is_info = 0;
+     Dwarf_Off  localoff = 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     int res = 0;
+ 
+     targ_is_info = attr->ar_cu_context->cc_is_info;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     memcpy(sig8,attr->ar_debug_ptr,sizeof(*sig8));
+     res = dwarf_find_die_given_sig8(attr->ar_dbg,
+         sig8,&targdie,&targ_is_info,error);
+@@ -836,7 +851,8 @@
+         Dwarf_Sig8 sig8;
+         Dwarf_Bool t_is_info = TRUE;
+         Dwarf_Unsigned t_offset = 0;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+         memcpy(&sig8,attr->ar_debug_ptr,sizeof(Dwarf_Sig8));
+         res = find_sig8_target_as_global_offset(attr,
+             &sig8,&t_is_info,&t_offset,error);

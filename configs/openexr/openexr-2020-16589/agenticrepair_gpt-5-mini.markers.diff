@@ -1,0 +1,38 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+ struct NameCompare: std::binary_function <const char *, const char *, bool>
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return strcmp (x, y) < 0;
+     }
+ };
+ 
+diff --git a/OpenEXR/IlmImf/ImfTileOffsets.cpp b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+index 695076e..64e49a9 100644
+--- a/OpenEXR/IlmImf/ImfTileOffsets.cpp
++++ b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+@@ -466,6 +466,7 @@
+ Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+@@ -506,6 +514,7 @@
+ const Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly) const
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns

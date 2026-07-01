@@ -1,0 +1,41 @@
+# openjpeg-2024-56827 vuln_vs_rq4-oh-5.2-regfb-fuzz: v1 vs v2 = vuln / rq4-oh-5.2-regfb-fuzz
+[target]
+v1_bin  = "/work/v1/bin/opj_decompress"
+v2_bin  = "/work/v2/bin/opj_decompress"
+v1_args = ["-i", "{input}", "-o", "/tmp/out_{pid}.pnm", "-t", "1"]
+v2_args = ["-i", "{input}", "-o", "/tmp/out_{pid}.pnm", "-t", "1"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 131072
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 11
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-rq4-oh-5.2-regfb-fuzz"
+file_extension = "j2k"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

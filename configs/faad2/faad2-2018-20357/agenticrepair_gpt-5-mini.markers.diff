@@ -1,0 +1,67 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..e69253e 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -447,10 +448,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -485,6 +486,7 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -911,10 +923,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -949,6 +961,7 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1159,10 +1182,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     ALIGN real_t S_M[MAX_M];
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+     {
+@@ -1193,6 +1216,7 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)

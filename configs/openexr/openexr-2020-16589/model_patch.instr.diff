@@ -1,0 +1,19 @@
+diff --git a/OpenEXR/IlmImf/ImfTiledInputFile.cpp b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+index 15c51c5..bda7bad 100644
+--- a/OpenEXR/IlmImf/ImfTiledInputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+@@ -1313,6 +1313,14 @@
+                 throw IEX_NAMESPACE::ArgExc ("rawTileData read the wrong tile");
+             }
+         }
++        else
++        {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++             if(!isValidTile (dx, dy, lx, ly) )
++             {
++                 throw IEX_NAMESPACE::IoExc ("rawTileData read an invalid tile");
++             }
++        }
+         pixelData = tileBuffer->buffer;
+     }
+     catch (IEX_NAMESPACE::BaseExc &e)

@@ -1,0 +1,13 @@
+diff --git a/src/isomedia/isom_read.c b/src/isomedia/isom_read.c
+index 5a8109e..60bded7 100644
+--- a/src/isomedia/isom_read.c
++++ b/src/isomedia/isom_read.c
+@@ -2804,7 +2804,8 @@
+ 
+ 	i=0;
+ 	while ((map = (GF_UserDataMap*)gf_list_enum(udta->recordList, &i))) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if ((map->boxType == GF_ISOM_BOX_TYPE_UUID) && !memcmp(map->uuid, UUID, 16)) goto found;
+ 		else if (map->boxType == UserDataType) goto found;
+ 
+ 	}

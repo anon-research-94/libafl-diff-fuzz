@@ -1,0 +1,78 @@
+diff --git a/src/decode_r11.c b/src/decode_r11.c
+index 7db9052..d285cda 100644
+--- a/src/decode_r11.c
++++ b/src/decode_r11.c
+@@ -127,7 +127,8 @@
+ 		           Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
+ {
+   int error = 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   Dwg_Section *tbl = &dwg->header.section[id];
+   //Dwg_Object_BLOCK_CONTROL *block_control = dwg_block_control (dwg);
+   //Dwg_Object_BLOCK_HEADER *mspace;
+   //Dwg_Object *mspaceobj;
+@@ -136,8 +141,11 @@
+   tbl->number = bit_read_RS (dat);
+   tbl->flags = bit_read_RS (dat);
+   tbl->address = bit_read_RL (dat);
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   strncpy (tbl->name, name, sizeof(tbl->name) - 1);
+   tbl->name[63] = '\0';
++}
+   LOG_TRACE ("ptr table %-8s [%2d]: size:%-4u num:%-2d (0x%lx-0x%lx) flags:0x%x\n",
+              tbl->name, id, tbl->size, tbl->number, (unsigned long)tbl->address,
+              (unsigned long)(tbl->address + (tbl->number * tbl->size)),
+@@ -226,27 +234,32 @@
+ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
+                        Dwg_Data *restrict dwg)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   Dwg_Section *tbl = &dwg->header.section[id];
+   Bit_Chain *hdl_dat = dat;
+   int i;
+   BITCODE_BL vcount;
+   int error = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   long unsigned int num = dwg->num_objects;
+   long unsigned int pos = tbl->address;
+   BITCODE_RC flag;
+   BITCODE_TF name;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+   LOG_TRACE ("contents table %-8s [%2d]: size:%-4u num:%-3ld (0x%lx-0x%lx)\n",
+              tbl->name, id, tbl->size, (long)tbl->number, (unsigned long)tbl->address,
+              (unsigned long)(tbl->address + ((unsigned long long)tbl->number * tbl->size)))
+   dat->byte = tbl->address;
+   dat->bit = 0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   if ((unsigned long)(tbl->number * tbl->size) > dat->size - dat->byte)
+     {
+       LOG_ERROR ("Overlarge table num_entries %ld or size %ld for %-8s [%2d]",
+                  (long)tbl->number, (long)tbl->size, tbl->name, id);
+       return DWG_ERR_INVALIDDWG;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+   tbl->objid_r11 = num;
+   if (dwg->num_alloced_objects < dwg->num_objects + tbl->number)
+     {
+@@ -321,8 +364,9 @@
+             if (ctrl)
+               {
+                 _ctrl = ctrl->tio.object->tio.BLOCK_CONTROL;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+                 _ctrl->entries[i]
+                     = dwg_add_handleref (dwg, 2, obj->handle.value, obj);
+               }
+ 
+             // TODO move to => dwg.spec
+@@ -478,8 +520,9 @@
+             ucsydir.y = bit_read_RD (dat);
+             _obj = dwg_add_UCS (dwg, &ucsorg, &ucsxdir, &ucsydir, (const char *)name);
+             obj = dwg_obj_generic_to_object (_obj, &error);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+             _ctrl->entries[i]
+                 = dwg_add_handleref (dwg, 2, obj->handle.value, obj);
+             obj->size = tbl->size;
+             obj->address = pos;
+             _obj->flag = flag;

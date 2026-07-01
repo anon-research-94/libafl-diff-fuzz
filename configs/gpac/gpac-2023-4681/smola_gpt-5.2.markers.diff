@@ -1,0 +1,54 @@
+diff --git a/src/media_tools/avilib.c b/src/media_tools/avilib.c
+index 27cd811..116f190 100644
+--- a/src/media_tools/avilib.c
++++ b/src/media_tools/avilib.c
+@@ -541,14 +541,16 @@
+ 
+ static int avi_add_index_entry(avi_t *AVI, unsigned char *tag, int flags, u64 pos, u64 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if(AVI->n_idx>=AVI->max_idx) {
+ 		void *ptr = gf_realloc((void *)AVI->idx,(AVI->max_idx+4096)*16);
+ 
+ 		if(ptr == 0) {
+ 			AVI_errno = AVI_ERR_NO_MEM;
+ 			return -1;
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		AVI->max_idx += 4096;
+ 		AVI->idx = (unsigned char((*)[16]) ) ptr;
+ 	}
+ 
+diff --git a/src/media_tools/mpeg2_ps.c b/src/media_tools/mpeg2_ps.c
+index 8e33e48..4c4dfc0 100644
+--- a/src/media_tools/mpeg2_ps.c
++++ b/src/media_tools/mpeg2_ps.c
+@@ -160,16 +160,18 @@
+                             u8 *buffer,
+                             u32 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	u32 readval = (u32) gf_fread(buffer, len, fd);
+ 	return readval == len;
+ }
+ 
+ // note: len could be negative.
+ static void file_skip_bytes (FILE *fd, s32 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	gf_fseek(fd, len, SEEK_CUR);
+ }
+ 
+ #define file_location(__f) gf_ftell(__f)
+ #define file_seek_to(__f, __off) gf_fseek(__f, __off, SEEK_SET)
+ 
+@@ -1143,8 +1148,9 @@
+ 	if (sptr->m_fd != FDNULL) return;
+ 
+ 	sptr->m_fd = file_open(ps->filename);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ }
+ 
+ /*
+  * advance_frame - when we're reading frames, this indicates that we're
+  * done.  We will call this when we read a frame, but not when we

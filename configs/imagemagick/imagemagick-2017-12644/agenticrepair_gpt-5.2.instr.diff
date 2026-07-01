@@ -1,0 +1,57 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 08d497f..673e025 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -2986,7 +2986,11 @@
+   if (data != (unsigned char *) NULL) \
+     data=(unsigned char *) RelinquishMagickMemory(data); \
+   if (stream_info != (DCMStreamInfo *) NULL) \
+-    stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
++    { \
++      if (stream_info->offsets != (ssize_t *) NULL) \
++        stream_info->offsets=(ssize_t *) RelinquishMagickMemory(stream_info->offsets); \
++      stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
++    } \
+   ThrowReaderException((exception),(message)); \
+ }
+ 
+@@ -3270,7 +3274,7 @@
+           if ((quantum != 0) && (length != 0))
+             {
+               if (length > GetBlobSize(image))
+-                ThrowReaderException(CorruptImageError,
++                ThrowDCMException(CorruptImageError,
+                   "InsufficientImageDataInFile");
+               if (~length >= 1)
+                 data=(unsigned char *) AcquireQuantumMemory(length+1,quantum*
+@@ -4121,6 +4125,30 @@
+         AcquireNextImage(image_info,image,exception);
+         if (GetNextImageInList(image) == (Image *) NULL)
+           {
++            /*
++              Ensure all local allocations are released on this failure path.
++              This path historically returned early and bypassed the common
++              cleanup at the end of the function, leaking stream_info.
++            */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            if (stream_info != (DCMStreamInfo *) NULL)
++              {
++                if (stream_info->offsets != (ssize_t *) NULL)
++                  stream_info->offsets=(ssize_t *)
++                    RelinquishMagickMemory(stream_info->offsets);
++                stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info);
++              }
++            if (info.scale != (Quantum *) NULL)
++              info.scale=(Quantum *) RelinquishMagickMemory(info.scale);
++            if (graymap != (int *) NULL)
++              graymap=(int *) RelinquishMagickMemory(graymap);
++            if (bluemap != (int *) NULL)
++              bluemap=(int *) RelinquishMagickMemory(bluemap);
++            if (greenmap != (int *) NULL)
++              greenmap=(int *) RelinquishMagickMemory(greenmap);
++            if (redmap != (int *) NULL)
++              redmap=(int *) RelinquishMagickMemory(redmap);
++            (void) CloseBlob(image);
+             image=DestroyImageList(image);
+             return((Image *) NULL);
+           }

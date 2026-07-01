@@ -1,0 +1,97 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..6a0c6bb 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -447,10 +447,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -518,7 +518,8 @@
+             G_max = min(G_max, limGain[3]);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 real_t G;
+                 real_t E_curr, E_orig;
+@@ -666,7 +666,8 @@
+             G_boost = min(G_boost, REAL_CONST(1.328771237) /* log2(1.584893192 ^ 2) */);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+@@ -911,10 +911,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -978,7 +978,8 @@
+             G_max = min(G_max, QUANTISE2REAL(limGain[3]));
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 real_t G;
+                 real_t E_curr, E_orig;
+@@ -1125,7 +1125,8 @@
+             G_boost = min(G_boost, QUANTISE2REAL(1.328771237) /* log2(1.584893192 ^ 2) */);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+@@ -1159,10 +1159,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     ALIGN real_t Q_M_lim[MAX_M];
+     ALIGN real_t G_lim[MAX_M];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     ALIGN real_t S_M[MAX_M];
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+     {
+@@ -1214,7 +1214,8 @@
+             G_max = min(G_max, 1e10);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 real_t Q_M, G;
+                 real_t Q_div, Q_div2;
+@@ -1326,7 +1326,8 @@
+             G_boost = (acc1 + EPS) / (den + EPS);
+             G_boost = min(G_boost, 2.51188643 /* 1.584893192 ^ 2 */);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER

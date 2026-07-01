@@ -1,0 +1,53 @@
+# njs-2021-46462 dev_vs_smola-5-mini: v1 vs v2 = dev / smola-5-mini
+#
+# dev_patch adds length > 1024 guard; model_patch does not.
+
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/njs"
+v2_bin  = "/work/v2/bin/njs"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 5000
+
+[output]
+comparison     = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 4
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "v1_signal_killed"
+condition = "v1_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-dev-smola-5-mini"
+file_extension = "js"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

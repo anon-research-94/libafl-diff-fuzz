@@ -1,0 +1,72 @@
+diff --git a/src/bin/jp2/convertbmp.c b/src/bin/jp2/convertbmp.c
+index d264823..6d1695f 100644
+--- a/src/bin/jp2/convertbmp.c
++++ b/src/bin/jp2/convertbmp.c
+@@ -140,6 +141,7 @@
+ 
+ 	width  = image->comps[0].w;
+ 	height = image->comps[0].h;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	
+ 	index = 0;
+ 	pSrc = pData + (height - 1U) * stride;
+@@ -488,13 +551,15 @@
+ static OPJ_BOOL bmp_read_raw_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride, OPJ_UINT32 width, OPJ_UINT32 height)
+ {
+ 	OPJ_ARG_NOT_USED(width);
+ 	
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if ( fread(pData, sizeof(OPJ_UINT8), stride * height, IN) != (stride * height) )
+ 	{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		fprintf(stderr, "\nError: fread return a number of element different from the expected.\n");
+ 		return OPJ_FALSE;
+ 	}
+ 	return OPJ_TRUE;
+ }
+ 
+ static OPJ_BOOL bmp_read_rle8_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride, OPJ_UINT32 width, OPJ_UINT32 height)
+@@ -503,7 +573,10 @@
+ 	OPJ_UINT8 *pix;
+ 	const OPJ_UINT8 *beyond;
+ 	
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	beyond = pData + stride * height;
++}
+ 	pix = pData;
+ 	
+ 	x = y = 0U;
+@@ -559,7 +635,10 @@
+ 	OPJ_UINT8 *pix;
+ 	const OPJ_UINT8 *beyond;
+ 	
++{
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	beyond = pData + stride * height;
++}
+ 	pix = pData;
+ 	x = y = 0U;
+ 	while(y < height)
+@@ -640,6 +722,7 @@
+ 		fclose(IN);
+ 		return NULL;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	
+ 	/* Load palette */
+ 	if (Info_h.biBitCount <= 8U)
+@@ -675,11 +768,13 @@
+ 		}
+ 	}
+ 	
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 	stride = ((Info_h.biWidth * Info_h.biBitCount + 31U) / 32U) * 4U; /* rows are aligned on 32bits */
+ 	if (Info_h.biBitCount == 4 && Info_h.biCompression == 2) { /* RLE 4 gets decoded as 8 bits data for now... */
+ 		stride = ((Info_h.biWidth * 8U + 31U) / 32U) * 4U;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 	pData = (OPJ_UINT8 *) calloc(1, stride * Info_h.biHeight * sizeof(OPJ_UINT8));
+ 	if (pData == NULL) {
+ 		fclose(IN);
+ 		return NULL;

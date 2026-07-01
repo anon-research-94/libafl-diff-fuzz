@@ -1,0 +1,12 @@
+diff --git a/src/object.c b/src/object.c
+index d03bfcf..92ae3ca 100644
+--- a/src/object.c
++++ b/src/object.c
+@@ -463,6 +463,7 @@
+ MRB_API mrb_bool
+ mrb_obj_is_kind_of(mrb_state *mrb, mrb_value obj, struct RClass *c)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   struct RClass *cl = mrb_class(mrb, obj);
+ 
+   switch (c->tt) {

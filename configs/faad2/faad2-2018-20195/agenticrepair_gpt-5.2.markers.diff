@@ -1,0 +1,53 @@
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..aa17e6b 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -93,6 +93,7 @@
+     real_t COR[2];
+     real_t VAR[2];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     r[0] = inv_quant_pred(state->r[0]);
+     r[1] = inv_quant_pred(state->r[1]);
+     COR[0] = inv_quant_pred(state->COR[0]);
+@@ -200,6 +210,7 @@
+     uint8_t sfb, g, b;
+     uint16_t i, offs, offs2;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     /* prediction only for long blocks */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+         return;
+@@ -227,6 +240,7 @@
+ {
+     uint16_t i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     for (i = 0; i < frame_len; i++)
+         reset_pred_state(&state[i]);
+ }
+@@ -238,6 +254,7 @@
+     uint8_t sfb;
+     uint16_t bin;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+     {
+         reset_all_predictors(state, frame_len);
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..d0471e3 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -1106,10 +1106,12 @@
+     ALIGN real_t spec_coef1[1024];
+     ALIGN real_t spec_coef2[1024];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ #ifdef PROFILE
+     int64_t count = faad_get_ts();
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     if (hDecoder->element_alloced[hDecoder->fr_ch_ele] == 0)
+     {
+         retval = allocate_channel_pair(hDecoder, cpe->channel, (uint8_t)cpe->paired_channel);
+         if (retval > 0)

@@ -1,0 +1,43 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..33a0bfa 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -482,9 +482,10 @@
+             uint8_t ml1, ml2;
+ 
+             /* bounds of current limiter bands */
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -946,9 +956,10 @@
+             uint8_t ml1, ml2;
+ 
+             /* bounds of current limiter bands */
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1190,14 +1210,16 @@
+ 
+             uint8_t ml1, ml2;
+ 
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+                 if ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+                     current_res_band++;
+                 }

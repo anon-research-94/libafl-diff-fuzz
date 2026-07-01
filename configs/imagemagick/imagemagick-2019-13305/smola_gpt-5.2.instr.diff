@@ -1,0 +1,170 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index a54bc60..391b4b8 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1765,6 +1765,12 @@
+               }
+             p+=GetPixelChannels(image);
+           }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++          if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++            {
++              (void) WriteBlob(image,q-pixels,pixels);
++              q=pixels;
++            }
+           *q++='\n';
+           (void) WriteBlob(image,q-pixels,pixels);
+           q=pixels;
+@@ -1777,9 +1782,24 @@
+             }
+         }
+         if (q != pixels)
++
+           {
++
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++
++              {
++
++                (void) WriteBlob(image,q-pixels,pixels);
++
++                q=pixels;
++
++              }
++
+             *q++='\n';
++
+             (void) WriteBlob(image,q-pixels,pixels);
++
+           }
+         break;
+       }
+@@ -1824,16 +1843,31 @@
+                 count=(ssize_t) FormatLocaleString(buffer,MagickPathExtent,
+                   "%u ",ScaleQuantumToLong(index));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-            (void) strncpy((char *) q,buffer,extent);
+-            q+=extent;
+-            if ((q-pixels+extent+2) >= sizeof(pixels))
++
++            if (((size_t) (q-pixels)+extent) >= sizeof(pixels))
++
+               {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-                *q++='\n';
++
+                 (void) WriteBlob(image,q-pixels,pixels);
++
+                 q=pixels;
++
+               }
++
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++            (void) memcpy(q,buffer,extent);
++
++            q+=extent;
+             p+=GetPixelChannels(image);
+           }
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++          if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++            {
++              (void) WriteBlob(image,q-pixels,pixels);
++              q=pixels;
++            }
+           *q++='\n';
+           (void) WriteBlob(image,q-pixels,pixels);
+           q=pixels;
+@@ -1846,9 +1876,24 @@
+             }
+         }
+         if (q != pixels)
++
+           {
++
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++            if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++
++              {
++
++                (void) WriteBlob(image,q-pixels,pixels);
++
++                q=pixels;
++
++              }
++
+             *q++='\n';
++
+             (void) WriteBlob(image,q-pixels,pixels);
++
+           }
+         break;
+       }
+@@ -1899,19 +1943,34 @@
+                   ScaleQuantumToLong(GetPixelGreen(image,p)),
+                   ScaleQuantumToLong(GetPixelBlue(image,p)));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-            (void) strncpy((char *) q,buffer,extent);
+-            q+=extent;
+-            if ((q-pixels+extent+2) >= sizeof(pixels))
++
++            if (((size_t) (q-pixels)+extent) >= sizeof(pixels))
++
+               {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-                *q++='\n';
++
+                 (void) WriteBlob(image,q-pixels,pixels);
++
+                 q=pixels;
++
+               }
++
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++            (void) memcpy(q,buffer,extent);
++
++            q+=extent;
+             p+=GetPixelChannels(image);
+           }
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-          *q++='\n';
+-          (void) WriteBlob(image,q-pixels,pixels);
+-          q=pixels;
++if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++  {
++    (void) WriteBlob(image,q-pixels,pixels);
++    q=pixels;
++  }
++*q++='\n';
++(void) WriteBlob(image,q-pixels,pixels);
++q=pixels;
+           if (image->previous == (Image *) NULL)
+             {
+               status=SetImageProgress(image,SaveImageTag,(MagickOffsetType) y,
+@@ -1921,9 +1976,24 @@
+             }
+         }
+         if (q != pixels)
++
+           {
++
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
++            if (((size_t) (q-pixels)+1) >= sizeof(pixels))
++
++              {
++
++                (void) WriteBlob(image,q-pixels,pixels);
++
++                q=pixels;
++
++              }
++
+             *q++='\n';
++
+             (void) WriteBlob(image,q-pixels,pixels);
++
+           }
+         break;
+       }

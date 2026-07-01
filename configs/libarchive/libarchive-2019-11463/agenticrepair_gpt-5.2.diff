@@ -1,0 +1,95 @@
+diff --git a/libarchive/archive_read_support_format_zip.c b/libarchive/archive_read_support_format_zip.c
+index 677c437..89dba2a 100644
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -846,10 +846,16 @@ zip_read_local_file_header(struct archive_read *a, struct archive_entry *entry,
+ 		zip->init_default_conversion = 1;
+ 	}
+ 
+-	if ((p = __archive_read_ahead(a, 30, NULL)) == NULL) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+-		    "Truncated ZIP file header");
+-		return (ARCHIVE_FATAL);
++	{
++		ssize_t bytes_avail = 0;
++		if ((p = __archive_read_ahead(a, 30, &bytes_avail)) == NULL) {
++			/* If there is no more data at all, treat it as end-of-archive. */
++			if (bytes_avail == 0)
++				return (ARCHIVE_EOF);
++			archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
++			    "Truncated ZIP file header");
++			return (ARCHIVE_FATAL);
++		}
+ 	}
+ 
+ 	if (memcmp(p, "PK\003\004", 4) != 0) {
+@@ -1451,6 +1457,32 @@ zipx_lzma_alone_init(struct archive_read *a, struct zip *zip)
+ 	 * formats are nearly the same, we can use a standard "lzma alone" decoder
+ 	 * from XZ Utils. */
+ 
++	/* Read magic1,magic2,lzma_params from the ZIPX stream. */
++	p = __archive_read_ahead(a, 9, NULL);
++	if (p == NULL) {
++		/* This is a truncated ZIPX LZMA stream.  If the entry is declared to be
++		 * empty (uncompressed size is zero), treat it as an empty entry instead
++		 * of failing hard.  This avoids initializing liblzma state that would
++		 * otherwise need cleanup and allows callers to complete successfully. */
++		if (zip->entry->uncompressed_size == 0) {
++			ssize_t bytes_avail = 0;
++			/* Consume any remaining bytes for this entry. */
++			(void)__archive_read_ahead(a, 1, &bytes_avail);
++			if (bytes_avail > 0) {
++				__archive_read_consume(a, bytes_avail);
++				zip->entry_compressed_bytes_read += bytes_avail;
++			}
++			zip->entry->compressed_size = zip->entry_compressed_bytes_read;
++			zip->entry_bytes_remaining = 0;
++			zip->end_of_entry = 1;
++			zip->decompress_init = 1;
++			return (ARCHIVE_OK);
++		}
++		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
++		    "Truncated lzma data");
++		return (ARCHIVE_FATAL);
++	}
++
+ 	memset(&zip->zipx_lzma_stream, 0, sizeof(zip->zipx_lzma_stream));
+ 	r = lzma_alone_decoder(&zip->zipx_lzma_stream, UINT64_MAX);
+ 	if (r != LZMA_OK) {
+@@ -1501,13 +1533,6 @@ zipx_lzma_alone_init(struct archive_read *a, struct zip *zip)
+ 	 * decoder.
+ 	 */
+ 
+-	/* Read magic1,magic2,lzma_params from the ZIPX stream. */
+-	if((p = __archive_read_ahead(a, 9, NULL)) == NULL) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+-		    "Truncated lzma data");
+-		return (ARCHIVE_FATAL);
+-	}
+-
+ 	if(p[2] != 0x05 || p[3] != 0x00) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Invalid lzma data");
+@@ -1670,6 +1695,13 @@ zip_read_data_zipx_lzma_alone(struct archive_read *a, const void **buff,
+ 	 * than that forces the decompressor to combine reads by copying data.
+ 	 */
+ 	compressed_buf = __archive_read_ahead(a, 1, &bytes_avail);
++	if (compressed_buf == NULL && bytes_avail == 0 && zip->entry->uncompressed_size == 0) {
++		/* Empty file with truncated/absent ZIPX/LZMA payload. */
++		zip->entry->compressed_size = zip->entry_compressed_bytes_read;
++		zip->entry_bytes_remaining = 0;
++		zip->end_of_entry = 1;
++		return (ARCHIVE_OK);
++	}
+ 	if (bytes_avail < 0) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Truncated lzma file body");
+@@ -2751,7 +2783,7 @@ archive_read_format_zip_cleanup(struct archive_read *a)
+ 		inflateEnd(&zip->stream);
+ #endif
+ 
+-#if HAVA_LZMA_H && HAVE_LIBLZMA
++#if HAVE_LZMA_H && HAVE_LIBLZMA
+     if (zip->zipx_lzma_valid) {
+ 		lzma_end(&zip->zipx_lzma_stream);
+ 	}

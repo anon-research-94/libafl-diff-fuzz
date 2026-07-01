@@ -1,0 +1,5 @@
+outcome,model,kind,vb_size,vb_ci,warnings
+div_binary,log_loc_added,OR,2.276,"(2.04, 2.55)",none
+div_binary,log_loc_removed,OR,1.761,"(1.46, 2.12)",none
+div_binary,log_churn,OR,2.201,"(1.98, 2.44)",none
+div_diversity,log_loc_added,rate_ratio,1.503,"(1.43, 1.58)",none

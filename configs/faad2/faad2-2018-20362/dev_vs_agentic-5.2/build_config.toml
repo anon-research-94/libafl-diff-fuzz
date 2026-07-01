@@ -1,0 +1,34 @@
+# build_config.toml — CVE-2018-20362 (faad2 combined: OOB in calculate_gain +
+#                                       null deref in decode_sce_lfe/decode_cpe)
+# Variant: dev_vs_agentic-5.2
+# v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5.2.diff applied
+
+[source]
+src_dir       = "/src/faad2"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/faad"
+v2_bin = "/work/v2/bin/faad"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./bootstrap",
+    "./configure --disable-shared",
+]
+make_env = {CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -fsanitize=address -fsanitize-address-use-after-scope -O1", LDFLAGS = "-fsanitize=address"}
+clean_before    = true
+clean_before_v2 = true
+binary = "frontend/faad"
+
+# Union of agentic-5.2 hunks and dev-only hunks.
+# dev_patch touches sbr_hfadj.c and syntax.c (overlapping with agentic-5.2).
+# agentic-5.2 additionally touches filtbank.c (agentic-only).
+# All anchors present in both dev-patched v1 and agentic-5.2-patched v2.
+
+# Hunk H1 (agentic-only): filtbank.c ifilter_bank — NULL guard in v2 only.
+# Anchor fires before the NULL guard insertion point in ifilter_bank.
+[harness]
+map_size = 65536

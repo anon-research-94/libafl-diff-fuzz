@@ -1,0 +1,14 @@
+diff --git a/MagickCore/threshold.c b/MagickCore/threshold.c
+index a3bb96a..f9412bb 100644
+--- a/MagickCore/threshold.c
++++ b/MagickCore/threshold.c
+@@ -212,6 +212,9 @@
+   threshold_image=CloneImage(image,0,0,MagickTrue,exception);
+   if (threshold_image == (Image *) NULL)
+     return((Image *) NULL);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  if (width == 0)
++    return(threshold_image);
+   status=SetImageStorageClass(threshold_image,DirectClass,exception);
+   if (status == MagickFalse)
+     {

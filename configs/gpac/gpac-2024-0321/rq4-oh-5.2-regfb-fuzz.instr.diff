@@ -1,0 +1,195 @@
+diff --git a/modules/dektec_out/dektec_video_decl.c b/modules/dektec_out/dektec_video_decl.c
+index fea32e5..2749272 100644
+--- a/modules/dektec_out/dektec_video_decl.c
++++ b/modules/dektec_out/dektec_video_decl.c
+@@ -62,7 +62,7 @@
+ GPAC_MODULE_EXPORT
+ GF_FilterRegister *RegisterFilter(GF_FilterSession *session)
+ #else
+-GF_FilterRegister *dtout_register(GF_FilterSession *session)
++const GF_FilterRegister *dtout_register(GF_FilterSession *session)
+ #endif
+ {
+ 	memset(DTOutCaps, 0, sizeof(DTOutCaps));
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+index b093e8a..6084247 100644
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -1558,10 +1558,11 @@
+ 	PCK_SETTER_CHECK("framing info")
+ 
+ 	if (is_start) pck->info.flags |= GF_PCKF_BLOCK_START;
+-	else pck->info.flags &= ~GF_PCKF_BLOCK_START;
++	else pck->info.flags &= ~(u32) GF_PCKF_BLOCK_START;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (is_end) pck->info.flags |= GF_PCKF_BLOCK_END;
+-	else pck->info.flags &= ~GF_PCKF_BLOCK_END;
++	else pck->info.flags &= ~(u32) GF_PCKF_BLOCK_END;
+ 	return GF_OK;
+ }
+ 
+diff --git a/src/filter_core/filter_pid.c b/src/filter_core/filter_pid.c
+index 6180c77..30c6f9e 100644
+--- a/src/filter_core/filter_pid.c
++++ b/src/filter_core/filter_pid.c
+@@ -3176,7 +3176,8 @@
+ 		reg_desc->cap_idx = 0;
+ 		reg_desc->in_edges_enabling = 0;
+ 		//set node distance and priority to infinity, whether we are in the final dijsktra set or not
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-		reg_desc->dist = -1;
++		reg_desc->dist = 0xFFFFFFFFu;
+ 		reg_desc->priority = 0xFF;
+ 
+ 		//remember our source descriptor - it may be absent of the final node set in case we want reconfigurable only filters
+diff --git a/src/filters/dasher.c b/src/filters/dasher.c
+index 15ee850..e0ba5e8 100644
+--- a/src/filters/dasher.c
++++ b/src/filters/dasher.c
+@@ -10190,7 +10190,9 @@
+ {
+ 	GF_Err e;
+ 	GF_DasherCtx *ctx = gf_filter_get_udta(filter);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-	gf_filter_set_max_extra_input_pids(filter, -1);
++	/* use unsigned max to indicate unlimited extra input PIDs */
++	gf_filter_set_max_extra_input_pids(filter, 0xFFFFFFFFu);
+ 
+ 	if (ctx->mname && !strcmp(ctx->mname, "m3u8")) {
+ 		gf_free(ctx->mname);
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+index 6373398..2abf8d5 100644
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -310,6 +310,13 @@
+ 	char *sOK;
+ 	char szLineConv[2048];
+ 	unsigned short *sptr;
++	/*
++		This function is called with caller-provided buffers that may be a sub-range of a
++		larger buffer (e.g. szLine+offset, size reduced accordingly). We must therefore
++		NEVER copy more than lineSize back into szLine.
++	*/
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++	if (!lineSize) return NULL;
+ 
+ 	memset(szLine, 0, sizeof(char)*lineSize);
+ 	sOK = gf_fgets(szLine, lineSize, txt_in);
+@@ -378,7 +384,9 @@
+ 			j = GF_ARRAY_LENGTH(szLineConv) -1 ;
+ 		}
+ 		szLineConv[j] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-		strcpy(szLine, szLineConv);
++		/* bounded copy into caller buffer */
++		gf_strlcpy(szLine, szLineConv, lineSize);
+ 		return sOK;
+ 	}
+ 
+@@ -399,10 +406,15 @@
+ 		}
+ 	}
+ 	sptr = (u16 *)szLine;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-	i = gf_utf8_wcstombs(szLineConv, 2048, (const unsigned short **) &sptr);
++	i = gf_utf8_wcstombs(szLineConv, GF_ARRAY_LENGTH(szLineConv)-1, (const unsigned short **) &sptr);
+ 	if (i == GF_UTF8_FAIL) i = 0;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++	if (i >= GF_ARRAY_LENGTH(szLineConv)) i = GF_ARRAY_LENGTH(szLineConv)-1;
+ 	szLineConv[i] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-	strcpy(szLine, szLineConv);
++	/* bounded copy into caller buffer */
++	gf_strlcpy(szLine, szLineConv, lineSize);
+ 	/*this is ugly indeed: since input is UTF16-LE, there are many chances the gf_fgets never reads the \0 after a \n*/
+ 	if (unicode_type==3) gf_fgetc(txt_in);
+ 	return sOK;
+diff --git a/src/filters/mux_isom.c b/src/filters/mux_isom.c
+index 29bdbb6..45f7767 100644
+--- a/src/filters/mux_isom.c
++++ b/src/filters/mux_isom.c
+@@ -7594,7 +7594,9 @@
+ static GF_Err mp4_mux_initialize(GF_Filter *filter)
+ {
+ 	GF_MP4MuxCtx *ctx = gf_filter_get_udta(filter);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-	gf_filter_set_max_extra_input_pids(filter, -1);
++	/* use unsigned max to indicate unlimited extra input PIDs */
++	gf_filter_set_max_extra_input_pids(filter, 0xFFFFFFFFu);
+ 	ctx->filter = filter;
+ #ifdef GPAC_DISABLE_ISOM_FRAGMENTS
+ 	if (ctx->store>=MP4MX_MODE_FRAG) {
+diff --git a/src/filters/reframe_h263.c b/src/filters/reframe_h263.c
+index 4b9da7e..53e4164 100644
+--- a/src/filters/reframe_h263.c
++++ b/src/filters/reframe_h263.c
+@@ -336,7 +336,9 @@
+ 
+ static s32 h263dmx_next_start_code(u8 *data, u32 size)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-	u32 v, bpos;
++	u32 bpos;
++	u64 v;
+ 	s64 end;
+ 	s64 start = 0;
+ 
+@@ -344,12 +345,15 @@
+ 	start+=2;
+ 	bpos = 0;
+ 	end = 0;
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-	v = 0xffffffff;
++	v = 0xffffffffULL;
+ 	while (!end) {
+ 		if (bpos == size) return -1;
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-		v = (v<<8) | data[bpos];
++		v = ((v<<8) & 0xFFFFFFFFULL) | data[bpos];
+ 		bpos++;
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-		if ((v >> (32-22)) == 0x20) end = start + bpos - 4;
++		if ((v >> (32-22)) == 0x20ULL) end = start + bpos - 4;
+ 	}
+ 
+ 	return (s32) (end-start);
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 43c3200..82f152f 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -314,7 +314,9 @@
+ #define M4V_CACHE_SIZE		4096
+ s32 M4V_LoadObject(GF_M4VParser *m4v)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-	u32 v, bpos, found;
++	u32 bpos, found;
++	u64 v;
+ 	char m4v_cache[M4V_CACHE_SIZE];
+ 	u64 end, cache_start, load_size;
+ 	if (!m4v) return 0;
+@@ -329,7 +330,8 @@
+ 	load_size = 0;
+ 	end = 0;
+ 	cache_start = 0;
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-	v = 0xffffffff;
++	v = 0xffffffffULL;
+ 	while (!end) {
+ 		/*refill cache*/
+ 		if (bpos == (u32)load_size) {
+@@ -340,9 +341,11 @@
+ 			cache_start = gf_bs_get_position(m4v->bs);
+ 			gf_bs_read_data(m4v->bs, m4v_cache, (u32)load_size);
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+-		v = ((v << 8) & 0xFFFFFF00) | ((u8)m4v_cache[bpos]);
++		v = ((v << 8) & 0xFFFFFFFFULL) | ((u8)m4v_cache[bpos]);
+ 		bpos++;
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+-		if ((v & 0xFFFFFF00) == 0x00000100) {
++		if (((u32)(v & 0xFFFFFF00ULL)) == 0x00000100U) {
+ 			end = cache_start + bpos - 4;
+ 			found = 1;
+ 			break;

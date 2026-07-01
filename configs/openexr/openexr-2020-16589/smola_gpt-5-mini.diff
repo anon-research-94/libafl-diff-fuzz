@@ -1,0 +1,219 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,12 @@ Attribute::~Attribute () {}
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@ typeMap ()
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@ typeMap ()
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@ Attribute::knownType (const char typeName[])
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@ Attribute::newAttribute (const char typeName[])
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/IlmImf/ImfTileOffsets.cpp b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+index 695076e..7124cf7 100644
+--- a/OpenEXR/IlmImf/ImfTileOffsets.cpp
++++ b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+@@ -412,45 +412,47 @@ TileOffsets::isEmpty () const
+ bool
+ TileOffsets::isValidTile (int dx, int dy, int lx, int ly) const
+ {
+-    if(lx<0 || ly < 0 || dx<0 || dy < 0) return false;
++    // Reject negative indices immediately to avoid signed/unsigned
++    // comparison surprises and out-of-bounds indexing.
++    if (dx < 0 || dy < 0 || lx < 0 || ly < 0)
++        return false;
++
+     switch (_mode)
+     {
+       case ONE_LEVEL:
+ 
+-        if (lx == 0 &&
+-	    ly == 0 &&
+-	    _offsets.size() > 0 &&
++        if (int(_offsets.size()) > 0 &&
+             int(_offsets[0].size()) > dy &&
+             int(_offsets[0][dy].size()) > dx)
+-	{
++        {
+             return true;
+-	}
++        }
+ 
+         break;
+ 
+       case MIPMAP_LEVELS:
+ 
+         if (lx < _numXLevels &&
+-	    ly < _numYLevels &&
++            ly < _numYLevels &&
+             int(_offsets.size()) > lx &&
+             int(_offsets[lx].size()) > dy &&
+             int(_offsets[lx][dy].size()) > dx)
+-	{
++        {
+             return true;
+-	}
++        }
+ 
+         break;
+ 
+       case RIPMAP_LEVELS:
+ 
+         if (lx < _numXLevels &&
+-	    ly < _numYLevels &&
+-	    (_offsets.size() > (size_t) lx+  ly *  (size_t) _numXLevels) &&
++            ly < _numYLevels &&
++            _offsets.size() > (size_t)(lx + ly * _numXLevels) &&
+             int(_offsets[lx + ly * _numXLevels].size()) > dy &&
+             int(_offsets[lx + ly * _numXLevels][dy].size()) > dx)
+-	{
++        {
+             return true;
+-	}
++        }
+ 
+         break;
+ 
+@@ -458,7 +460,7 @@ TileOffsets::isValidTile (int dx, int dy, int lx, int ly) const
+ 
+         return false;
+     }
+-    
++
+     return false;
+ }
+ 
+@@ -466,11 +468,12 @@ TileOffsets::isValidTile (int dx, int dy, int lx, int ly) const
+ Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly)
+ {
+-    //
+-    // Looks up the value of the tile with tile coordinate (dx, dy)
+-    // and level number (lx, ly) in the _offsets array, and returns
+-    // the cooresponding offset.
+-    //
++    // If indices are invalid, return a reference to a static zero value
++    if (!isValidTile(dx, dy, lx, ly))
++    {
++        static Int64 invalid = 0;
++        return invalid;
++    }
+ 
+     switch (_mode)
+     {
+@@ -506,11 +509,12 @@ TileOffsets::operator () (int dx, int dy, int l)
+ const Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly) const
+ {
+-    //
+-    // Looks up the value of the tile with tile coordinate (dx, dy)
+-    // and level number (lx, ly) in the _offsets array, and returns
+-    // the cooresponding offset.
+-    //
++    // If indices are invalid, return a reference to a static zero value
++    if (!isValidTile(dx, dy, lx, ly))
++    {
++        static const Int64 invalid = 0;
++        return invalid;
++    }
+ 
+     switch (_mode)
+     {
+diff --git a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+index de6cafe..671e537 100644
+--- a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+@@ -455,7 +455,14 @@ writeTileData (OutputStreamMutex *streamData,
+     if (currentPosition == 0)
+         currentPosition = streamData->os->tellp();
+ 
+-    ofd->tileOffsets (dx, dy, lx, ly) = currentPosition;
++    if (ofd->tileOffsets.isValidTile(dx, dy, lx, ly))
++        {
++            ofd->tileOffsets (dx, dy, lx, ly) = currentPosition;
++        }
++        else
++        {
++            // Invalid tile coordinates: skip storing the offset to avoid out-of-bounds access.
++        }
+ 
+     #ifdef DEBUG
+ 	assert (streamData->os->tellp() == currentPosition);
+@@ -506,7 +513,7 @@ bufferedTileWrite (OutputStreamMutex *streamData,
+     // Check if a tile with coordinates (dx,dy,lx,ly) has already been written.
+     //
+ 
+-    if (ofd->tileOffsets (dx, dy, lx, ly))
++    if (ofd->tileOffsets.isValidTile(dx, dy, lx, ly) && ofd->tileOffsets (dx, dy, lx, ly))
+     {
+ 	THROW (IEX_NAMESPACE::ArgExc,
+ 	       "Attempt to write tile "

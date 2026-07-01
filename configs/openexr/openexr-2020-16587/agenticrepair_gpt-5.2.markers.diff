@@ -1,0 +1,18 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+ struct NameCompare: std::binary_function <const char *, const char *, bool>
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return strcmp (x, y) < 0;
+     }
+ };
+ 

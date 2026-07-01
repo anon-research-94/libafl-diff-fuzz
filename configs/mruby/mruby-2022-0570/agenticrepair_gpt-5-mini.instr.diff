@@ -1,0 +1,14 @@
+diff --git a/src/array.c b/src/array.c
+index 07ceefb..6821589 100644
+--- a/src/array.c
++++ b/src/array.c
+@@ -172,7 +172,8 @@
+ 
+     shared->refcnt = 1;
+     if (a->as.heap.aux.capa > len) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-      a->as.heap.ptr = shared->ptr = (mrb_value *)mrb_realloc(mrb, ptr, sizeof(mrb_value)*len+1);
++      a->as.heap.ptr = shared->ptr = (mrb_value *)mrb_realloc(mrb, ptr, sizeof(mrb_value) * (len + 1));
+     }
+     else {
+       shared->ptr = ptr;

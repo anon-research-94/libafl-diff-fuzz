@@ -1,0 +1,13 @@
+diff --git a/coders/tiff.c b/coders/tiff.c
+index 31839f6..32ae00a 100644
+--- a/coders/tiff.c
++++ b/coders/tiff.c
+@@ -1987,7 +1987,8 @@
+         number_pixels=(MagickSizeType) columns*rows;
+         if (HeapOverflowSanityCheck(rows,sizeof(*tile_pixels)) != MagickFalse)
+           ThrowTIFFException(ResourceLimitError,"MemoryAllocationFailed");
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         extent=MagickMax(rows*TIFFTileRowSize(tiff),TIFFTileSize(tiff));
+ #if defined(TIFF_VERSION_BIG)
+         extent+=image->columns*sizeof(uint64);
+ #else

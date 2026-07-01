@@ -1,0 +1,43 @@
+# runtime_config.toml — CVE-2022-43282 (wabt OOB in OnReturnCallIndirectExpr)
+# Variant: vuln_vs_agentic-5-mini — v1=unpatched, v2=agenticrepair_gpt-5-mini.diff
+
+[target]
+v1_bin  = "/work/v1/wasm-interp"
+v2_bin  = "/work/v2/wasm-interp"
+v1_args = ["--enable-tail-call", "{input}"]
+v2_args = ["--enable-tail-call", "{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 131072
+timeout_ms       = 5000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 6
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-ag5m"
+file_extension = "wasm"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

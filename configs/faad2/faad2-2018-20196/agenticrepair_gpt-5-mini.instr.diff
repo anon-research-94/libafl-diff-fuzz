@@ -1,0 +1,259 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..2c9a76e 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -598,12 +598,14 @@
+                  */
+                 if (S_index_mapped == 0)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-                    S_M[m] = LOG2_MIN_INF; /* -inf */
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = LOG2_MIN_INF; /* -inf */
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-                    S_M[m] = E_orig - Q_orig_plus1;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = E_orig - Q_orig_plus1;
+ 
+                     /* accumulate sinusoid part of the total energy */
+-                    den += pow2_int(S_M[m]);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += pow2_int(S_M[m - sbr->kx]);
+                 }
+ 
+ 
+@@ -628,8 +628,9 @@
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-                    Q_M_lim[m] = Q_M;
+-                    G_lim[m] = G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G;
+ 
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
+@@ -637,13 +637,15 @@
+                     }
+                 } else {
+                     /* G > G_max */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-                    Q_M_lim[m] = Q_M + G_max - G;
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M + G_max - G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+ 
+                     /* accumulate limited Q_M */
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-                        den += pow2_int(Q_M_lim[m]);
++                        if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += pow2_int(Q_M_lim[m - sbr->kx]);
+                     }
+                 }
+ 
+@@ -670,18 +670,22 @@
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = pow2_fix((G_lim[m] + G_boost) >> 1);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = pow2_fix((G_lim[m] + G_boost) >> 1);
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-                adj->G_lim_boost[l][m] = pow2_fix(G_lim[m] + G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = pow2_fix(G_lim[m] + G_boost);
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-                adj->Q_M_lim_boost[l][m] = pow2_fix((Q_M_lim[m] + G_boost) >> 1);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = pow2_fix((Q_M_lim[m] + G_boost) >> 1);
+ 
+-                if (S_M[m] != LOG2_MIN_INF)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != LOG2_MIN_INF))
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-                    adj->S_M_boost[l][m] = pow2_int((S_M[m] + G_boost) >> 1);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) { adj->S_M_boost[l][m - sbr->kx] = pow2_int((S_M[m - sbr->kx] + G_boost) >> 1); }
+                 } else {
+                     adj->S_M_boost[l][m] = 0;
+                 }
+@@ -953,6 +953,10 @@
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 if ((m + sbr->kx) < sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+                     current_res_band_size++;
+@@ -980,6 +983,10 @@
+ 
+             for (m = ml1; m < ml2; m++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 real_t G;
+                 real_t E_curr, E_orig;
+                 real_t Q_orig, Q_orig_plus1;
+@@ -1057,9 +1063,11 @@
+                  */
+                 if (S_index_mapped == 0)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-                    S_M[m] = LOG2_MIN_INF; /* -inf */
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = LOG2_MIN_INF; /* -inf */
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-                    S_M[m] = E_orig - Q_orig_plus1;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = E_orig - Q_orig_plus1;
+ 
+                     /* accumulate sinusoid part of the total energy */
+                     den += pow2(S_M[m]);
+@@ -1087,8 +1093,9 @@
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-                    Q_M_lim[m] = QUANTISE2REAL(Q_M);
+-                    G_lim[m] = QUANTISE2REAL(G);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = QUANTISE2REAL(Q_M);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = QUANTISE2REAL(G);
+ 
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
+@@ -1096,8 +1102,9 @@
+                     }
+                 } else {
+                     /* G > G_max */
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-                    Q_M_lim[m] = QUANTISE2REAL(Q_M) + G_max - QUANTISE2REAL(G);
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = QUANTISE2REAL(Q_M) + G_max - QUANTISE2REAL(G);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+ 
+                     /* accumulate limited Q_M */
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+@@ -1127,22 +1133,31 @@
+ 
+             for (m = ml1; m < ml2; m++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = QUANTISE2REAL(pow2((G_lim[m] + G_boost) / 2.0));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2((G_lim[m] + G_boost) / 2.0));
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+-                adj->G_lim_boost[l][m] = QUANTISE2REAL(pow2(G_lim[m] + G_boost));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2(G_lim[m] + G_boost));
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+-                adj->Q_M_lim_boost[l][m] = QUANTISE2REAL(pow2((Q_M_lim[m] + 10 + G_boost) / 2.0));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2((Q_M_lim[m] + 10 + G_boost) / 2.0));
+ 
+-                if (S_M[m] != LOG2_MIN_INF)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != LOG2_MIN_INF))
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+-                    adj->S_M_boost[l][m] = QUANTISE2REAL(pow2((S_M[m] + 10 + G_boost) / 2.0));
++                    adj->S_M_boost[l][idx] = QUANTISE2REAL(pow2((S_M[m] + 10 + G_boost) / 2.0));
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65515] = 1; /* PATCH_20 */
+-                    adj->S_M_boost[l][m] = 0;
++                    adj->S_M_boost[l][idx] = 0;
+                 }
+             }
+         }
+@@ -1308,16 +1317,19 @@
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65514] = 1; /* PATCH_21 */
+-                    Q_M_lim[m] = Q_M;
+-                    G_lim[m] = G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G;
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65513] = 1; /* PATCH_22 */
+-                    Q_M_lim[m] = Q_M * G_max / G;
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M * G_max / G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+                 }
+ 
+ 
+                 /* accumulate the total energy */
++if (__dfw_bitmap) __dfw_bitmap[65512] = 1; /* PATCH_23 */
+-                den += sbr->E_curr[ch][m][l] * G_lim[m];
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += sbr->E_curr[ch][m][l] * G_lim[m - sbr->kx]; else den += sbr->E_curr[ch][m][l] * 0;
+                 if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     den += Q_M_lim[m];
+             }
+@@ -1330,16 +1339,19 @@
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++if (__dfw_bitmap) __dfw_bitmap[65511] = 1; /* PATCH_24 */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = sqrt(G_lim[m] * G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = sqrt(G_lim[m] * G_boost);
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
++if (__dfw_bitmap) __dfw_bitmap[65510] = 1; /* PATCH_25 */
+-                adj->G_lim_boost[l][m] = G_lim[m] * G_boost;
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = G_lim[m] * G_boost;
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65509] = 1; /* PATCH_26 */
+-                adj->Q_M_lim_boost[l][m] = sqrt(Q_M_lim[m] * G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = sqrt(Q_M_lim[m] * G_boost);
+ 
+-                if (S_M[m] != 0)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != 0))
+                 {
+                     adj->S_M_boost[l][m] = sqrt(S_M[m] * G_boost);
+                 } else {
+@@ -1502,9 +1511,11 @@
+                  m < sbr->f_table_lim[sbr->bs_limiter_bands][k+1]; m++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65508] = 1; /* PATCH_27 */
+ #ifdef FIXED_POINT
+-                 adj->G_lim_boost[l][m] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
++                 if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
++if (__dfw_bitmap) __dfw_bitmap[65507] = 1; /* PATCH_28 */
+ #else
+-                 adj->G_lim_boost[l][m] = sqrt(adj->G_lim_boost[l][m]);
++                 if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = sqrt(adj->G_lim_boost[l][m]);
+ #endif
+             }
+         }
+diff --git a/libfaad/sbr_hfadj.h b/libfaad/sbr_hfadj.h
+index 03ef71a..f91cf5b 100644
+--- a/libfaad/sbr_hfadj.h
++++ b/libfaad/sbr_hfadj.h
+@@ -37,9 +37,9 @@
+ 
+ typedef struct
+ {
+-    real_t G_lim_boost[MAX_L_E][MAX_M];
+-    real_t Q_M_lim_boost[MAX_L_E][MAX_M];
+-    real_t S_M_boost[MAX_L_E][MAX_M];
++    real_t G_lim_boost[MAX_L_E][64];
++    real_t Q_M_lim_boost[MAX_L_E][64];
++    real_t S_M_boost[MAX_L_E][64];
+ } sbr_hfadj_info;
+ 
+ 

@@ -1,0 +1,52 @@
+diff --git a/applications/mp4box/fileimport.c b/applications/mp4box/fileimport.c
+index a4d5c2d..4fc63e1 100644
+--- a/applications/mp4box/fileimport.c
++++ b/applications/mp4box/fileimport.c
+@@ -1668,7 +1668,8 @@
+ 			}
+ 			if ((fullrange>=0) || (videofmt>=0) || (colorprim>=0) || (colortfc>=0) || (colormx>=0)) {
+ 				e = gf_media_change_color(dest, i+1, fullrange, videofmt, colorprim, colortfc, colormx);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				GOTO_EXIT("changing color in bitstream")
+ 			}
+ 			if (has_clap) {
+ 				e = gf_isom_set_clean_aperture(dest, track, 1, clap_wn, clap_wd, clap_hn, clap_hd, clap_hon, clap_hod, clap_von, clap_vod);
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 43c3200..54e5816 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -6865,6 +6865,7 @@
+ 	GF_AVCConfigSlot *slc;
+ 	orig = NULL;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	memset(&avc, 0, sizeof(AVCState));
+ 	avc.sps_active_idx = -1;
+ 
+@@ -6872,6 +6876,7 @@
+ 	while ((slc = (GF_AVCConfigSlot *)gf_list_enum(avcc->sequenceParameterSets, &i))) {
+ 		u8 *no_emulation_buf = NULL;
+ 		u32 no_emulation_buf_size = 0, emulation_bytes = 0;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		idx = gf_avc_read_sps(slc->data, slc->size, &avc, 0, &bit_offset);
+ 		if (idx<0) {
+ 			if ( orig )
+@@ -6881,15 +6887,18 @@
+ 
+ 		/*SPS still contains emulation bytes*/
+ 		no_emulation_buf = gf_malloc((slc->size - 1) * sizeof(char));
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		no_emulation_buf_size = gf_media_nalu_remove_emulation_bytes(slc->data + 1, no_emulation_buf, slc->size - 1);
+ 
+ 		orig = gf_bs_new(no_emulation_buf, no_emulation_buf_size, GF_BITSTREAM_READ);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		gf_bs_read_data(orig, no_emulation_buf, no_emulation_buf_size);
+ 		gf_bs_seek(orig, 0);
+ 		mod = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 
+ 		/*copy over till vui flag*/
+ 		assert(bit_offset >= 8);
+ 		while (bit_offset - 8/*bit_offset doesn't take care of the first byte (NALU type)*/) {
+ 			flag = gf_bs_read_int(orig, 1);
+ 			gf_bs_write_int(mod, flag, 1);

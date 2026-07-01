@@ -1,0 +1,13 @@
+diff --git a/MagickCore/enhance.c b/MagickCore/enhance.c
+index ed32027..a29c1cb 100644
+--- a/MagickCore/enhance.c
++++ b/MagickCore/enhance.c
+@@ -1973,7 +1983,8 @@
+           pixel.black=((aggregate.black+total_weight/2.0)/total_weight);
+           pixel.alpha=((aggregate.alpha+total_weight/2.0)/total_weight);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       SetPixelViaPixelInfo(image,&pixel,q);
+       p+=GetPixelChannels(image);
+       q+=GetPixelChannels(enhance_image);
+     }

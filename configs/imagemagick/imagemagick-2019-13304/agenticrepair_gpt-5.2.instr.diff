@@ -1,0 +1,33 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index afaea30..bbc954f 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1754,15 +1754,24 @@
+             break;
+           for (x=0; x < (ssize_t) image->columns; x++)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
+-              '0' : '1');
+-            *q++=' ';
+-            if ((q-pixels+1) >= (ssize_t) sizeof(pixels))
++            /*
++              Reserve space before writing the next ASCII PBM pixel.  We may
++              need up to 3 bytes: the pixel value, a separator, and a newline
++              when flushing the buffer.  The previous logic checked after
++              writing two bytes, which could advance q to the end of the stack
++              buffer and then write the newline out-of-bounds.
++            */
++            if ((q-pixels+3) >= (ssize_t) sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
++              '0' : '1');
++            *q++=' ';
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';

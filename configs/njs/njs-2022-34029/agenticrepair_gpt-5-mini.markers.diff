@@ -1,0 +1,38 @@
+diff --git a/src/njs_scope.c b/src/njs_scope.c
+index c475750..1c8824c 100644
+--- a/src/njs_scope.c
++++ b/src/njs_scope.c
+@@ -114,7 +114,8 @@
+ njs_value_t *
+ njs_scope_value_get(njs_vm_t *vm, njs_index_t index)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     return njs_scope_value(vm, index);
+ }
+ 
+ 
+diff --git a/src/njs_shell.c b/src/njs_shell.c
+index 237d6ba..fb8d3b2 100644
+--- a/src/njs_shell.c
++++ b/src/njs_shell.c
+@@ -879,6 +879,7 @@
+ {
+     u_char     *start, *end;
+     njs_int_t  ret;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+     start = script->start;
+     end = start + script->length;
+@@ -898,10 +899,12 @@
+     njs_output(opts, vm, ret);
+ 
+     if (!opts->interactive && ret == NJS_ERROR) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         return NJS_ERROR;
+     }
+ 
+     for ( ;; ) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if (!njs_vm_pending(vm) && !njs_vm_unhandled_rejection(vm)) {
+             break;
+         }

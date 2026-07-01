@@ -1,0 +1,14 @@
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+index e81dd17..6ed5608 100644
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -265,7 +265,8 @@
+ 			break;
+ 		}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-		if (buf_alloc<=fsize) {
++		if (buf_alloc <= fsize+2) {
+ 			_buf = gf_realloc(_buf, fsize+3);
+ 			buf_alloc = fsize+3;
+ 		}

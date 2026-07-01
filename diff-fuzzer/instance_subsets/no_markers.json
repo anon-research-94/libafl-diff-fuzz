@@ -1,0 +1,46 @@
+{
+    "dev": [
+        "imagemagick.cve-2017-12644",
+        "libarchive.cve-2019-11463",
+        "libredwg.cve-2021-28237",
+        "md4c.cve-2020-26148",
+        "yara.cve-2016-10211"
+    ],
+    "secbench": [
+        "imagemagick.cve-2017-12644",
+        "libarchive.cve-2019-11463",
+        "libmodbus.cve-2022-0367",
+        "libredwg.cve-2021-28237",
+        "md4c.cve-2020-26148",
+        "yara.cve-2016-10211"
+    ],
+    "agentic-5-mini": [
+        "imagemagick.cve-2017-12644",
+        "libarchive.cve-2019-11463",
+        "njs.cve-2022-29779",
+        "yaml-cpp.cve-2018-20574",
+        "yara.cve-2016-10211"
+    ],
+    "agentic-5.2": [
+        "faad2.cve-2018-20196",
+        "yaml-cpp.cve-2018-20574"
+    ],
+    "smola-5-mini": [
+        "faad2.cve-2018-20357",
+        "gpac.cve-2023-4679",
+        "imagemagick.cve-2017-12644",
+        "imagemagick.cve-2019-13303",
+        "md4c.cve-2021-30027",
+        "yaml-cpp.cve-2018-20574",
+        "yara.cve-2016-10211"
+    ],
+    "smola-5.2": [
+        "imagemagick.cve-2019-13303",
+        "libarchive.cve-2019-11463",
+        "md4c.cve-2020-26148",
+        "njs.cve-2022-34029",
+        "njs.cve-2022-38890",
+        "openjpeg.cve-2017-14041",
+        "yaml-cpp.cve-2018-20574"
+    ]
+}

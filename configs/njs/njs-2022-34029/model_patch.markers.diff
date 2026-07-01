@@ -1,0 +1,16 @@
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index 479fa9d..fb0d6eb 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -854,9 +854,11 @@
+             case NJS_VMCODE_AWAIT:
+                 await = (njs_vmcode_await_t *) pc;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                 njs_vmcode_debug(vm, pc, "EXIT AWAIT");
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                 return njs_vmcode_await(vm, await, promise_cap, async_ctx);
+ 
+             case NJS_VMCODE_TRY_START:
+                 ret = njs_vmcode_try_start(vm, value1, value2, pc);

@@ -1,0 +1,53 @@
+diff --git a/src/variable.c b/src/variable.c
+index 53b760d..8652f02 100644
+--- a/src/variable.c
++++ b/src/variable.c
+@@ -229,7 +231,8 @@
+ static void
+ iv_free(mrb_state *mrb, iv_tbl *t)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   mrb_free(mrb, t->ptr);
+   mrb_free(mrb, t);
+ }
+ 
+@@ -249,34 +257,39 @@
+ void
+ mrb_gc_mark_gv(mrb_state *mrb)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   mark_tbl(mrb, mrb->globals);
+ }
+ 
+ void
+ mrb_gc_free_gv(mrb_state *mrb)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   if (mrb->globals)
+     iv_free(mrb, mrb->globals);
+ }
+ 
+ void
+ mrb_gc_mark_iv(mrb_state *mrb, struct RObject *obj)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   mark_tbl(mrb, obj->iv);
+ }
+ 
+ size_t
+ mrb_gc_mark_iv_size(mrb_state *mrb, struct RObject *obj)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   return iv_size(mrb, obj->iv);
+ }
+ 
+ void
+ mrb_gc_free_iv(mrb_state *mrb, struct RObject *obj)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   if (obj->iv) {
+     iv_free(mrb, obj->iv);
+   }
+ }
+ 
+ mrb_value

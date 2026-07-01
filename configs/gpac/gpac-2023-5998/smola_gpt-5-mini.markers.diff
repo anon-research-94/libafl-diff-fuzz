@@ -1,0 +1,20 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 8e092f9..b38ea82 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -1157,6 +1157,7 @@
+ 		if (ctx->src_pck) gf_filter_pck_merge_properties(ctx->src_pck, dst_pck);
+ 		//bytes come from both our store and the data packet
+ 		if (bytes_from_store) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			memcpy(pck_data, ctx->hdr_store+current, bytes_from_store);
+ 			assert(size >= bytes_from_store);
+ 			size -= bytes_from_store;
+@@ -1165,6 +1175,7 @@
+ 			}
+ 			memcpy(pck_data + bytes_from_store, start, (size_t) size);
+ 		} else {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			//bytes only come the data packet
+ 			memcpy(pck_data, start, (size_t) size);
+ 			if (byte_offset != GF_FILTER_NO_BO) {

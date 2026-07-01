@@ -1,0 +1,2106 @@
+diff --git a/libyara/compiler.c b/libyara/compiler.c
+index c83b821..f7e888a 100644
+--- a/libyara/compiler.c
++++ b/libyara/compiler.c
+@@ -167,6 +167,6 @@
+     fixup = next_fixup;
+   }
+ 
+   yr_free(compiler);
+ }
+ 
+diff --git a/libyara/grammar.c b/libyara/grammar.c
+index 9ab6dfe..09153f9 100644
+--- a/libyara/grammar.c
++++ b/libyara/grammar.c
+@@ -1,8 +1,8 @@
+ /* A Bison parser, made by GNU Bison 3.0.4.  */
+ 
+ /* Bison implementation for Yacc-like parsers in C
+ 
+    Copyright (C) 1984, 1989-1990, 2000-2015 Free Software Foundation, Inc.
+ 
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+@@ -40,11 +41,11 @@
+    define necessary library symbols; they are noted "INFRINGES ON
+    USER NAME SPACE" below.  */
+ 
+ /* Identify Bison output.  */
+ #define YYBISON 1
+ 
+ /* Bison version.  */
+ #define YYBISON_VERSION "3.0.4"
+ 
+ /* Skeleton name.  */
+ #define YYSKELETON_NAME "yacc.c"
+@@ -66,9 +70,9 @@
+ #define yydebug         yara_yydebug
+ #define yynerrs         yara_yynerrs
+ 
+ 
+ /* Copy the first part of user declarations.  */
+ #line 30 "grammar.y" /* yacc.c:339  */
+ 
+ 
+ 
+@@ -135,13 +138,13 @@
+       YYERROR; \
+     }
+ 
+ #line 139 "grammar.c" /* yacc.c:339  */
+ 
+ # ifndef YY_NULLPTR
+ #  if defined __cplusplus && 201103L <= __cplusplus
+ #   define YY_NULLPTR nullptr
+ #  else
+ #   define YY_NULLPTR 0
+ #  endif
+ # endif
+ 
+@@ -153,8 +169,8 @@
+ # define YYERROR_VERBOSE 0
+ #endif
+ 
+ /* In a future release of Bison, this section will be replaced
+    by #include "y.tab.h".  */
+ #ifndef YY_YARA_YY_GRAMMAR_H_INCLUDED
+ # define YY_YARA_YY_GRAMMAR_H_INCLUDED
+ /* Debug traces.  */
+@@ -274,10 +290,10 @@
+ 
+ /* Value type.  */
+ #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
+ 
+ union YYSTYPE
+ {
+ #line 204 "grammar.y" /* yacc.c:355  */
+ 
+   EXPRESSION      expression;
+   SIZED_STRING*   sized_string;
+@@ -288,9 +303,9 @@
+   YR_META*        meta;
+   YR_RULE*        rule;
+ 
+ #line 292 "grammar.c" /* yacc.c:355  */
+ };
+ 
+ typedef union YYSTYPE YYSTYPE;
+ # define YYSTYPE_IS_TRIVIAL 1
+ # define YYSTYPE_IS_DECLARED 1
+@@ -302,36 +317,36 @@
+ 
+ #endif /* !YY_YARA_YY_GRAMMAR_H_INCLUDED  */
+ 
+ /* Copy the second part of user declarations.  */
+ 
+ #line 308 "grammar.c" /* yacc.c:358  */
+ 
+ #ifdef short
+ # undef short
+ #endif
+ 
+ #ifdef YYTYPE_UINT8
+ typedef YYTYPE_UINT8 yytype_uint8;
+ #else
+ typedef unsigned char yytype_uint8;
+ #endif
+ 
+ #ifdef YYTYPE_INT8
+ typedef YYTYPE_INT8 yytype_int8;
+ #else
+ typedef signed char yytype_int8;
+ #endif
+ 
+ #ifdef YYTYPE_UINT16
+ typedef YYTYPE_UINT16 yytype_uint16;
+ #else
+ typedef unsigned short int yytype_uint16;
+ #endif
+ 
+ #ifdef YYTYPE_INT16
+ typedef YYTYPE_INT16 yytype_int16;
+ #else
+ typedef short int yytype_int16;
+ #endif
+ 
+ #ifndef YYSIZE_T
+@@ -339,15 +399,15 @@
+ #  define YYSIZE_T __SIZE_TYPE__
+ # elif defined size_t
+ #  define YYSIZE_T size_t
+ # elif ! defined YYSIZE_T
+ #  include <stddef.h> /* INFRINGES ON USER NAME SPACE */
+ #  define YYSIZE_T size_t
+ # else
+ #  define YYSIZE_T unsigned int
+ # endif
+ #endif
+ 
+ #define YYSIZE_MAXIMUM ((YYSIZE_T) -1)
+ 
+ #ifndef YY_
+ # if defined YYENABLE_NLS && YYENABLE_NLS
+@@ -361,30 +433,30 @@
+ # endif
+ #endif
+ 
+ #ifndef YY_ATTRIBUTE
+ # if (defined __GNUC__                                               \
+       && (2 < __GNUC__ || (__GNUC__ == 2 && 96 <= __GNUC_MINOR__)))  \
+      || defined __SUNPRO_C && 0x5110 <= __SUNPRO_C
+ #  define YY_ATTRIBUTE(Spec) __attribute__(Spec)
+ # else
+ #  define YY_ATTRIBUTE(Spec) /* empty */
+ # endif
+ #endif
+ 
+ #ifndef YY_ATTRIBUTE_PURE
+ # define YY_ATTRIBUTE_PURE   YY_ATTRIBUTE ((__pure__))
+ #endif
+ 
+ #ifndef YY_ATTRIBUTE_UNUSED
+ # define YY_ATTRIBUTE_UNUSED YY_ATTRIBUTE ((__unused__))
+ #endif
+ 
+ #if !defined _Noreturn \
+      && (!defined __STDC_VERSION__ || __STDC_VERSION__ < 201112)
+ # if defined _MSC_VER && 1200 <= _MSC_VER
+ #  define _Noreturn __declspec (noreturn)
+ # else
+ #  define _Noreturn YY_ATTRIBUTE ((__noreturn__))
+ # endif
+ #endif
+ 
+@@ -395,13 +456,13 @@
+ # define YYUSE(E) /* empty */
+ #endif
+ 
+ #if defined __GNUC__ && 407 <= __GNUC__ * 100 + __GNUC_MINOR__
+ /* Suppress an incorrect diagnostic about yylval being uninitialized.  */
+ # define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN \
+     _Pragma ("GCC diagnostic push") \
+     _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")\
+     _Pragma ("GCC diagnostic ignored \"-Wmaybe-uninitialized\"")
+ # define YY_IGNORE_MAYBE_UNINITIALIZED_END \
+     _Pragma ("GCC diagnostic pop")
+ #else
+ # define YY_INITIAL_VALUE(Value) Value
+@@ -414,6 +475,6 @@
+ # define YY_INITIAL_VALUE(Value) /* Nothing. */
+ #endif
+ 
+ 
+ #if ! defined yyoverflow || YYERROR_VERBOSE
+ 
+@@ -490,17 +565,17 @@
+ /* A type that is properly aligned for any stack member.  */
+ union yyalloc
+ {
+   yytype_int16 yyss_alloc;
+   YYSTYPE yyvs_alloc;
+ };
+ 
+ /* The size of the maximum gap between one aligned stack and the next.  */
+ # define YYSTACK_GAP_MAXIMUM (sizeof (union yyalloc) - 1)
+ 
+ /* The size of an array large to enough to hold all stacks, each with
+    N elements.  */
+ # define YYSTACK_BYTES(N) \
+      ((N) * (sizeof (yytype_int16) + sizeof (YYSTYPE)) \
+       + YYSTACK_GAP_MAXIMUM)
+ 
+ # define YYCOPY_NEEDED 1
+@@ -513,11 +588,11 @@
+ # define YYSTACK_RELOCATE(Stack_alloc, Stack)                           \
+     do                                                                  \
+       {                                                                 \
+         YYSIZE_T yynewbytes;                                            \
+         YYCOPY (&yyptr->Stack_alloc, Stack, yysize);                    \
+         Stack = &yyptr->Stack_alloc;                                    \
+         yynewbytes = yystacksize * sizeof (*Stack) + YYSTACK_GAP_MAXIMUM; \
+         yyptr += yynewbytes / sizeof (*yyptr);                          \
+       }                                                                 \
+     while (0)
+ 
+@@ -529,12 +604,12 @@
+ # ifndef YYCOPY
+ #  if defined __GNUC__ && 1 < __GNUC__
+ #   define YYCOPY(Dst, Src, Count) \
+       __builtin_memcpy (Dst, Src, (Count) * sizeof (*(Src)))
+ #  else
+ #   define YYCOPY(Dst, Src, Count)              \
+       do                                        \
+         {                                       \
+           YYSIZE_T yyi;                         \
+           for (yyi = 0; yyi < (Count); yyi++)   \
+             (Dst)[yyi] = (Src)[yyi];            \
+         }                                       \
+@@ -557,17 +632,17 @@
+ /* YYNSTATES -- Number of states.  */
+ #define YYNSTATES  209
+ 
+ /* YYTRANSLATE[YYX] -- Symbol number corresponding to YYX as returned
+    by yylex, with out-of-bounds checking.  */
+ #define YYUNDEFTOK  2
+ #define YYMAXUTOK   307
+ 
+ #define YYTRANSLATE(YYX)                                                \
+   ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
+ 
+ /* YYTRANSLATE[TOKEN-NUM] -- Symbol number corresponding to TOKEN-NUM
+    as returned by yylex, without out-of-bounds checking.  */
+ static const yytype_uint8 yytranslate[] =
+ {
+        0,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+@@ -604,21 +680,21 @@
+ 
+ #if YYDEBUG
+   /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
+ static const yytype_uint16 yyrline[] =
+ {
+        0,   218,   218,   220,   221,   222,   223,   224,   229,   242,
+      251,   241,   274,   277,   305,   308,   335,   340,   341,   346,
+      347,   353,   356,   374,   387,   424,   425,   430,   446,   459,
+      472,   485,   502,   503,   509,   508,   524,   523,   539,   553,
+      554,   559,   560,   561,   562,   567,   652,   698,   756,   801,
+      802,   806,   831,   867,   913,   935,   944,   953,   968,   980,
+      994,  1007,  1019,  1049,  1018,  1163,  1162,  1241,  1247,  1254,
+     1253,  1316,  1315,  1376,  1385,  1394,  1403,  1412,  1421,  1430,
+     1434,  1442,  1443,  1448,  1470,  1482,  1498,  1497,  1503,  1514,
+     1515,  1520,  1527,  1538,  1539,  1543,  1551,  1555,  1565,  1579,
+     1595,  1605,  1614,  1639,  1651,  1663,  1679,  1691,  1707,  1752,
+     1771,  1789,  1807,  1825,  1851,  1869,  1879,  1889,  1899,  1909,
+     1919,  1929
+ };
+ #endif
+ 
+@@ -654,7 +730,7 @@
+ # ifdef YYPRINT
+ /* YYTOKNUM[NUM] -- (External) token number corresponding to the
+    (internal) symbol number NUM (which must be that of a token).  */
+ static const yytype_uint16 yytoknum[] =
+ {
+        0,   256,   257,   258,   259,   260,   261,   262,   263,   264,
+      265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+@@ -667,14 +743,14 @@
+ };
+ # endif
+ 
+ #define YYPACT_NINF -73
+ 
+ #define yypact_value_is_default(Yystate) \
+   (!!((Yystate) == (-73)))
+ 
+ #define YYTABLE_NINF -94
+ 
+ #define yytable_value_is_error(Yytable_value) \
+   0
+ 
+   /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
+@@ -707,7 +783,7 @@
+   /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
+      Performed when YYTABLE does not specify something else to do.  Zero
+      means the default is an error.  */
+ static const yytype_uint8 yydefact[] =
+ {
+        2,     0,     1,    17,     0,     4,     3,     0,     7,     6,
+        5,     8,     0,    19,    20,    18,     9,    21,     0,     0,
+@@ -847,7 +923,7 @@
+ 
+   /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
+      symbol of state STATE-NUM.  */
+ static const yytype_uint8 yystos[] =
+ {
+        0,    73,     0,     1,    37,    74,    75,    81,    61,    74,
+       75,    19,     4,     5,     6,    82,    10,    76,    64,    83,
+@@ -873,7 +949,7 @@
+ };
+ 
+   /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
+ static const yytype_uint8 yyr1[] =
+ {
+        0,    72,    73,    73,    73,    73,    73,    73,    74,    76,
+       77,    75,    78,    78,    79,    79,    80,    81,    81,    82,
+@@ -891,7 +967,7 @@
+ };
+ 
+   /* YYR2[YYN] -- Number of symbols on the right hand side of rule YYN.  */
+ static const yytype_uint8 yyr2[] =
+ {
+        0,     2,     0,     2,     2,     3,     3,     3,     2,     0,
+        0,    11,     0,     3,     0,     3,     3,     0,     2,     1,
+@@ -921,22 +997,22 @@
+ 
+ #define YYRECOVERING()  (!!yyerrstatus)
+ 
+ #define YYBACKUP(Token, Value)                                  \
+ do                                                              \
+   if (yychar == YYEMPTY)                                        \
+     {                                                           \
+       yychar = (Token);                                         \
+       yylval = (Value);                                         \
+       YYPOPSTACK (yylen);                                       \
+       yystate = *yyssp;                                         \
+       goto yybackup;                                            \
+     }                                                           \
+   else                                                          \
+     {                                                           \
+       yyerror (yyscanner, compiler, YY_("syntax error: cannot back up")); \
+       YYERROR;                                                  \
+     }                                                           \
+ while (0)
+ 
+ /* Error token number */
+ #define YYTERROR        1
+@@ -976,39 +1052,39 @@
+ } while (0)
+ 
+ 
+ /*----------------------------------------.
+ | Print this symbol's value on YYOUTPUT.  |
+ `----------------------------------------*/
+ 
+ static void
+ yy_symbol_value_print (FILE *yyoutput, int yytype, YYSTYPE const * const yyvaluep, void *yyscanner, YR_COMPILER* compiler)
+ {
+   FILE *yyo = yyoutput;
+   YYUSE (yyo);
+   YYUSE (yyscanner);
+   YYUSE (compiler);
+   if (!yyvaluep)
+     return;
+ # ifdef YYPRINT
+   if (yytype < YYNTOKENS)
+     YYPRINT (yyoutput, yytoknum[yytype], *yyvaluep);
+ # endif
+   YYUSE (yytype);
+ }
+ 
+ 
+ /*--------------------------------.
+ | Print this symbol on YYOUTPUT.  |
+ `--------------------------------*/
+ 
+ static void
+ yy_symbol_print (FILE *yyoutput, int yytype, YYSTYPE const * const yyvaluep, void *yyscanner, YR_COMPILER* compiler)
+ {
+   YYFPRINTF (yyoutput, "%s %s (",
+              yytype < YYNTOKENS ? "token" : "nterm", yytname[yytype]);
+ 
+   yy_symbol_value_print (yyoutput, yytype, yyvaluep, yyscanner, compiler);
+   YYFPRINTF (yyoutput, ")");
+ }
+ 
+ /*------------------------------------------------------------------.
+@@ -1017,7 +1095,7 @@
+ `------------------------------------------------------------------*/
+ 
+ static void
+ yy_stack_print (yytype_int16 *yybottom, yytype_int16 *yytop)
+ {
+   YYFPRINTF (stderr, "Stack now");
+   for (; yybottom <= yytop; yybottom++)
+@@ -1040,20 +1118,20 @@
+ `------------------------------------------------*/
+ 
+ static void
+ yy_reduce_print (yytype_int16 *yyssp, YYSTYPE *yyvsp, int yyrule, void *yyscanner, YR_COMPILER* compiler)
+ {
+   unsigned long int yylno = yyrline[yyrule];
+   int yynrhs = yyr2[yyrule];
+   int yyi;
+   YYFPRINTF (stderr, "Reducing stack by rule %d (line %lu):\n",
+              yyrule - 1, yylno);
+   /* The symbols being reduced.  */
+   for (yyi = 0; yyi < yynrhs; yyi++)
+     {
+       YYFPRINTF (stderr, "   $%d = ", yyi + 1);
+       yy_symbol_print (stderr,
+                        yystos[yyssp[yyi + 1 - yynrhs]],
+                        &(yyvsp[(yyi + 1) - (yynrhs)])
+                                               , yyscanner, compiler);
+       YYFPRINTF (stderr, "\n");
+     }
+@@ -1097,13 +1175,13 @@
+ 
+ # ifndef yystrlen
+ #  if defined __GLIBC__ && defined _STRING_H
+ #   define yystrlen strlen
+ #  else
+ /* Return the length of YYSTR.  */
+ static YYSIZE_T
+ yystrlen (const char *yystr)
+ {
+   YYSIZE_T yylen;
+   for (yylen = 0; yystr[yylen]; yylen++)
+     continue;
+   return yylen;
+@@ -1139,12 +1217,12 @@
+    backslash-backslash).  YYSTR is taken from yytname.  If YYRES is
+    null, do not copy; instead, return the length of what the result
+    would have been.  */
+ static YYSIZE_T
+ yytnamerr (char *yyres, const char *yystr)
+ {
+   if (*yystr == '"')
+     {
+       YYSIZE_T yyn = 0;
+       char const *yyp = yystr;
+ 
+       for (;;)
+@@ -1157,7 +1235,7 @@
+           case '\\':
+             if (*++yyp != '\\')
+               goto do_not_strip_quotes;
+             /* Fall through.  */
+           default:
+             if (yyres)
+               yyres[yyn] = *yyp;
+@@ -1172,10 +1253,10 @@
+     do_not_strip_quotes: ;
+     }
+ 
+   if (! yyres)
+     return yystrlen (yystr);
+ 
+   return yystpcpy (yyres, yystr) - yyres;
+ }
+ # endif
+ 
+@@ -1188,19 +1269,19 @@
+    *YYMSG_ALLOC to the required number of bytes.  Return 2 if the
+    required number of bytes is too large to store.  */
+ static int
+ yysyntax_error (YYSIZE_T *yymsg_alloc, char **yymsg,
+                 yytype_int16 *yyssp, int yytoken)
+ {
+   YYSIZE_T yysize0 = yytnamerr (YY_NULLPTR, yytname[yytoken]);
+   YYSIZE_T yysize = yysize0;
+   enum { YYERROR_VERBOSE_ARGS_MAXIMUM = 5 };
+   /* Internationalized format string. */
+   const char *yyformat = YY_NULLPTR;
+   /* Arguments of yyformat. */
+   char const *yyarg[YYERROR_VERBOSE_ARGS_MAXIMUM];
+   /* Number of reported tokens (one for the "unexpected", one per
+      "expected"). */
+   int yycount = 0;
+ 
+   /* There are many possibilities here to consider:
+      - If this state is a consistent state with a default action, then
+@@ -1227,7 +1308,7 @@
+   */
+   if (yytoken != YYEMPTY)
+     {
+       int yyn = yypact[*yyssp];
+       yyarg[yycount++] = yytname[yytoken];
+       if (!yypact_value_is_default (yyn))
+         {
+@@ -1252,11 +1335,11 @@
+                   }
+                 yyarg[yycount++] = yytname[yyx];
+                 {
+                   YYSIZE_T yysize1 = yysize + yytnamerr (YY_NULLPTR, yytname[yyx]);
+                   if (! (yysize <= yysize1
+                          && yysize1 <= YYSTACK_ALLOC_MAXIMUM))
+                     return 2;
+                   yysize = yysize1;
+                 }
+               }
+         }
+@@ -1268,6 +1352,6 @@
+       case N:                               \
+         yyformat = S;                       \
+       break
+       YYCASE_(0, YY_("syntax error"));
+       YYCASE_(1, YY_("syntax error, unexpected %s"));
+       YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
+@@ -1278,10 +1363,10 @@
+     }
+ 
+   {
+     YYSIZE_T yysize1 = yysize + yystrlen (yyformat);
+     if (! (yysize <= yysize1 && yysize1 <= YYSTACK_ALLOC_MAXIMUM))
+       return 2;
+     yysize = yysize1;
+   }
+ 
+   if (*yymsg_alloc < yysize)
+@@ -1307,8 +1395,8 @@
+         }
+       else
+         {
+           yyp++;
+           yyformat++;
+         }
+   }
+   return 0;
+@@ -1332,61 +1420,61 @@
+   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+   switch (yytype)
+     {
+           case 10: /* _IDENTIFIER_  */
+ #line 194 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1339 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 11: /* _STRING_IDENTIFIER_  */
+ #line 198 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1345 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 12: /* _STRING_COUNT_  */
+ #line 195 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1351 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 13: /* _STRING_OFFSET_  */
+ #line 196 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1357 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 14: /* _STRING_LENGTH_  */
+ #line 197 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1363 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 15: /* _STRING_IDENTIFIER_WITH_WILDCARD_  */
+ #line 199 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).c_string)); }
+ #line 1369 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 19: /* _TEXT_STRING_  */
+ #line 200 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).sized_string)); }
+ #line 1375 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 20: /* _HEX_STRING_  */
+ #line 201 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).sized_string)); }
+ #line 1381 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+     case 21: /* _REGEXP_  */
+ #line 202 "grammar.y" /* yacc.c:1257  */
+       { yr_free(((*yyvaluep).sized_string)); }
+ #line 1387 "grammar.c" /* yacc.c:1257  */
+         break;
+ 
+ 
+       default:
+         break;
+     }
+@@ -1416,7 +1503,7 @@
+     /* Number of syntax errors so far.  */
+     int yynerrs;
+ 
+     int yystate;
+     /* Number of tokens to shift before error messages enabled.  */
+     int yyerrstatus;
+ 
+@@ -1428,16 +1515,16 @@
+        to reallocate them elsewhere.  */
+ 
+     /* The state stack.  */
+     yytype_int16 yyssa[YYINITDEPTH];
+     yytype_int16 *yyss;
+     yytype_int16 *yyssp;
+ 
+     /* The semantic value stack.  */
+     YYSTYPE yyvsa[YYINITDEPTH];
+     YYSTYPE *yyvs;
+     YYSTYPE *yyvsp;
+ 
+     YYSIZE_T yystacksize;
+ 
+   int yyn;
+   int yyresult;
+@@ -1451,7 +1538,7 @@
+   /* Buffer for error messages, and its allocated size.  */
+   char yymsgbuf[128];
+   char *yymsg = yymsgbuf;
+   YYSIZE_T yymsg_alloc = sizeof yymsgbuf;
+ #endif
+ 
+ #define YYPOPSTACK(N)   (yyvsp -= (N), yyssp -= (N))
+@@ -1472,46 +1559,46 @@
+   yychar = YYEMPTY; /* Cause a token to be read.  */
+   goto yysetstate;
+ 
+ /*------------------------------------------------------------.
+ | yynewstate -- Push a new state, which is found in yystate.  |
+ `------------------------------------------------------------*/
+  yynewstate:
+   /* In all cases, when you get here, the value and location stacks
+      have just been pushed.  So pushing a state here evens the stacks.  */
+   yyssp++;
+ 
+  yysetstate:
+   *yyssp = yystate;
+ 
+   if (yyss + yystacksize - 1 <= yyssp)
+     {
+       /* Get the current used size of the three stacks, in elements.  */
+       YYSIZE_T yysize = yyssp - yyss + 1;
+ 
+ #ifdef yyoverflow
+       {
+         /* Give user a chance to reallocate the stack.  Use copies of
+            these so that the &'s don't force the real ones into
+            memory.  */
+         YYSTYPE *yyvs1 = yyvs;
+         yytype_int16 *yyss1 = yyss;
+ 
+         /* Each stack pointer address is followed by the size of the
+            data in use in that stack, in bytes.  This used to be a
+            conditional around just the two extra args, but that might
+            be undefined if yyoverflow is a macro.  */
+         yyoverflow (YY_("memory exhausted"),
+                     &yyss1, yysize * sizeof (*yyssp),
+                     &yyvs1, yysize * sizeof (*yyvsp),
+                     &yystacksize);
+ 
+         yyss = yyss1;
+         yyvs = yyvs1;
+       }
+ #else /* no yyoverflow */
+ # ifndef YYSTACK_RELOCATE
+       goto yyexhaustedlab;
+ # else
+       /* Extend the stack our own way.  */
+       if (YYMAXDEPTH <= yystacksize)
+         goto yyexhaustedlab;
+@@ -1520,42 +1615,42 @@
+         yystacksize = YYMAXDEPTH;
+ 
+       {
+         yytype_int16 *yyss1 = yyss;
+         union yyalloc *yyptr =
+           (union yyalloc *) YYSTACK_ALLOC (YYSTACK_BYTES (yystacksize));
+         if (! yyptr)
+           goto yyexhaustedlab;
+         YYSTACK_RELOCATE (yyss_alloc, yyss);
+         YYSTACK_RELOCATE (yyvs_alloc, yyvs);
+ #  undef YYSTACK_RELOCATE
+         if (yyss1 != yyssa)
+           YYSTACK_FREE (yyss1);
+       }
+ # endif
+ #endif /* no yyoverflow */
+ 
+       yyssp = yyss + yysize - 1;
+       yyvsp = yyvs + yysize - 1;
+ 
+       YYDPRINTF ((stderr, "Stack size increased to %lu\n",
+                   (unsigned long int) yystacksize));
+ 
+       if (yyss + yystacksize - 1 <= yyssp)
+         YYABORT;
+     }
+ 
+   YYDPRINTF ((stderr, "Entering state %d\n", yystate));
+ 
+   if (yystate == YYFINAL)
+     YYACCEPT;
+ 
+   goto yybackup;
+ 
+ /*-----------.
+ | yybackup.  |
+ `-----------*/
+ yybackup:
+ 
+   /* Do appropriate processing given the current state.  Read a
+      lookahead token if we need one and don't already have one.  */
+ 
+@@ -1605,15 +1701,15 @@
+ 
+   /* Shift the lookahead token.  */
+   YY_SYMBOL_PRINT ("Shifting", yytoken, &yylval, &yylloc);
+ 
+   /* Discard the shifted token.  */
+   yychar = YYEMPTY;
+ 
+   yystate = yyn;
+   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+   *++yyvsp = yylval;
+   YY_IGNORE_MAYBE_UNINITIALIZED_END
+ 
+   goto yynewstate;
+ 
+ 
+@@ -1628,7 +1722,7 @@
+ 
+ 
+ /*-----------------------------.
+ | yyreduce -- Do a reduction.  |
+ `-----------------------------*/
+ yyreduce:
+   /* yyn is the number of a rule to reduce with.  */
+@@ -1648,21 +1742,21 @@
+   YY_REDUCE_PRINT (yyn);
+   switch (yyn)
+     {
+         case 8:
+ #line 230 "grammar.y" /* yacc.c:1646  */
+     {
+         int result = yr_parser_reduce_import(yyscanner, (yyvsp[0].sized_string));
+ 
+         yr_free((yyvsp[0].sized_string));
+ 
+         ERROR_IF(result != ERROR_SUCCESS);
+       }
+ #line 1661 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 9:
+ #line 242 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_RULE* rule = yr_parser_reduce_rule_declaration_phase_1(
+             yyscanner, (int32_t) (yyvsp[-2].integer), (yyvsp[0].c_string));
+ 
+@@ -1670,24 +1764,24 @@
+ 
+         (yyval.rule) = rule;
+       }
+ #line 1674 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 10:
+ #line 251 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_RULE* rule = (yyvsp[-4].rule); // rule created in phase 1
+ 
+         rule->tags = (yyvsp[-3].c_string);
+         rule->metas = (yyvsp[-1].meta);
+         rule->strings = (yyvsp[0].string);
+       }
+ #line 1686 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 11:
+ #line 259 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_RULE* rule = (yyvsp[-7].rule); // rule created in phase 1
+ 
+         compiler->last_result = yr_parser_reduce_rule_declaration_phase_2(
+@@ -1697,20 +1791,20 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 1701 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 12:
+ #line 274 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.meta) = NULL;
+       }
+ #line 1709 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 13:
+ #line 278 "grammar.y" /* yacc.c:1646  */
+     {
+         // Each rule have a list of meta-data info, consisting in a
+         // sequence of YR_META structures. The last YR_META structure does
+         // not represent a real meta-data, it's just a end-of-list marker
+@@ -1732,20 +1826,20 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 1736 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 14:
+ #line 305 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.string) = NULL;
+       }
+ #line 1744 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 15:
+ #line 309 "grammar.y" /* yacc.c:1646  */
+     {
+         // Each rule have a list of strings, consisting in a sequence
+         // of YR_STRING structures. The last YR_STRING structure does not
+         // represent a real string, it's just a end-of-list marker
+@@ -1767,44 +1861,44 @@
+ 
+         (yyval.string) = (yyvsp[0].string);
+       }
+ #line 1771 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 17:
+ #line 340 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = 0;  }
+ #line 1777 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 18:
+ #line 341 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = (yyvsp[-1].integer) | (yyvsp[0].integer); }
+ #line 1783 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 19:
+ #line 346 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = RULE_GFLAGS_PRIVATE; }
+ #line 1789 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 20:
+ #line 347 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = RULE_GFLAGS_GLOBAL; }
+ #line 1795 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 21:
+ #line 353 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.c_string) = NULL;
+       }
+ #line 1803 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 22:
+ #line 357 "grammar.y" /* yacc.c:1646  */
+     {
+         // Tags list is represented in the arena as a sequence
+         // of null-terminated strings, the sequence ends with an
+         // additional null character. Here we write the ending null
+@@ -1817,12 +1911,12 @@
+ 
+         (yyval.c_string) = (yyvsp[0].c_string);
+       }
+ #line 1821 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 23:
+ #line 375 "grammar.y" /* yacc.c:1646  */
+     {
+         char* identifier;
+ 
+         compiler->last_result = yr_arena_write_string(
+@@ -1834,12 +1928,12 @@
+ 
+         (yyval.c_string) = identifier;
+       }
+ #line 1838 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 24:
+ #line 388 "grammar.y" /* yacc.c:1646  */
+     {
+         char* tag_name = (yyvsp[-1].c_string);
+         size_t tag_length = tag_name != NULL ? strlen(tag_name) : 0;
+ 
+@@ -1870,24 +1964,24 @@
+ 
+         (yyval.c_string) = (yyvsp[-1].c_string);
+       }
+ #line 1874 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 25:
+ #line 424 "grammar.y" /* yacc.c:1646  */
+     {  (yyval.meta) = (yyvsp[0].meta); }
+ #line 1880 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 26:
+ #line 425 "grammar.y" /* yacc.c:1646  */
+     {  (yyval.meta) = (yyvsp[-1].meta); }
+ #line 1886 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 27:
+ #line 431 "grammar.y" /* yacc.c:1646  */
+     {
+         SIZED_STRING* sized_string = (yyvsp[0].sized_string);
+ 
+         (yyval.meta) = yr_parser_reduce_meta_declaration(
+@@ -1902,12 +1996,12 @@
+ 
+         ERROR_IF((yyval.meta) == NULL);
+       }
+ #line 1906 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 28:
+ #line 447 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.meta) = yr_parser_reduce_meta_declaration(
+             yyscanner,
+             META_TYPE_INTEGER,
+@@ -1919,12 +2013,12 @@
+ 
+         ERROR_IF((yyval.meta) == NULL);
+       }
+ #line 1923 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 29:
+ #line 460 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.meta) = yr_parser_reduce_meta_declaration(
+             yyscanner,
+             META_TYPE_INTEGER,
+@@ -1936,12 +2030,12 @@
+ 
+         ERROR_IF((yyval.meta) == NULL);
+       }
+ #line 1940 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 30:
+ #line 473 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.meta) = yr_parser_reduce_meta_declaration(
+             yyscanner,
+             META_TYPE_BOOLEAN,
+@@ -1953,12 +2047,12 @@
+ 
+         ERROR_IF((yyval.meta) == NULL);
+       }
+ #line 1957 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 31:
+ #line 486 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.meta) = yr_parser_reduce_meta_declaration(
+             yyscanner,
+             META_TYPE_BOOLEAN,
+@@ -1970,32 +2064,32 @@
+ 
+         ERROR_IF((yyval.meta) == NULL);
+       }
+ #line 1974 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 32:
+ #line 502 "grammar.y" /* yacc.c:1646  */
+     { (yyval.string) = (yyvsp[0].string); }
+ #line 1980 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 33:
+ #line 503 "grammar.y" /* yacc.c:1646  */
+     { (yyval.string) = (yyvsp[-1].string); }
+ #line 1986 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 34:
+ #line 509 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->error_line = yyget_lineno(yyscanner);
+       }
+ #line 1994 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 35:
+ #line 513 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.string) = yr_parser_reduce_string_declaration(
+             yyscanner, (int32_t) (yyvsp[0].integer), (yyvsp[-4].c_string), (yyvsp[-1].sized_string));
+ 
+@@ -2005,20 +2099,20 @@
+         ERROR_IF((yyval.string) == NULL);
+         compiler->error_line = 0;
+       }
+ #line 2009 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 36:
+ #line 524 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->error_line = yyget_lineno(yyscanner);
+       }
+ #line 2017 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 37:
+ #line 528 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.string) = yr_parser_reduce_string_declaration(
+             yyscanner, (int32_t) (yyvsp[0].integer) | STRING_GFLAGS_REGEXP, (yyvsp[-4].c_string), (yyvsp[-1].sized_string));
+ 
+@@ -2029,12 +2123,12 @@
+ 
+         compiler->error_line = 0;
+       }
+ #line 2033 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 38:
+ #line 540 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.string) = yr_parser_reduce_string_declaration(
+             yyscanner, STRING_GFLAGS_HEXADECIMAL, (yyvsp[-2].c_string), (yyvsp[0].sized_string));
+ 
+@@ -2043,48 +2137,48 @@
+ 
+         ERROR_IF((yyval.string) == NULL);
+       }
+ #line 2047 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 39:
+ #line 553 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = 0; }
+ #line 2053 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 40:
+ #line 554 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = (yyvsp[-1].integer) | (yyvsp[0].integer); }
+ #line 2059 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 41:
+ #line 559 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = STRING_GFLAGS_WIDE; }
+ #line 2065 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 42:
+ #line 560 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = STRING_GFLAGS_ASCII; }
+ #line 2071 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 43:
+ #line 561 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = STRING_GFLAGS_NO_CASE; }
+ #line 2077 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 44:
+ #line 562 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = STRING_GFLAGS_FULL_WORD; }
+ #line 2083 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 45:
+ #line 568 "grammar.y" /* yacc.c:1646  */
+     {
+         int var_index = yr_parser_lookup_loop_variable(yyscanner, (yyvsp[0].c_string));
+ 
+         if (var_index >= 0)
+@@ -2168,12 +2262,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 2172 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 46:
+ #line 653 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_OBJECT* field = NULL;
+ 
+         if ((yyvsp[-2].expression).type == EXPRESSION_TYPE_OBJECT &&
+@@ -2218,12 +2312,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 2222 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 47:
+ #line 699 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_OBJECT_ARRAY* array;
+         YR_OBJECT_DICTIONARY* dict;
+ 
+@@ -2279,12 +2373,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 2283 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 48:
+ #line 757 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_OBJECT_FUNCTION* function;
+         char* args_fmt;
+ 
+@@ -2324,24 +2418,24 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 2328 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 49:
+ #line 801 "grammar.y" /* yacc.c:1646  */
+     { (yyval.c_string) = yr_strdup(""); }
+ #line 2334 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 50:
+ #line 802 "grammar.y" /* yacc.c:1646  */
+     { (yyval.c_string) = (yyvsp[0].c_string); }
+ #line 2340 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 51:
+ #line 807 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.c_string) = (char*) yr_malloc(MAX_FUNCTION_ARGS + 1);
+ 
+         switch((yyvsp[0].expression).type)
+@@ -2365,12 +2459,12 @@
+ 
+         ERROR_IF((yyval.c_string) == NULL);
+       }
+ #line 2369 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 52:
+ #line 832 "grammar.y" /* yacc.c:1646  */
+     {
+         if (strlen((yyvsp[-2].c_string)) == MAX_FUNCTION_ARGS)
+         {
+           compiler->last_result = ERROR_TOO_MANY_ARGUMENTS;
+@@ -2401,12 +2495,12 @@
+ 
+         (yyval.c_string) = (yyvsp[-2].c_string);
+       }
+ #line 2405 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 53:
+ #line 868 "grammar.y" /* yacc.c:1646  */
+     {
+         SIZED_STRING* sized_string = (yyvsp[0].sized_string);
+         RE* re;
+         RE_ERROR error;
+@@ -2447,12 +2541,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_REGEXP;
+       }
+ #line 2451 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 54:
+ #line 914 "grammar.y" /* yacc.c:1646  */
+     {
+         if ((yyvsp[0].expression).type == EXPRESSION_TYPE_STRING)
+         {
+           if ((yyvsp[0].expression).value.sized_string != NULL)
+@@ -2470,12 +2564,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2474 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 55:
+ #line 936 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg(
+             yyscanner, OP_PUSH, 1, NULL, NULL);
+ 
+@@ -2483,12 +2577,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2487 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 56:
+ #line 945 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg(
+             yyscanner, OP_PUSH, 0, NULL, NULL);
+ 
+@@ -2496,12 +2590,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2500 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 57:
+ #line 954 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_STRING, "matches");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_REGEXP, "matches");
+ 
+@@ -2515,12 +2609,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2519 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 58:
+ #line 969 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_STRING, "contains");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_STRING, "contains");
+ 
+@@ -2531,12 +2625,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2535 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 59:
+ #line 981 "grammar.y" /* yacc.c:1646  */
+     {
+         int result = yr_parser_reduce_string_identifier(
+             yyscanner,
+             (yyvsp[0].c_string),
+@@ -2549,12 +2643,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2553 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 60:
+ #line 995 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "at");
+ 
+         compiler->last_result = yr_parser_reduce_string_identifier(
+@@ -2566,12 +2660,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2570 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 61:
+ #line 1008 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_string_identifier(
+             yyscanner, (yyvsp[-2].c_string), OP_FOUND_IN, UNDEFINED);
+ 
+@@ -2581,12 +2675,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2585 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 62:
+ #line 1019 "grammar.y" /* yacc.c:1646  */
+     {
+         int var_index;
+ 
+         if (compiler->loop_depth == MAX_LOOP_NESTING)
+@@ -2615,12 +2709,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 2619 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 63:
+ #line 1049 "grammar.y" /* yacc.c:1646  */
+     {
+         int mem_offset = LOOP_LOCAL_VARS * compiler->loop_depth;
+         uint8_t* addr;
+ 
+@@ -2651,15 +2745,15 @@
+         }
+ 
+         compiler->loop_address[compiler->loop_depth] = addr;
+         compiler->loop_identifier[compiler->loop_depth] = (yyvsp[-4].c_string);
+         compiler->loop_depth++;
+       }
+ #line 2658 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 64:
+ #line 1084 "grammar.y" /* yacc.c:1646  */
+     {
+         int mem_offset;
+ 
+         compiler->loop_depth--;
+@@ -2732,17 +2826,17 @@
+ 
+         yr_parser_emit(yyscanner, OP_INT_LE, NULL);
+ 
+         compiler->loop_identifier[compiler->loop_depth] = NULL;
+         yr_free((yyvsp[-8].c_string));
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2741 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 65:
+ #line 1163 "grammar.y" /* yacc.c:1646  */
+     {
+         int mem_offset = LOOP_LOCAL_VARS * compiler->loop_depth;
+         uint8_t* addr;
+ 
+@@ -2771,12 +2866,12 @@
+         compiler->loop_identifier[compiler->loop_depth] = NULL;
+         compiler->loop_depth++;
+       }
+ #line 2775 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 66:
+ #line 1193 "grammar.y" /* yacc.c:1646  */
+     {
+         int mem_offset;
+ 
+         compiler->loop_depth--;
+@@ -2824,32 +2919,32 @@
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+ 
+       }
+ #line 2828 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 67:
+ #line 1242 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit(yyscanner, OP_OF, NULL);
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2838 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 68:
+ #line 1248 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit(yyscanner, OP_NOT, NULL);
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2848 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 69:
+ #line 1254 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_FIXUP* fixup;
+         void* jmp_destination_addr;
+ 
+@@ -2874,12 +2969,12 @@
+         fixup->next = compiler->fixup_stack_head;
+         compiler->fixup_stack_head = fixup;
+       }
+ #line 2878 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 70:
+ #line 1280 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_FIXUP* fixup;
+         uint8_t* and_addr;
+ 
+@@ -2914,12 +3009,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2918 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 71:
+ #line 1316 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_FIXUP* fixup;
+         void* jmp_destination_addr;
+ 
+@@ -2943,12 +3038,12 @@
+         fixup->next = compiler->fixup_stack_head;
+         compiler->fixup_stack_head = fixup;
+       }
+ #line 2947 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 72:
+ #line 1341 "grammar.y" /* yacc.c:1646  */
+     {
+         YR_FIXUP* fixup;
+         uint8_t* or_addr;
+ 
+@@ -2983,12 +3078,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 2987 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 73:
+ #line 1377 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "<", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -2996,12 +3091,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3000 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 74:
+ #line 1386 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, ">", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3009,12 +3104,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3013 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 75:
+ #line 1395 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "<=", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3022,12 +3117,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3026 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 76:
+ #line 1404 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, ">=", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3035,12 +3130,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3039 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 77:
+ #line 1413 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "==", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3048,12 +3143,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3052 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 78:
+ #line 1422 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "!=", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3061,40 +3156,40 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_BOOLEAN;
+       }
+ #line 3065 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 79:
+ #line 1431 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.expression) = (yyvsp[0].expression);
+       }
+ #line 3073 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 80:
+ #line 1435 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.expression) = (yyvsp[-1].expression);
+       }
+ #line 3081 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 81:
+ #line 1442 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = INTEGER_SET_ENUMERATION; }
+ #line 3087 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 82:
+ #line 1443 "grammar.y" /* yacc.c:1646  */
+     { (yyval.integer) = INTEGER_SET_RANGE; }
+ #line 3093 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 83:
+ #line 1449 "grammar.y" /* yacc.c:1646  */
+     {
+         if ((yyvsp[-3].expression).type != EXPRESSION_TYPE_INTEGER)
+         {
+           yr_compiler_set_error_extra_info(
+@@ -3111,12 +3206,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3115 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 84:
+ #line 1471 "grammar.y" /* yacc.c:1646  */
+     {
+         if ((yyvsp[0].expression).type != EXPRESSION_TYPE_INTEGER)
+         {
+           yr_compiler_set_error_extra_info(
+@@ -3127,12 +3222,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3131 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 85:
+ #line 1483 "grammar.y" /* yacc.c:1646  */
+     {
+         if ((yyvsp[0].expression).type != EXPRESSION_TYPE_INTEGER)
+         {
+           yr_compiler_set_error_extra_info(
+@@ -3142,78 +3237,78 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3146 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 86:
+ #line 1498 "grammar.y" /* yacc.c:1646  */
+     {
+         // Push end-of-list marker
+         yr_parser_emit_with_arg(yyscanner, OP_PUSH, UNDEFINED, NULL, NULL);
+       }
+ #line 3155 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 88:
+ #line 1504 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit_with_arg(yyscanner, OP_PUSH, UNDEFINED, NULL, NULL);
+         yr_parser_emit_pushes_for_strings(yyscanner, "$*");
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3166 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 91:
+ #line 1521 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit_pushes_for_strings(yyscanner, (yyvsp[0].c_string));
+         yr_free((yyvsp[0].c_string));
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3177 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 92:
+ #line 1528 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit_pushes_for_strings(yyscanner, (yyvsp[0].c_string));
+         yr_free((yyvsp[0].c_string));
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3188 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 94:
+ #line 1540 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit_with_arg(yyscanner, OP_PUSH, UNDEFINED, NULL, NULL);
+       }
+ #line 3196 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 95:
+ #line 1544 "grammar.y" /* yacc.c:1646  */
+     {
+         yr_parser_emit_with_arg(yyscanner, OP_PUSH, 1, NULL, NULL);
+       }
+ #line 3204 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 96:
+ #line 1552 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.expression) = (yyvsp[-1].expression);
+       }
+ #line 3212 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 97:
+ #line 1556 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit(
+             yyscanner, OP_FILESIZE, NULL);
+ 
+@@ -3222,12 +3317,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3226 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 98:
+ #line 1566 "grammar.y" /* yacc.c:1646  */
+     {
+         yywarning(yyscanner,
+             "Using deprecated \"entrypoint\" keyword. Use the \"entry_point\" "
+             "function from PE module instead.");
+@@ -3240,12 +3335,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3244 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 99:
+ #line 1580 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-1].expression), EXPRESSION_TYPE_INTEGER, "intXXXX or uintXXXX");
+ 
+         // _INTEGER_FUNCTION_ could be any of int8, int16, int32, uint8,
+@@ -3260,12 +3355,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3264 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 100:
+ #line 1596 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg(
+             yyscanner, OP_PUSH, (yyvsp[0].integer), NULL, NULL);
+ 
+@@ -3274,12 +3369,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = (yyvsp[0].integer);
+       }
+ #line 3278 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 101:
+ #line 1606 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg_double(
+             yyscanner, OP_PUSH, (yyvsp[0].double_), NULL, NULL);
+ 
+@@ -3287,12 +3382,12 @@
+ 
+         (yyval.expression).type = EXPRESSION_TYPE_FLOAT;
+       }
+ #line 3291 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 102:
+ #line 1615 "grammar.y" /* yacc.c:1646  */
+     {
+         SIZED_STRING* sized_string;
+ 
+         compiler->last_result = yr_arena_write_data(
+@@ -3316,12 +3411,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_STRING;
+         (yyval.expression).value.sized_string = sized_string;
+       }
+ #line 3320 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 103:
+ #line 1640 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_string_identifier(
+             yyscanner, (yyvsp[0].c_string), OP_COUNT, UNDEFINED);
+ 
+@@ -3332,12 +3427,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3336 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 104:
+ #line 1652 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_string_identifier(
+             yyscanner, (yyvsp[-3].c_string), OP_OFFSET, UNDEFINED);
+ 
+@@ -3348,12 +3443,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3352 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 105:
+ #line 1664 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg(
+             yyscanner, OP_PUSH, 1, NULL, NULL);
+ 
+@@ -3368,12 +3463,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3372 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 106:
+ #line 1680 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_string_identifier(
+             yyscanner, (yyvsp[-3].c_string), OP_LENGTH, UNDEFINED);
+ 
+@@ -3384,12 +3479,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3388 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 107:
+ #line 1692 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_emit_with_arg(
+             yyscanner, OP_PUSH, 1, NULL, NULL);
+ 
+@@ -3404,12 +3499,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = UNDEFINED;
+       }
+ #line 3408 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 108:
+ #line 1708 "grammar.y" /* yacc.c:1646  */
+     {
+         if ((yyvsp[0].expression).type == EXPRESSION_TYPE_INTEGER)  // loop identifier
+         {
+           (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+@@ -3453,12 +3548,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3457 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 109:
+ #line 1753 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER | EXPRESSION_TYPE_FLOAT, "-");
+ 
+         if ((yyvsp[0].expression).type == EXPRESSION_TYPE_INTEGER)
+@@ -3476,12 +3571,12 @@
+ 
+         ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+       }
+ #line 3480 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 110:
+ #line 1772 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "+", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3498,12 +3593,12 @@
+           (yyval.expression).type = EXPRESSION_TYPE_FLOAT;
+         }
+       }
+ #line 3502 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 111:
+ #line 1790 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "-", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3520,12 +3615,12 @@
+           (yyval.expression).type = EXPRESSION_TYPE_FLOAT;
+         }
+       }
+ #line 3524 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 112:
+ #line 1808 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "*", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3542,12 +3637,12 @@
+           (yyval.expression).type = EXPRESSION_TYPE_FLOAT;
+         }
+       }
+ #line 3546 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 113:
+ #line 1826 "grammar.y" /* yacc.c:1646  */
+     {
+         compiler->last_result = yr_parser_reduce_operation(
+             yyscanner, "\\", (yyvsp[-2].expression), (yyvsp[0].expression));
+ 
+@@ -3572,12 +3667,12 @@
+           (yyval.expression).type = EXPRESSION_TYPE_FLOAT;
+         }
+       }
+ #line 3576 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 114:
+ #line 1852 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, "%");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "%");
+ 
+@@ -3594,12 +3689,12 @@
+           ERROR_IF(compiler->last_result != ERROR_SUCCESS);
+         }
+       }
+ #line 3598 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 115:
+ #line 1870 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, "^");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "^");
+ 
+@@ -3608,12 +3703,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = OPERATION(^, (yyvsp[-2].expression).value.integer, (yyvsp[0].expression).value.integer);
+       }
+ #line 3612 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 116:
+ #line 1880 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, "^");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "^");
+ 
+@@ -3622,12 +3717,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = OPERATION(&, (yyvsp[-2].expression).value.integer, (yyvsp[0].expression).value.integer);
+       }
+ #line 3626 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 117:
+ #line 1890 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, "|");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "|");
+ 
+@@ -3636,12 +3731,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = OPERATION(|, (yyvsp[-2].expression).value.integer, (yyvsp[0].expression).value.integer);
+       }
+ #line 3640 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 118:
+ #line 1900 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "~");
+ 
+         yr_parser_emit(yyscanner, OP_BITWISE_NOT, NULL);
+@@ -3650,12 +3745,12 @@
+         (yyval.expression).value.integer = ((yyvsp[0].expression).value.integer == UNDEFINED) ?
+             UNDEFINED : ~((yyvsp[0].expression).value.integer);
+       }
+ #line 3654 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 119:
+ #line 1910 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, "<<");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, "<<");
+ 
+@@ -3664,12 +3759,12 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = OPERATION(<<, (yyvsp[-2].expression).value.integer, (yyvsp[0].expression).value.integer);
+       }
+ #line 3668 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 120:
+ #line 1920 "grammar.y" /* yacc.c:1646  */
+     {
+         CHECK_TYPE((yyvsp[-2].expression), EXPRESSION_TYPE_INTEGER, ">>");
+         CHECK_TYPE((yyvsp[0].expression), EXPRESSION_TYPE_INTEGER, ">>");
+ 
+@@ -3678,19 +3773,19 @@
+         (yyval.expression).type = EXPRESSION_TYPE_INTEGER;
+         (yyval.expression).value.integer = OPERATION(>>, (yyvsp[-2].expression).value.integer, (yyvsp[0].expression).value.integer);
+       }
+ #line 3682 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+   case 121:
+ #line 1930 "grammar.y" /* yacc.c:1646  */
+     {
+         (yyval.expression) = (yyvsp[0].expression);
+       }
+ #line 3690 "grammar.c" /* yacc.c:1646  */
+     break;
+ 
+ 
+ #line 3694 "grammar.c" /* yacc.c:1646  */
+       default: break;
+     }
+   /* User semantic actions sometimes alter yychar, and that requires
+@@ -3715,14 +3811,14 @@
+   /* Now 'shift' the result of the reduction.  Determine what state
+      that goes to, based on the state we popped back to and the rule
+      number reduced by.  */
+ 
+   yyn = yyr1[yyn];
+ 
+   yystate = yypgoto[yyn - YYNTOKENS] + *yyssp;
+   if (0 <= yystate && yystate <= YYLAST && yycheck[yystate] == *yyssp)
+     yystate = yytable[yystate];
+   else
+     yystate = yydefgoto[yyn - YYNTOKENS];
+ 
+   goto yynewstate;
+ 
+@@ -3754,7 +3849,7 @@
+           {
+             if (yymsg != yymsgbuf)
+               YYSTACK_FREE (yymsg);
+             yymsg = (char *) YYSTACK_ALLOC (yymsg_alloc);
+             if (!yymsg)
+               {
+                 yymsg = yymsgbuf;
+@@ -3805,12 +3900,12 @@
+ | yyerrorlab -- error raised explicitly by YYERROR.  |
+ `---------------------------------------------------*/
+ yyerrorlab:
+ 
+   /* Pacify compilers like GCC when the user code never invokes
+      YYERROR and the label yyerrorlab therefore never appears in user
+      code.  */
+   if (/*CONSTCOND*/ 0)
+      goto yyerrorlab;
+ 
+   /* Do not reclaim the symbols of the rule whose action triggered
+      this YYERROR.  */
+@@ -3872,6 +3965,6 @@
+   yyresult = 0;
+   goto yyreturn;
+ 
+ /*-----------------------------------.
+ | yyabortlab -- YYABORT comes here.  |
+ `-----------------------------------*/
+@@ -3879,6 +3973,6 @@
+   yyresult = 1;
+   goto yyreturn;
+ 
+ #if !defined yyoverflow || YYERROR_VERBOSE
+ /*-------------------------------------------------.
+ | yyexhaustedlab -- memory exhaustion comes here.  |
+@@ -3889,6 +3984,6 @@
+   /* Fall through.  */
+ #endif
+ 
+ yyreturn:
+   if (yychar != YYEMPTY)
+     {
+@@ -3905,7 +4004,7 @@
+   while (yyssp != yyss)
+     {
+       yydestruct ("Cleanup: popping",
+                   yystos[*yyssp], yyvsp, yyscanner, compiler);
+       YYPOPSTACK (1);
+     }
+ #ifndef yyoverflow
+@@ -3918,5 +4017,5 @@
+ #endif
+   return yyresult;
+ }
+ #line 1935 "grammar.y" /* yacc.c:1906  */
+ 
+diff --git a/libyara/grammar.h b/libyara/grammar.h
+index 0e35f37..8ecce13 100644
+--- a/libyara/grammar.h
++++ b/libyara/grammar.h
+@@ -1,8 +1,8 @@
+ /* A Bison parser, made by GNU Bison 3.0.4.  */
+ 
+ /* Bison interface for Yacc-like parsers in C
+ 
+    Copyright (C) 1984, 1989-1990, 2000-2015 Free Software Foundation, Inc.
+ 
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+@@ -30,6 +31,6 @@
+    This special exception was added by the Free Software Foundation in
+    version 2.2 of Bison.  */
+ 
+ #ifndef YY_YARA_YY_GRAMMAR_H_INCLUDED
+ # define YY_YARA_YY_GRAMMAR_H_INCLUDED
+ /* Debug traces.  */
+@@ -149,10 +153,10 @@
+ 
+ /* Value type.  */
+ #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
+ 
+ union YYSTYPE
+ {
+ #line 204 "grammar.y" /* yacc.c:1909  */
+ 
+   EXPRESSION      expression;
+   SIZED_STRING*   sized_string;
+@@ -163,9 +166,9 @@
+   YR_META*        meta;
+   YR_RULE*        rule;
+ 
+ #line 167 "grammar.h" /* yacc.c:1909  */
+ };
+ 
+ typedef union YYSTYPE YYSTYPE;
+ # define YYSTYPE_IS_TRIVIAL 1
+ # define YYSTYPE_IS_DECLARED 1
+diff --git a/yara.c b/yara.c
+index 0313dd8..d8db032 100644
+--- a/yara.c
++++ b/yara.c
+@@ -1126,7 +1126,7 @@
+     fclose(rule_file);
+ 
+     if (cr.errors > 0)
+       exit_with_code(EXIT_FAILURE);
+ 
+     if (fail_on_warnings && cr.warnings > 0)
+       exit_with_code(EXIT_FAILURE);

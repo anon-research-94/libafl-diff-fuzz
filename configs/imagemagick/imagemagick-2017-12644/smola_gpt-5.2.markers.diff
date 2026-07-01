@@ -1,0 +1,20 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 08d497f..94f13a8 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3850,6 +3866,7 @@
+         (void) RelinquishUniqueFileResource(filename);
+       }
+       read_info=DestroyImageInfo(read_info);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       image=DestroyImage(image);
+       return(GetFirstImageInList(images));
+     }
+@@ -4121,6 +4155,7 @@
+         AcquireNextImage(image_info,image,exception);
+         if (GetNextImageInList(image) == (Image *) NULL)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             image=DestroyImageList(image);
+             return((Image *) NULL);
+           }

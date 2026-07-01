@@ -1,0 +1,52 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index f53cf6d..3875ad0 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3820,6 +3820,7 @@
+              with layers compose or even compose last image over all other
+              _images.
+           */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+           new_images=RemoveFirstImageFromList(&_images);
+           clut_image=RemoveLastImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -3864,6 +3867,7 @@
+             Mathematically and visually annotate the difference between an
+             image and its reconstruction.
+           */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           image=RemoveFirstImageFromList(&_images);
+           reconstruct_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -3925,6 +3938,7 @@
+           if (value != (const char *) NULL)
+             clip_to_self=IsStringFalse(value);  /* deprecated */
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+           new_images=RemoveFirstImageFromList(&_images);
+           source_image=RemoveFirstImageFromList(&_images);
+           if (source_image == (Image *) NULL)
+@@ -4115,6 +4131,7 @@
+           Image
+             *hald_image;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           new_images=RemoveFirstImageFromList(&_images);
+           hald_image=RemoveLastImageFromList(&_images);
+           if (hald_image == (Image *) NULL)
+@@ -4133,6 +4152,7 @@
+             *magnitude_image,
+             *phase_image;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+            magnitude_image=RemoveFirstImageFromList(&_images);
+            phase_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -4156,6 +4178,7 @@
+           if (IfNormalOp && (IsGeometry(arg1) == MagickFalse))
+             CLIWandExceptArgBreak(OptionError,"InvalidArgument",option,arg1);
+           index=0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+           insert_image=RemoveLastImageFromList(&_images);
+           if (IfNormalOp)
+             index=(ssize_t) StringToLong(arg1);

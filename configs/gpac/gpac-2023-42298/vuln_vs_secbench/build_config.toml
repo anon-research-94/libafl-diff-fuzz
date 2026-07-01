@@ -1,0 +1,30 @@
+# build_config.toml — CVE-2023-42298 (GPAC MP4Box shift-overflow UB in Q_DecCoordOnUnitSphere)
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# UBSan CVE (canonical SANITIZER=undefined). Bug: 1 << (NbBits-1) with NbBits==0 at
+# unquantize.c:288 (shift exponent too large). dev fix adds !NbBits to the guard. ASAN cannot
+# catch shift UB; UBSan -fno-sanitize-recover only exits 1 and the harness sets no UBSAN_OPTIONS.
+# So -fsanitize-trap=shift turns the UB into a SIGILL trap (real crash). shift-only avoids the
+# unrelated os_divers unsigned-overflow trapping both versions. map_size measured 237458 -> 262144.
+
+[source]
+src_dir    = "/src/gpac"
+patch_file = "/testcase/model_patch.diff"
+
+[output]
+v1_bin = "/work/v1/bin/MP4Box"
+v2_bin = "/work/v2/bin/MP4Box"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./configure --static-build --extra-cflags='-fsanitize=shift -fsanitize-trap=shift -w -O1' --extra-ldflags='-fsanitize=shift -fsanitize-trap=shift'",
+    "sed -i 's|^CC=.*|CC=/src/aflplusplus/afl-clang-fast|' config.mak",
+]
+make_env        = {}
+clean_before    = true
+clean_before_v2 = true
+binary          = "bin/gcc/MP4Box"
+
+[harness]
+map_size = 262144

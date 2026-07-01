@@ -1,0 +1,59 @@
+diff --git a/MagickCore/statistic.c b/MagickCore/statistic.c
+index a649880..4a82662 100644
+--- a/MagickCore/statistic.c
++++ b/MagickCore/statistic.c
+@@ -161,6 +161,7 @@
+   size_t
+     number_threads;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   number_threads=(size_t) GetMagickResourceLimit(ThreadResource);
+   pixels=(PixelChannels **) AcquireQuantumMemory(number_threads,
+     sizeof(*pixels));
+@@ -172,11 +184,12 @@
+     register ssize_t
+       j;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     pixels[i]=(PixelChannels *) AcquireQuantumMemory(image->columns,
+       sizeof(**pixels));
+     if (pixels[i] == (PixelChannels *) NULL)
+       return(DestroyPixelThreadSet(pixels));
+     for (j=0; j < (ssize_t) image->columns; j++)
+     {
+       register ssize_t
+         k;
+@@ -541,7 +554,8 @@
+             status=MagickFalse;
+             continue;
+           }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         evaluate_pixel=evaluate_pixels[id];
+         for (x=0; x < (ssize_t) image->columns; x++)
+         {
+           register ssize_t
+@@ -592,6 +612,7 @@
+         }
+         if (SyncCacheViewAuthenticPixels(evaluate_view,exception) == MagickFalse)
+           status=MagickFalse;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if (images->progress_monitor != (MagickProgressMonitor) NULL)
+           {
+             MagickBooleanType
+@@ -648,7 +670,8 @@
+             status=MagickFalse;
+             continue;
+           }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         evaluate_pixel=evaluate_pixels[id];
+         for (j=0; j < (ssize_t) image->columns; j++)
+           for (i=0; i < MaxPixelChannels; i++)
+             evaluate_pixel[j].channel[i]=0.0;
+@@ -745,6 +773,7 @@
+         }
+         if (SyncCacheViewAuthenticPixels(evaluate_view,exception) == MagickFalse)
+           status=MagickFalse;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         if (images->progress_monitor != (MagickProgressMonitor) NULL)
+           {
+             MagickBooleanType

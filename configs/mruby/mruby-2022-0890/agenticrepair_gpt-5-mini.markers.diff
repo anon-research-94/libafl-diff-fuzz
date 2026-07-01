@@ -1,0 +1,42 @@
+diff --git a/src/vm.c b/src/vm.c
+index 09f524a..a52370f 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1201,7 +1201,9 @@
+ mrb_vm_exec(mrb_state *mrb, const struct RProc *proc, const mrb_code *pc)
+ {
+   /* mrb_assert(MRB_PROC_CFUNC_P(proc)) */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   const mrb_irep *irep = proc->body.irep;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   const mrb_pool_value *pool = irep->pool;
+   const mrb_sym *syms = irep->syms;
+   mrb_code insn;
+@@ -1234,9 +1244,11 @@
+       goto L_BREAK;
+     goto L_RAISE;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   mrb->jmp = &c_jmp;
+   mrb_vm_ci_proc_set(mrb->c->ci, proc);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ #define regs (mrb->c->ci->stack)
+   INIT_DISPATCH {
+     CASE(OP_NOP, Z) {
+@@ -1875,6 +1901,7 @@
+     }
+ 
+     CASE(OP_ENTER, W) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       mrb_int m1 = MRB_ASPEC_REQ(a);
+       mrb_int o  = MRB_ASPEC_OPT(a);
+       mrb_int r  = MRB_ASPEC_REST(a);
+@@ -1925,6 +1956,7 @@
+ 
+       /* arguments is passed with Array */
+       if (argc == 15) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         struct RArray *ary = mrb_ary_ptr(regs[1]);
+         argv = ARY_PTR(ary);
+         argc = (int)ARY_LEN(ary);

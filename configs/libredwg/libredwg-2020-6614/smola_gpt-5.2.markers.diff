@@ -1,0 +1,21 @@
+diff --git a/src/decode.c b/src/decode.c
+index 205056a..1e8ab6d 100644
+--- a/src/decode.c
++++ b/src/decode.c
+@@ -2020,6 +2020,7 @@
+     }
+ 
+   ptr = decomp;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   bfr_read (&dwg->header.section_infohdr, &ptr, 20);
+   LOG_TRACE ("\n#### Read 2004 section_infohdr ####\n")
+   LOG_TRACE ("num_desc:   %d\n", dwg->header.section_infohdr.num_desc)
+@@ -2050,7 +2057,8 @@
+       uint64_t sum_decomp = 0;
+       uint64_t prev_address = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       if (ptr + 64 >= decomp_end)
+         {
+           free (decomp);
+           dwg->header.section_infohdr.num_desc = i;

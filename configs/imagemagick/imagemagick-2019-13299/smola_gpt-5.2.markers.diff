@@ -1,0 +1,31 @@
+diff --git a/MagickCore/statistic.c b/MagickCore/statistic.c
+index 50d56fc..3784729 100644
+--- a/MagickCore/statistic.c
++++ b/MagickCore/statistic.c
+@@ -584,7 +584,8 @@
+               if ((traits & UpdatePixelTrait) == 0)
+                 continue;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+               evaluate_pixel[j].channel[i]=ApplyEvaluateOperator(
+                 random_info[id],GetPixelChannel(image,channel,p),op,
+                 evaluate_pixel[j].channel[i]);
+             }
+             image_view=DestroyCacheView(image_view);
+@@ -688,7 +688,8 @@
+               if ((traits & UpdatePixelTrait) == 0)
+                 continue;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+               evaluate_pixel[x].channel[i]=ApplyEvaluateOperator(
+                 random_info[id],GetPixelChannel(image,channel,p),j == 0 ?
+                 AddEvaluateOperator : op,evaluate_pixel[x].channel[i]);
+             }
+             p+=GetPixelChannels(next);
+@@ -2307,7 +2307,8 @@
+           coefficient=(MagickRealType) terms[2*j];
+           degree=(MagickRealType) terms[(j << 1)+1];
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+           polynomial_pixel[x].channel[i]+=coefficient*
+             pow(QuantumScale*GetPixelChannel(image,channel,p),degree);
+         }
+         p+=GetPixelChannels(next);
+       }

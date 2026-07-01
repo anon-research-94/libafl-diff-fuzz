@@ -1,0 +1,83 @@
+diff --git a/src/mat.c b/src/mat.c
+index a0bc257..6380504 100644
+--- a/src/mat.c
++++ b/src/mat.c
+@@ -873,7 +873,7 @@ Mat_VarCreate(const char *name,enum matio_classes class_type,
+                 while ( fields[nfields] != NULL )
+                     nfields++;
+                 if ( nmemb )
+-                    nfields = nfields / nmemb;
++                    nfields /= nmemb;
+                 matvar->internal->num_fields = nfields;
+                 if ( nfields ) {
+                     size_t i;
+@@ -1822,7 +1822,7 @@ Mat_VarPrint( matvar_t *matvar, int printdata )
+         printf(" (logical)");
+     printf("\n");
+     if ( matvar->data_type ) {
+-        const char *data_type_desc[23] = {"Unknown","8-bit, signed integer",
++        const char *data_type_desc[25] = {"Unknown","8-bit, signed integer",
+            "8-bit, unsigned integer","16-bit, signed integer",
+            "16-bit, unsigned integer","32-bit, signed integer",
+            "32-bit, unsigned integer","IEEE 754 single-precision","RESERVED",
+@@ -1830,8 +1830,8 @@ Mat_VarPrint( matvar_t *matvar, int printdata )
+            "64-bit, signed integer","64-bit, unsigned integer", "Matlab Array",
+            "Compressed Data","Unicode UTF-8 Encoded Character Data",
+            "Unicode UTF-16 Encoded Character Data",
+-           "Unicode UTF-32 Encoded Character Data","","String","Cell Array",
+-           "Structure"};
++           "Unicode UTF-32 Encoded Character Data","RESERVED","String","Cell Array",
++           "Structure","Array","Function"};
+         printf(" Data Type: %s\n", data_type_desc[matvar->data_type]);
+     }
+ 
+diff --git a/tools/matdump.c b/tools/matdump.c
+index f8588d4..36220e1 100644
+--- a/tools/matdump.c
++++ b/tools/matdump.c
+@@ -759,7 +759,6 @@ print_default(matvar_t *matvar)
+             break;
+         case MAT_C_STRUCT:
+         {
+-            matvar_t **fields = (matvar_t **)matvar->data;
+             int        nfields;
+             int        i;
+             size_t     nmemb;
+@@ -785,8 +784,12 @@ print_default(matvar_t *matvar)
+             } else if ( nfields > 0 && nmemb > 0 ) {
+                 Mat_Message("Fields[%d] {", nfields);
+                 indent++;
+-                for ( i = 0; i < nfields*nmemb; i++ )
+-                    print_default(fields[i]);
++                {
++                    matvar_t **fields = (matvar_t **)matvar->data;
++                    if ( NULL != fields )
++                        for ( i = 0; i < nfields*nmemb; i++ )
++                            print_default(fields[i]);
++                }
+                 indent--;
+                 Mat_Message("}");
+             }
+@@ -794,7 +797,6 @@ print_default(matvar_t *matvar)
+         }
+         case MAT_C_CELL:
+         {
+-            matvar_t **cells = (matvar_t **)matvar->data;
+             size_t     ncells;
+             int        i;
+ 
+@@ -809,8 +811,12 @@ print_default(matvar_t *matvar)
+             Mat_Message("Class Type: Cell Array");
+             Mat_Message("{");
+             indent++;
+-            for ( i = 0; i < ncells; i++ )
+-                print_default(cells[i]);
++            {
++                matvar_t **cells = (matvar_t **)matvar->data;
++                if ( NULL != cells )
++                    for ( i = 0; i < ncells; i++ )
++                        print_default(cells[i]);
++            }
+             indent--;
+             Mat_Message("}");
+             break;

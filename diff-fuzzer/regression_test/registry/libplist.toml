@@ -1,0 +1,17 @@
+# Regression-test registry — libplist   (autotools, automake make check)
+# --without-cython: the Python bindings fail to link without python-dev and aren't
+# needed by the test/ suite. NOCONFIGURE=1 so autogen.sh only generates configure (its
+# auto-run of configure omits --without-cython and dies on the Python check).
+# Extractor: automake TAP.
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 make check"]
+
+[build.native]
+commands = ["NOCONFIGURE=1 ./autogen.sh", "./configure --without-cython", "make -j8"]
+
+[build.fuzzer]
+commands = [
+    "NOCONFIGURE=1 ./autogen.sh",
+    "CC=/src/aflplusplus/afl-clang-fast CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ./configure --without-cython",
+    "make -j8",
+]

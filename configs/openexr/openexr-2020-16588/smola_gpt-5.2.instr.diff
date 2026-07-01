@@ -1,0 +1,151 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/exrmakepreview/makePreview.cpp b/OpenEXR/exrmakepreview/makePreview.cpp
+index ae0e99d..86838fb 100644
+--- a/OpenEXR/exrmakepreview/makePreview.cpp
++++ b/OpenEXR/exrmakepreview/makePreview.cpp
+@@ -53,6 +53,8 @@
+ #include <math.h>
+ #include <iostream>
+ #include <algorithm>
++#include <stdexcept>
++#include <cmath>
+ 
+ #include <OpenEXRConfig.h>
+ using namespace OPENEXR_IMF_NAMESPACE;
+@@ -104,11 +106,28 @@
+ 
+     RgbaInputFile in (inFileName);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (previewWidth <= 0)
++    {
++        throw std::runtime_error ("Preview image width must be greater than zero.");
++    }
++
+     Box2i dw = in.dataWindow();
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-    float a = in.pixelAspectRatio();
+     int w = dw.max.x - dw.min.x + 1;
+     int h = dw.max.y - dw.min.y + 1;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++    if (w <= 0 || h <= 0)
++    {
++        throw std::runtime_error ("Invalid data window in input image.");
++    }
++
++    // Guard against corrupted headers that can produce invalid aspect ratios.
++    float a = in.pixelAspectRatio();
++    if (!(a > 0.f) || !std::isfinite (a))
++        a = 1.f;
++
+     Array2D <Rgba> pixels (h, w);
+     in.setFrameBuffer (ComputeBasePointer (&pixels[0][0], dw), 1, w);
+     in.readPixels (dw.min.y, dw.max.y);
+@@ -120,8 +136,10 @@
+     previewHeight = max (int (h / (w * a) * previewWidth + .5f), 1);
+     previewPixels.resizeErase (previewHeight, previewWidth);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-    float fx = (previewWidth  > 0)? (float (w - 1) / (previewWidth  - 1)): 1;
+-    float fy = (previewHeight > 0)? (float (h - 1) / (previewHeight - 1)): 1;
++    // If previewWidth/previewHeight are 1, avoid division by zero.
++    float fx = (previewWidth  > 1)? (float (w - 1) / (previewWidth  - 1)): 0.f;
++    float fy = (previewHeight > 1)? (float (h - 1) / (previewHeight - 1)): 0.f;
+     float m  = Math<float>::pow (2.f, IMATH_NAMESPACE::clamp (exposure + 2.47393f, -20.f, 20.f));
+ 
+     for (int y = 0; y < previewHeight; ++y)
+@@ -129,7 +146,12 @@
+ 	for (int x = 0; x < previewWidth; ++x)
+ 	{
+ 	    PreviewRgba &preview = previewPixels[y][x];
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-	    const Rgba &pixel = pixels[int (y * fy + .5f)][int (x * fx + .5f)];
++	    int srcY = int (y * fy + .5f);
++	    int srcX = int (x * fx + .5f);
++	    srcY = IMATH_NAMESPACE::clamp (srcY, 0, h - 1);
++	    srcX = IMATH_NAMESPACE::clamp (srcX, 0, w - 1);
++	    const Rgba &pixel = pixels[srcY][srcX];
+ 
+ 	    preview.r = gamma (pixel.r, m);
+ 	    preview.g = gamma (pixel.g, m);

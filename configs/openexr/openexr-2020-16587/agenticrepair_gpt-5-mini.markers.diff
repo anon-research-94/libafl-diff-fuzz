@@ -1,0 +1,42 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+ struct NameCompare: std::binary_function <const char *, const char *, bool>
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return strcmp (x, y) < 0;
+     }
+ };
+ 
+diff --git a/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp b/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
+index 6a1fbfd..32bebe7 100644
+--- a/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
++++ b/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
+@@ -700,15 +703,19 @@
+         if(tileOffsets[partNumber])
+         {
+             size_t pos=0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             vector<vector<vector <Int64> > > offsets = tileOffsets[partNumber]->getOffsets();
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             for (size_t l = 0; l < offsets.size(); l++)
+                 for (size_t y = 0; y < offsets[l].size(); y++)
+                     for (size_t x = 0; x < offsets[l][y].size(); x++)
+                     {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+                         parts[ partNumber ]->chunkOffsets[pos] = offsets[l][y][x];
+                         pos++;
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+            delete tileOffsets[partNumber];
+         }
+     }
+ 

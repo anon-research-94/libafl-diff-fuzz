@@ -1,0 +1,58 @@
+diff --git a/src/isomedia/media_odf.c b/src/isomedia/media_odf.c
+index 33c41a3..189a2ad 100644
+--- a/src/isomedia/media_odf.c
++++ b/src/isomedia/media_odf.c
+@@ -132,7 +132,8 @@
+ 				j=0;
+ 				while ((ref = (GF_ES_ID_Ref*)gf_list_enum(isom_od->ES_ID_RefDescriptors, &j))) {
+ 					//if the ref index is not valid, skip this desc...
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 					if (!mpod->trackIDs || gf_isom_get_track_from_id(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1]) == NULL) continue;
+ 					//OK, get the esd
+ 					e = GetESDForTime(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1], sample->DTS, &esd);
+ 					if (!e) e = gf_odf_desc_add_desc((GF_Descriptor *) od, (GF_Descriptor *) esd);
+@@ -161,7 +161,8 @@
+ 			i=0;
+ 			while ((ref = (GF_ES_ID_Ref*)gf_list_enum(esdU->ESDescriptors, &i))) {
+ 				//if the ref index is not valid, skip this desc...
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				if (gf_isom_get_track_from_id(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1]) == NULL) continue;
+ 				//OK, get the esd
+ 				e = GetESDForTime(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1], sample->DTS, &esd);
+ 				if (e) goto err_exit;
+@@ -179,7 +179,8 @@
+ 			esdR2->ODID = esdR->ODID;
+ 			esdR2->NbESDs = esdR->NbESDs;
+ 			//alloc our stuff
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			esdR2->ES_ID = (unsigned short*)gf_malloc(sizeof(u32) * esdR->NbESDs);
+ 			if (!esdR2->ES_ID) {
+ 				e = GF_OUT_OF_MEM;
+ 				goto err_exit;
+@@ -188,7 +188,8 @@
+ 			//get the ES_ID in the mpod indicated in the ES_ID[]
+ 			for (i = 0; i < esdR->NbESDs; i++) {
+ 				//if the ref index is not valid, remove this desc...
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 				if (gf_isom_get_track_from_id(mdia->mediaTrack->moov, mpod->trackIDs[esdR->ES_ID[i] - 1]) == NULL) {
+ 					skipped ++;
+ 				} else {
+ 					//the command in the file has the ref index of the trackID in the mpod
+@@ -198,7 +198,8 @@
+ 			//gf_realloc...
+ 			if (skipped && (skipped != esdR2->NbESDs) ) {
+ 				esdR2->NbESDs -= skipped;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 				esdR2->ES_ID = (unsigned short*)gf_realloc(esdR2->ES_ID, sizeof(u32) * esdR2->NbESDs);
+ 			}
+ 			gf_odf_com_del((GF_ODCom **)&esdR);
+ 			gf_odf_codec_add_com(ODencode, (GF_ODCom *)esdR2);
+@@ -392,7 +392,8 @@
+ 			esdR2->NbESDs = esdR->NbESDs;
+ 			if (esdR->NbESDs) {
+ 				//alloc our stuff
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 				esdR2->ES_ID = (unsigned short*)gf_malloc(sizeof(u32) * esdR->NbESDs);
+ 				if (!esdR2->ES_ID) {
+ 					e = GF_OUT_OF_MEM;
+ 					goto err_exit;

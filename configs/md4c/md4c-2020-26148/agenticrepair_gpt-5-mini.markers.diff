@@ -1,0 +1,137 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..66391f6 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -4834,6 +4834,7 @@
+ 
+     if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
+         void* new_block_bytes;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+         ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+                 ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+@@ -4844,6 +4845,7 @@
+             return NULL;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         /* Fix the ->current_block after the reallocation. */
+         if(ctx->current_block != NULL) {
+             OFF off_current_block = (char*) ctx->current_block - (char*) ctx->block_bytes;
+@@ -4854,6 +4861,7 @@
+     }
+ 
+     ptr = (char*)ctx->block_bytes + ctx->n_block_bytes;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     ctx->n_block_bytes += n_bytes;
+     return ptr;
+ }
+@@ -5473,6 +5482,7 @@
+ {
+     if(ctx->n_containers >= ctx->alloc_containers) {
+         MD_CONTAINER* new_containers;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+         ctx->alloc_containers = (ctx->alloc_containers > 0
+                 ? ctx->alloc_containers + ctx->alloc_containers / 2
+@@ -5483,6 +5493,7 @@
+             return -1;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         ctx->containers = new_containers;
+     }
+ 
+@@ -5496,41 +5513,50 @@
+     int i;
+     int ret = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     for(i = ctx->n_containers - n_children; i < ctx->n_containers; i++) {
+         MD_CONTAINER* c = &ctx->containers[i];
+         int is_ordered_list = FALSE;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 
+         switch(c->ch) {
+             case _T(')'):
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+             case _T('.'):
+                 is_ordered_list = TRUE;
+                 /* Pass through */
+ 
+             case _T('-'):
+             case _T('+'):
+             case _T('*'):
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+                 /* Remember offset in ctx->block_bytes so we can revisit the
+                  * block if we detect it is a loose list. */
+                 md_end_current_block(ctx);
+                 c->block_byte_off = ctx->n_block_bytes;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+                 MD_CHECK(md_push_container_bytes(ctx,
+                                 (is_ordered_list ? MD_BLOCK_OL : MD_BLOCK_UL),
+                                 c->start, data, MD_BLOCK_CONTAINER_OPENER));
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_LI,
+                                 c->task_mark_off,
+                                 (c->is_task ? CH(c->task_mark_off) : 0),
+                                 MD_BLOCK_CONTAINER_OPENER));
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+                 break;
+ 
+             case _T('>'):
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_QUOTE, 0, 0, MD_BLOCK_CONTAINER_OPENER));
+                 break;
+ 
+             default:
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+                 MD_UNREACHABLE();
+                 break;
+         }
+     }
+ 
+ abort:
+@@ -5542,11 +5590,13 @@
+ {
+     int ret = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+     while(ctx->n_containers > n_keep) {
+         MD_CONTAINER* c = &ctx->containers[ctx->n_containers-1];
+         int is_ordered_list = FALSE;
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+ 
+         switch(c->ch) {
+             case _T(')'):
+             case _T('.'):
+                 is_ordered_list = TRUE;
+@@ -5555,13 +5616,17 @@
+             case _T('-'):
+             case _T('+'):
+             case _T('*'):
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_LI,
+                                 c->task_mark_off, (c->is_task ? CH(c->task_mark_off) : 0),
+                                 MD_BLOCK_CONTAINER_CLOSER));
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+                 MD_CHECK(md_push_container_bytes(ctx,
+                                 (is_ordered_list ? MD_BLOCK_OL : MD_BLOCK_UL), 0,
+                                 c->ch, MD_BLOCK_CONTAINER_CLOSER));
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+                 break;
+ 
+             case _T('>'):
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_QUOTE, 0,
+@@ -5569,8 +5637,9 @@
+                 break;
+ 
+             default:
++if (__dfw_bitmap) __dfw_bitmap[65515] = 1; /* PATCH_20 */
+                 MD_UNREACHABLE();
+                 break;
+         }
+ 
+         ctx->n_containers--;

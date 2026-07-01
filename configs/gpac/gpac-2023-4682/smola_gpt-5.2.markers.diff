@@ -1,0 +1,38 @@
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..09cf585 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -508,14 +508,16 @@
+ 		u32 key;
+ 		u64 file_offset, cts;
+ 		u8 *pck_data;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		s32 size = AVI_frame_size(ctx->avi, ctx->cur_frame);
+ 		if (!size) {
+ 			AVI_read_frame(ctx->avi, NULL, &key);
+ 			ctx->dummy++;
+ 		}
+ 		//remove dummy frames
+ 		else {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			file_offset = (u64) AVI_get_video_position(ctx->avi, ctx->cur_frame);
+ 			cts = ctx->nb_frame_sent * ctx->fps.den;
+ 
+ 			if (size > 4) {
+@@ -536,7 +557,8 @@
+ 		}
+ 		nb_active++;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		ctx->cur_frame++;
+ 		if (ctx->cur_frame < ctx->nb_frames)
+ 			gf_filter_post_process_task(filter);
+ 		else if (!ctx->video_done) {
+@@ -572,6 +594,7 @@
+ 
+ restart:
+ 		size = AVI_audio_size(ctx->avi, st->aud_frame);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+ 		if (st->seek_to_ts && size) {
+ 			if (st->seek_to_ts > st->audio_ts) {

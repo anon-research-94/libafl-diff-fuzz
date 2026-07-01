@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_ac3.c b/src/filters/reframe_ac3.c
+index 7b6452e..7008199 100644
+--- a/src/filters/reframe_ac3.c
++++ b/src/filters/reframe_ac3.c
+@@ -438,6 +438,7 @@
+ 
+ 		sync_pos = (u32) gf_bs_get_position(ctx->bs);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		//if not end of stream or no valid frame
+ 		if (pck || !ctx->hdr.framesize) {
+ 			//startcode not found or not enough bytes, gather more

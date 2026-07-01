@@ -1,0 +1,85 @@
+diff --git a/coders/tiff.c b/coders/tiff.c
+index 31839f6..3eb3912 100644
+--- a/coders/tiff.c
++++ b/coders/tiff.c
+@@ -1260,7 +1303,8 @@
+     width;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   unsigned char
+     *pixels;
+ 
+   void
+     *sans[8] = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+@@ -1881,9 +1926,10 @@
+         tsize_t
+           strip_size;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         unsigned char
+           *strip_pixels;
+ 
+         /*
+           Convert stripped TIFF image.
+         */
+@@ -1921,6 +1963,7 @@
+             case 4: quantum_type=AlphaQuantum; break;
+             default: break;
+           }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+           rows_remaining=0;
+           for (y=0; y < (ssize_t) image->rows; y++)
+           {
+@@ -1943,8 +1997,11 @@
+                 p=strip_pixels;
+                 strip_id++;
+               }
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             (void) ImportQuantumPixels(image,(CacheView *) NULL,
+               quantum_info,quantum_type,p,exception);
++}
+             p+=stride;
+             rows_remaining--;
+             if (SyncAuthenticPixels(image,exception) == MagickFalse)
+@@ -1957,6 +2026,7 @@
+                   break;
+               }
+           }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+           if ((samples_per_pixel > 1) && (interlace != PLANARCONFIG_SEPARATE))
+             break;
+         }
+@@ -1975,9 +2046,10 @@
+           columns,
+           rows;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         unsigned char
+           *tile_pixels;
+ 
+         /*
+           Convert tiled TIFF image.
+         */
+@@ -2049,9 +2117,12 @@
+                   exception);
+                 if (q == (Quantum *) NULL)
+                   break;
++{
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+                 (void) ImportQuantumPixels(image,(CacheView *) NULL,
+                   quantum_info,quantum_type,p,exception);
+                 p+=TIFFTileRowSize(tiff);
++}
+                 if (SyncAuthenticPixels(image,exception) == MagickFalse)
+                   break;
+               }
+@@ -3339,7 +3442,8 @@
+     predictor;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+   unsigned char
+     *pixels;
+ 
+   void
+     *sans[2] = { NULL, NULL };

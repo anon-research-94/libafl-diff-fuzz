@@ -1,0 +1,12 @@
+diff --git a/src/array.c b/src/array.c
+index 07ceefb..72bd632 100644
+--- a/src/array.c
++++ b/src/array.c
+@@ -499,6 +499,7 @@
+ MRB_API void
+ mrb_ary_push(mrb_state *mrb, mrb_value ary, mrb_value elem)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   struct RArray *a = mrb_ary_ptr(ary);
+   mrb_int len = ARY_LEN(a);
+ 

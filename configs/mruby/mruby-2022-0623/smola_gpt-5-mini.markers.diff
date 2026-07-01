@@ -1,0 +1,47 @@
+diff --git a/src/hash.c b/src/hash.c
+index fc6b6fa..1ec7f77 100644
+--- a/src/hash.c
++++ b/src/hash.c
+@@ -1148,9 +1148,10 @@
+ 
+ static mrb_value mrb_hash_default(mrb_state *mrb, mrb_value hash);
+ 
+ static void
+ hash_modify(mrb_state *mrb, mrb_value hash)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   mrb_check_frozen(mrb, mrb_hash_ptr(hash));
+ }
+ 
+@@ -1199,6 +1218,7 @@
+ MRB_API mrb_value
+ mrb_hash_dup(mrb_state *mrb, mrb_value self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   struct RHash* copy_h = h_alloc(mrb);
+   mrb_value copy = mrb_obj_value(copy_h);
+   copy_h->c = mrb_hash_ptr(self)->c;
+@@ -1209,6 +1229,7 @@
+ MRB_API mrb_value
+ mrb_hash_get(mrb_state *mrb, mrb_value hash, mrb_value key)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   mrb_value val;
+   mrb_sym mid;
+ 
+@@ -1227,6 +1248,7 @@
+ MRB_API mrb_value
+ mrb_hash_fetch(mrb_state *mrb, mrb_value hash, mrb_value key, mrb_value def)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   mrb_value val;
+ 
+   if (h_get(mrb, mrb_hash_ptr(hash), key, &val)) {
+@@ -1239,6 +1261,7 @@
+ MRB_API void
+ mrb_hash_set(mrb_state *mrb, mrb_value hash, mrb_value key, mrb_value val)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   hash_modify(mrb, hash);
+   key = h_key_for(mrb, key);
+   h_set(mrb, mrb_hash_ptr(hash), key, val);

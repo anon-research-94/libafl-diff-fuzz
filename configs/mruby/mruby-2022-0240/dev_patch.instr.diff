@@ -1,0 +1,22 @@
+diff --git a/src/class.c b/src/class.c
+index ec9c648..8751dca 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -357,6 +357,8 @@
+ {
+   struct RClass *sc, *c;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  mrb_assert(o->c);
+   if (o->c->tt == MRB_TT_SCLASS) return;
+   sc = MRB_OBJ_ALLOC(mrb, MRB_TT_SCLASS, mrb->class_class);
+   sc->flags |= MRB_FL_CLASS_IS_INHERITED;
+@@ -1682,6 +1683,8 @@
+     break;
+   }
+   obj = mrb_basic_ptr(v);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  if (obj->c == NULL) return NULL;
+   prepare_singleton_class(mrb, obj);
+   return obj->c;
+ }

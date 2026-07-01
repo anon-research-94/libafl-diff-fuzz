@@ -1,0 +1,142 @@
+diff --git a/libfaad/sbr_dec.h b/libfaad/sbr_dec.h
+index 40c1d53..f2949ab 100644
+--- a/libfaad/sbr_dec.h
++++ b/libfaad/sbr_dec.h
+@@ -47,7 +47,7 @@ extern "C" {
+ #define MAX_NTSR    32 /* max number_time_slots * rate, ok for DRM and not DRM mode */
+ 
+ /* MAX_M: maximum value for M */
+-#define MAX_M       49
++#define MAX_M        64
+ /* MAX_L_E: maximum value for L_E */
+ #define MAX_L_E      5
+ 
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..e69253e 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -90,6 +90,7 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+     hf_assembly(sbr, &adj, Xsbr, ch);
+ 
+     return 0;
++
+ }
+ 
+ static uint8_t get_S_mapped(sbr_info *sbr, uint8_t ch, uint8_t l, uint8_t current_band)
+@@ -447,10 +448,10 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M + 16];
++    ALIGN real_t G_lim[MAX_M + 16];
+     ALIGN real_t G_boost;
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M + 16];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -485,6 +486,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds: ensure limiter band indices never exceed MAX_M */
++            if (ml1 >= MAX_M) {
++                /* nothing to do for this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M) {
++                ml2 = MAX_M;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -688,6 +699,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             }
+         }
+     }
++
+ }
+ 
+ #else
+@@ -911,10 +923,10 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M + 16];
++    ALIGN real_t G_lim[MAX_M + 16];
+     ALIGN real_t G_boost;
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M + 16];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -949,6 +961,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds: ensure limiter band indices never exceed MAX_M */
++            if (ml1 >= MAX_M) {
++                /* nothing to do for this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M) {
++                ml2 = MAX_M;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1147,6 +1169,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             }
+         }
+     }
++
+ }
+ 
+ #else
+@@ -1159,10 +1182,10 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M + 16];
++    ALIGN real_t G_lim[MAX_M + 16];
+     ALIGN real_t G_boost;
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M + 16];
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+     {
+@@ -1193,6 +1216,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds: ensure limiter band indices never exceed MAX_M */
++            if (ml1 >= MAX_M) {
++                /* nothing to do for this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M) {
++                ml2 = MAX_M;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1348,6 +1381,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             }
+         }
+     }
++
+ }
+ #endif // log2_test
+ 

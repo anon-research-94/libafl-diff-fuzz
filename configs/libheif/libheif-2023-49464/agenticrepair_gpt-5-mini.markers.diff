@@ -1,0 +1,83 @@
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..2389706 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -362,9 +362,11 @@
+ 
+ static Error uncompressed_image_type_is_supported(std::shared_ptr<Box_uncC>& uncC, std::shared_ptr<Box_cmpd>& cmpd)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type > 7) {
+       std::stringstream sstr;
+       sstr << "Uncompressed image with component_type " << ((int) component_type) << " is not implemented yet";
+@@ -464,9 +470,11 @@
+   // each 1-bit represents an existing component in the image
+   uint16_t componentSet = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+ 
+     if (component_type > component_type_max_valid) {
+       std::stringstream sstr;
+@@ -534,7 +547,8 @@
+   int alternate_channel_bits = 0;
+   for (Box_uncC::Component component : uncC_box->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     auto component_type = cmpd_box->get_components()[component_index].component_type;
+     switch (component_type) {
+       case component_type_monochrome:
+       case component_type_red:
+@@ -679,37 +698,45 @@
+   std::map<heif_channel, uint32_t> channel_to_pixelOffset;
+ 
+   uint32_t componentOffset = 0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type == component_type_Y ||
+         component_type == component_type_monochrome) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+       img->add_plane(heif_channel_Y, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Y);
+       channel_to_pixelOffset.emplace(heif_channel_Y, componentOffset);
+     }
+     else if (component_type == component_type_Cb) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+       img->add_plane(heif_channel_Cb, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Cb);
+       channel_to_pixelOffset.emplace(heif_channel_Cb, componentOffset);
+     }
+     else if (component_type == component_type_Cr) {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+       img->add_plane(heif_channel_Cr, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Cr);
+       channel_to_pixelOffset.emplace(heif_channel_Cr, componentOffset);
+     }
+     else if (component_type == component_type_red) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       img->add_plane(heif_channel_R, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_R);
+       channel_to_pixelOffset.emplace(heif_channel_R, componentOffset);
+     }
+     else if (component_type == component_type_green) {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+       img->add_plane(heif_channel_G, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_G);
+       channel_to_pixelOffset.emplace(heif_channel_G, componentOffset);
+     }
+     else if (component_type == component_type_blue) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+       img->add_plane(heif_channel_B, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_B);
+       channel_to_pixelOffset.emplace(heif_channel_B, componentOffset);
+     }

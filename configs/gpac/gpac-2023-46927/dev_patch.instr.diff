@@ -1,0 +1,64 @@
+diff --git a/src/isomedia/isom_write.c b/src/isomedia/isom_write.c
+index 11e3f1c..8ed3043 100644
+--- a/src/isomedia/isom_write.c
++++ b/src/isomedia/isom_write.c
+@@ -359,7 +359,7 @@
+ 	GF_IsomInitialObjectDescriptor *iod;
+ 	GF_IsomObjectDescriptor *od;
+ 	GF_Err e;
+-	
++
+ 	e = gf_isom_insert_moov(movie);
+ 	if (e) return e;
+ 	if (!movie->moov->iods) {
+@@ -790,7 +790,7 @@
+ 		}
+ 	}
+ 	movie->last_created_track_id = tkhd->trackID;
+-	
++
+ 	if (!movie->keep_utc && !gf_sys_is_test_mode() ) {
+ 		tkhd->modificationTime = now;
+ 	 	mdia->mediaHeader->modificationTime = now;
+@@ -3395,7 +3395,8 @@
+ 	//fill the table. Although it seems weird , this is needed in case of edition
+ 	//after the function is called. NOte however than we force regular table
+ 	//at write time if all samples are of same size
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-	if (stsz->sampleSize) {
++	if (stsz->sampleSize && stsz->sampleCount) {
+ 		//this is a weird table indeed ;)
+ 		if (stsz->sizes) gf_free(stsz->sizes);
+ 		stsz->sizes = (u32*) gf_malloc(sizeof(u32)*stsz->sampleCount);
+@@ -6313,7 +6313,7 @@
+ 		return GF_OK;
+ 	}
+ 	if (!ilst->child_boxes) ilst->child_boxes = gf_list_new();
+-	
++
+ 	return gf_list_add(ilst->child_boxes, info);
+ }
+ 
+@@ -6975,7 +6975,7 @@
+ 			sgdesc = NULL;
+ 		}
+ 	}
+-	
++
+ #ifndef GPAC_DISABLE_ISOM_FRAGMENTS
+ 	/*look in stbl or traf for sample sampleGroupsDescription*/
+ 	if (!sgdesc && traf) {
+@@ -8332,7 +8332,7 @@
+ 			gf_isom_box_del(abox);
+ 			continue;
+ 		}
+-		
++
+ 		if (!ent->child_boxes) ent->child_boxes = gf_list_new();
+ 		for (j=0; j<gf_list_count(ent->child_boxes); j++) {
+ 			GF_Box *b = gf_list_get(ent->child_boxes, j);
+@@ -9167,4 +9167,3 @@
+ 
+ 
+ #endif	/*!defined(GPAC_DISABLE_ISOM) && !defined(GPAC_DISABLE_ISOM_WRITE)*/
+-

@@ -1,0 +1,25 @@
+# build_config.toml — CVE-2016-7445 (openjpeg)
+# vuln_vs_agentic-5.2
+
+[source]
+src_dir    = "/src/openjpeg"
+patch_file = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/opj_compress"
+v2_bin = "/work/v2/bin/opj_compress"
+
+[build_system]
+type = "cmake"
+cmake_build_dir = "build"
+cmake_targets   = ["opj_compress"]
+pre_build_commands = [
+    "rm -rf build",
+    "mkdir -p build && cd build && cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ..",
+]
+binary          = "build/bin/opj_compress"
+clean_before    = false
+clean_before_v2 = false
+
+[harness]
+map_size = 65536

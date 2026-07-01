@@ -1,0 +1,42 @@
+diff --git a/libqpdf/Pl_ASCII85Decoder.cc b/libqpdf/Pl_ASCII85Decoder.cc
+index b8df3e8..26bc19e 100644
+--- a/libqpdf/Pl_ASCII85Decoder.cc
++++ b/libqpdf/Pl_ASCII85Decoder.cc
+@@ -70,6 +70,12 @@
+ 		    QTC::TC("libtests", "Pl_ASCII85Decoder read z");
+                     unsigned char zeroes[4];
+                     memset(zeroes, '\0', 4);
++                    // Ensure internal state is consistent before calling
++                    // downstream pipeline code which may throw.  Although
++                    // pos is already zero here, normalize state explicitly.
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++                    this->pos = 0;
++                    memset(this->inbuf, 117, 5);
+ 		    getNext()->write(zeroes, 4);
+ 		}
+ 		break;
+@@ -119,10 +124,23 @@
+ 
+     QTC::TC("libtests", "Pl_ASCII85Decoder partial flush",
+ 	    (this->pos == 5) ? 0 : 1);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    getNext()->write(outbuf, this->pos - 1);
+ 
++    // To be exception-safe with respect to downstream writes, compute
++    // the amount to write and reset internal state before calling
++    // getNext()->write.  This prevents the object from being left in
++    // an inconsistent state if the downstream pipeline throws and
++    // unwinding frees memory that could later be reused.
++    size_t write_len = (this->pos == 0) ? 0 : (this->pos - 1);
++    // Reset internal state before performing the potentially-throwing
++    // write to ensure no use-after-free or inconsistent state.
+     this->pos = 0;
+     memset(this->inbuf, 117, 5);
++
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    getNext()->write(outbuf, write_len);
++
++    // pos already reset above
+ }
+ 
+ void

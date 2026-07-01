@@ -1,0 +1,10 @@
+exiv2.cve-2017-14864
+gpac.cve-2023-5998
+imagemagick.cve-2018-5247
+imagemagick.cve-2018-6405
+imagemagick.cve-2022-1115
+libarchive.cve-2017-14503
+libjpeg-turbo.cve-2020-13790
+libredwg.cve-2021-42586
+libredwg.cve-2022-45332
+wabt.cve-2022-43282

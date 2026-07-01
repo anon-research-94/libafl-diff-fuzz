@@ -1,0 +1,17 @@
+{
+  "n_patch_evaluations": 163,
+  "fuzz_total": 45,
+  "regression_total": 6,
+  "agent_generated_total": 0,
+  "fuzz_only": 42,
+  "regression_only": 3,
+  "agent_generated_only": 0,
+  "fuzz_and_regression_only": 3,
+  "fuzz_and_agent_generated_only": 0,
+  "regression_and_agent_generated_only": 0,
+  "all_three": 0,
+  "none": 115,
+  "fuzz_only_not_in_existing_or_agent": 42,
+  "agent_finds_fuzz_misses": 0,
+  "agent_evaluable_total": 163
+}

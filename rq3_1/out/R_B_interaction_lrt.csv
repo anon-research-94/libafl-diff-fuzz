@@ -1,0 +1,5 @@
+"outcome","model","chi2","df","p"
+"div_binary","log_loc_added",1.14929274023956,5,0.949648546683177
+"div_binary","log_loc_removed",8.38542982252943,5,0.136234234073496
+"div_binary","log_churn",2.16515008442047,5,0.825853592132237
+"div_diversity","log_loc_added",0.589338461800253,5,0.988486180134367

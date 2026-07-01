@@ -1,0 +1,111 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 328db28..7e95a09 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -582,8 +582,10 @@
+ 		if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size) {
+ 			ctx->hdr_store_alloc = ctx->hdr_store_size + pck_size;
+ 			ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		memcpy(ctx->hdr_store + ctx->hdr_store_size, data, sizeof(char)*pck_size);
+ 		if (byte_offset != GF_FILTER_NO_BO) {
+ 			if (byte_offset >= ctx->hdr_store_size)
+ 				byte_offset -= ctx->hdr_store_size;
+@@ -622,7 +625,8 @@
+ 	}
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	while (remain) {
+ 		Bool full_frame;
+ 		u8 *pck_data;
+ 		s32 current;
+@@ -650,7 +653,10 @@
+ 		//if not, dispatch these bytes as continuation of the data
+ 		if (ctx->bytes_in_header) {
+ 
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 			memcpy(ctx->hdr_store + ctx->bytes_in_header, start, 8 - ctx->bytes_in_header);
++}
+ 			current = mpgviddmx_next_start_code(ctx->hdr_store, 8);
+ 
+ 			//no start code in stored buffer
+@@ -717,7 +730,8 @@
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
+ 
+ 				if (ctx->src_pck) gf_filter_pck_merge_properties(ctx->src_pck, dst_pck);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 				memcpy(pck_data, start, (size_t) size);
+ 				gf_filter_pck_set_framing(dst_pck, GF_FALSE, GF_FALSE);
+ 				gf_filter_pck_set_cts(dst_pck, GF_FILTER_NO_TS);
+ 				gf_filter_pck_set_dts(dst_pck, GF_FILTER_NO_TS);
+@@ -728,7 +741,8 @@
+ 
+ 				mpgviddmx_enqueue_or_dispatch(ctx, dst_pck, GF_FALSE, GF_FALSE);
+ 				if (copy_last_bytes) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 					memcpy(ctx->hdr_store, start+remain-3, 3);
+ 				}
+ 				break;
+ 			}
+@@ -806,15 +827,17 @@
+ 				if (e==GF_EOS) {
+ 					if (vosh_start<0) vosh_start = 0;
+ 					if (data == ctx->hdr_store) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 						memmove(ctx->hdr_store, start, remain);
+ 						ctx->hdr_store_size = remain;
+ 					} else {
+ 						if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 							ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - vosh_start);
+ 							ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
+ 						}
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 						memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 						ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					}
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;
+@@ -850,15 +890,17 @@
+ 				if (e==GF_EOS) {
+ 					if (vosh_start<0) vosh_start = 0;
+ 					if (data == ctx->hdr_store) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 						memmove(ctx->hdr_store, start, remain);
+ 						ctx->hdr_store_size = remain;
+ 					} else {
+ 						if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 							ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - (u32) vosh_start);
+ 							ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
+ 						}
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+ 						memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 						ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					}
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;
+@@ -1003,10 +1062,12 @@
+ 			if (byte_offset != GF_FILTER_NO_BO) {
+ 				gf_filter_pck_set_byte_offset(dst_pck, byte_offset - bytes_from_store);
+ 			}
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+ 			memcpy(pck_data + bytes_from_store, start, (size_t) size);
+ 		} else {
+ 			//bytes only come the data packet
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+ 			memcpy(pck_data, start, (size_t) size);
+ 			if (byte_offset != GF_FILTER_NO_BO) {
+ 				gf_filter_pck_set_byte_offset(dst_pck, byte_offset + start - (u8 *) data);
+ 			}
+@@ -1035,7 +1094,8 @@
+ 
+ 		if (!full_frame) {
+ 			if (copy_last_bytes) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+ 				memcpy(ctx->hdr_store, start+remain-3, 3);
+ 			}
+ 			break;
+ 		}

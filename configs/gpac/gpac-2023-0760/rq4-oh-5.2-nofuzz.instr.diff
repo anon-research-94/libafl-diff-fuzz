@@ -1,0 +1,164 @@
+diff --git a/applications/mp4box/filedump.c b/applications/mp4box/filedump.c
+index 3da0d7e..3ad1fce 100644
+--- a/applications/mp4box/filedump.c
++++ b/applications/mp4box/filedump.c
+@@ -24,6 +24,7 @@
+  */
+ 
+ #include "mp4box.h"
++/* build-fix: force rebuild when sources change */
+ 
+ #if defined(GPAC_DISABLE_ISOM) || defined(GPAC_DISABLE_ISOM_WRITE)
+ 
+diff --git a/applications/mp4box/fileimport.c b/applications/mp4box/fileimport.c
+index 4a64b7b..f1d9a71 100644
+--- a/applications/mp4box/fileimport.c
++++ b/applications/mp4box/fileimport.c
+@@ -1,3 +1,4 @@
++/* build-fix: force rebuild when sources change */
+ /*
+  *			GPAC - Multimedia Framework C SDK
+  *
+diff --git a/applications/mp4box/mp4box.c b/applications/mp4box/mp4box.c
+index 7d7380f..75305cb 100644
+--- a/applications/mp4box/mp4box.c
++++ b/applications/mp4box/mp4box.c
+@@ -1267,7 +1267,7 @@
+  	MP4BOX_ARG("disox", "dump IsoMedia file boxes except sample tables in XML output", GF_ARG_BOOL, 0, &dump_isom, 3, 0),
+  	MP4BOX_ARG("keep-ods", "do not translate ISOM ODs and ESDs tags (debug purpose only)", GF_ARG_BOOL, 0, &no_odf_conf, 0, 0),
+ #ifndef GPAC_DISABLE_SCENE_DUMP
+- 	MP4BOX_ARG("bt", "dump scene to BT format", GF_ARG_BOOL, 0, &dump_mode, GF_SM_DUMP_BT, ARG_HAS_VALUE),
++ 	MP4BOX_ARG("bt", "dump scene to BT format", GF_ARG_BOOL, 0, &dump_mode, GF_SM_DUMP_BT, 0),
+  	MP4BOX_ARG("xmt", "dump scene to XMT format", GF_ARG_BOOL, 0, &dump_mode, GF_SM_DUMP_XMTA, 0),
+  	MP4BOX_ARG("wrl", "dump scene to VRML format", GF_ARG_BOOL, 0, &dump_mode, GF_SM_DUMP_VRML, 0),
+  	MP4BOX_ARG("x3d", "dump scene to X3D XML format", GF_ARG_BOOL, 0, &dump_mode, GF_SM_DUMP_X3D_XML, 0),
+diff --git a/src/isomedia/box_code_base.c b/src/isomedia/box_code_base.c
+index baf07ff..dad3eca 100644
+--- a/src/isomedia/box_code_base.c
++++ b/src/isomedia/box_code_base.c
+@@ -10234,6 +10234,12 @@
+ 
+ 	ISOM_DECREASE_SIZE(p, 8);
+ 	p->grouping_type = gf_bs_read_u32(bs);
++	/* grouping_type is a 4CC; 0 is invalid but can appear in malformed files.
++	   Keep it as 0 and rely on safe comparison/parsing paths for unknown groups. */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++	if (!p->grouping_type) {
++		GF_LOG(GF_LOG_WARNING, GF_LOG_CONTAINER, ("[iso file] Invalid sgpd grouping_type 0\n"));
++	}
+ 
+ 	if (p->version>=1) {
+ 		ISOM_DECREASE_SIZE(p, 4);
+diff --git a/src/isomedia/box_funcs.c b/src/isomedia/box_funcs.c
+index 98ff6bb..4974200 100644
+--- a/src/isomedia/box_funcs.c
++++ b/src/isomedia/box_funcs.c
+@@ -1994,6 +1994,10 @@
+ {
+ 	GF_Err e;
+ 	if (!a) return GF_BAD_PARAM;
++	/* Defensive: registry must exist before dereferencing it.
++	   This also avoids OOB reads when callers accidentally pass non-box pointers. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++	if (!a->registry) return GF_ISOM_INVALID_FILE;
+ 	if (a->registry->disabled) {
+ 		a->size = 0;
+ 		return GF_OK;
+diff --git a/src/isomedia/isom_read.c b/src/isomedia/isom_read.c
+index ba474c3..6f69ac9 100644
+--- a/src/isomedia/isom_read.c
++++ b/src/isomedia/isom_read.c
+@@ -5849,41 +5849,41 @@
+ 
+ Bool gf_isom_is_identical_sgpd(void *ptr1, void *ptr2, u32 grouping_type)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-	Bool res = GF_FALSE;
+-#ifndef GPAC_DISABLE_ISOM_WRITE
+ 	GF_BitStream *bs1, *bs2;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-	u8 *buf1, *buf2;
+-	u32 len1, len2;
++	u8 *buf1 = NULL, *buf2 = NULL;
++	u32 len1 = 0, len2 = 0;
++	Bool res = GF_FALSE;
+ 
+ 	if (!ptr1 || !ptr2)
+ 		return GF_FALSE;
+ 
+ 	bs1 = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-	if (grouping_type) {
+-		sgpd_write_entry(grouping_type, ptr1, bs1);
+-	} else {
+-		gf_isom_box_size((GF_Box *)ptr1);
+-		gf_isom_box_write((GF_Box *)ptr1, bs1);
+-	}
++	if (!bs1)
++		return GF_FALSE;
++	/* grouping_type may be 0 for malformed files; sgpd_write_entry handles the default entry type. */
++	sgpd_write_entry(grouping_type, ptr1, bs1);
+ 	gf_bs_get_content(bs1, &buf1, &len1);
+ 	gf_bs_del(bs1);
+ 
+ 	bs2 = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-	if (grouping_type) {
+-		sgpd_write_entry(grouping_type, ptr2, bs2);
+-	} else {
+-		gf_isom_box_write((GF_Box *)ptr2, bs2);
++	if (!bs2) {
++		gf_free(buf1);
++		return GF_FALSE;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++	sgpd_write_entry(grouping_type, ptr2, bs2);
+ 	gf_bs_get_content(bs2, &buf2, &len2);
+ 	gf_bs_del(bs2);
+ 
+-
+ 	if ((len1==len2) && !memcmp(buf1, buf2, len1))
+ 		res = GF_TRUE;
+ 
+ 	gf_free(buf1);
+ 	gf_free(buf2);
+-#endif
+ 	return res;
+ }
+ 
+diff --git a/src/isomedia/track.c b/src/isomedia/track.c
+index a33b015..ae0b178 100644
+--- a/src/isomedia/track.c
++++ b/src/isomedia/track.c
+@@ -895,7 +895,8 @@
+ 			else {
+ 				u32 count;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-				is_identical_sgpd = gf_isom_is_identical_sgpd(new_sgdesc, sgdesc, 0);
++				is_identical_sgpd = gf_isom_box_equal((GF_Box *)new_sgdesc, (GF_Box *)sgdesc);
+ 				if (is_identical_sgpd)
+ 					continue;
+ 
+diff --git a/src/utils/error.c b/src/utils/error.c
+index 5230d47..e8a5356 100644
+--- a/src/utils/error.c
++++ b/src/utils/error.c
+@@ -783,6 +783,17 @@
+ 	call_tool = lt;
+ }
+ 
++/* When GPAC is built with GPAC_DISABLE_LOG, GF_LOG() maps to gf_log_check_error().
++   Some build configurations may compile applications with GPAC_DISABLE_LOG while linking
++   against a libgpac built without it. Always export this symbol to avoid link failures. */
++GF_EXPORT
++void gf_log_check_error(GF_LOG_Level loglev, GF_LOG_Tool logtool)
++{
++	if (log_exit_on_error && (loglev==GF_LOG_ERROR) && (logtool != GF_LOG_MEMORY)) {
++		exit(1);
++	}
++}
++
+ GF_EXPORT
+ gf_log_cbk gf_log_set_callback(void *usr_cbk, gf_log_cbk cbk)
+ {

@@ -1,0 +1,47 @@
+# libarchive-2020-21674 vuln_vs_agentic-5.2: v1 vs v2 = vuln / agentic-5.2
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# bsdtar -t -f lists archive contents; the crash aborts before any output (verified: 0 stdout
+# bytes) -> comparison=none, crash is the signal. v1 SIGABRTs (ASAN); v2 lists/errors cleanly.
+# file_extension=bin: the PoC is an MZ blob; bsdtar auto-detects format by content.
+
+[target]
+v1_bin  = "/work/v1/bin/bsdtar"
+v2_bin  = "/work/v2/bin/bsdtar"
+v1_args = ["-t", "-f", "{input}"]
+v2_args = ["-t", "-f", "{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 8
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-agentic-5.2"
+file_extension = "bin"
+
+[fuzzer]
+map_size    = 32768
+max_seconds = 3600

@@ -1,0 +1,84 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..825607b 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -417,21 +417,71 @@
+   register int bindex = rgb_blue[cinfo->in_color_space];
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  U_CHAR *bufferend;
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  bufferend = source->iobuffer + source->buffer_width;
++
++  /* Harden against malformed files and prevent buffer over-reads. */
+   if (maxval == MAXJSAMPLE) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(*bufferptr++,)
++    for (col = cinfo->image_width; col > 0; col--) {
++      unsigned int v;
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      ptr[rindex] = (JSAMPLE)v;
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      ptr[gindex] = (JSAMPLE)v;
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      ptr[bindex] = (JSAMPLE)v;
++
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++    for (col = cinfo->image_width; col > 0; col--) {
++      unsigned int v;
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[rindex] = rescale[v];
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[gindex] = rescale[v];
++
++      if (bufferptr >= bufferend)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[bindex] = rescale[v];
++
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   }
+   return 1;
+ }

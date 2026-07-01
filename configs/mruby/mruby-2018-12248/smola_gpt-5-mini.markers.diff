@@ -1,0 +1,12 @@
+diff --git a/mrbgems/mruby-fiber/src/fiber.c b/mrbgems/mruby-fiber/src/fiber.c
+index 83153a9..866dece 100644
+--- a/mrbgems/mruby-fiber/src/fiber.c
++++ b/mrbgems/mruby-fiber/src/fiber.c
+@@ -90,6 +90,7 @@ fiber_init(mrb_state *mrb, mrb_value self)
+   f->cxt = c;
+ 
+   /* initialize VM stack */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   slen = FIBER_STACK_INIT_SIZE;
+   if (p->body.irep->nregs > slen) {
+     slen += p->body.irep->nregs;

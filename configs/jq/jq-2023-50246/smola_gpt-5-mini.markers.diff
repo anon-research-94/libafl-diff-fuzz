@@ -1,0 +1,13 @@
+diff --git a/src/jv.c b/src/jv.c
+index 6ca1e1d..f2b4d08 100644
+--- a/src/jv.c
++++ b/src/jv.c
+@@ -635,7 +635,8 @@
+   }
+ 
+   if (plit->literal_data == NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     int len = jvp_dec_number_ptr(n)->digits + 14;
+     plit->literal_data = jv_mem_alloc(len);
+ 
+     // Preserve the actual precision as we have parsed it

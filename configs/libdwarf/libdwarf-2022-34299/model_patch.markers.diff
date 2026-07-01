@@ -1,0 +1,12 @@
+diff --git a/src/lib/libdwarf/dwarf_form.c b/src/lib/libdwarf/dwarf_form.c
+index 8e8e230..2f2c3a0 100644
+--- a/src/lib/libdwarf/dwarf_form.c
++++ b/src/lib/libdwarf/dwarf_form.c
+@@ -837,6 +837,7 @@
+         Dwarf_Bool t_is_info = TRUE;
+         Dwarf_Unsigned t_offset = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         memcpy(&sig8,attr->ar_debug_ptr,sizeof(Dwarf_Sig8));
+         res = find_sig8_target_as_global_offset(attr,
+             &sig8,&t_is_info,&t_offset,error);

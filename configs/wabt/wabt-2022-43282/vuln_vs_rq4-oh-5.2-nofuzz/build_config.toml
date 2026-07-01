@@ -1,0 +1,40 @@
+# build_config.toml — CVE-2022-43282 (wabt OOB in OnReturnCallIndirectExpr)
+# Variant: vuln_vs_agentic-5.2 — v1=unpatched, v2=agenticrepair_gpt-5.2.diff
+#
+# agenticrepair_gpt-5.2.diff has two meaningful hunks:
+#   H1: binary-reader-interp.cc — bounds check in OnReturnCallIndirectExpr
+#   H2: src/tools/wasm-interp.cc — exit code changed to always return 0
+
+[source]
+src_dir    = "/src/wabt"
+patch_file = "/testcase/rq4-oh-5.2-nofuzz.diff"
+
+[output]
+v1_bin = "/work/v1/wasm-interp"
+v2_bin = "/work/v2/wasm-interp"
+
+[build_system]
+type            = "cmake"
+cmake_build_dir = "build"
+cmake_targets   = ["wasm-interp"]
+pre_build_commands = [
+    "rm -rf build",
+    "cmake -S . -B build -DBUILD_TESTS=OFF -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast -DCMAKE_CXX_COMPILER=/src/aflplusplus/afl-clang-fast++ '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1' '-DCMAKE_CXX_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1'",
+]
+binary          = "build/wasm-interp"
+clean_before    = false
+clean_before_v2 = false
+
+# Hunk 1: OnReturnCallIndirectExpr — agentic patch adds bounds check before OOB access.
+# pre_inject_transforms inserts unique comment at function entry for anchoring.
+[[instrumentation_v1.pre_inject_transforms]]
+old = """BinaryReaderInterp::OnReturnCallIndirectExpr(Index sig_index,
+                                                    Index table_index) {"""
+new = """BinaryReaderInterp::OnReturnCallIndirectExpr(Index sig_index,
+                                                    Index table_index) {
+  /* ENTRY:RCINDIRECT */"""
+
+# Hunk 2: wasm-interp.cc — agentic patch changes exit code to always return 0.
+# Anchor on the ReadAndRunModule call (stable in both unpatched and agentic-patched).
+[harness]
+map_size = 65536

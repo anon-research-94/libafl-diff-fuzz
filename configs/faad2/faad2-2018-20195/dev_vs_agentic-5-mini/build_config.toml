@@ -1,0 +1,37 @@
+# build_config.toml — CVE-2018-20195 (faad2 null deref via element inconsistency)
+# Variant: dev_vs_agentic-5-mini
+# v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5-mini.diff applied
+#
+# Union of agentic-5-mini (H1-H6) and dev-only (H7-H8) hunk sites:
+#   filtbank.c   H1: NULL/bounds guards at top of ifilter_bank()  [5-mini only]
+#   ic_predict.c H2: NULL state check in ic_predict()              [5-mini only]
+#   ic_predict.c H3: NULL state check in pns_reset_pred_state()    [5-mini only]
+#   ic_predict.c H4: NULL state check in reset_all_predictors()    [5-mini only]
+#   ic_predict.c H5: NULL state check in ic_prediction()           [5-mini only]
+#   ic_predict.c H6: bin < frame_len guard in ic_prediction() loop [5-mini only]
+#   syntax.c     H7: element-inconsistency check in decode_sce_lfe [dev-only]
+#   syntax.c     H8: element-inconsistency check in decode_cpe     [dev-only]
+
+[source]
+src_dir       = "/src/faad2"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/faad"
+v2_bin = "/work/v2/bin/faad"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./bootstrap",
+    "./configure --disable-shared",
+]
+make_env = {CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -fsanitize=address -fsanitize-address-use-after-scope -O1", LDFLAGS = "-fsanitize=address"}
+clean_before    = true
+clean_before_v2 = true
+binary = "frontend/faad"
+
+# H1: ifilter_bank() — NULL/bounds guards added (5-mini) before existing locals
+[harness]
+map_size = 65536

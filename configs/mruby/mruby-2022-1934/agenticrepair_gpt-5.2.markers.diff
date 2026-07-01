@@ -1,0 +1,29 @@
+diff --git a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+index 1822a58..70d3dfb 100644
+--- a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
++++ b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+@@ -369,7 +369,8 @@
+       if (!mrb_undef_p(v)) {
+         mrb_print_error(mrb);
+       }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       n = EXIT_FAILURE;
+     }
+     else if (args.check_syntax) {
+       puts("Syntax OK");
+diff --git a/src/vm.c b/src/vm.c
+index b04c9d7..c01ab5d 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1162,10 +1162,11 @@
+ static mrb_value
+ hash_new_from_values(mrb_state *mrb, mrb_int argc, mrb_value *regs)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   mrb_value hash = mrb_hash_new_capa(mrb, argc);
+   while (argc--) {
+     mrb_hash_set(mrb, hash, regs[0], regs[1]);
+     regs += 2;
+   }
+   return hash;
+ }

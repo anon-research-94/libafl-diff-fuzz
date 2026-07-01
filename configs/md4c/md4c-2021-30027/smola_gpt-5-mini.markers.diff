@@ -1,0 +1,12 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 9e720be..d251b00 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -277,7 +277,7 @@
+  *****************/
+ 
+ /* Character accessors. */
+ #define CH(off)                 (ctx->text[(off)])
+ #define STR(off)                (ctx->text + (off))
+ 
+ /* Character classification.

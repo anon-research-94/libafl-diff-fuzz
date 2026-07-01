@@ -1,0 +1,96 @@
+diff --git a/src/odf/descriptors.c b/src/odf/descriptors.c
+index 0d42ff2..b8d9b75 100644
+--- a/src/odf/descriptors.c
++++ b/src/odf/descriptors.c
+@@ -1371,6 +1371,8 @@
+ 	for (i=0; i<count; i++) {
+ 		u32 nalucount, j;
+ 		Bool valid = GF_FALSE;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++		u32 array_type;
+ 		GF_NALUFFParamArray *ar;
+ 		GF_SAFEALLOC(ar, GF_NALUFFParamArray);
+ 		if (!ar) {
+@@ -1380,9 +1381,11 @@
+ 		}
+ 		ar->array_completeness = gf_bs_read_int(bs, 1);
+ 		gf_bs_read_int(bs, 2);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-		ar->type = gf_bs_read_int(bs, 5);
++		array_type = gf_bs_read_int(bs, 5);
++		ar->type = array_type;
+ 
+-		switch (ar->type) {
++		switch (array_type) {
+ 		case GF_VVC_NALU_DEC_PARAM:
+ 		case GF_VVC_NALU_OPI:
+ 		case GF_VVC_NALU_VID_PARAM:
+@@ -1395,12 +1397,16 @@
+ 			gf_list_add(cfg->param_array, ar);
+ 			break;
+ 		default:
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-			GF_LOG(GF_LOG_WARNING, GF_LOG_CODING, ("[VVC] Invalid NALU type in vvcC - ignoring\n", ar->nalus));
++			GF_LOG(GF_LOG_WARNING, GF_LOG_CODING, ("[VVC] Invalid NALU type in vvcC - ignoring\n"));
+ 			gf_free(ar);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++			ar = NULL;
+ 			break;
+ 		}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-		if ((ar->type != GF_VVC_NALU_DEC_PARAM) && (ar->type != GF_VVC_NALU_OPI))
++		if ((array_type != GF_VVC_NALU_DEC_PARAM) && (array_type != GF_VVC_NALU_OPI))
+ 			nalucount = gf_bs_read_int(bs, 16);
+ 		else
+ 			nalucount = 1;
+@@ -1408,10 +1411,17 @@
+ 		for (j=0; j<nalucount; j++) {
+ 			GF_NALUFFParam *sl;
+ 			u32 size = gf_bs_read_int(bs, 16);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-			if ((size>gf_bs_available(bs)) || (size<2)) {
+-				GF_LOG(GF_LOG_ERROR, GF_LOG_CODING, ("[VVC] Wrong param set size %d\n", size));
+-				gf_odf_vvc_cfg_del(cfg);
+-				return NULL;
++			if (size > gf_bs_available(bs)) {
++				GF_LOG(GF_LOG_WARNING, GF_LOG_CODING, ("[VVC] Wrong param set size %d\n", size));
++				/* stop parsing this vvcC but keep the partially built config to avoid failing the whole file */
++				return cfg;
++			}
++			if (size < 2) {
++				GF_LOG(GF_LOG_WARNING, GF_LOG_CODING, ("[VVC] Suspicious param set size %d\n", size));
++				/* keep parsing robust on malformed files: skip and continue */
++				gf_bs_skip_bytes(bs, size);
++				continue;
+ 			}
+ 			if (!valid) {
+ 				gf_bs_skip_bytes(bs, size);
+@@ -1425,14 +1434,20 @@
+ 			}
+ 
+ 			sl->size = size;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-			sl->data = (char *)gf_malloc(sizeof(char) * sl->size);
+-			if (!sl->data) {
+-				gf_free(sl);
+-				gf_odf_vvc_cfg_del(cfg);
+-				GF_LOG(GF_LOG_ERROR, GF_LOG_CODING, ("[VVC] alloc failed while parsing vvc config\n"));
+-				return NULL;
++			if (sl->size) {
++				sl->data = (char *)gf_malloc(sizeof(char) * sl->size);
++				if (!sl->data) {
++					gf_free(sl);
++					gf_odf_vvc_cfg_del(cfg);
++					GF_LOG(GF_LOG_ERROR, GF_LOG_CODING, ("[VVC] alloc failed while parsing vvc config\n"));
++					return NULL;
++				}
++				gf_bs_read_data(bs, sl->data, sl->size);
++			} else {
++				sl->data = NULL;
+ 			}
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-			gf_bs_read_data(bs, sl->data, sl->size);
+ 			gf_list_add(ar->nalus, sl);
+ 		}
+ 	}

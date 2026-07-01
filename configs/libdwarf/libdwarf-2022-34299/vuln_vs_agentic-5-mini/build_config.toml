@@ -1,0 +1,36 @@
+# build_config.toml — CVE-2022-34299 (libdwarf)
+# vuln_vs_agentic-5-mini: v1 = unpatched, v2 = agenticrepair_gpt-5-mini.diff
+#
+# 5-mini patch hunks (all in src/lib/libdwarf/dwarf_form.c):
+#   H1: find_sig8_target_as_global_offset — replaces memcpy with _dwarf_formsig8_internal call
+#   H2: dwarf_global_formref_b — adds bounds checks before READ_UNALIGNED_CK in
+#       DW_FORM_ref1/ref2/ref4/ref8 + replaces memcpy in ref_sig8 with _dwarf_formsig8_internal
+#
+# Anchors at stable lines just before each patch site:
+#   H1: "Dwarf_Off  localoff = 0;" — local-var declaration in find_sig8_target
+#   H2: "Dwarf_Unsigned t_offset = 0;" — local-var declaration in ref_sig8 case of dwarf_global_formref_b
+#       (this anchor sits inside the function that contains all of H2's hunks; firing here is
+#       sufficient to gate any input that reaches the function regardless of which case it hits)
+
+[source]
+src_dir    = "/src/libdwarf-code"
+patch_file = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/dwarfdump"
+v2_bin = "/work/v2/bin/dwarfdump"
+
+[build_system]
+type = "cmake"
+cmake_build_dir = "build"
+cmake_targets   = ["dwarfdump"]
+pre_build_commands = [
+    "rm -rf build",
+    "mkdir -p build && cd build && cmake -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ..",
+]
+binary          = "build/src/bin/dwarfdump/dwarfdump"
+clean_before    = false
+clean_before_v2 = false
+
+[harness]
+map_size = 65536

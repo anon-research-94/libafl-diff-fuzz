@@ -1,0 +1,47 @@
+diff --git a/src/filters/dec_xvid.c b/src/filters/dec_xvid.c
+index dff56bf..ab86d85 100644
+--- a/src/filters/dec_xvid.c
++++ b/src/filters/dec_xvid.c
+@@ -181,7 +181,8 @@
+ 	/*decode DSI*/
+ 	e = gf_m4v_get_config(p->value.data.ptr, p->value.data.size, &dsi);
+ 	if (e) return e;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (!dsi.width || !dsi.height) return GF_NON_COMPLIANT_BITSTREAM;
+ 
+ 	memset(&par, 0, sizeof(par));
+ 	par.width = dsi.width;
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 308546f..328db28 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -805,12 +805,14 @@
+ 				//not enough data, accumulate until we can parse the full header
+ 				if (e==GF_EOS) {
+ 					if (vosh_start<0) vosh_start = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 					if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 						ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - vosh_start);
+ 						ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
+ 					}
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 					memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 					ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;
+ 				} else if (e != GF_OK) {
+@@ -844,12 +849,14 @@
+ 				//not enough data, accumulate until we can parse the full header
+ 				if (e==GF_EOS) {
+ 					if (vosh_start<0) vosh_start = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 					if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 						ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - (u32) vosh_start);
+ 						ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
+ 					}
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 					memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 					ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;
+ 				} else if (e != GF_OK) {

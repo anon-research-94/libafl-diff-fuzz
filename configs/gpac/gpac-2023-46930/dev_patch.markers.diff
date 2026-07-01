@@ -1,0 +1,12 @@
+diff --git a/src/isomedia/media_odf.c b/src/isomedia/media_odf.c
+index 76ecf9d..5d84202 100644
+--- a/src/isomedia/media_odf.c
++++ b/src/isomedia/media_odf.c
+@@ -517,6 +517,7 @@
+ 
+ 	i=0;
+ 	while ( (od_tk = (GF_TrackBox*)gf_list_enum(file->moov->trackList, &i))) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (od_tk->Media->handler->handlerType != GF_ISOM_MEDIA_OD) continue;
+ 
+ 		for (j=0; j<od_tk->Media->information->sampleTable->SampleSize->sampleCount; j++) {

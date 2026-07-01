@@ -1,0 +1,53 @@
+diff --git a/src/njs_json.c b/src/njs_json.c
+index 0b7d1cb..2f51c2e 100644
+--- a/src/njs_json.c
++++ b/src/njs_json.c
+@@ -968,6 +968,7 @@
+     njs_int_t         ret;
+     njs_json_state_t  *state;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (njs_slow_path(stringify->depth >= NJS_JSON_MAX_DEPTH)) {
+         njs_type_error(vm, "Nested too deep or a cyclic structure");
+         return NULL;
+@@ -1001,11 +1007,12 @@
+         }
+ 
+     } else {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         state->keys = njs_value_own_enumerate(vm, value, NJS_ENUM_KEYS,
+                                               stringify->keys_type, 0);
+ 
+         if (njs_slow_path(state->keys == NULL)) {
+             return NULL;
+         }
+     }
+ 
+@@ -1867,6 +1882,7 @@
+ njs_inline njs_bool_t
+ njs_dump_is_recursive(const njs_value_t *value)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     return (value->type == NJS_OBJECT && !njs_object(value)->error_data)
+            || (value->type == NJS_ARRAY)
+            || (value->type >= NJS_OBJECT_SPECIAL_MAX
+diff --git a/src/njs_value.c b/src/njs_value.c
+index ff885fe..5edb162 100644
+--- a/src/njs_value.c
++++ b/src/njs_value.c
+@@ -201,6 +201,7 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if (kind == NJS_ENUM_KEYS && (type & NJS_ENUM_STRING)) {
+             slots = njs_object_slots(value);
+             if (slots != NULL && slots->keys != NULL) {
+@@ -238,6 +242,7 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         slots = njs_object_slots(value);
+         if (slots == NULL || slots->keys == NULL) {
+             return njs_object_own_enumerate(vm, njs_object(value), kind, type,

@@ -1,0 +1,104 @@
+diff --git a/libfaad/sbr_dec.c b/libfaad/sbr_dec.c
+index 0705ddd..6e2a9cb 100644
+--- a/libfaad/sbr_dec.c
++++ b/libfaad/sbr_dec.c
+@@ -634,15 +634,18 @@ uint8_t sbrDecodeSingleFramePS(sbr_info *sbr, real_t *left_channel, real_t *righ
+         sbr->qmfs[1] = qmfs_init((downSampledSBR)?32:64);
+     }
+ 
+-    sbr->ret += sbr_process_channel(sbr, left_channel, X_left, 0, dont_process, downSampledSBR);
+-
+-    /* copy some extra data for PS */
+-    for (l = sbr->numTimeSlotsRate; l < sbr->numTimeSlotsRate + 6; l++)
++    sbr->ret += sbr_process_channel(sbr, left_channel, X_left, 0, dont_process, downSampledSBR);    /* copy some extra data for PS
++     * Note: X_left is sized [38][64], and sbr->Xsbr is [MAX_NTSRHFG][64].
++     * Guard against malformed streams that would otherwise index past Xsbr. */
++    for (l = sbr->numTimeSlotsRate; l < sbr->numTimeSlotsRate + 6 && l < 38; l++)
+     {
++        uint8_t src_l = (uint8_t)(sbr->tHFAdj + l);
++        if (src_l >= MAX_NTSRHFG)
++            break;
+         for (k = 0; k < 5; k++)
+         {
+-            QMF_RE(X_left[l][k]) = QMF_RE(sbr->Xsbr[0][sbr->tHFAdj+l][k]);
+-            QMF_IM(X_left[l][k]) = QMF_IM(sbr->Xsbr[0][sbr->tHFAdj+l][k]);
++            QMF_RE(X_left[l][k]) = QMF_RE(sbr->Xsbr[0][src_l][k]);
++            QMF_IM(X_left[l][k]) = QMF_IM(sbr->Xsbr[0][src_l][k]);
+         }
+     }
+ 
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..856e589 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,19 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /* Defensive validation: malformed SBR bitstreams can create invalid dimensions
++     * that would overflow fixed-size local arrays (e.g. adj->[MAX_L_E][MAX_M]).
++     * On failure, return non-zero so the caller can fall back to upsampling. */
++    if (sbr == NULL || ch > 1)
++        return 1;
++    if (sbr->L_E[ch] > MAX_L_E)
++        return 1;
++    if (sbr->M > MAX_M)
++        return 1;
++    if (sbr->bs_limiter_bands >= 4 || sbr->bs_limiter_gains >= 4)
++        return 1;
++
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -485,6 +498,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* f_table_lim entries are ultimately derived from the bitstream.
++             * Keep limiter-band bounds within the fixed-size MAX_M arrays. */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++            if (ml2 <= ml1)
++                continue;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -949,6 +972,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* f_table_lim entries are ultimately derived from the bitstream.
++             * Keep limiter-band bounds within the fixed-size MAX_M arrays. */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++            if (ml2 <= ml1)
++                continue;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1193,6 +1226,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* f_table_lim entries are ultimately derived from the bitstream.
++             * Keep limiter-band bounds within the fixed-size MAX_M arrays. */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++            if (ml2 <= ml1)
++                continue;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)

@@ -1,0 +1,52 @@
+diff --git a/src/iec61850/client/client_control.c b/src/iec61850/client/client_control.c
+index caa0714..9dcda89 100644
+--- a/src/iec61850/client/client_control.c
++++ b/src/iec61850/client/client_control.c
+@@ -106,6 +106,7 @@
+ static void
+ resetLastApplError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     self->lastApplError.error = CONTROL_ERROR_NO_ERROR;
+     self->lastApplError.addCause = ADD_CAUSE_UNKNOWN;
+     self->lastApplError.ctlNum = 0;
+@@ -325,6 +327,7 @@
+ void
+ ControlObjectClient_setOrigin(ControlObjectClient self, const char* orIdent, int orCat)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     if (self->orIdent != NULL)
+         GLOBAL_FREEMEM(self->orIdent);
+ 
+@@ -383,6 +387,7 @@
+ static MmsValue*
+ prepareOperParameters(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     resetLastApplError(self);
+ 
+     MmsValue* operParameters;
+@@ -481,6 +487,7 @@
+ {
+     bool success = false;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     if (ctlVal == NULL) {
+         if (DEBUG_IED_CLIENT)
+             printf("IED_CLIENT: operate - (ctlVal == NULL)!\n");
+@@ -490,6 +506,7 @@
+ 
+     MmsValue* operParameters = prepareOperParameters(self, ctlVal, operTime);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     char domainId[65];
+     char itemId[65];
+ 
+@@ -593,6 +614,7 @@
+ 
+     MmsValue* operParameters = prepareOperParameters(self, ctlVal, operTime);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     char domainId[65];
+     char itemId[65];
+ 

@@ -1,0 +1,85 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..805d592 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -167,6 +167,19 @@ void ifilter_bank(fb_info *fb, uint8_t window_sequence, uint8_t window_shape,
+                   uint8_t object_type, uint16_t frame_len)
+ {
+     int16_t i;
++
++    /* Defensive programming: parameters can be NULL/uninitialised when decoding
++     * truncated/corrupt streams or when allocations fail. Avoid NULL derefs.
++     */
++    if (fb == NULL || freq_in == NULL || time_out == NULL || overlap == NULL)
++        return;
++
++    /* Guard against corrupt bitstreams/uninitialised values. Valid streams
++     * only signal 0/1 here. */
++    if (window_shape > 1)
++        window_shape = 0;
++    if (window_shape_prev > 1)
++        window_shape_prev = 0;
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
+     const real_t *window_long = NULL;
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..0940b6d 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -93,6 +93,16 @@ static void ic_predict(pred_state *state, real_t input, real_t *output, uint8_t
+     real_t COR[2];
+     real_t VAR[2];
+ 
++    /* Defensive programming: in OOM/corrupt-stream scenarios the predictor
++     * state pointer can be NULL. Avoid dereferencing and keep output sane.
++     */
++    if (state == NULL || output == NULL)
++        return;
++
++    /* If prediction is disabled, output should still be the unmodified input. */
++    if (!pred)
++        *output = input;
++
+     r[0] = inv_quant_pred(state->r[0]);
+     r[1] = inv_quant_pred(state->r[1]);
+     COR[0] = inv_quant_pred(state->COR[0]);
+@@ -187,6 +197,9 @@ static void ic_predict(pred_state *state, real_t input, real_t *output, uint8_t
+ 
+ static void reset_pred_state(pred_state *state)
+ {
++    if (state == NULL)
++        return;
++
+     state->r[0]   = 0;
+     state->r[1]   = 0;
+     state->COR[0] = 0;
+@@ -200,6 +213,9 @@ void pns_reset_pred_state(ic_stream *ics, pred_state *state)
+     uint8_t sfb, g, b;
+     uint16_t i, offs, offs2;
+ 
++    if (ics == NULL || state == NULL)
++        return;
++
+     /* prediction only for long blocks */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+         return;
+@@ -227,6 +243,9 @@ void reset_all_predictors(pred_state *state, uint16_t frame_len)
+ {
+     uint16_t i;
+ 
++    if (state == NULL)
++        return;
++
+     for (i = 0; i < frame_len; i++)
+         reset_pred_state(&state[i]);
+ }
+@@ -238,6 +257,9 @@ void ic_prediction(ic_stream *ics, real_t *spec, pred_state *state,
+     uint8_t sfb;
+     uint16_t bin;
+ 
++    if (ics == NULL || spec == NULL || state == NULL)
++        return;
++
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+     {
+         reset_all_predictors(state, frame_len);

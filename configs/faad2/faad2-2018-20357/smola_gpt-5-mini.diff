@@ -1,0 +1,17 @@
+diff --git a/libfaad/sbr_hfadj.h b/libfaad/sbr_hfadj.h
+index 03ef71a..f91cf5b 100644
+--- a/libfaad/sbr_hfadj.h
++++ b/libfaad/sbr_hfadj.h
+@@ -37,9 +37,9 @@ extern "C" {
+ 
+ typedef struct
+ {
+-    real_t G_lim_boost[MAX_L_E][MAX_M];
+-    real_t Q_M_lim_boost[MAX_L_E][MAX_M];
+-    real_t S_M_boost[MAX_L_E][MAX_M];
++    real_t G_lim_boost[MAX_L_E][64];
++    real_t Q_M_lim_boost[MAX_L_E][64];
++    real_t S_M_boost[MAX_L_E][64];
+ } sbr_hfadj_info;
+ 
+ 

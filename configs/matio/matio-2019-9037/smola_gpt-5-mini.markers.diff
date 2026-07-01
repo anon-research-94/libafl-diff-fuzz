@@ -1,0 +1,50 @@
+diff --git a/src/mat.c b/src/mat.c
+index a0bc257..2a55061 100644
+--- a/src/mat.c
++++ b/src/mat.c
+@@ -1786,17 +1786,18 @@
+  * @param matvar Pointer to the matvar_t structure
+  * @param printdata set to 1 if the Variables data should be printed, else 0
+  */
+ void
+ Mat_VarPrint( matvar_t *matvar, int printdata )
+ {
+     size_t nmemb = 0, i, j;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     const char *class_type_desc[18] = {"Undefined","Cell Array","Structure",
+        "Object","Character Array","Sparse Array","Double Precision Array",
+        "Single Precision Array", "8-bit, signed integer array",
+        "8-bit, unsigned integer array","16-bit, signed integer array",
+        "16-bit, unsigned integer array","32-bit, signed integer array",
+        "32-bit, unsigned integer array","64-bit, signed integer array",
+        "64-bit, unsigned integer array","Function","Opaque"};
+ 
+     if ( matvar == NULL )
+         return;
+@@ -1815,14 +1830,16 @@
+         }
+         printf("\n");
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     printf("Class Type: %s",class_type_desc[matvar->class_type]);
+     if ( matvar->isComplex )
+         printf(" (complex)");
+     else if ( matvar->isLogical )
+         printf(" (logical)");
+     printf("\n");
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if ( matvar->data_type ) {
+         const char *data_type_desc[23] = {"Unknown","8-bit, signed integer",
+            "8-bit, unsigned integer","16-bit, signed integer",
+            "16-bit, unsigned integer","32-bit, signed integer",
+            "32-bit, unsigned integer","IEEE 754 single-precision","RESERVED",
+@@ -1831,8 +1846,9 @@
+            "Compressed Data","Unicode UTF-8 Encoded Character Data",
+            "Unicode UTF-16 Encoded Character Data",
+            "Unicode UTF-32 Encoded Character Data","","String","Cell Array",
+            "Structure"};
+         printf(" Data Type: %s\n", data_type_desc[matvar->data_type]);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     }
+ 
+     if ( MAT_C_STRUCT == matvar->class_type ) {

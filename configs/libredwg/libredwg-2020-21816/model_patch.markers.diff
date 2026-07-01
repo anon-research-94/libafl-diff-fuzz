@@ -1,0 +1,93 @@
+diff --git a/programs/escape.c b/programs/escape.c
+index 8a90741..0bf9656 100644
+--- a/programs/escape.c
++++ b/programs/escape.c
+@@ -27,42 +27,53 @@
+ htmlescape (const char *restrict src, const int cp)
+ {
+   int len;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   char *dest, *d;
+   unsigned char *s;
+   if (!src)
+     return NULL;
+   len = strlen (src) + 10;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   d = malloc (len);
+   s = (unsigned char *)src;
+   dest = d;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   while (*s++)
+     {
+       const int off = d - dest;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+       if (off >= len - 8)
+         {
+           len += 10;
+           dest = realloc (dest, len);
+           d = dest + off;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         }
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       switch (*s)
+         {
+         case '"': strcat (d, "&quot;"); d += 6; break;
+         case '\'': strcat (d, "&#39;"); d += 5; break;
+         case '`': strcat (d, "&#96;"); d += 5; break;
+         case '&': strcat (d, "&amp;"); d += 5; break;
+         case '<': strcat (d, "&lt;"); d += 4; break;
+         case '>': strcat (d, "&gt;"); d += 4; break;
+         case '{': strcat (d, "&#123;"); d += 6; break;
+         case '}': strcat (d, "&#125;"); d += 6; break;
+         default:
+           if (*s >= 127) // maybe encodings, no utf8 (see htmlwescape)
+             {
+               sprintf (d, "&#x%X;", *s); // 4 + 4
+               d += strlen (d);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             }
+           else if (*s >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+             *d++ = *s;
++}
+         }
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     }
+   *d = 0;
+   return dest;
+@@ -81,9 +113,10 @@
+   while ((c = *tmp++))
+     len++;
+   len += 16;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+   d = dest = malloc (len);
+ 
+   while (*wstr++)
+     {
+       const int off = d - dest;
+       if (off >= len - 8)
+@@ -91,6 +123,7 @@
+           len += 16;
+           dest = realloc (dest, len);
+           d = dest + off;
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+         }
+       switch (*wstr)
+         {
+@@ -107,10 +140,15 @@
+             {
+               sprintf (d, "&#x%X;", *wstr);
+               d += strlen (d);
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+             }
+           else if (*wstr >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+             *d++ = *wstr;
++}
+         }
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     }
+   *d = 0;
+   return dest;

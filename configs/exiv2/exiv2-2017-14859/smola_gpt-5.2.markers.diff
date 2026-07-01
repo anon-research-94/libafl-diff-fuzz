@@ -1,0 +1,58 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..ff990e5 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1492,33 +1492,40 @@
+ #endif
+             return;
+         }
+         p += 4;
+         uint32_t isize= 0; // size of Exif.Sony1.PreviewImage
+         uint32_t size = typeSize * count;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         uint32_t offset = getLong(p, byteOrder());
+         byte* pData = p;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         if (   size > 4
+             && (   baseOffset() + offset >= size_
+                 || static_cast<int32_t>(baseOffset()) + offset <= 0)) {
+                 // #1143
+                 if ( object->tag() == 0x2001 && std::string(groupName(object->group())) == "Sony1" ) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                 	isize=size;
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ #ifndef SUPPRESS_WARNINGS
+             EXV_ERROR << "Offset of directory " << groupName(object->group())
+                       << ", entry 0x" << std::setw(4)
+                       << std::setfill('0') << std::hex << object->tag()
+                       << " is out of bounds: "
+                       << "Offset = 0x" << std::setw(8)
+                       << std::setfill('0') << std::hex << offset
+                       << "; truncating the entry\n";
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 				}
+                 size = 0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         }
+         if (size > 4) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             pData = const_cast<byte*>(pData_) + baseOffset() + offset;
+             if (size > static_cast<uint32_t>(pLast_ - pData)) {
+ #ifndef SUPPRESS_WARNINGS
+                 EXV_ERROR << "Upper boundary of data for "
+                           << "directory " << groupName(object->group())
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..ab8edf8 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -299,7 +299,8 @@
+     int StringValueBase::read(const byte* buf, long len, ByteOrder /*byteOrder*/)
+     {
+         // byteOrder not needed
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         if (buf) value_ = std::string(reinterpret_cast<const char*>(buf), len);
+         return 0;
+     }
+ 

@@ -1,0 +1,47 @@
+diff --git a/programs/dwg2dxf.c b/programs/dwg2dxf.c
+index 127750c..70fac03 100644
+--- a/programs/dwg2dxf.c
++++ b/programs/dwg2dxf.c
+@@ -104,6 +104,7 @@
+ int
+ main (int argc, char *argv[])
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   int i = 1;
+   int error = 0;
+   Dwg_Data dwg;
+@@ -255,7 +260,8 @@
+       error = dwg_read_file (filename_in, &dwg);
+       if (error >= DWG_ERR_CRITICAL)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           fprintf (stderr, "READ ERROR 0x%x\n", error);
+           goto final;
+         }
+ 
+@@ -358,5 +365,6 @@
+     }
+ 
+   // but only the result of the last conversion
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   return error >= DWG_ERR_CRITICAL ? 1 : 0;
+ }
+diff --git a/src/decode.c b/src/decode.c
+index 96b48ef..87cd38e 100644
+--- a/src/decode.c
++++ b/src/decode.c
+@@ -2399,11 +2399,14 @@
+               return type < SECTION_REVHISTORY ? DWG_ERR_INVALIDDWG
+                                                : DWG_ERR_VALUEOUTOFBOUNDS;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           memcpy (&decomp[i * info->size],
+                   &dat->chain[address + es.fields.address + 32],
+                   MIN (bytes_left, info->size));
+           bytes_left -= info->size;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+           sec_dat->size = max_decomp_size;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         }
+     }
+ 

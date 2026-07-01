@@ -1,0 +1,38 @@
+# Regression-test registry — exiv2   (prebuilt-binary harness, cmake)
+# `make test` (run from test/) drives the built exiv2 + sample programs via bash
+# scripts. The default `test` target is OFFLINE — the network (testx: http/curl/ssh),
+# video (testv), and EPS (teste) suites are SEPARATE targets and are not run.
+# Test scripts locate binaries via $EXIV2_BINDIR (cmake puts them in build/bin/) and
+# call sample programs (metacopy/exifprint), so the build MUST set EXIV2_BUILD_SAMPLES=ON
+# (build_config sets it OFF for fuzzing) — hence an explicit [build.fuzzer] override.
+harness_type  = "prebuilt"
+# detect_leaks=0: harmless to the native binary; under the fuzzer (ASAN) build it
+# matches the differential fuzzer's runtime so pre-existing leaks don't fail tests.
+test_commands = ["cd test && EXIV2_BINDIR=/src/exiv2/build/bin ASAN_OPTIONS=detect_leaks=0 make test"]
+
+[build.native]
+# -D_GNU_SOURCE: exiv2 0.26 redeclares strerror_r; without it modern glibc/clang
+# errors ("functions that differ only in return type"). samples ON for the test suite.
+# CXX_STANDARD 98->11: mirror the differential-fuzzer build_config; exiv2 0.26 pins
+# C++98 (no nullptr/etc.), so valid C++11 repairs fail to build without this bump.
+# Guarded: older exiv2 CVEs (e.g. 2017-*) have no cmake/mainSetup.cmake and don't pin
+# a standard, so the sed must be a no-op there, not a hard error that fails the build.
+commands = [
+    "if [ -f cmake/mainSetup.cmake ]; then sed -i 's/set(CMAKE_CXX_STANDARD 98)/set(CMAKE_CXX_STANDARD 11)/' cmake/mainSetup.cmake; fi",
+    "rm -rf build",
+    "mkdir -p build && cd build && cmake -DBUILD_SHARED_LIBS=OFF -DEXIV2_BUILD_SAMPLES=ON -DEXIV2_BUILD_EXIV2_COMMAND=ON '-DCMAKE_C_FLAGS=-w -D_GNU_SOURCE' '-DCMAKE_CXX_FLAGS=-w -D_GNU_SOURCE' ..",
+    "cd build && make -j8",
+]
+
+[build.fuzzer]
+# Mirrors build_config (afl-clang-fast++ + ASAN + -D_GNU_SOURCE) but forces
+# EXIV2_BUILD_SAMPLES=ON — the test suite needs metacopy/exifprint, which the
+# fuzz-target build_config (samples OFF) omits.
+# CXX_STANDARD 98->11: same bump as build_config (see [build.native]) for parity.
+# Guarded (file absent in older exiv2 CVEs) — see [build.native].
+commands = [
+    "if [ -f cmake/mainSetup.cmake ]; then sed -i 's/set(CMAKE_CXX_STANDARD 98)/set(CMAKE_CXX_STANDARD 11)/' cmake/mainSetup.cmake; fi",
+    "rm -rf build",
+    "mkdir -p build && cd build && cmake -DBUILD_SHARED_LIBS=OFF -DEXIV2_BUILD_SAMPLES=ON -DEXIV2_BUILD_EXIV2_COMMAND=ON -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast -DCMAKE_CXX_COMPILER=/src/aflplusplus/afl-clang-fast++ '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1 -D_GNU_SOURCE' '-DCMAKE_CXX_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1 -D_GNU_SOURCE' ..",
+    "cd build && make -j8",
+]

@@ -1,0 +1,18 @@
+diff --git a/src/vm.c b/src/vm.c
+index b04c9d7..f14e9f6 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1163,10 +1163,13 @@
+ hash_new_from_values(mrb_state *mrb, mrb_int argc, mrb_value *regs)
+ {
+   mrb_value hash = mrb_hash_new_capa(mrb, argc);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   while (argc--) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     mrb_hash_set(mrb, hash, regs[0], regs[1]);
+     regs += 2;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   return hash;
+ }
+ 

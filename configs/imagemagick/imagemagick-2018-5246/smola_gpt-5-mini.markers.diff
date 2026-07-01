@@ -1,0 +1,15 @@
+diff --git a/coders/pattern.c b/coders/pattern.c
+index bb22c16..a5893c7 100644
+--- a/coders/pattern.c
++++ b/coders/pattern.c
+@@ -977,7 +977,10 @@
+         break;
+       }
+   if (blob == (const void *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     ThrowReaderException(OptionError,"UnrecognizedImageFormat");
++}
+   image=BlobToImage(blob_info,blob,extent,exception);
+   if (image_info->size != (char *) NULL)
+     {

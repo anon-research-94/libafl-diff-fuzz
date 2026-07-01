@@ -1,0 +1,65 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..80f111d 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -4773,6 +4774,7 @@
+         (void)Mat_int32Swap(&data_type);
+         (void)Mat_int32Swap(&nBytes);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     switch ( data_type ) {
+         case MAT_T_COMPRESSED:
+         {
+@@ -4864,21 +4871,25 @@
+                     (void)Mat_uint32Swap(uncomp_buf);
+                 /* Name of variable */
+                 if ( uncomp_buf[0] == MAT_T_INT8 ) {    /* Name not in tag */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                     mat_uint32_t len, len_pad;
+                     if ( mat->byteswap )
+                         len = Mat_uint32Swap(uncomp_buf+1);
+                     else
+                         len = uncomp_buf[1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                     if ( len % 8 == 0 )
+                         len_pad = len;
+                     else
+                         len_pad = len + 8 - (len % 8);
+                     matvar->name = (char*)malloc(len_pad + 1);
+                     if ( NULL != matvar->name ) {
+                         /* Variable name */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+                         bytesread += InflateVarName(mat,matvar,matvar->name,len_pad);
+                         matvar->name[len] = '\0';
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+                     }
+                 } else {
+                     mat_uint32_t len = (uncomp_buf[0] & 0xffff0000) >> 16;
+@@ -4967,16 +5004,18 @@
+                 (void)Mat_uint32Swap(buf);
+             /* Name of variable */
+             if ( buf[0] == MAT_T_INT8 ) {    /* Name not in tag */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 mat_uint32_t len, len_pad;
+                 if ( mat->byteswap )
+                     len = Mat_uint32Swap(buf+1);
+                 else
+                     len = buf[1];
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+                 if ( len % 8 == 0 )
+                     len_pad = len;
+                 else
+                     len_pad = len + 8 - (len % 8);
+                 matvar->name = (char*)malloc(len_pad + 1);
+                 if ( NULL != matvar->name ) {
+                     readresult = fread(matvar->name, 1, len_pad, (FILE*)mat->fp);
+                     if ( readresult == len_pad ) {
+@@ -4987,6 +5049,7 @@
+                         (void)fseek((FILE*)mat->fp, fpos, SEEK_SET);
+                         break;
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+                 }
+             } else {
+                 mat_uint32_t len = (buf[0] & 0xffff0000) >> 16;

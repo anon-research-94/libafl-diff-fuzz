@@ -1,0 +1,12 @@
+diff --git a/src/filters/isoffin_read_ch.c b/src/filters/isoffin_read_ch.c
+index 257f5c6..bd96400 100644
+--- a/src/filters/isoffin_read_ch.c
++++ b/src/filters/isoffin_read_ch.c
+@@ -495,6 +495,7 @@
+ 				if (ch->pck) {
+ 					gf_filter_pck_discard(ch->pck);
+ 					ch->pck = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				}
+ 				isor_reader_get_sample(ch);
+ 				return;

@@ -1,0 +1,29 @@
+diff --git a/src/isomedia/stbl_write.c b/src/isomedia/stbl_write.c
+index 843a308..5b53452 100644
+--- a/src/isomedia/stbl_write.c
++++ b/src/isomedia/stbl_write.c
+@@ -1619,8 +1621,10 @@
+ GF_Err stbl_AppendSize(GF_SampleTableBox *stbl, u32 size, u32 nb_pack)
+ {
+ 	u32 i;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (!nb_pack) nb_pack = 1;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if (!stbl->SampleSize->sampleCount) {
+ 		stbl->SampleSize->sampleSize = size;
+ 		stbl->SampleSize->sampleCount += nb_pack;
+@@ -1630,11 +1644,13 @@
+ 		stbl->SampleSize->sampleCount += nb_pack;
+ 		return GF_OK;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if (!stbl->SampleSize->sizes || (stbl->SampleSize->sampleCount+nb_pack > stbl->SampleSize->alloc_size)) {
+ 		Bool init_table = (stbl->SampleSize->sizes==NULL) ? 1 : 0;
+ 		ALLOC_INC(stbl->SampleSize->alloc_size);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		if (stbl->SampleSize->sampleCount+nb_pack > stbl->SampleSize->alloc_size)
+ 			stbl->SampleSize->alloc_size = stbl->SampleSize->sampleCount+nb_pack;
+ 
+ 		stbl->SampleSize->sizes = (u32 *)gf_realloc(stbl->SampleSize->sizes, sizeof(u32)*stbl->SampleSize->alloc_size);
+ 		if (!stbl->SampleSize->sizes) return GF_OUT_OF_MEM;

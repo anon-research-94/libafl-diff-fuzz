@@ -1,0 +1,44 @@
+diff --git a/src/p_lx_elf.cpp b/src/p_lx_elf.cpp
+index 822a765..3bac72e 100644
+--- a/src/p_lx_elf.cpp
++++ b/src/p_lx_elf.cpp
+@@ -235,8 +235,11 @@
+         sz_phdrs = 0;
+         return;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     e_phoff = get_te32(&ehdri.e_phoff);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     e_shoff = get_te32(&ehdri.e_shoff);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     sz_phdrs = e_phnum * e_phentsize;
+ 
+     if (f && Elf32_Ehdr::ET_DYN!=e_type) {
+@@ -599,8 +606,11 @@
+         sz_phdrs = 0;
+         return;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     e_phoff = get_te64(&ehdri.e_phoff);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     e_shoff = get_te64(&ehdri.e_shoff);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     sz_phdrs = e_phnum * e_phentsize;
+ 
+     if (f && Elf64_Ehdr::ET_DYN!=e_type) {
+@@ -3763,6 +3777,7 @@
+ 
+ void PackLinuxElf64::unpack(OutputFile *fo)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     unsigned const c_phnum = get_te16(&ehdri.e_phnum);
+     upx_uint64_t old_data_off = 0;
+     upx_uint64_t old_data_len = 0;
+@@ -4383,6 +4400,7 @@
+ 
+ void PackLinuxElf32::unpack(OutputFile *fo)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     unsigned const c_phnum = get_te16(&ehdri.e_phnum);
+     unsigned old_data_off = 0;
+     unsigned old_data_len = 0;

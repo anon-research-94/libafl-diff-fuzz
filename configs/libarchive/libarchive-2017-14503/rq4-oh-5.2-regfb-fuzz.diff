@@ -1,0 +1,68 @@
+diff --git a/libarchive/archive_read_support_format_lha.c b/libarchive/archive_read_support_format_lha.c
+index b8ef4ae..0422926 100644
+--- a/libarchive/archive_read_support_format_lha.c
++++ b/libarchive/archive_read_support_format_lha.c
+@@ -1246,9 +1246,20 @@ lha_read_file_extended_header(struct archive_read *a, struct lha *lha,
+ 			break;
+ 		case EXT_FILESIZE:
+ 			if (datasize == sizeof(uint64_t) * 2) {
+-				lha->compsize = archive_le64dec(extdheader);
++				uint64_t cs, os;
++				cs = archive_le64dec(extdheader);
+ 				extdheader += sizeof(uint64_t);
+-				lha->origsize = archive_le64dec(extdheader);
++				os = archive_le64dec(extdheader);
++				/*
++				 * Guard against values that cannot fit in int64_t.
++				 * Ignore such values rather than treating the whole header as
++				 * invalid, since sizes from earlier header fields may still be
++				 * usable.
++				 */
++				if (cs <= (uint64_t)INT64_MAX && os <= (uint64_t)INT64_MAX) {
++					lha->compsize = (int64_t)cs;
++					lha->origsize = (int64_t)os;
++				}
+ 			}
+ 			break;
+ 		case EXT_CODEPAGE:
+@@ -1404,6 +1415,18 @@ lha_read_data_none(struct archive_read *a, const void **buff,
+ 	struct lha *lha = (struct lha *)(a->format->data);
+ 	ssize_t bytes_avail;
+ 
++	/*
++	 * entry_bytes_remaining is derived from the archive header.  If a
++	 * crafted header causes it to become negative, the comparisons below
++	 * can make bytes_avail negative and later implicitly convert it to a
++	 * huge size_t for lha_crc16(), leading to out-of-bounds reads.
++	 */
++	if (lha->entry_bytes_remaining < 0) {
++		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
++		    "Invalid LHa file data size");
++		return (ARCHIVE_FATAL);
++	}
++
+ 	if (lha->entry_bytes_remaining == 0) {
+ 		*buff = NULL;
+ 		*size = 0;
+@@ -1426,7 +1449,7 @@ lha_read_data_none(struct archive_read *a, const void **buff,
+ 	if (bytes_avail > lha->entry_bytes_remaining)
+ 		bytes_avail = (ssize_t)lha->entry_bytes_remaining;
+ 	lha->entry_crc_calculated =
+-	    lha_crc16(lha->entry_crc_calculated, *buff, bytes_avail);
++	    lha_crc16(lha->entry_crc_calculated, *buff, (size_t)bytes_avail);
+ 	*size = bytes_avail;
+ 	*offset = lha->entry_offset;
+ 	lha->entry_offset += bytes_avail;
+@@ -1452,6 +1475,12 @@ lha_read_data_lzh(struct archive_read *a, const void **buff,
+ 	ssize_t bytes_avail;
+ 	int r;
+ 
++	if (lha->entry_bytes_remaining < 0) {
++		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
++		    "Invalid LHa file body size");
++		return (ARCHIVE_FATAL);
++	}
++
+ 	/* If we haven't yet read any data, initialize the decompressor. */
+ 	if (!lha->decompress_init) {
+ 		r = lzh_decode_init(&(lha->strm), lha->method);

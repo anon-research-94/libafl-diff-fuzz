@@ -1,0 +1,13 @@
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index b7f7ade..47c34b9 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -643,6 +643,8 @@
+ 		if (!first_ent) {
+ 			i--;
+ 			gf_list_rem(traf->TrackRuns, i);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++			gf_list_del_item(movie->moof->trun_list, trun);
+ 			continue;
+ 		}
+ 		trun->flags = 0;

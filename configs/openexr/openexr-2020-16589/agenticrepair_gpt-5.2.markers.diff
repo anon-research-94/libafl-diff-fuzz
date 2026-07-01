@@ -1,0 +1,62 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+ struct NameCompare: std::binary_function <const char *, const char *, bool>
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return strcmp (x, y) < 0;
+     }
+ };
+ 
+diff --git a/OpenEXR/IlmImf/ImfTileOffsets.cpp b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+index 695076e..182ede4 100644
+--- a/OpenEXR/IlmImf/ImfTileOffsets.cpp
++++ b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+@@ -466,6 +466,7 @@
+ Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+@@ -506,6 +525,7 @@
+ const Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly) const
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+diff --git a/OpenEXR/IlmImf/ImfTiledInputFile.cpp b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+index 15c51c5..0b8b41f 100644
+--- a/OpenEXR/IlmImf/ImfTiledInputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+@@ -1306,6 +1306,7 @@
+         readNextTileData (_data->_streamData, _data, dx, dy, lx, ly,
+ 			  tileBuffer->buffer,
+                           pixelDataSize);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if(isMultiPart(version()))
+         {
+             if (old_dx!=dx || old_dy !=dy || old_lx!=lx || old_ly!=ly)
+diff --git a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+index de6cafe..e023568 100644
+--- a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+@@ -1503,6 +1503,7 @@
+         throw IEX_NAMESPACE::ArgExc ("Unknown LevelMode format.");
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+      bool random_y = _data->lineOrder==RANDOM_Y;
+ 
+     std::vector<int> dx_table(random_y ? numAllTiles : 1);

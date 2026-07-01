@@ -1,0 +1,37 @@
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index ec47865..d855e85 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -797,8 +797,10 @@
+                 pnext = (njs_vmcode_prop_next_t *) pc;
+                 retval = njs_scope_value(vm, pnext->retval);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                 next = value2->data.u.next;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                 if (next->index < next->array->length) {
+                     *retval = next->array->start[next->index++];
+ 
+@@ -808,6 +825,7 @@
+ 
+                 njs_mp_free(vm->mem_pool, next);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                 ret = sizeof(njs_vmcode_prop_next_t);
+                 break;
+ 
+@@ -1426,11 +1448,13 @@
+     next->array = njs_value_enumerate(vm, object, NJS_ENUM_KEYS,
+                                       NJS_ENUM_STRING, 0);
+     if (njs_slow_path(next->array == NULL)) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         njs_memory_error(vm);
+         return NJS_ERROR;
+     }
+ 
+     vm->retval.data.u.next = next;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+     code = (njs_vmcode_prop_foreach_t *) pc;
+ 

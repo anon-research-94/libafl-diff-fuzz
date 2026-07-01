@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_ac3.c b/src/filters/reframe_ac3.c
+index 7b6452e..2dcbd4a 100644
+--- a/src/filters/reframe_ac3.c
++++ b/src/filters/reframe_ac3.c
+@@ -481,6 +481,7 @@
+ 		}
+ 
+ 		if (!ctx->in_seek && remain >= ctx->hdr.framesize) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			dst_pck = gf_filter_pck_new_alloc(ctx->opid, ctx->hdr.framesize, &output);
+ 			if (!dst_pck) return GF_OUT_OF_MEM;
+ 

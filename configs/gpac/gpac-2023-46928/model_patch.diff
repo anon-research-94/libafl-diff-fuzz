@@ -1,0 +1,13 @@
+diff --git a/src/media_tools/isom_tools.c b/src/media_tools/isom_tools.c
+index 21f8905..c1f1c7c 100644
+--- a/src/media_tools/isom_tools.c
++++ b/src/media_tools/isom_tools.c
+@@ -3289,6 +3289,8 @@ GF_Err gf_media_change_pl(GF_ISOFile *file, u32 track, u32 profile, u32 compat,
+ 	}
+ 
+ 	avcc = gf_isom_avc_config_get(file, track, 1);
++        if (!avcc)
++                return GF_NON_COMPLIANT_BITSTREAM;
+ 	if (level) avcc->AVCLevelIndication = level;
+ 	if (compat) avcc->profile_compatibility = compat;
+ 	if (profile) avcc->AVCProfileIndication = profile;

@@ -1,0 +1,117 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..a393d45 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,28 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /*
++     * Harden against bitstream errors / API misuse.
++     * The SBR data structures are dimensioned for 2 channels.
++     * Fuzzed/invalid inputs can otherwise lead to invalid memory accesses
++     * further down (notably in hf_assembly()).
++     */
++    if (sbr == NULL || ch >= 2)
++        return 1;
++
++    /* Basic bounds on derived parameters used for array indexing. */
++    if (sbr->M > MAX_M)
++        return 1;
++    if ((uint16_t)sbr->kx + (uint16_t)sbr->M > 64)
++        return 1;
++    if (sbr->L_E[ch] > MAX_L_E)
++        return 1;
++
++    if (sbr->bs_limiter_bands > 3)
++        return 1;
++    if (sbr->bs_limiter_gains > 3)
++        return 1;
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -485,6 +507,13 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Bitstream hardening: limiter table can be corrupted. */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml1 > MAX_M) ml1 = MAX_M;
++            if (ml2 > MAX_M) ml2 = MAX_M;
++            if (ml2 <= ml1) continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -949,6 +978,13 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Bitstream hardening: limiter table can be corrupted. */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml1 > MAX_M) ml1 = MAX_M;
++            if (ml2 > MAX_M) ml2 = MAX_M;
++            if (ml2 <= ml1) continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1193,6 +1229,13 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Bitstream hardening: limiter table can be corrupted. */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml1 > MAX_M) ml1 = MAX_M;
++            if (ml2 > MAX_M) ml2 = MAX_M;
++            if (ml2 <= ml1) continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1498,8 +1541,16 @@ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg,
+     {
+         for (k = 0; k < sbr->N_L[sbr->bs_limiter_bands]; k++)
+         {
+-            for (m = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+-                 m < sbr->f_table_lim[sbr->bs_limiter_bands][k+1]; m++)
++            {
++                uint8_t m_start = sbr->f_table_lim[sbr->bs_limiter_bands][k];
++                uint8_t m_stop  = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
++                if (m_start > sbr->M) m_start = sbr->M;
++                if (m_stop  > sbr->M) m_stop  = sbr->M;
++                if (m_start > MAX_M) m_start = MAX_M;
++                if (m_stop  > MAX_M) m_stop  = MAX_M;
++                if (m_stop <= m_start) continue;
++
++                for (m = m_start; m < m_stop; m++)
+             {
+ #ifdef FIXED_POINT
+                  adj->G_lim_boost[l][m] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
+@@ -1507,6 +1558,7 @@ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg,
+                  adj->G_lim_boost[l][m] = sqrt(adj->G_lim_boost[l][m]);
+ #endif
+             }
++            }
+         }
+     }
+ }
+@@ -1532,6 +1584,14 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+ 
+     uint8_t h_SL;
+ 
++    /* Defensive: avoid dereferencing invalid pointers on corrupted streams. */
++    if (sbr == NULL || adj == NULL || ch >= 2)
++        return;
++
++    /* Allocation failures shouldn't crash the decoder. */
++    if (sbr->G_temp_prev[ch][0] == NULL || sbr->Q_temp_prev[ch][0] == NULL)
++        return;
++
+ 
+     if (sbr->Reset == 1)
+     {

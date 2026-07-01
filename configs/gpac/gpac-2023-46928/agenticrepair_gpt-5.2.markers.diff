@@ -1,0 +1,20 @@
+diff --git a/src/media_tools/isom_tools.c b/src/media_tools/isom_tools.c
+index 21f8905..506db4a 100644
+--- a/src/media_tools/isom_tools.c
++++ b/src/media_tools/isom_tools.c
+@@ -3289,12 +3289,15 @@
+ 	}
+ 
+ 	avcc = gf_isom_avc_config_get(file, track, 1);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (level) avcc->AVCLevelIndication = level;
+ 	if (compat) avcc->profile_compatibility = compat;
+ 	if (profile) avcc->AVCProfileIndication = profile;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	count = gf_list_count(avcc->sequenceParameterSets);
+ 	for (i=0; i<count; i++) {
+ 		GF_NALUFFParam *slc = gf_list_get(avcc->sequenceParameterSets, i);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		if (profile) slc->data[1] = profile;
+ 		if (level) slc->data[3] = level;
+ 	}

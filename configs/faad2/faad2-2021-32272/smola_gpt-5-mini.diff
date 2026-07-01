@@ -1,0 +1,66 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+index 1414684..80bb0df 100644
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -338,14 +338,53 @@ static int stszin(int size)
+     int cnt;
+     uint32_t ofs;
+ 
+-    // version/flags
+-    u32in();
+-    // Sample size
+-    u32in();
+-    // Number of entries
+-    mp4config.frame.ents = u32in();
+-    // fixme: check atom size
+-    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
++    /* Basic sanity: atom must be large enough to contain header + at least
++     * the number of entries field (3 u32s = 12 bytes). Guard here to avoid
++     * signed/unsigned conversion pitfalls later. */
++    if (size < 12)
++        return ERR_FAIL;
++
++    /* Read the three header u32 fields atomically and validate the read. */
++    {
++        uint32_t v1,v2,ents;
++        if (datain(&v1,4) != 4) return ERR_FAIL; v1 = bswap32(v1);
++        if (datain(&v2,4) != 4) return ERR_FAIL; v2 = bswap32(v2);
++        if (datain(&ents,4) != 4) return ERR_FAIL; ents = bswap32(ents);
++        (void)v1; (void)v2; /* v1/v2 currently unused but consumed */
++        mp4config.frame.ents = ents;
++
++        uint64_t need_bytes = 12ULL; /* we've consumed 3 u32 fields */
++        need_bytes += (uint64_t)mp4config.frame.ents * 4ULL;
++        if (need_bytes > (uint64_t)size)
++            return ERR_FAIL;
++
++        size_t count = (size_t)mp4config.frame.ents + 1;
++        if (count == 0 || count > (SIZE_MAX / sizeof(*mp4config.frame.data)))
++            return ERR_FAIL;
++        /* sanity cap to avoid excessive memory allocation from malformed files */
++        if (mp4config.frame.ents > 1000000)
++            return ERR_FAIL;
++    }
++
++    /* Basic validation: ensure the atom contains enough bytes for the
++     * declared number of entries. The 'size' parameter is the total
++     * atom size passed to this handler. Each entry is 4 bytes. Also
++     * guard against huge allocations by checking for multiplication
++     * overflow and imposing a sanity cap. */
++    {
++        uint64_t need_bytes = 12; /* we've already consumed 3 u32 fields */
++        need_bytes += (uint64_t)mp4config.frame.ents * 4ULL;
++        if (need_bytes > (uint64_t)size)
++            return ERR_FAIL;
++
++        size_t count = (size_t)mp4config.frame.ents + 1;
++        if (count == 0 || count > (SIZE_MAX / sizeof(*mp4config.frame.data)))
++            return ERR_FAIL;
++        /* sanity cap to avoid excessive memory allocation from malformed files */
++        if (mp4config.frame.ents > 10000000)
++            return ERR_FAIL;
++    }
++mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+                                   * (mp4config.frame.ents + 1));
+ 
+     if (!mp4config.frame.data)

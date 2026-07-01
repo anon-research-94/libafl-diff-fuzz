@@ -1,0 +1,64 @@
+diff --git a/src/p_lx_elf.cpp b/src/p_lx_elf.cpp
+index 822a765..3bac72e 100644
+--- a/src/p_lx_elf.cpp
++++ b/src/p_lx_elf.cpp
+@@ -235,8 +235,18 @@
+         sz_phdrs = 0;
+         return;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (0==e_phnum) throwCantUnpack("0==e_phnum");
+     e_phoff = get_te32(&ehdri.e_phoff);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if ((unsigned long)file_size < ((unsigned long)e_phoff + e_phnum * sizeof(Elf32_Phdr))) {
++        throwCantUnpack("bad e_phoff");
++    }
+     e_shoff = get_te32(&ehdri.e_shoff);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    if ((unsigned long)file_size < ((unsigned long)e_shoff + e_shnum * sizeof(Elf32_Shdr))) {
++        throwCantUnpack("bad e_shoff");
++    }
+     sz_phdrs = e_phnum * e_phentsize;
+ 
+     if (f && Elf32_Ehdr::ET_DYN!=e_type) {
+@@ -599,8 +606,18 @@
+         sz_phdrs = 0;
+         return;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++    if (0==e_phnum) throwCantUnpack("0==e_phnum");
+     e_phoff = get_te64(&ehdri.e_phoff);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++    if ((unsigned long)file_size < (e_phoff + e_phnum * sizeof(Elf64_Phdr))) {
++        throwCantUnpack("bad e_phoff");
++    }
+     e_shoff = get_te64(&ehdri.e_shoff);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++    if ((unsigned long)file_size < (e_shoff + e_shnum * sizeof(Elf64_Shdr))) {
++        throwCantUnpack("bad e_shoff");
++    }
+     sz_phdrs = e_phnum * e_phentsize;
+ 
+     if (f && Elf64_Ehdr::ET_DYN!=e_type) {
+@@ -3763,6 +3777,10 @@
+ 
+ void PackLinuxElf64::unpack(OutputFile *fo)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++    if (e_phoff != sizeof(Elf64_Ehdr)) {// Phdrs not contiguous with Ehdr
++        throwCantUnpack("bad e_phoff");
++    }
+     unsigned const c_phnum = get_te16(&ehdri.e_phnum);
+     upx_uint64_t old_data_off = 0;
+     upx_uint64_t old_data_len = 0;
+@@ -4383,6 +4400,10 @@
+ 
+ void PackLinuxElf32::unpack(OutputFile *fo)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++    if (e_phoff != sizeof(Elf32_Ehdr)) {// Phdrs not contiguous with Ehdr
++        throwCantUnpack("bad e_phoff");
++    }
+     unsigned const c_phnum = get_te16(&ehdri.e_phnum);
+     unsigned old_data_off = 0;
+     unsigned old_data_len = 0;

@@ -1,0 +1,112 @@
+diff --git a/programs/escape.c b/programs/escape.c
+index 8a90741..79c95d4 100644
+--- a/programs/escape.c
++++ b/programs/escape.c
+@@ -23,47 +24,58 @@
+ #include "common.h"
+ #include "escape.h"
+ 
+ char * ATTRIBUTE_MALLOC
+ htmlescape (const char *restrict src, const int cp)
+ {
+   int len;
+   char *dest, *d;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   unsigned char *s;
+   if (!src)
+     return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   len = strlen (src) + 10;
+   d = malloc (len);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   s = (unsigned char *)src;
+   dest = d;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   while (*s++)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       const int off = d - dest;
+       if (off >= len - 8)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+           len += 10;
+           dest = realloc (dest, len);
+           d = dest + off;
+         }
+       switch (*s)
+         {
+         case '"': strcat (d, "&quot;"); d += 6; break;
+         case '\'': strcat (d, "&#39;"); d += 5; break;
+         case '`': strcat (d, "&#96;"); d += 5; break;
+         case '&': strcat (d, "&amp;"); d += 5; break;
+         case '<': strcat (d, "&lt;"); d += 4; break;
+         case '>': strcat (d, "&gt;"); d += 4; break;
+         case '{': strcat (d, "&#123;"); d += 6; break;
+         case '}': strcat (d, "&#125;"); d += 6; break;
+         default:
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+           if (*s >= 127) // maybe encodings, no utf8 (see htmlwescape)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+               sprintf (d, "&#x%X;", *s); // 4 + 4
+               d += strlen (d);
+             }
+           else if (*s >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+             *d++ = *s;
++}
+         }
+     }
+   *d = 0;
+   return dest;
+ }
+@@ -78,40 +161,48 @@
+ 
+   if (!wstr)
+     return NULL;
+   while ((c = *tmp++))
+     len++;
+   len += 16;
+   d = dest = malloc (len);
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+ 
+   while (*wstr++)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       const int off = d - dest;
+       if (off >= len - 8)
+         {
+           len += 16;
+           dest = realloc (dest, len);
+           d = dest + off;
+         }
+       switch (*wstr)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+         case 34: strcat (d, "&quot;"); d += 6; break;
+         case 39: strcat (d, "&#39;"); d += 5; break;
+         case 38: strcat (d, "&amp;"); d += 5; break;
+         case 60: strcat (d, "&lt;"); d += 4; break;
+         case 62: strcat (d, "&gt;"); d += 4; break;
+         case 96: strcat (d, "&#96;"); d += 5; break;
+         case 123: strcat (d, "&#123;"); d += 6; break;
+         case 125: strcat (d, "&#125;"); d += 6; break;
+         default:
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+           if (*wstr >= 127) // utf8 encodings
+             {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+               sprintf (d, "&#x%X;", *wstr);
+               d += strlen (d);
+             }
+           else if (*wstr >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+             *d++ = *wstr;
++}
+         }
+     }
+   *d = 0;
+   return dest;
+ }

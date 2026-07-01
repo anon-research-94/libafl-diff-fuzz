@@ -1,0 +1,51 @@
+diff --git a/src/laser/lsr_dec.c b/src/laser/lsr_dec.c
+index 99d16aa..c9ec7ee 100644
+--- a/src/laser/lsr_dec.c
++++ b/src/laser/lsr_dec.c
+@@ -203,6 +203,7 @@
+ 	e = lsr_decode_laser_unit(codec, NULL);
+ 	gf_bs_del(codec->bs);
+ 	codec->bs = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return e;
+ }
+ 
+@@ -230,6 +232,7 @@
+ 	e = lsr_decode_laser_unit(codec, com_list);
+ 	gf_bs_del(codec->bs);
+ 	codec->bs = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if (e) return e;
+ 
+ 	for (i=0; i<gf_list_count(codec->unresolved_commands); i++) {
+@@ -838,9 +842,11 @@
+ 
+ static Fixed lsr_translate_coords(GF_LASeRCodec *lsr, u32 val, u32 nb_bits)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ #ifdef GPAC_FIXED_POINT
+ 	if (val >> (nb_bits-1) ) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		s32 neg = (s32) val - (1<<nb_bits);
+ 		if (neg < -FIX_ONE / 2)
+ 			return 2 * gf_divfix(INT2FIX(neg/2), lsr->res_factor);
+ 		return gf_divfix(INT2FIX(neg), lsr->res_factor);
+@@ -851,7 +860,8 @@
+ 	}
+ #else
+ 	if (val >> (nb_bits-1) ) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		s32 neg = (s32) val - (1<<nb_bits);
+ 		return gf_divfix(INT2FIX(neg), lsr->res_factor);
+ 	} else {
+ 		return gf_divfix(INT2FIX(val), lsr->res_factor);
+@@ -861,8 +870,9 @@
+ 
+ static Fixed lsr_translate_scale(GF_LASeRCodec *lsr, u32 val)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	if (val >> (lsr->coord_bits-1) ) {
+ 		s32 v = val - (1<<lsr->coord_bits);
+ 		return INT2FIX(v) / 256 ;
+ 	} else {
+ 		return INT2FIX(val) / 256;

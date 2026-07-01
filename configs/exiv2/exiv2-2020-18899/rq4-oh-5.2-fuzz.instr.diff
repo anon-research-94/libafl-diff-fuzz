@@ -1,0 +1,43 @@
+diff --git a/src/jp2image.cpp b/src/jp2image.cpp
+index 07afef0..22c88a5 100644
+--- a/src/jp2image.cpp
++++ b/src/jp2image.cpp
+@@ -502,13 +502,33 @@
+                             int address = io_->tell() - sizeof(subBox);
+                             subBox.length = getLong((byte*)&subBox.length, bigEndian);
+                             subBox.type   = getLong((byte*)&subBox.type, bigEndian);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++                            const long headerSize = static_cast<long>(sizeof(subBox));
++                            const long parentEnd  = static_cast<long>(position - sizeof(box) + box.length);
++                            const long ioPos      = io_->tell();
++                            const long ioSize     = static_cast<long>(io_->size());
++                            const long remainingFile = (ioSize >= 0 && ioPos >= 0 && ioSize >= ioPos) ? (ioSize - ioPos) : -1;
++                            const long remainingParentIncludingHeader = (parentEnd - ioPos) + headerSize;
++
++                            // Validate sub-box length before subtracting header size.
++                            // A malformed JP2 can set subBox.length < headerSize causing an underflow
++                            // and an uncontrolled allocation in DataBuf.
++                            bool invalidLength = subBox.length < static_cast<uint32_t>(headerSize) ||
++                                                 remainingParentIncludingHeader < static_cast<long>(subBox.length);
++                            if (!invalidLength && remainingFile >= 0) {
++                                invalidLength = static_cast<long>(subBox.length) > remainingFile;
++                            }
++                            if (invalidLength) {
++                                throw Error(kerFailedToReadImageData);
++                            }
+ 
+-                            // subBox.length makes no sense if it is larger than the rest of the file
+-                            if (subBox.length > io_->size() - io_->tell()) {
+-                                throw Error(kerCorruptedMetadata);
++                            const long payloadSize = static_cast<long>(subBox.length) - headerSize;
++                            DataBuf data(payloadSize);
++                            if (payloadSize > 0) {
++                                io_->read(data.pData_, data.size_);
+                             }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-                            DataBuf data(subBox.length-sizeof(box));
+-                            io_->read(data.pData_,data.size_);
++
+                             if ( bPrint ) {
+                                 out << Internal::stringFormat("%8ld | %8ld |  sub:",(size_t)address,(size_t)subBox.length)
+                                     << toAscii(subBox.type)

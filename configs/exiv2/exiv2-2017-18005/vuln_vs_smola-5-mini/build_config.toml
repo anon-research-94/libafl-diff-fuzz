@@ -1,0 +1,32 @@
+# build_config.toml — CVE-2017-18005 (exiv2 DataValue::toLong OOB read)
+# vuln_vs_secbench: v1 = unpatched, v2 = model_patch
+#
+# model_patch adds a bounds check in DataValue::toLong (src/value.cpp).  All
+# lines inside the toLong body (ok_=true; return value_[n]) also appear in
+# sister methods (toFloat etc.), so pre_inject_transforms inserts a unique
+# comment marker after the opening brace to serve as the anchor.  The
+# transform only touches text that's unchanged by both patches (the signature
+# + opening brace), so the same transform works for v1 and v2.
+
+[source]
+src_dir    = "/src/exiv2"
+patch_file = "/testcase/smola_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/exiv2"
+v2_bin = "/work/v2/bin/exiv2"
+
+[build_system]
+type = "cmake"
+cmake_build_dir = "build"
+cmake_targets   = ["exiv2"]
+pre_build_commands = [
+    "git apply --check /testcase/repo_changes.diff &>/dev/null && git apply /testcase/repo_changes.diff; rm -rf build",
+    "mkdir -p build && cd build && cmake -DEXIV2_ENABLE_PNG=ON -DEXIV2_ENABLE_WEBREADY=ON -DEXIV2_ENABLE_CURL=OFF -DEXIV2_ENABLE_BMFF=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast -DCMAKE_CXX_COMPILER=/src/aflplusplus/afl-clang-fast++ '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O0 -g -D_GNU_SOURCE' '-DCMAKE_CXX_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O0 -g -D_GNU_SOURCE' ..",
+]
+binary          = "build/bin/exiv2"
+clean_before    = false
+clean_before_v2 = false
+
+[harness]
+map_size = 65536

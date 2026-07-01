@@ -1,0 +1,117 @@
+diff --git a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+index 1822a58..6789ca2 100644
+--- a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
++++ b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+@@ -369,7 +369,8 @@
+       if (!mrb_undef_p(v)) {
+         mrb_print_error(mrb);
+       }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       n = EXIT_FAILURE;
+     }
+     else if (args.check_syntax) {
+       puts("Syntax OK");
+diff --git a/src/hash.c b/src/hash.c
+index fc6b6fa..3d33afd 100644
+--- a/src/hash.c
++++ b/src/hash.c
+@@ -509,7 +524,8 @@
+ static mrb_bool
+ ar_get(mrb_state *mrb, struct RHash *h, mrb_value key, mrb_value *valp)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   ea_each(ar_ea(h), ar_size(h), entry, {
+     if (!obj_eql(mrb, key, entry->key, h)) continue;
+     *valp = entry->val;
+     return TRUE;
+@@ -522,7 +537,8 @@
+ {
+   uint32_t size = ar_size(h);
+   hash_entry *entry;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   if ((entry = ea_get_by_key(mrb, ar_ea(h), size, key, h))) {
+     entry->val = val;
+   }
+   else {
+@@ -553,7 +568,8 @@
+ static mrb_bool
+ ar_delete(mrb_state *mrb, struct RHash *h, mrb_value key, mrb_value *valp)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   hash_entry *entry = ea_get_by_key(mrb, ar_ea(h), ar_size(h), key, h);
+   if (!entry) return FALSE;
+   *valp = entry->val;
+   entry_delete(entry);
+@@ -565,7 +580,8 @@
+ ar_shift(mrb_state *mrb, struct RHash *h, mrb_value *keyp, mrb_value *valp)
+ {
+   uint32_t size = ar_size(h);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   ea_each(ar_ea(h), size, entry, {
+     *keyp = entry->key;
+     *valp = entry->val;
+     entry_delete(entry);
+@@ -580,8 +595,9 @@
+   /* see comments in `h_rehash` */
+   uint32_t size = ar_size(h), w_size = 0, ea_capa = ar_ea_capa(h);
+   hash_entry *ea = ar_ea(h), *w_entry;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   ea_each(ea, size, r_entry, {
+     if ((w_entry = ea_get_by_key(mrb, ea, w_size, r_entry->key, h))) {
+       w_entry->val = r_entry->val;
+       ar_set_size(h, --size);
+       entry_delete(r_entry);
+@@ -913,7 +928,8 @@
+ ht_shift(mrb_state *mrb, struct RHash *h, mrb_value *keyp, mrb_value *valp)
+ {
+   hash_entry *ea = ht_ea(h);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+   ea_each(ea, ht_size(h), entry, {
+     ib_cycle_by_key(mrb, h, entry->key, it, {
+       if (ib_it_get(it) != U32(entry - ea)) continue;
+       *keyp = entry->key;
+@@ -941,7 +956,8 @@
+   ht_init(mrb, h, 0, ea, ea_capa, h_ht(h), ib_bit_for(size));
+   ht_set_size(h, size);
+   ht_set_ea_n_used(h, ht_ea_n_used(h));
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+   ea_each(ea, size, r_entry, {
+     ib_cycle_by_key(mrb, h, r_entry->key, it, {
+       if (ib_it_active_p(it)) {
+         if (!obj_eql(mrb, r_entry->key, ib_it_entry(it)->key, h)) continue;
+@@ -1151,6 +1166,7 @@
+ static void
+ hash_modify(mrb_state *mrb, mrb_value hash)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+   mrb_check_frozen(mrb, mrb_hash_ptr(hash));
+ }
+ 
+@@ -1239,6 +1260,7 @@
+ MRB_API void
+ mrb_hash_set(mrb_state *mrb, mrb_value hash, mrb_value key, mrb_value val)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+   hash_modify(mrb, hash);
+   key = h_key_for(mrb, key);
+   h_set(mrb, mrb_hash_ptr(hash), key, val);
+diff --git a/src/vm.c b/src/vm.c
+index 6133cbc..cc1bada 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -2766,6 +2766,7 @@
+       int lim = a+b*2+1;
+ 
+       hash = regs[a];
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       mrb_assert(mrb_hash_p(hash));
+       for (i=a+1; i<lim; i+=2) {
+         mrb_hash_set(mrb, hash, regs[i], regs[i+1]);
+@@ -2776,6 +2781,7 @@
+     CASE(OP_HASHCAT, B) {
+       mrb_value hash = regs[a];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+       mrb_assert(mrb_hash_p(hash));
+       mrb_hash_merge(mrb, hash, regs[a+1]);
+       mrb_gc_arena_restore(mrb, ai);

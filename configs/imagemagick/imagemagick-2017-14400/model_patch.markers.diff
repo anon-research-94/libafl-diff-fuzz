@@ -1,0 +1,24 @@
+diff --git a/MagickCore/cache.c b/MagickCore/cache.c
+index dc7187b..b7cf7ee 100644
+--- a/MagickCore/cache.c
++++ b/MagickCore/cache.c
+@@ -1645,8 +1645,9 @@
+                   exception);
+               if (status != MagickFalse)
+                 {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                   if (cache_info->reference_count == 1)
+                     cache_info->nexus_info=(NexusInfo **) NULL;
+                   destroy=MagickTrue;
+                   image->cache=clone_image.cache;
+                 }
+@@ -3852,8 +3850,9 @@
+         MagickPathExtent);
+       cache_info->type=DiskCache;
+       cache_info->offset=(*offset);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       cache_info->nexus_info=DestroyPixelCacheNexus(cache_info->nexus_info,
+         cache_info->number_threads);
+       if (OpenPixelCache(image,ReadMode,exception) == MagickFalse)
+         return(MagickFalse);
+       *offset+=cache_info->length+page_size-(cache_info->length % page_size);

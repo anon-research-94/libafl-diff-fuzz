@@ -1,0 +1,315 @@
+{
+  "run_id": "ag_func_20260630_105119",
+  "n_rows_evaluated": 402,
+  "scope_402": {
+    "n_patch_evaluations": 402,
+    "fuzz_total": 128,
+    "regression_total": 22,
+    "agent_generated_total": 0,
+    "fuzz_only": 112,
+    "regression_only": 6,
+    "agent_generated_only": 0,
+    "fuzz_and_regression_only": 16,
+    "fuzz_and_agent_generated_only": 0,
+    "regression_and_agent_generated_only": 0,
+    "all_three": 0,
+    "none": 268,
+    "fuzz_only_not_in_existing_or_agent": 112,
+    "agent_finds_fuzz_misses": 0,
+    "agent_evaluable_total": 163
+  },
+  "scope_evaluable": {
+    "n_patch_evaluations": 163,
+    "fuzz_total": 45,
+    "regression_total": 6,
+    "agent_generated_total": 0,
+    "fuzz_only": 42,
+    "regression_only": 3,
+    "agent_generated_only": 0,
+    "fuzz_and_regression_only": 3,
+    "fuzz_and_agent_generated_only": 0,
+    "regression_and_agent_generated_only": 0,
+    "all_three": 0,
+    "none": 115,
+    "fuzz_only_not_in_existing_or_agent": 42,
+    "agent_finds_fuzz_misses": 0,
+    "agent_evaluable_total": 163
+  },
+  "evaluable_total": 163,
+  "evaluable_fraction": 0.4055,
+  "generation": {
+    "status": {
+      "finished": 37,
+      "error": 25,
+      "runner_failed": 5
+    },
+    "with_tests": 48,
+    "n_cves": 67
+  },
+  "eval_status": {
+    "missing_generated_tests": 114,
+    "patched_build_failed": 15,
+    "completed": 163,
+    "vuln_baseline_failed": 110
+  },
+  "by_project": {
+    "exiv2": {
+      "rows": 24,
+      "evaluable": 9
+    },
+    "gpac": {
+      "rows": 138,
+      "evaluable": 52
+    },
+    "imagemagick": {
+      "rows": 36,
+      "evaluable": 12
+    },
+    "jq": {
+      "rows": 6,
+      "evaluable": 6
+    },
+    "libarchive": {
+      "rows": 6,
+      "evaluable": 6
+    },
+    "libdwarf": {
+      "rows": 12,
+      "evaluable": 0
+    },
+    "libheif": {
+      "rows": 12,
+      "evaluable": 0
+    },
+    "libplist": {
+      "rows": 6,
+      "evaluable": 6
+    },
+    "libredwg": {
+      "rows": 30,
+      "evaluable": 18
+    },
+    "matio": {
+      "rows": 12,
+      "evaluable": 6
+    },
+    "mruby": {
+      "rows": 78,
+      "evaluable": 12
+    },
+    "njs": {
+      "rows": 36,
+      "evaluable": 30
+    },
+    "wabt": {
+      "rows": 6,
+      "evaluable": 6
+    }
+  },
+  "per_source": {
+    "dev_patch": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 18,
+        "regression_total": 0,
+        "agent_generated_total": 0,
+        "fuzz_only": 18,
+        "regression_only": 0,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 49,
+        "fuzz_only_not_in_existing_or_agent": 18,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 27,
+        "fuzz_total": 7,
+        "regression_total": 0,
+        "agent_generated_total": 0,
+        "fuzz_only": 7,
+        "regression_only": 0,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 20,
+        "fuzz_only_not_in_existing_or_agent": 7,
+        "agent_finds_fuzz_misses": 0
+      }
+    },
+    "model_patch": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 15,
+        "regression_total": 1,
+        "agent_generated_total": 0,
+        "fuzz_only": 14,
+        "regression_only": 0,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 1,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 52,
+        "fuzz_only_not_in_existing_or_agent": 14,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 29,
+        "fuzz_total": 6,
+        "regression_total": 0,
+        "agent_generated_total": 0,
+        "fuzz_only": 6,
+        "regression_only": 0,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 23,
+        "fuzz_only_not_in_existing_or_agent": 6,
+        "agent_finds_fuzz_misses": 0
+      }
+    },
+    "agenticrepair_gpt-5-mini": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 27,
+        "regression_total": 6,
+        "agent_generated_total": 0,
+        "fuzz_only": 22,
+        "regression_only": 1,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 5,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 39,
+        "fuzz_only_not_in_existing_or_agent": 22,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 26,
+        "fuzz_total": 9,
+        "regression_total": 0,
+        "agent_generated_total": 0,
+        "fuzz_only": 9,
+        "regression_only": 0,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 17,
+        "fuzz_only_not_in_existing_or_agent": 9,
+        "agent_finds_fuzz_misses": 0
+      }
+    },
+    "agenticrepair_gpt-5.2": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 34,
+        "regression_total": 10,
+        "agent_generated_total": 0,
+        "fuzz_only": 25,
+        "regression_only": 1,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 9,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 32,
+        "fuzz_only_not_in_existing_or_agent": 25,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 26,
+        "fuzz_total": 11,
+        "regression_total": 4,
+        "agent_generated_total": 0,
+        "fuzz_only": 8,
+        "regression_only": 1,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 3,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 14,
+        "fuzz_only_not_in_existing_or_agent": 8,
+        "agent_finds_fuzz_misses": 0
+      }
+    },
+    "smola_gpt-5-mini": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 15,
+        "regression_total": 3,
+        "agent_generated_total": 0,
+        "fuzz_only": 14,
+        "regression_only": 2,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 1,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 50,
+        "fuzz_only_not_in_existing_or_agent": 14,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 28,
+        "fuzz_total": 5,
+        "regression_total": 1,
+        "agent_generated_total": 0,
+        "fuzz_only": 5,
+        "regression_only": 1,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 22,
+        "fuzz_only_not_in_existing_or_agent": 5,
+        "agent_finds_fuzz_misses": 0
+      }
+    },
+    "smola_gpt-5.2": {
+      "all": {
+        "n_patch_evaluations": 67,
+        "fuzz_total": 19,
+        "regression_total": 2,
+        "agent_generated_total": 0,
+        "fuzz_only": 19,
+        "regression_only": 2,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 46,
+        "fuzz_only_not_in_existing_or_agent": 19,
+        "agent_finds_fuzz_misses": 0
+      },
+      "evaluable": {
+        "n_patch_evaluations": 27,
+        "fuzz_total": 7,
+        "regression_total": 1,
+        "agent_generated_total": 0,
+        "fuzz_only": 7,
+        "regression_only": 1,
+        "agent_generated_only": 0,
+        "fuzz_and_regression_only": 0,
+        "fuzz_and_agent_generated_only": 0,
+        "regression_and_agent_generated_only": 0,
+        "all_three": 0,
+        "none": 19,
+        "fuzz_only_not_in_existing_or_agent": 7,
+        "agent_finds_fuzz_misses": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+index e81dd17..2a36d75 100644
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -265,14 +265,16 @@
+ 			break;
+ 		}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (buf_alloc<=fsize) {
+ 			_buf = gf_realloc(_buf, fsize+3);
+ 			buf_alloc = fsize+3;
+ 		}
+ 		//read into _buf+1 so that buf+1 is always %2 mem aligned as it can be loaded as unsigned short
+ 		gf_bs_read_data(bs, _buf+1, fsize);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		_buf[fsize+1]=0;
+ 		_buf[fsize+2]=0;
+ 		buf = _buf+1;
+ 
+ 		tag_idx = gf_itags_find_by_id3tag(ftag);

@@ -1,0 +1,31 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..8d87979 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8424,6 +8424,7 @@
+     assert(cstr_index != 00);
+     assert(cstr_index->tile_index != 00);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     /* expand the list? */
+     if ((cstr_index->tile_index[tileno].marknum + 1) >
+             cstr_index->tile_index[tileno].maxmarknum) {
+@@ -8456,7 +8462,8 @@
+     if (type == J2K_MS_SOT) {
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         if (cstr_index->tile_index[tileno].tp_index) {
+             cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
+         }
+ 
+@@ -9780,8 +9787,9 @@
+ 
+             /* Check marker size (does not include marker ID but includes marker size) */
+             if (l_marker_size < 2) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                 opj_event_msg(p_manager, EVT_ERROR, "Inconsistent marker size\n");
+                 return OPJ_FALSE;
+             }
+ 
+             /* cf. https://code.google.com/p/openjpeg/issues/detail?id=226 */

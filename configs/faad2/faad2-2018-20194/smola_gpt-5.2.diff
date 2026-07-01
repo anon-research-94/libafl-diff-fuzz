@@ -1,0 +1,97 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..33a0bfa 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -482,9 +482,19 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             uint8_t ml1, ml2;
+ 
+             /* bounds of current limiter bands */
++
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds checks: the bitstream-derived limiter table can be
++             * inconsistent (e.g. values larger than M due to wrap-around).
++             * Clamp to the valid subband range to prevent stack/struct OOB writes.
++             */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml2 <= ml1)
++                continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -527,7 +537,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+ 
+                 /* check if m is on a noise band border */
+-                if ((m + sbr->kx) == sbr->f_table_noise[current_f_noise_band+1])
++                if ((current_f_noise_band+1 < 64) && ((m + sbr->kx) == sbr->f_table_noise[current_f_noise_band+1]))
+                 {
+                     /* step to next noise band */
+                     current_f_noise_band++;
+@@ -535,7 +545,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+ 
+                 /* check if m is on a resolution band border */
+-                if ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band2+1])
++                if ((current_res_band2+1 < 64) && ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band2+1]))
+                 {
+                     /* accumulate a whole range of equal Q_Ms */
+                     if (Q_M_size > 0)
+@@ -553,7 +563,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+ 
+                 /* check if m is on a HI_RES band border */
+-                if ((m + sbr->kx) == sbr->f_table_res[HI_RES][current_hi_res_band+1])
++                if ((current_hi_res_band+1 < 64) && ((m + sbr->kx) == sbr->f_table_res[HI_RES][current_hi_res_band+1]))
+                 {
+                     /* step to next HI_RES band */
+                     current_hi_res_band++;
+@@ -946,9 +956,19 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             uint8_t ml1, ml2;
+ 
+             /* bounds of current limiter bands */
++
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds checks: the bitstream-derived limiter table can be
++             * inconsistent (e.g. values larger than M due to wrap-around).
++             * Clamp to the valid subband range to prevent stack/struct OOB writes.
++             */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml2 <= ml1)
++                continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1190,14 +1210,24 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+             uint8_t ml1, ml2;
+ 
++
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Defensive bounds checks: the bitstream-derived limiter table can be
++             * inconsistent (e.g. values larger than M due to wrap-around).
++             * Clamp to the valid subband range to prevent stack/struct OOB writes.
++             */
++            if (ml1 > sbr->M) ml1 = sbr->M;
++            if (ml2 > sbr->M) ml2 = sbr->M;
++            if (ml2 <= ml1)
++                continue;
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {
+-                if ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
++                if ((current_res_band+1 < 64) && ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band+1]))
+                 {
+                     current_res_band++;
+                 }

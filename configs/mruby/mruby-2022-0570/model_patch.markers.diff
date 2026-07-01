@@ -1,0 +1,13 @@
+diff --git a/src/vm.c b/src/vm.c
+index 6133cbc..e9f8feb 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -708,7 +708,8 @@
+   ci->u.target_class = c;
+   /* remove first symbol from arguments */
+   if (n == 15) {     /* variable length arguments */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     regs[0] = mrb_ary_subseq(mrb, regs[0], 1, RARRAY_LEN(regs[0]) - 1);
+   }
+   else { /* n > 0 */
+     for (int i=0; i<n; i++) {

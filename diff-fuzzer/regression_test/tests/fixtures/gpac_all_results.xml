@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GPACTestSuite version="2.3-DEV">
+<TestSuiteResults NumTests="4" TestsPassed="2" TestsFailed="2" />
+ <test name="aac-ps" result="dash:Fail import:Fail " date="x"></test>
+ <test name="bifs-all-isom" result="inspect-res3:HashFail " date="x"></test>
+ <test name="nhml" result="OK" date="x"></test>
+ <test name="avc-au-delim" result="single:OK " date="x"></test>
+</GPACTestSuite>

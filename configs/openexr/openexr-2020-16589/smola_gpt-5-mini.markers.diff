@@ -1,0 +1,109 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+ struct NameCompare: std::binary_function <const char *, const char *, bool>
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	return strcmp (x, y) < 0;
+     }
+ };
+ 
+diff --git a/OpenEXR/IlmImf/ImfTileOffsets.cpp b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+index 695076e..7124cf7 100644
+--- a/OpenEXR/IlmImf/ImfTileOffsets.cpp
++++ b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+@@ -412,45 +412,47 @@
+ bool
+ TileOffsets::isValidTile (int dx, int dy, int lx, int ly) const
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     if(lx<0 || ly < 0 || dx<0 || dy < 0) return false;
+     switch (_mode)
+     {
+       case ONE_LEVEL:
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (lx == 0 &&
+ 	    ly == 0 &&
+ 	    _offsets.size() > 0 &&
+             int(_offsets[0].size()) > dy &&
+             int(_offsets[0][dy].size()) > dx)
+ 	{
+             return true;
+ 	}
+ 
+         break;
+ 
+       case MIPMAP_LEVELS:
+ 
+         if (lx < _numXLevels &&
+ 	    ly < _numYLevels &&
+             int(_offsets.size()) > lx &&
+             int(_offsets[lx].size()) > dy &&
+             int(_offsets[lx][dy].size()) > dx)
+ 	{
+             return true;
+ 	}
+ 
+         break;
+ 
+       case RIPMAP_LEVELS:
+ 
+         if (lx < _numXLevels &&
+ 	    ly < _numYLevels &&
+ 	    (_offsets.size() > (size_t) lx+  ly *  (size_t) _numXLevels) &&
+             int(_offsets[lx + ly * _numXLevels].size()) > dy &&
+             int(_offsets[lx + ly * _numXLevels][dy].size()) > dx)
+ 	{
+             return true;
+ 	}
+ 
+         break;
+ 
+@@ -466,11 +468,12 @@
+ Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly)
+ {
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+     // the cooresponding offset.
+     //
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+     switch (_mode)
+     {
+@@ -506,11 +509,12 @@
+ const Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly) const
+ {
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+     // the cooresponding offset.
+     //
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+     switch (_mode)
+     {
+diff --git a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+index de6cafe..671e537 100644
+--- a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+@@ -455,7 +455,8 @@
+     if (currentPosition == 0)
+         currentPosition = streamData->os->tellp();
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     ofd->tileOffsets (dx, dy, lx, ly) = currentPosition;
+ 
+     #ifdef DEBUG
+ 	assert (streamData->os->tellp() == currentPosition);

@@ -1,0 +1,32 @@
+diff --git a/src/njs_object_prop.c b/src/njs_object_prop.c
+index 6bf1c28..02d0f14 100644
+--- a/src/njs_object_prop.c
++++ b/src/njs_object_prop.c
+@@ -128,6 +128,7 @@
+         return NJS_OK;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (njs_prop_getter(prop) == NULL) {
+         njs_set_undefined(retval);
+         return NJS_OK;
+diff --git a/src/njs_value.c b/src/njs_value.c
+index 296f057..977e6a1 100644
+--- a/src/njs_value.c
++++ b/src/njs_value.c
+@@ -1130,6 +1130,7 @@
+                 break;
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             if (njs_prop_getter(prop) == NULL) {
+                 njs_set_undefined(retval);
+                 break;
+@@ -1465,6 +1470,7 @@
+             break;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (njs_prop_getter(prop) == NULL) {
+             njs_set_undefined(removed);
+             break;

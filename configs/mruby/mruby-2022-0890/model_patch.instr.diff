@@ -1,0 +1,35 @@
+diff --git a/mrbgems/mruby-fiber/src/fiber.c b/mrbgems/mruby-fiber/src/fiber.c
+index 0d85bed..322ed36 100644
+--- a/mrbgems/mruby-fiber/src/fiber.c
++++ b/mrbgems/mruby-fiber/src/fiber.c
+@@ -208,15 +208,24 @@
+     if (!c->ci->proc) {
+       mrb_raise(mrb, E_FIBER_ERROR, "double resume (current)");
+     }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    mrb_stack_extend(mrb, len+2); /* for receiver and (optional) block */
+-    b = c->stbase+1;
+-    e = b + len;
+-    while (b<e) {
+-      *b++ = *a++;
+-    }
+     if (vmexec) {
+       c->ci--;                    /* pop dummy callinfo */
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (len >= 15) {
++      mrb_stack_extend(mrb, 3);   /* for receiver, args and (optional) block */
++      c->stbase[1] = mrb_ary_new_from_values(mrb, len, a);
++      len = 15;
++    }
++    else {
++      mrb_stack_extend(mrb, len+2); /* for receiver and (optional) block */
++      b = c->stbase+1;
++      e = b + len;
++      while (b<e) {
++        *b++ = *a++;
++      }
++    }
+     c->cibase->n = len;
+     value = c->stbase[0] = MRB_PROC_ENV(c->cibase->proc)->stack[0];
+   }

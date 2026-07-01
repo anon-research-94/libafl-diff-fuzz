@@ -1,0 +1,37 @@
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..c6bfdba 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -142,6 +142,11 @@
+     njs_value_t        index, value;
+     njs_object_prop_t  *prop;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (njs_slow_path(!array->object.fast_array)) {
++        return NJS_OK;
++    }
++
+     njs_set_array(&value, array);
+     array->object.fast_array = 0;
+ 
+diff --git a/src/test/njs_unit_test.c b/src/test/njs_unit_test.c
+index ef5b3ca..5bd444d 100644
+--- a/src/test/njs_unit_test.c
++++ b/src/test/njs_unit_test.c
+@@ -13808,6 +13808,16 @@
+               "d.enumerable && d.writable && d.configurable"),
+       njs_str("true") },
+ 
++    { njs_str("const arr = [1,2];"
++              "function f(arg) {"
++              "        const desc = {get: arg};"
++              "        Object.defineProperty(desc, 'set', desc);"
++              "        Object.defineProperty(arr, 1, desc);"
++              "}"
++              "f(f);"
++              "njs.dump(arr)"),
++      njs_str("[1,'[Getter]']") },
++
+     { njs_str("Object.defineProperties()"),
+       njs_str("TypeError: Object.defineProperties is called on non-object") },
+ 

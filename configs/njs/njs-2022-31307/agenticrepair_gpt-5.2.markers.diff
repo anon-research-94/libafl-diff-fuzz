@@ -1,0 +1,12 @@
+diff --git a/src/njs_iterator.c b/src/njs_iterator.c
+index 90c3046..616abbe 100644
+--- a/src/njs_iterator.c
++++ b/src/njs_iterator.c
+@@ -532,6 +532,7 @@
+         }
+ 
+         length = njs_string_prop(&string_prop, value);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         end = string_prop.start + string_prop.size;
+ 
+         if ((size_t) length == string_prop.size) {

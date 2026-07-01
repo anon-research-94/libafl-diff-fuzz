@@ -1,0 +1,32 @@
+# build_config.toml — CVE-2022-0717 (mruby)
+# dev_vs_secbench: v1 = dev_patch, v2 = model_patch (secbench)
+# map_size measured: 91079 edges -> 131072.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+[harness]
+map_size = 131072

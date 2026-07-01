@@ -1,0 +1,31 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 08d497f..2d429ec 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -2986,9 +2986,9 @@
+   if (data != (unsigned char *) NULL) \
+     data=(unsigned char *) RelinquishMagickMemory(data); \
+   if (stream_info != (DCMStreamInfo *) NULL) \
+     stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
+   ThrowReaderException((exception),(message)); \
+ }
+ 
+   char
+     explicit_vr[MagickPathExtent],
+@@ -3270,8 +3275,8 @@
+           if ((quantum != 0) && (length != 0))
+             {
+               if (length > GetBlobSize(image))
+                 ThrowReaderException(CorruptImageError,
+                   "InsufficientImageDataInFile");
+               if (~length >= 1)
+                 data=(unsigned char *) AcquireQuantumMemory(length+1,quantum*
+                   sizeof(*data));
+@@ -3851,7 +3855,7 @@
+       }
+       read_info=DestroyImageInfo(read_info);
+       image=DestroyImage(image);
+       return(GetFirstImageInList(images));
+     }
+   if (info.depth != (1UL*MAGICKCORE_QUANTUM_DEPTH))
+     {

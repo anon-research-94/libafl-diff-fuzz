@@ -1,0 +1,89 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..408ad50 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,58 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /*
++     * Defensive validation:
++     * The SBR bitstream can be malformed and may cause invalid dimensions
++     * (e.g. L_E > MAX_L_E or M > MAX_M). Those values are later used as loop
++     * bounds and array indices into the fixed-size stack object 'adj', which
++     * can lead to stack-buffer-overflows and subsequent crashes.
++     */
++    if (sbr == NULL)
++        return 1;
++
++    if (ch >= 2)
++        return 1;
++
++    if (sbr->L_E[ch] > MAX_L_E)
++        sbr->L_E[ch] = MAX_L_E;
++
++    if (sbr->M > MAX_M)
++        sbr->M = MAX_M;
++
++    if (sbr->bs_limiter_bands >= 4)
++        sbr->bs_limiter_bands = 0;
++
++    if (sbr->bs_limiter_gains >= 4)
++        sbr->bs_limiter_gains = 0;
++
++    /*
++     * Sanitize limiter table derived indices before using them as array bounds.
++     * Rejecting the whole frame here changes decoder behavior; instead clamp
++     * to safe ranges so malformed streams don't crash.
++     */
++    {
++        uint8_t b = sbr->bs_limiter_bands;
++        uint8_t nL = sbr->N_L[b];
++        uint8_t prev = 0;
++        uint8_t k;
++
++        if (nL >= 64)
++            nL = 63;
++        sbr->N_L[b] = nL;
++
++        for (k = 0; k <= nL; k++)
++        {
++            uint8_t v = sbr->f_table_lim[b][k];
++            if (v > sbr->M)
++                v = sbr->M;
++            if (k != 0 && v < prev)
++                v = prev;
++            sbr->f_table_lim[b][k] = v;
++            prev = v;
++        }
++    }
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -1532,6 +1584,16 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+ 
+     uint8_t h_SL;
+ 
++    /* sbr/adj are dereferenced extensively below; avoid NULL/invalid access */
++    if (sbr == NULL || adj == NULL)
++        return;
++    if (ch >= 2)
++        return;
++    if (sbr->L_E[ch] > MAX_L_E)
++        return;
++    if (sbr->M > MAX_M)
++        return;
++
+ 
+     if (sbr->Reset == 1)
+     {
+@@ -1621,8 +1683,6 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+                 QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) = MUL_R(G_filt, QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]))
+                     + MUL_F(Q_filt, RE(V[fIndexNoise]));
+ #endif
+-                if (sbr->bs_extension_id == 3 && sbr->bs_extension_data == 42)
+-                    QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) = 16428320;
+ #ifndef SBR_LOW_POWER
+ #ifndef FIXED_POINT
+                 QMF_IM(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) = G_filt * QMF_IM(Xsbr[i + sbr->tHFAdj][m+sbr->kx])

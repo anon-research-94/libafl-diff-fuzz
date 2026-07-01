@@ -1,0 +1,13 @@
+diff --git a/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp b/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
+index 6a1fbfd..da061bd 100644
+--- a/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
++++ b/OpenEXR/IlmImf/ImfMultiPartInputFile.cpp
+@@ -571,7 +571,8 @@
+             
+             
+             
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             if(partNumber<0 || partNumber> static_cast<int>(parts.size()))
+             {
+                 throw IEX_NAMESPACE::IoExc("part number out of range");
+             }

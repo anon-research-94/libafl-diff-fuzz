@@ -1,0 +1,11 @@
+# Regression-test registry — njs   (prebuilt-binary harness)
+# `make test` runs the built njs binary; the toolchain is fixed at ./configure time.
+#   --build fuzzer  → config-derived build_harness build (afl-clang-fast+ASAN from build_config)
+#   --build native  → plain ./configure + make (system cc, no sanitizer)
+harness_type  = "prebuilt"
+test_commands = ["make test"]
+
+[build.native]
+# -j8 (not nproc): parallel regression builds saturate disk I/O on many-core hosts.
+commands = ["rm -rf build", "./configure", "make -j8"]
+# [build.fuzzer] intentionally omitted → runner uses build_target.py (build_harness).

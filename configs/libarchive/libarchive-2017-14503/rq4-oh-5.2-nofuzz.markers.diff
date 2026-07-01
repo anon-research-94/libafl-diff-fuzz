@@ -1,0 +1,57 @@
+diff --git a/libarchive/archive_read_support_format_lha.c b/libarchive/archive_read_support_format_lha.c
+index b8ef4ae..33201e7 100644
+--- a/libarchive/archive_read_support_format_lha.c
++++ b/libarchive/archive_read_support_format_lha.c
+@@ -1246,9 +1246,11 @@
+ 			break;
+ 		case EXT_FILESIZE:
+ 			if (datasize == sizeof(uint64_t) * 2) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				lha->compsize = archive_le64dec(extdheader);
+ 				extdheader += sizeof(uint64_t);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				lha->origsize = archive_le64dec(extdheader);
+ 			}
+ 			break;
+ 		case EXT_CODEPAGE:
+@@ -1404,6 +1415,7 @@
+ 	struct lha *lha = (struct lha *)(a->format->data);
+ 	ssize_t bytes_avail;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if (lha->entry_bytes_remaining == 0) {
+ 		*buff = NULL;
+ 		*size = 0;
+@@ -1425,8 +1448,10 @@
+ 	}
+ 	if (bytes_avail > lha->entry_bytes_remaining)
+ 		bytes_avail = (ssize_t)lha->entry_bytes_remaining;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	lha->entry_crc_calculated =
+ 	    lha_crc16(lha->entry_crc_calculated, *buff, bytes_avail);
+ 	*size = bytes_avail;
+ 	*offset = lha->entry_offset;
+ 	lha->entry_offset += bytes_avail;
+@@ -1452,6 +1480,7 @@
+ 	ssize_t bytes_avail;
+ 	int r;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	/* If we haven't yet read any data, initialize the decompressor. */
+ 	if (!lha->decompress_init) {
+ 		r = lzh_decode_init(&(lha->strm), lha->method);
+@@ -1491,11 +1525,13 @@
+ 	lha->strm.next_in = __archive_read_ahead(a, 1, &bytes_avail);
+ 	if (bytes_avail <= 0) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Truncated LHa file body");
+ 		return (ARCHIVE_FATAL);
+ 	}
+ 	if (bytes_avail > lha->entry_bytes_remaining)
+ 		bytes_avail = (ssize_t)lha->entry_bytes_remaining;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 
+ 	lha->strm.avail_in = (int)bytes_avail;
+ 	lha->strm.total_in = 0;

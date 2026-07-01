@@ -1,0 +1,58 @@
+diff --git a/src/njs_json.c b/src/njs_json.c
+index 0b7d1cb..47dc827 100644
+--- a/src/njs_json.c
++++ b/src/njs_json.c
+@@ -2081,32 +2081,34 @@
+ 
+         val = njs_prop_value(prop);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-        if (!state->fast_array) {
+-            if (prop->type == NJS_PROPERTY_HANDLER) {
+-                pq.scratch = *prop;
+-                prop = &pq.scratch;
+-                ret = njs_prop_handler(prop)(vm, prop, &state->value, NULL,
+-                                             njs_prop_value(prop));
++        if (prop->type == NJS_PROPERTY_HANDLER) {
++            pq.scratch = *prop;
++            prop = &pq.scratch;
++            ret = njs_prop_handler(prop)(vm, prop, &state->value, NULL,
++                                         njs_prop_value(prop));
+ 
+-                if (njs_slow_path(ret == NJS_ERROR)) {
+-                    return ret;
+-                }
+-
+-                val = njs_prop_value(prop);
++            if (njs_slow_path(ret == NJS_ERROR)) {
++                return ret;
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-            if (njs_is_accessor_descriptor(prop)) {
+-                if (njs_prop_getter(prop) != NULL) {
+-                    if (njs_prop_setter(prop) != NULL) {
+-                        val = njs_value_arg(&string_get_set);
++            val = njs_prop_value(prop);
++        }
+ 
+-                    } else {
+-                        val = njs_value_arg(&string_get);
+-                    }
++        if (njs_is_accessor_descriptor(prop)) {
++            if (njs_prop_getter(prop) != NULL) {
++                if (njs_prop_setter(prop) != NULL) {
++                    val = njs_value_arg(&string_get_set);
+ 
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-                    val = njs_value_arg(&string_set);
++                    val = njs_value_arg(&string_get);
+                 }
++
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++            } else {
++                val = njs_value_arg(&string_set);
+             }
+         }
+ 

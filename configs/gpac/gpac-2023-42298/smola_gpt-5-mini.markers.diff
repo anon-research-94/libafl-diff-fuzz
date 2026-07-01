@@ -1,0 +1,12 @@
+diff --git a/src/bifs/unquantize.c b/src/bifs/unquantize.c
+index 008a830..de3cb61 100644
+--- a/src/bifs/unquantize.c
++++ b/src/bifs/unquantize.c
+@@ -285,6 +285,7 @@
+ 	Fixed tang[4], delta;
+ 	s32 dir;
+ 	if (NbBits>32) return GF_NON_COMPLIANT_BITSTREAM;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (NbComp != 2 && NbComp != 3) return GF_BAD_PARAM;
+ 
+ 	//only 2 or 3 comp in the quantized version

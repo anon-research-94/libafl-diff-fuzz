@@ -1,0 +1,139 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..3249755 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -141,7 +141,7 @@ static uint8_t estimate_current_envelope(sbr_info *sbr, sbr_hfadj_info *adj,
+ 
+     if (sbr->bs_interpol_freq == 1)
+     {
+-        for (l = 0; l < sbr->L_E[ch]; l++)
++        for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+         {
+             uint8_t i, l_i, u_i;
+ 
+@@ -186,7 +186,7 @@ static uint8_t estimate_current_envelope(sbr_info *sbr, sbr_hfadj_info *adj,
+             }
+         }
+     } else {
+-        for (l = 0; l < sbr->L_E[ch]; l++)
++        for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+         {
+             for (p = 0; p < sbr->n[sbr->f[ch][l]]; p++)
+             {
+@@ -453,7 +453,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         uint8_t current_f_noise_band = 0;
+         uint8_t current_res_band = 0;
+@@ -485,6 +485,17 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++            if (ml1 >= MAX_M)
++            {
++                /* nothing to process in this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -917,7 +928,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     ALIGN real_t S_M[MAX_M];
+ 
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         uint8_t current_f_noise_band = 0;
+         uint8_t current_res_band = 0;
+@@ -949,6 +960,17 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++            if (ml1 >= MAX_M)
++            {
++                /* nothing to process in this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1164,7 +1186,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+     ALIGN real_t G_boost;
+     ALIGN real_t S_M[MAX_M];
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         uint8_t current_f_noise_band = 0;
+         uint8_t current_res_band = 0;
+@@ -1193,6 +1215,17 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++            if (ml1 >= MAX_M)
++            {
++                /* nothing to process in this limiter band */
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1360,7 +1393,7 @@ static void calc_gain_groups(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg, ui
+     uint8_t grouping;
+     uint8_t S_mapped;
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         uint8_t current_res_band = 0;
+         i = 0;
+@@ -1416,7 +1449,7 @@ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg,
+     uint8_t l, k, m;
+     real_t E_total, E_total_est, G_target, acc;
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         for (k = 0; k < sbr->N_G[l]; k++)
+         {
+@@ -1494,7 +1527,7 @@ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg,
+         }
+     }
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         for (k = 0; k < sbr->N_L[sbr->bs_limiter_bands]; k++)
+         {
+@@ -1543,7 +1576,7 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+     fIndexSine = sbr->psi_is_prev[ch];
+ 
+ 
+-    for (l = 0; l < sbr->L_E[ch]; l++)
++    for (l = 0; l < sbr->L_E[ch] && l < MAX_L_E; l++)
+     {
+         uint8_t no_noise = (l == sbr->l_A[ch] || l == sbr->prevEnvIsShort[ch]) ? 1 : 0;
+ 

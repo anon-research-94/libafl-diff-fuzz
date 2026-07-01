@@ -1,0 +1,33 @@
+diff --git a/src/njs_object_prop.c b/src/njs_object_prop.c
+index 6bf1c28..005c2ea 100644
+--- a/src/njs_object_prop.c
++++ b/src/njs_object_prop.c
+@@ -102,7 +102,8 @@
+         ret = njs_lvlhsh_find(&object->hash, lhq);
+ 
+         if (njs_fast_path(ret == NJS_OK)) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             goto found;
+         }
+ 
+         ret = njs_lvlhsh_find(&object->shared_hash, lhq);
+diff --git a/src/njs_value.c b/src/njs_value.c
+index 296f057..c54e36d 100644
+--- a/src/njs_value.c
++++ b/src/njs_value.c
+@@ -1487,13 +1487,15 @@
+         return NJS_ERROR;
+     }
+ 
+     /* GC: release value. */
+     if (removed != NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         njs_value_assign(removed, njs_prop_value(prop));
+     }
+ 
+     prop->type = NJS_WHITEOUT;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     njs_set_invalid(njs_prop_value(prop));
+ 
+     return NJS_OK;
+ }

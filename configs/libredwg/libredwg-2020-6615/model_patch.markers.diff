@@ -1,0 +1,24 @@
+diff --git a/examples/dwg2svg2.c b/examples/dwg2svg2.c
+index 60e3888..8d39e60 100644
+--- a/examples/dwg2svg2.c
++++ b/examples/dwg2svg2.c
+@@ -322,16 +322,19 @@
+       return;
+     }
+   hdr = dwg_ref_get_object (ref, &error);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   log_if_error ("reference_get_object");
+   abs_ref = dwg_ref_get_absref (ref, &error);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   log_if_error ("ref_get_abs_ref");
+   if (!hdr)
+     {
+       fprintf (stderr, "Found null ref->obj\n");
+       return;
+     }
+ 
+   _hdr = dwg_object_to_BLOCK_HEADER (hdr);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   dynget (_hdr, "BLOCK_HEADER", "name", &name);
+   // name = dwg_obj_block_header_get_name (_hdr, &error);
+   // log_if_error ("block_header_get_name");

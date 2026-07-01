@@ -1,0 +1,164 @@
+diff --git a/src/p_lx_elf.cpp b/src/p_lx_elf.cpp
+index 96f5838..c813cc0 100644
+--- a/src/p_lx_elf.cpp
++++ b/src/p_lx_elf.cpp
+@@ -1573,8 +1573,9 @@
+     }
+     Elf32_Dyn const *const dynp0 = dynp;
+     unsigned ndx = 1+ 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (dynp)
+     for (; ; ++ndx, ++dynp) {
+         unsigned const d_tag = get_te32(&dynp->d_tag);
+         if (d_tag < DT_NUM) {
+             if (Elf32_Dyn::DT_NEEDED != d_tag
+@@ -1592,6 +1617,7 @@
+             break;  // check here so that dt_table[DT_NULL] is set
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     upx_dt_init = 0;
+          if (dt_table[Elf32_Dyn::DT_INIT])          upx_dt_init = Elf32_Dyn::DT_INIT;
+     else if (dt_table[Elf32_Dyn::DT_PREINIT_ARRAY]) upx_dt_init = Elf32_Dyn::DT_PREINIT_ARRAY;
+@@ -4478,6 +4506,7 @@
+     // Packed ET_DYN has original PT_DYNAMIC for info needed by rtld.
+     Elf64_Phdr const *const dynhdr = elf_find_ptype(Elf64_Phdr::PT_DYNAMIC, phdri, c_phnum);
+     bool const is_shlib = !!dynhdr;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if (is_shlib) {
+         // Unpack and output the Ehdr and Phdrs for real.
+         // This depends on position within input file fi.
+@@ -4486,7 +4519,8 @@
+ 
+         // The first PT_LOAD.  Part is not compressed (for benefit of rtld.)
+         fi->seek(0, SEEK_SET);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         fi->readx(ibuf, get_te64(&dynhdr->p_offset) + get_te64(&dynhdr->p_filesz));
+         overlay_offset -= sizeof(linfo);
+         xct_off = overlay_offset;
+         e_shoff = get_te64(&ehdri.e_shoff);
+@@ -4501,6 +4538,7 @@
+             // un-Relocate dynsym (DT_SYMTAB) which is below xct_off
+             dynseg = (Elf64_Dyn const *)ibuf.subref(
+                 "bad DYNAMIC", get_te64(&dynhdr->p_offset), get_te64(&dynhdr->p_filesz));
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             dynstr = (char const *)elf_find_dynamic(Elf64_Dyn::DT_STRTAB);
+             sec_dynsym = elf_find_section_type(Elf64_Shdr::SHT_DYNSYM);
+             if (sec_dynsym) {
+@@ -4537,6 +4579,7 @@
+             }
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         total_in  = xct_off;
+         total_out = xct_off;
+         ph.u_len = 0;
+@@ -4644,6 +4690,7 @@
+                 load_off = get_te64(&phdr->p_offset);
+                 load_va = get_te64(&phdr->p_vaddr);
+                 fi->seek(old_data_off, SEEK_SET);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+                 fi->readx(ibuf, old_data_len);
+                 total_in  += old_data_len;
+                 total_out += old_data_len;
+@@ -4658,8 +4707,9 @@
+                     if (dyn_off < load_off) {
+                         continue;  // Oops.  Not really is_shlib ?  [built by 'rust' ?]
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+                     Elf64_Dyn *dyn = (Elf64_Dyn *)((unsigned char *)ibuf +
+                         (dyn_off - load_off));
+                     dynseg = dyn; invert_pt_dynamic(dynseg);
+                     for (unsigned j2= 0; j2 < dyn_len; ++dyn, j2 += sizeof(*dyn)) {
+                         upx_uint64_t const tag = get_te64(&dyn->d_tag);
+@@ -4943,12 +5006,14 @@
+     unsigned vaddr = get_te32(&phdr->p_vaddr);
+     unsigned filesz = get_te32(&phdr->p_filesz), memsz = get_te32(&phdr->p_memsz);
+     unsigned align = get_te32(&phdr->p_align);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     if (s < t || (u32_t)file_size < s
+     ||  (3 & t) || (7 & (filesz | memsz))  // .balign 4; 8==sizeof(Elf32_Dyn)
+     ||  (-1+ align) & (t ^ vaddr)
+     ||  filesz < sizeof(Elf32_Dyn)
+     ||  memsz  < sizeof(Elf32_Dyn)
+     ||  filesz < memsz) {
+         char msg[50]; snprintf(msg, sizeof(msg), "bad PT_DYNAMIC phdr[%u]",
+             (unsigned)(phdr - phdri));
+         throwCantPack(msg);
+@@ -5044,12 +5112,14 @@
+     upx_uint64_t vaddr = get_te64(&phdr->p_vaddr);
+     upx_uint64_t filesz = get_te64(&phdr->p_filesz), memsz = get_te64(&phdr->p_memsz);
+     upx_uint64_t align = get_te64(&phdr->p_align);
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+     if (s < t || (upx_uint64_t)file_size < s
+     ||  (7 & t) || (0xf & (filesz | memsz))  // .balign 8; 16==sizeof(Elf64_Dyn)
+     ||  (-1+ align) & (t ^ vaddr)
+     ||  filesz < sizeof(Elf64_Dyn)
+     ||  memsz  < sizeof(Elf64_Dyn)
+     ||  filesz < memsz) {
+         char msg[50]; snprintf(msg, sizeof(msg), "bad PT_DYNAMIC phdr[%u]",
+             (unsigned)(phdr - phdri));
+         throwCantPack(msg);
+@@ -5066,8 +5139,9 @@
+     }
+     Elf64_Dyn const *const dynp0 = dynp;
+     unsigned ndx = 1+ 0;
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+     if (dynp)
+     for (; ; ++ndx, ++dynp) {
+         upx_uint64_t const d_tag = get_te64(&dynp->d_tag);
+         if (d_tag>>32) { // outrageous
+             char msg[50]; snprintf(msg, sizeof(msg),
+@@ -5090,6 +5188,7 @@
+             break;  // check here so that dt_table[DT_NULL] is set
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     upx_dt_init = 0;
+          if (dt_table[Elf64_Dyn::DT_INIT])          upx_dt_init = Elf64_Dyn::DT_INIT;
+     else if (dt_table[Elf64_Dyn::DT_PREINIT_ARRAY]) upx_dt_init = Elf64_Dyn::DT_PREINIT_ARRAY;
+@@ -5439,7 +5540,8 @@
+ 
+         // The first PT_LOAD.  Part is not compressed (for benefit of rtld.)
+         fi->seek(0, SEEK_SET);
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+         fi->readx(ibuf, get_te32(&dynhdr->p_offset) + get_te32(&dynhdr->p_filesz));
+         overlay_offset -= sizeof(linfo);
+         xct_off = overlay_offset;
+         e_shoff = get_te32(&ehdri.e_shoff);
+@@ -5454,6 +5559,7 @@
+             // un-Relocate dynsym (DT_SYMTAB) which is below xct_off
+             dynseg = (Elf32_Dyn const *)ibuf.subref(
+                 "bad DYNAMIC", get_te32(&dynhdr->p_offset), get_te32(&dynhdr->p_filesz));
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+             dynstr = (char const *)elf_find_dynamic(Elf32_Dyn::DT_STRTAB);
+             sec_dynsym = elf_find_section_type(Elf32_Shdr::SHT_DYNSYM);
+             if (sec_dynsym) {
+@@ -5490,6 +5600,7 @@
+             }
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+         total_in  = xct_off;
+         total_out = xct_off;
+         ph.u_len = 0;
+@@ -5597,6 +5711,7 @@
+                 load_off = get_te32(&phdr->p_offset);
+                 load_va  = get_te32(&phdr->p_vaddr);
+                 fi->seek(old_data_off, SEEK_SET);
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+                 fi->readx(ibuf, old_data_len);
+                 total_in  += old_data_len;
+                 total_out += old_data_len;
+@@ -5611,8 +5728,9 @@
+                     if (dyn_off < load_off) {
+                         continue;  // Oops.  Not really is_shlib ?  [built by 'rust' ?]
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+                     Elf32_Dyn *dyn = (Elf32_Dyn *)((unsigned char *)ibuf +
+                         (dyn_off - load_off));
+                     dynseg = dyn; invert_pt_dynamic(dynseg);
+                     for (unsigned j2= 0; j2 < dyn_len; ++dyn, j2 += sizeof(*dyn)) {
+                         unsigned const tag = get_te32(&dyn->d_tag);

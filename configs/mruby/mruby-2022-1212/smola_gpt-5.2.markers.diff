@@ -1,0 +1,86 @@
+diff --git a/src/string.c b/src/string.c
+index 0273f74..0795efa 100644
+--- a/src/string.c
++++ b/src/string.c
+@@ -1210,15 +1211,17 @@
+ static mrb_value
+ str_escape(mrb_state *mrb, mrb_value str, mrb_bool inspect)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   const char *p, *pend;
+   char buf[4];  /* `\x??` or UTF-8 character */
+   mrb_value result = mrb_str_new_lit(mrb, "\"");
+ #ifdef MRB_UTF8_STRING
+   uint32_t ascii_flag = MRB_STR_ASCII;
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   p = RSTRING_PTR(str); pend = RSTRING_END(str);
+   for (;p < pend; p++) {
+     unsigned char c, cc;
+ #ifdef MRB_UTF8_STRING
+     if (inspect) {
+@@ -1226,24 +1240,27 @@
+       if (clen > 1) {
+         mrb_int i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         for (i=0; i<clen; i++) {
+           buf[i] = p[i];
+         }
+         mrb_str_cat(mrb, result, buf, clen);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         p += clen-1;
+         ascii_flag = 0;
+         continue;
+       }
+     }
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     c = *p;
+     if (c == '"'|| c == '\\' || (c == '#' && IS_EVSTR(p+1, pend))) {
+       buf[0] = '\\'; buf[1] = c;
+       mrb_str_cat(mrb, result, buf, 2);
+       continue;
+     }
+     if (ISPRINT(c)) {
+       buf[0] = c;
+       mrb_str_cat(mrb, result, buf, 1);
+       continue;
+     }
+@@ -1259,13 +1273,15 @@
+       default: cc = 0; break;
+     }
+     if (cc) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       buf[0] = '\\';
+       buf[1] = (char)cc;
+       mrb_str_cat(mrb, result, buf, 2);
+       continue;
+     }
+     else {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+       buf[0] = '\\';
+       buf[1] = 'x';
+       buf[3] = mrb_digitmap[c % 16]; c /= 16;
+       buf[2] = mrb_digitmap[c % 16];
+@@ -1276,7 +1290,8 @@
+   mrb_str_cat_lit(mrb, result, "\"");
+ #ifdef MRB_UTF8_STRING
+   if (inspect) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     mrb_str_ptr(str)->flags |= ascii_flag;
+     mrb_str_ptr(result)->flags |= ascii_flag;
+   }
+   else {
+@@ -1284,9 +1298,10 @@
+   }
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+   return result;
+ }
+ 
+ static void
+ mrb_str_aset(mrb_state *mrb, mrb_value str, mrb_value indx, mrb_value alen, mrb_value replace)
+ {

@@ -1,0 +1,25 @@
+diff --git a/MagickCore/composite.c b/MagickCore/composite.c
+index 78d6dff..99e91d1 100644
+--- a/MagickCore/composite.c
++++ b/MagickCore/composite.c
+@@ -654,18 +654,20 @@
+               q+=GetPixelChannels(image);
+               continue;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+           for (i=0; i < (ssize_t) GetPixelChannels(image); i++)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             PixelChannel channel = GetPixelChannelChannel(image,i);
+             PixelTrait traits = GetPixelChannelTraits(image,channel);
+             PixelTrait source_traits=GetPixelChannelTraits(source_image,
+               channel);
+             if (traits == UndefinedPixelTrait)
+               continue;
+             if (source_traits != UndefinedPixelTrait)
+               SetPixelChannel(image,channel,p[i],q);
+             else if (channel == AlphaPixelChannel)
+               SetPixelChannel(image,channel,OpaqueAlpha,q);
+           }
+           p+=GetPixelChannels(source_image);
+           q+=GetPixelChannels(image);

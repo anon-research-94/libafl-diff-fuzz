@@ -1,0 +1,31 @@
+  Total: 1454
+     OK: 1446
+     KO: 0
+   Skip: 8
+
+>>> Bintest host <<<
+........FFF........FF.......................FF..FFFF..F......
+Fail: regression for #1564 (mrbgems: mruby-bin-mruby)
+ - Assertion[1]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+     - Assertion[1-3] exit success?.
+        Expected: false
+          Actual: true
+ - Assertion[2]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+Fail: mruby -c option (mrbgems: mruby-bin-mruby)
+ - Assertion[2]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+Fail: unhandled exception (mrbgems: mruby-bin-mruby)
+ - Assertion[1]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+Fail: codegen error (mrbgems: mruby-bin-mruby)
+ - Assertion[1]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+Fail: top level local variables are in file scope (mrbgems: mruby-bin-mruby)
+ - Assertion[1]
+    Fail: assert_mruby (mrbgems: mruby-bin-mruby)
+  Total: 61
+     OK: 49
+     KO: 12
+   Skip: 0

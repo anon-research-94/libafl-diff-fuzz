@@ -1,0 +1,13 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..c202b41 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1518,7 +1520,8 @@
+         }
+         if (size > 4) {
+             pData = const_cast<byte*>(pData_) + baseOffset() + offset;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             if (size > static_cast<uint32_t>(pLast_ - pData)) {
+ #ifndef SUPPRESS_WARNINGS
+                 EXV_ERROR << "Upper boundary of data for "
+                           << "directory " << groupName(object->group())

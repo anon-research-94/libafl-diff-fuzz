@@ -1,0 +1,48 @@
+# gpac-2023-4754 vuln_vs_rq4-oh-5.2-fuzz: v1 vs v2 = vuln / rq4-oh-5.2-fuzz
+
+[target]
+v1_bin  = "/work/v1/bin/MP4Box"
+v2_bin  = "/work/v2/bin/MP4Box"
+v1_args = ["-dash", "1000", "{input}"]
+v2_args = ["-dash", "1000", "{input}"]
+v1_workdir = "/tmp/dfw_v1_{pid}"
+v2_workdir = "/tmp/dfw_v2_{pid}"
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 10000
+
+[output]
+comparison = "dir"
+
+[gate]
+marker_count = 5
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-rq4-oh-5.2-fuzz"
+file_extension = "bin"
+
+[fuzzer]
+map_size    = 262144
+max_seconds = 3600

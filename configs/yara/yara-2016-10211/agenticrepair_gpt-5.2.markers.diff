@@ -1,0 +1,13 @@
+diff --git a/libyara/grammar.c b/libyara/grammar.c
+index 9ab6dfe..963e7c5 100644
+--- a/libyara/grammar.c
++++ b/libyara/grammar.c
+@@ -2651,7 +2651,8 @@
+         }
+ 
+         compiler->loop_address[compiler->loop_depth] = addr;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         compiler->loop_identifier[compiler->loop_depth] = (yyvsp[-4].c_string);
+         compiler->loop_depth++;
+       }
+ #line 2658 "grammar.c" /* yacc.c:1646  */

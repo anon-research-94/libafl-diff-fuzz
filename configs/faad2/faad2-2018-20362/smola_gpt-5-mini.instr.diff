@@ -1,0 +1,41 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..cb6cefa 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -190,6 +190,10 @@
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++        /* LD mode doesn't define short windows; use standard short windows as fallback */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++        window_short      = fb->short_window[window_shape];
++        window_short_prev = fb->short_window[window_shape_prev];
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];
+@@ -200,6 +203,14 @@
+     }
+ #endif
+ 
++    /* ensure overlap pointer is valid; if NULL, use zero buffer */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (overlap == NULL) {
++        static ALIGN real_t zero_overlap[2*1024];
++        memset(zero_overlap, 0, sizeof(zero_overlap));
++        overlap = zero_overlap;
++    }
++
+ #if 0
+     for (i = 0; i < 1024; i++)
+     {
+@@ -357,6 +367,10 @@
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++        /* LD mode doesn't define short windows; use standard short windows as fallback */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++        window_short      = fb->short_window[window_shape];
++        window_short_prev = fb->short_window[window_shape_prev];
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];

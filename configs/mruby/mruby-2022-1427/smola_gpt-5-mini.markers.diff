@@ -1,0 +1,12 @@
+diff --git a/src/object.c b/src/object.c
+index d03bfcf..f14367a 100644
+--- a/src/object.c
++++ b/src/object.c
+@@ -465,6 +465,7 @@
+ {
+   struct RClass *cl = mrb_class(mrb, obj);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   switch (c->tt) {
+     case MRB_TT_MODULE:
+     case MRB_TT_CLASS:

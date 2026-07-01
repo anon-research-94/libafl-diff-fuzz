@@ -1,0 +1,19 @@
+diff --git a/src/class.c b/src/class.c
+index c761f46..a9439d7 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -1763,10 +1763,12 @@
+ MRB_API struct RClass*
+ mrb_class_real(struct RClass* cl)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  if (cl == 0)
+-    return NULL;
++  if (cl == 0) return NULL;
+   while ((cl->tt == MRB_TT_SCLASS) || (cl->tt == MRB_TT_ICLASS)) {
+     cl = cl->super;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (cl == 0) return NULL;
+   }
+   return cl;
+ }

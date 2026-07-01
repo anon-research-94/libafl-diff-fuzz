@@ -1,0 +1,40 @@
+diff --git a/coders/pattern.c b/coders/pattern.c
+index bb22c16..128199e 100644
+--- a/coders/pattern.c
++++ b/coders/pattern.c
+@@ -977,8 +977,20 @@
+         break;
+       }
+   if (blob == (const void *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    ThrowReaderException(OptionError,"UnrecognizedImageFormat");
++    {
++      blob_info=DestroyImageInfo(blob_info);
++      ThrowReaderException(OptionError,"UnrecognizedImageFormat");
++    }
++}
+   image=BlobToImage(blob_info,blob,extent,exception);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  if (image == (Image *) NULL)
++    {
++      blob_info=DestroyImageInfo(blob_info);
++      return((Image *) NULL);
++    }
+   if (image_info->size != (char *) NULL)
+     {
+       Image
+@@ -989,6 +997,13 @@
+       */
+       pattern_image=image;
+       image=AcquireImage(image_info,exception);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++      if (image == (Image *) NULL)
++        {
++          blob_info=DestroyImageInfo(blob_info);
++          pattern_image=DestroyImage(pattern_image);
++          return((Image *) NULL);
++        }
+       (void) TextureImage(image,pattern_image,exception);
+       pattern_image=DestroyImage(pattern_image);
+     }

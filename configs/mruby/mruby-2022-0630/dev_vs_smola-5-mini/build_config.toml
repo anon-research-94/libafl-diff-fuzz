@@ -1,0 +1,40 @@
+# build_config.toml — CVE-2022-0630 (mruby Hash#merge type-confusion crash)
+# dev_vs_secbench: v1 = dev_patch, v2 = model_patch
+#
+# Dev patches OP_HASHCAT in src/vm.c; model patches hash_modify() in src/hash.c.
+# Per Rule 24, dev_vs_secbench instruments the union of both patches' edit
+# sites.  The hash.c anchor differs between v1 (dev-patched, hash.c
+# unchanged) and v2 (model-patched), so a separate instrumentation_v2 is
+# declared for that marker.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/smola_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1 (dev-only): OP_HASHCAT assert/ensure_hash_type replacement in vm.c.
+# Same anchor works for both v1 (dev-patched) and v2 (model-patched) —
+# the surrounding line is unchanged in both.
+[harness]
+map_size = 131072

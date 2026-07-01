@@ -1,0 +1,28 @@
+diff --git a/src/ietf/rtp_pck_mpeg4.c b/src/ietf/rtp_pck_mpeg4.c
+index d8bec0d..b39a932 100644
+--- a/src/ietf/rtp_pck_mpeg4.c
++++ b/src/ietf/rtp_pck_mpeg4.c
+@@ -421,6 +421,7 @@
+ 	}
+ 
+ 	if (!nalu) return GF_OK;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 	/*need a new RTP packet*/
+ 	if (!builder->bytesInPacket) {
+@@ -559,6 +563,7 @@
+ 	}
+ 
+ 	if (!nalu) return GF_OK;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 	/*need a new RTP packet*/
+ 	if (!builder->bytesInPacket) {
+@@ -714,6 +722,7 @@
+ 	}
+ 
+ 	if (!nalu) return GF_OK;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+ 	/*need a new RTP packet*/
+ 	if (!builder->bytesInPacket) {

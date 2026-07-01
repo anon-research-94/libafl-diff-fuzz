@@ -1,0 +1,60 @@
+diff --git a/coders/jpeg.c b/coders/jpeg.c
+index 275be95..81883b6 100644
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -564,15 +564,19 @@
+       break;
+     *p++=(unsigned char) c;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   if (i != (ssize_t) length)
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+         CorruptImageError,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       return(FALSE);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   error_manager->profile=NULL;
+   icc_profile=(StringInfo *) GetImageProfile(image,"icc");
+   if (icc_profile != (StringInfo *) NULL)
+     {
+@@ -694,9 +701,11 @@
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+         CorruptImageError,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       return(FALSE);
+     }
+   /* The IPTC profile is actually an 8bim */
+   iptc_profile=(StringInfo *) GetImageProfile(image,"8bim");
+@@ -794,9 +801,11 @@
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+         CorruptImageError,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+       return(FALSE);
+     }
+   if (marker == 1)
+     {
+@@ -1196,10 +1203,11 @@
+       if (error_manager.profile != (StringInfo *) NULL)
+         error_manager.profile=DestroyStringInfo(error_manager.profile);
+       (void) CloseBlob(image);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+       number_pixels=(MagickSizeType) image->columns*image->rows;
+       if (number_pixels != 0)
+         return(GetFirstImageInList(image));
+       return(DestroyImage(image));
+     }
+   jpeg_info.client_data=(void *) &error_manager;
+   jpeg_create_decompress(&jpeg_info);

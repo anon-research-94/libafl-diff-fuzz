@@ -1,0 +1,14 @@
+diff --git a/src/actions.cpp b/src/actions.cpp
+index 0ebe850..12f2c4a 100644
+--- a/src/actions.cpp
++++ b/src/actions.cpp
+@@ -702,8 +702,9 @@
+                       << std::setfill(' ') << std::right
+                       << md.size();
+         }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         if (Params::instance().printItems_ & Params::prValue) {
+             if (!first) std::cout << "  ";
+             first = false;
+             if (   Params::instance().binary_
+                 && (   md.typeId() == Exiv2::undefined

@@ -1,0 +1,53 @@
+diff --git a/src/singledocparser.cpp b/src/singledocparser.cpp
+index a27c1c3..1f4c0b7 100644
+--- a/src/singledocparser.cpp
++++ b/src/singledocparser.cpp
+@@ -18,7 +18,7 @@
+     : m_scanner(scanner),
+       m_directives(directives),
+       m_pCollectionStack(new CollectionStack),
+       m_curAnchor(0) {}
+ 
+ SingleDocParser::~SingleDocParser() {}
+ 
+@@ -46,6 +47,6 @@
+ }
+ 
+ void SingleDocParser::HandleNode(EventHandler& eventHandler) {
+   // an empty node *is* a possibility
+   if (m_scanner.empty()) {
+     eventHandler.OnNull(m_scanner.mark(), NullAnchor);
+@@ -273,6 +279,6 @@
+ }
+ 
+ void SingleDocParser::HandleFlowMap(EventHandler& eventHandler) {
+   // eat start token
+   m_scanner.pop();
+   m_pCollectionStack->PushCollectionType(CollectionType::FlowMap);
+@@ -292,7 +303,7 @@
+     // grab key (if non-null)
+     if (token.type == Token::KEY) {
+       m_scanner.pop();
+       HandleNode(eventHandler);
+     } else {
+       eventHandler.OnNull(mark, NullAnchor);
+     }
+@@ -300,7 +323,7 @@
+     // now grab value (optional)
+     if (!m_scanner.empty() && m_scanner.peek().type == Token::VALUE) {
+       m_scanner.pop();
+       HandleNode(eventHandler);
+     } else {
+       eventHandler.OnNull(mark, NullAnchor);
+     }
+diff --git a/src/singledocparser.h b/src/singledocparser.h
+index 2b92067..dd2e9d0 100644
+--- a/src/singledocparser.h
++++ b/src/singledocparser.h
+@@ -59,6 +59,6 @@
+   Anchors m_anchors;
+ 
+   anchor_t m_curAnchor;
+ };
+ }
+ 

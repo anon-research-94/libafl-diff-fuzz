@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_adts.c b/src/filters/reframe_adts.c
+index 80c98e5..cb652ca 100644
+--- a/src/filters/reframe_adts.c
++++ b/src/filters/reframe_adts.c
+@@ -818,6 +818,7 @@
+ 		}
+ 
+ 		bytes_to_drop = ctx->hdr.frame_size;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (ctx->timescale && !prev_pck_size &&  (cts != GF_FILTER_NO_TS) ) {
+ 			ctx->cts = cts;
+ 			cts = GF_FILTER_NO_TS;

@@ -1,0 +1,161 @@
+diff --git a/src/iec61850/client/client_control.c b/src/iec61850/client/client_control.c
+index caa0714..0af8046 100644
+--- a/src/iec61850/client/client_control.c
++++ b/src/iec61850/client/client_control.c
+@@ -106,6 +106,7 @@
+ static void
+ resetLastApplError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     self->lastApplError.error = CONTROL_ERROR_NO_ERROR;
+     self->lastApplError.addCause = ADD_CAUSE_UNKNOWN;
+     self->lastApplError.ctlNum = 0;
+@@ -275,6 +278,7 @@
+ ControlObjectClient_setCommandTerminationHandler(ControlObjectClient self, CommandTerminationHandler handler,
+         void* handlerParameter)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     self->commandTerminaionHandlerParameter = handlerParameter;
+     self->commandTerminationHandler = handler;
+ }
+@@ -282,24 +288,28 @@
+ const char*
+ ControlObjectClient_getObjectReference(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     return self->objectReference;
+ }
+ 
+ ControlModel
+ ControlObjectClient_getControlModel(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     return self->ctlModel;
+ }
+ 
+ void
+ ControlObjectClient_setControlModel(ControlObjectClient self, ControlModel ctlModel)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     self->ctlModel = ctlModel;
+ }
+ 
+ void
+ ControlObjectClient_changeServerControlModel(ControlObjectClient self, ControlModel ctlModel)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     /* TODO write new ctlModel to server */
+     self->ctlModel = ctlModel;
+ }
+@@ -307,6 +325,7 @@
+ MmsType
+ ControlObjectClient_getCtlValType(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     if (self->analogValue != NULL)
+         return MmsValue_getType(self->analogValue);
+     else
+@@ -316,6 +337,7 @@
+ IedClientError
+ ControlObjectClient_getLastError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     if (self->lastAccessError != DATA_ACCESS_ERROR_SUCCESS)
+         return iedConnection_mapDataAccessErrorToIedError(self->lastAccessError);
+     else
+@@ -325,6 +349,7 @@
+ void
+ ControlObjectClient_setOrigin(ControlObjectClient self, const char* orIdent, int orCat)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     if (self->orIdent != NULL)
+         GLOBAL_FREEMEM(self->orIdent);
+ 
+@@ -339,6 +366,7 @@
+ static MmsValue*
+ createOriginValue(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     MmsValue* origin = MmsValue_createEmptyStructure(2);
+ 
+     if (origin == NULL)
+@@ -383,6 +413,7 @@
+ static MmsValue*
+ prepareOperParameters(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+     resetLastApplError(self);
+ 
+     MmsValue* operParameters;
+@@ -479,6 +512,7 @@
+ bool
+ ControlObjectClient_operate(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+     bool success = false;
+ 
+     if (ctlVal == NULL) {
+@@ -576,6 +612,7 @@
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+     if (ctlVal == NULL) {
+         *err = IED_ERROR_USER_PROVIDED_INVALID_ARGUMENT;
+         goto exit_function;
+@@ -636,6 +677,7 @@
+ static MmsValue*
+ prepareSBOwParameters(ControlObjectClient self, MmsValue* ctlVal)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     int selValElementCount = 5;
+ 
+     if (self->hasTimeActivatedMode)
+@@ -706,6 +750,7 @@
+ bool
+ ControlObjectClient_selectWithValue(ControlObjectClient self, MmsValue* ctlVal)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+     bool retVal = true;
+ 
+     resetLastApplError(self);
+@@ -823,6 +870,7 @@
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+     if (ctlVal == NULL) {
+         *err = IED_ERROR_USER_PROVIDED_INVALID_ARGUMENT;
+         goto exit_function;
+@@ -883,6 +935,7 @@
+ bool
+ ControlObjectClient_select(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+     resetLastApplError(self);
+ 
+     char domainId[65];
+@@ -1015,6 +1070,7 @@
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+     resetLastApplError(self);
+ 
+     char domainId[65];
+@@ -1058,6 +1118,7 @@
+ static MmsValue*
+ createCancelParameters(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+     MmsValue* cancelParameters;
+ 
+     if (self->hasTimeActivatedMode)
+@@ -1204,6 +1267,7 @@
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+     IedConnectionOutstandingCall call = iedConnection_allocateOutstandingCall(self->connection);
+ 
+     if (call == NULL) {

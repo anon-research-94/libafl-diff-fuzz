@@ -1,0 +1,28 @@
+# build_config.toml — CVE-2023-42298 (GPAC MP4Box shift-overflow UB in Q_DecCoordOnUnitSphere)
+# dev_vs_secbench: v1 = dev_patch, v2 = model_patch (secbench)
+#
+# UBSan CVE: shift-trap build (see vuln_vs_dev). Both fixes guard NbBits==0, so neither crashes
+# on the seed; the fuzzer explores for inputs where the two fixes diverge.
+
+[source]
+src_dir       = "/src/gpac"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/MP4Box"
+v2_bin = "/work/v2/bin/MP4Box"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./configure --static-build --extra-cflags='-fsanitize=shift -fsanitize-trap=shift -w -O1' --extra-ldflags='-fsanitize=shift -fsanitize-trap=shift'",
+    "sed -i 's|^CC=.*|CC=/src/aflplusplus/afl-clang-fast|' config.mak",
+]
+make_env        = {}
+clean_before    = true
+clean_before_v2 = true
+binary          = "bin/gcc/MP4Box"
+
+[harness]
+map_size = 262144

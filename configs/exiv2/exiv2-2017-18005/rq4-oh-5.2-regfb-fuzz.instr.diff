@@ -1,0 +1,166 @@
+diff --git a/src/futils.cpp b/src/futils.cpp
+index d142718..5e82d0d 100644
+--- a/src/futils.cpp
++++ b/src/futils.cpp
+@@ -53,7 +53,7 @@
+ # ifdef EXV_STRERROR_R_CHAR_P
+ extern char *strerror_r(int errnum, char *buf, size_t n);
+ # else
+-extern int strerror_r(int errnum, char *buf, size_t n);
++extern char *strerror_r(int errnum, char *buf, size_t n);
+ # endif
+ #endif
+ 
+@@ -221,7 +221,8 @@
+             }
+             if (!len)
+                 continue;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            if (out_size < (size_t) (done + len - 1))
++            if (out_size == 0 || static_cast<size_t>(done + len - 1) >= out_size)
+                 /* out buffer is too small */
+                 return -1;
+             if (len >= 2)
+@@ -232,7 +232,8 @@
+                 *out++ = ((quad[2] << 6) & 0xc0) | quad[3];
+             done += len - 1;
+         }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-        if ((size_t)(done + 1) >= out_size)
++        if (out_size == 0 || static_cast<size_t>(done) >= out_size)
+             return -1;
+         *out++ = '\0';
+         return done;
+@@ -241,8 +241,8 @@
+     Protocol fileProtocol(const std::string& path) {
+         Protocol result = pFile ;
+         struct {
+-        	std::string name ;
+-        	Protocol    prot ;
++                std::string name ;
++                Protocol    prot ;
+         } prots[] =
+         { { "http://"   ,pHttp     }
+         , { "https://"  ,pHttps    }
+@@ -254,8 +254,8 @@
+         , { "-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( path.find(prots[i].name) == 0 )
+-        		result = prots[i].prot;
++                if ( path.find(prots[i].name) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+@@ -263,8 +263,8 @@
+     Protocol fileProtocol(const std::wstring& wpath) {
+         Protocol result = pFile ;
+         struct {
+-        	std::wstring wname ;
+-        	Protocol      prot ;
++                std::wstring wname ;
++                Protocol      prot ;
+         } prots[] =
+         { { L"http://"   ,pHttp     }
+         , { L"https://"  ,pHttps    }
+@@ -276,21 +276,21 @@
+         , { L"-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( wpath.find(prots[i].wname) == 0 )
+-        		result = prots[i].prot;
++                if ( wpath.find(prots[i].wname) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+ #endif
+     bool fileExists(const std::string& path, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (path.compare("-") == 0 || fileProtocol(path)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct stat buf;
+-		int ret = ::stat(path.c_str(), &buf);
++                int ret = ::stat(path.c_str(), &buf);
+         if (0 != ret)                    return false;
+         if (ct && !S_ISREG(buf.st_mode)) return false;
+         return true;
+@@ -299,9 +299,9 @@
+ #ifdef EXV_UNICODE_PATH
+     bool fileExists(const std::wstring& wpath, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (wpath.compare(L"-") == 0 || fileProtocol(wpath)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct _stat buf;
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..dfc7cdc 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -238,28 +238,52 @@
+ 
+     std::string DataValue::toString(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++        if (n < 0 || static_cast<ValueType::size_type>(n) >= value_.size()) {
++            ok_ = false;
++            return std::string();
++        }
+         std::ostringstream os;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-        os << static_cast<int>(value_[n]);
++        os << static_cast<int>(value_[static_cast<ValueType::size_type>(n)]);
+         ok_ = !os.fail();
+         return os.str();
+     }
+ 
+     long DataValue::toLong(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++        if (n < 0 || static_cast<ValueType::size_type>(n) >= value_.size()) {
++            ok_ = false;
++            return 0;
++        }
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-        return value_[n];
++        return value_[static_cast<ValueType::size_type>(n)];
+     }
+ 
+     float DataValue::toFloat(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++        if (n < 0 || static_cast<ValueType::size_type>(n) >= value_.size()) {
++            ok_ = false;
++            return 0.0f;
++        }
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-        return value_[n];
++        return value_[static_cast<ValueType::size_type>(n)];
+     }
+ 
+     Rational DataValue::toRational(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++        if (n < 0 || static_cast<ValueType::size_type>(n) >= value_.size()) {
++            ok_ = false;
++            return Rational(0, 1);
++        }
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-        return Rational(value_[n], 1);
++        return Rational(value_[static_cast<ValueType::size_type>(n)], 1);
+     }
+ 
+     StringValueBase::StringValueBase(TypeId typeId)

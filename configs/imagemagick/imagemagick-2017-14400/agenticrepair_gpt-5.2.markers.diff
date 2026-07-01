@@ -1,0 +1,26 @@
+diff --git a/MagickCore/cache.c b/MagickCore/cache.c
+index dc7187b..1ddb10f 100644
+--- a/MagickCore/cache.c
++++ b/MagickCore/cache.c
+@@ -3181,7 +3181,8 @@
+        (GetVirtualPixelHandler) NULL)
+     return(cache_info->methods.get_virtual_pixel_handler(image,
+       GetPixelCacheVirtualMethod(image),x,y,columns,rows,exception));
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   assert(id < (int) cache_info->number_threads);
+   p=GetVirtualPixelsFromNexus(image,GetPixelCacheVirtualMethod(image),x,y,
+     columns,rows,cache_info->nexus_info[id],exception);
+   return(p);
+@@ -3854,8 +3862,12 @@
+       cache_info->offset=(*offset);
+       cache_info->nexus_info=DestroyPixelCacheNexus(cache_info->nexus_info,
+         cache_info->number_threads);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       if (OpenPixelCache(image,ReadMode,exception) == MagickFalse)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         return(MagickFalse);
++}
+       *offset+=cache_info->length+page_size-(cache_info->length % page_size);
+       return(MagickTrue);
+     }

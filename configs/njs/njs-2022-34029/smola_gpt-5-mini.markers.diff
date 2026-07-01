@@ -1,0 +1,12 @@
+diff --git a/src/njs_vm.c b/src/njs_vm.c
+index 2c0099f..6e913d3 100644
+--- a/src/njs_vm.c
++++ b/src/njs_vm.c
+@@ -74,6 +74,7 @@
+ 
+     njs_set_undefined(&vm->retval);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (options->init) {
+         ret = njs_vm_init(vm);
+         if (njs_slow_path(ret != NJS_OK)) {

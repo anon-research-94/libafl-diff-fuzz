@@ -1,0 +1,13 @@
+diff --git a/src/isomedia/isom_write.c b/src/isomedia/isom_write.c
+index 11e3f1c..8ed3043 100644
+--- a/src/isomedia/isom_write.c
++++ b/src/isomedia/isom_write.c
+@@ -3395,7 +3395,8 @@
+ 	//fill the table. Although it seems weird , this is needed in case of edition
+ 	//after the function is called. NOte however than we force regular table
+ 	//at write time if all samples are of same size
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (stsz->sampleSize) {
+ 		//this is a weird table indeed ;)
+ 		if (stsz->sizes) gf_free(stsz->sizes);
+ 		stsz->sizes = (u32*) gf_malloc(sizeof(u32)*stsz->sampleCount);

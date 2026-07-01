@@ -1,0 +1,36 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..eab9e85 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -168,6 +168,17 @@
+ {
+     int16_t i;
+     ALIGN real_t transf_buf[2*1024] = {0};
++    /*
++     * Some callers may invoke the filterbank before an overlap buffer has been
++     * allocated/initialised for the channel (e.g. during error recovery or
++     * unusual bitstreams). The overlap buffer is required for all window
++     * sequences.
++     *
++     * Treat a NULL overlap pointer as "all zeros" and compute the output
++     * anyway, discarding the newly computed overlap.
++     */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    ALIGN real_t overlap_tmp[1024] = {0};
+ 
+     const real_t *window_long = NULL;
+     const real_t *window_long_prev = NULL;
+@@ -184,6 +194,13 @@
+     int64_t count = faad_get_ts();
+ #endif
+ 
++    /* Avoid NULL pointer dereferences on malformed/uninitialised state */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (fb == NULL || freq_in == NULL || time_out == NULL)
++        return;
++    if (overlap == NULL)
++        overlap = overlap_tmp;
++
+     /* select windows of current frame and previous frame (Sine or KBD) */
+ #ifdef LD_DEC
+     if (object_type == LD)

@@ -1,0 +1,22 @@
+diff --git a/src/isomedia/media_odf.c b/src/isomedia/media_odf.c
+index 33c41a3..73c35ba 100644
+--- a/src/isomedia/media_odf.c
++++ b/src/isomedia/media_odf.c
+@@ -131,8 +131,9 @@
+ 				//then rewrite the ESDesc
+ 				j=0;
+ 				while ((ref = (GF_ES_ID_Ref*)gf_list_enum(isom_od->ES_ID_RefDescriptors, &j))) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 					//if the ref index is not valid, skip this desc...
+ 					if (!mpod->trackIDs || gf_isom_get_track_from_id(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1]) == NULL) continue;
+ 					//OK, get the esd
+ 					e = GetESDForTime(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1], sample->DTS, &esd);
+ 					if (!e) e = gf_odf_desc_add_desc((GF_Descriptor *) od, (GF_Descriptor *) esd);
+@@ -160,6 +166,7 @@
+ 			esdU2->ODID = esdU->ODID;
+ 			i=0;
+ 			while ((ref = (GF_ES_ID_Ref*)gf_list_enum(esdU->ESDescriptors, &i))) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				//if the ref index is not valid, skip this desc...
+ 				if (gf_isom_get_track_from_id(mdia->mediaTrack->moov, mpod->trackIDs[ref->trackRef - 1]) == NULL) continue;
+ 				//OK, get the esd

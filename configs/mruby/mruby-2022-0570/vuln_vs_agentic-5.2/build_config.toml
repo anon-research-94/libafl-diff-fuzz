@@ -1,0 +1,40 @@
+# build_config.toml — CVE-2022-0570 (mruby empty-array dispatch crash in mrb_f_send)
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff applied
+#
+# agenticrepair_gpt-5.2 fixes both n==15 branches in mrb_f_send (src/vm.c) by
+# replacing n==15 with n==CALL_MAXARGS and adding array-p / length guards.
+# It also makes an unrelated arithmetic fix in src/array.c and changes the
+# exit code in mruby.c. Only the vm.c edit site (the primary CVE path) is
+# instrumented here.  The "/* remove first symbol from arguments */" comment
+# is stable in both unpatched and agentic-patched source (grep -c == 1 in
+# both states) and sits immediately before the patched n==CALL_MAXARGS block.
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# Fires at entry to the arg-stripping block (second n==15 / n==CALL_MAXARGS
+# branch), which is the primary crash site for CVE-2022-0570.
+[harness]
+map_size = 131072

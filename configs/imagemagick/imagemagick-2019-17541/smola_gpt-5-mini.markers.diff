@@ -1,0 +1,15 @@
+diff --git a/coders/jpeg.c b/coders/jpeg.c
+index 275be95..d5a0eae 100644
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -564,8 +564,10 @@
+       break;
+     *p++=(unsigned char) c;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   if (i != (ssize_t) length)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       profile=DestroyStringInfo(profile);
+       (void) ThrowMagickException(exception,GetMagickModule(),
+         CorruptImageError,"InsufficientImageDataInFile","`%s'",

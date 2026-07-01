@@ -1,0 +1,94 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..d4796d7 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -828,6 +828,14 @@
+ 		len--;
+ 	}
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	return (ret_val);
+ }
+@@ -2703,6 +2710,14 @@
+ 		}
+ 	} while (n > 0);
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	return (ret);
+ }
+@@ -2783,6 +2797,14 @@
+ 		p += w;
+ 	}
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3175,6 +3196,14 @@
+ 		}
+ 	}
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3390,6 +3418,14 @@
+ 		goto check_first_code;
+ 	}
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3477,6 +3512,14 @@
+ 		p += n;
+ 	}
+ 	as->length = p - as->s;
++	/* Ensure there is room for the terminating NUL byte.  In some
++	 * locales a wide-char may expand to multiple bytes; although the
++	 * loop above attempts to reserve space, make sure we have at least
++	 * one byte available before writing the terminator to avoid a
++	 * possible off-by-one heap buffer overflow. */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++	if (archive_string_ensure(as, as->length + 1) == NULL)
++		return (-1);
+ 	as->s[as->length] = '\0';
+ 	return (0);
+ }

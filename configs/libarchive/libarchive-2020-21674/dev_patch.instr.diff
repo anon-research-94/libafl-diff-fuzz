@@ -1,0 +1,36 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..399299e 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -75,6 +75,9 @@
+ #define wmemmove(a,b,i)  (wchar_t *)memmove((a), (b), (i) * sizeof(wchar_t))
+ #endif
+ 
++#undef max
++#define max(a, b)       ((a)>(b)?(a):(b))
++
+ struct archive_string_conv {
+ 	struct archive_string_conv	*next;
+ 	char				*from_charset;
+@@ -804,7 +807,9 @@
+ 			as->s[as->length] = '\0';
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			if (archive_string_ensure(as,
+-			    as->length + len * 2 + 1) == NULL)
++			    as->length + max(len * 2,
++			    (size_t)MB_CUR_MAX) + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;
+@@ -3446,7 +3450,9 @@
+ 			as->length = p - as->s;
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			if (archive_string_ensure(as,
+-			    as->length + len * 2 + 1) == NULL)
++			    as->length + max(len * 2,
++			    (size_t)MB_CUR_MAX) + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;

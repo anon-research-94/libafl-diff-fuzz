@@ -1,0 +1,197 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..66391f6 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -4834,6 +4834,7 @@ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+ 
+     if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
+         void* new_block_bytes;
++        size_t old_alloc = ctx->alloc_block_bytes;
+ 
+         ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+                 ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+@@ -4844,6 +4845,12 @@ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+             return NULL;
+         }
+ 
++        /* Zero-initialize newly allocated bytes to avoid use-of-uninitialized-value. */
++        if(ctx->alloc_block_bytes > old_alloc) {
++            memset((char*)new_block_bytes + old_alloc, 0,
++                   ctx->alloc_block_bytes - old_alloc);
++        }
++
+         /* Fix the ->current_block after the reallocation. */
+         if(ctx->current_block != NULL) {
+             OFF off_current_block = (char*) ctx->current_block - (char*) ctx->block_bytes;
+@@ -4854,6 +4861,8 @@ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+     }
+ 
+     ptr = (char*)ctx->block_bytes + ctx->n_block_bytes;
++    /* Ensure returned bytes are initialized to avoid use-of-uninitialized-value. */
++    memset(ptr, 0, n_bytes);
+     ctx->n_block_bytes += n_bytes;
+     return ptr;
+ }
+@@ -5473,6 +5482,7 @@ md_push_container(MD_CTX* ctx, const MD_CONTAINER* container)
+ {
+     if(ctx->n_containers >= ctx->alloc_containers) {
+         MD_CONTAINER* new_containers;
++        int old_alloc = ctx->alloc_containers;
+ 
+         ctx->alloc_containers = (ctx->alloc_containers > 0
+                 ? ctx->alloc_containers + ctx->alloc_containers / 2
+@@ -5483,6 +5493,13 @@ md_push_container(MD_CTX* ctx, const MD_CONTAINER* container)
+             return -1;
+         }
+ 
++        /* Zero-initialize newly allocated container entries to avoid
++         * propagation of uninitialized values when parsing malformed input. */
++        if(ctx->alloc_containers > old_alloc) {
++            memset((char*)new_containers + old_alloc * sizeof(MD_CONTAINER), 0,
++                   (ctx->alloc_containers - old_alloc) * sizeof(MD_CONTAINER));
++        }
++
+         ctx->containers = new_containers;
+     }
+ 
+@@ -5496,41 +5513,72 @@ md_enter_child_containers(MD_CTX* ctx, int n_children, unsigned data)
+     int i;
+     int ret = 0;
+ 
++    /* Defensive checks: ensure n_children is within bounds to avoid reading
++     * uninitialized container entries when parsing malformed input. */
++    if(n_children <= 0)
++        return 0;
++    if(n_children > ctx->n_containers)
++        n_children = ctx->n_containers;
++    if(ctx->n_containers <= 0 || ctx->containers == NULL)
++        return 0;
++
+     for(i = ctx->n_containers - n_children; i < ctx->n_containers; i++) {
+         MD_CONTAINER* c = &ctx->containers[i];
+         int is_ordered_list = FALSE;
++        CHAR ch = c->ch;
+ 
+-        switch(c->ch) {
++        /* If container char is not a valid one, skip to next. This defends
++         * against uninitialized or corrupted container entries. */
++        if(!(ch == _T(')') || ch == _T('.') || ch == _T('-') || ch == _T('+') || ch == _T('*') || ch == _T('>'))) {
++            continue;
++        }
++
++        switch(ch) {
+             case _T(')'):
+-            case _T('.'):
++            case _T('.') :
+                 is_ordered_list = TRUE;
+                 /* Pass through */
+ 
+             case _T('-'):
+             case _T('+'):
+             case _T('*'):
++            {
+                 /* Remember offset in ctx->block_bytes so we can revisit the
+                  * block if we detect it is a loose list. */
+                 md_end_current_block(ctx);
+                 c->block_byte_off = ctx->n_block_bytes;
+ 
++                /* Validate task mark offset before dereferencing. */
++                OFF task_off = c->task_mark_off;
++                unsigned task_ch = 0;
++                if(c->is_task && task_off < ctx->size)
++                    task_ch = CH(task_off);
++
++                /* Ensure c->start is reasonable. If it's larger than doc size,
++                 * clamp it to zero to avoid propagating nonsense. */
++                unsigned start = c->start;
++                if((OFF)start > ctx->size)
++                    start = 0;
++
+                 MD_CHECK(md_push_container_bytes(ctx,
+                                 (is_ordered_list ? MD_BLOCK_OL : MD_BLOCK_UL),
+-                                c->start, data, MD_BLOCK_CONTAINER_OPENER));
++                                start, data, MD_BLOCK_CONTAINER_OPENER));
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_LI,
+-                                c->task_mark_off,
+-                                (c->is_task ? CH(c->task_mark_off) : 0),
++                                task_off,
++                                task_ch,
+                                 MD_BLOCK_CONTAINER_OPENER));
+                 break;
++            }
+ 
+             case _T('>'):
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_QUOTE, 0, 0, MD_BLOCK_CONTAINER_OPENER));
+                 break;
+ 
+             default:
+-                MD_UNREACHABLE();
+-                break;
++                /* Should not reach here due to validation above. */
++                continue;
+         }
++
+     }
+ 
+ abort:
+@@ -5542,11 +5590,24 @@ md_leave_child_containers(MD_CTX* ctx, int n_keep)
+ {
+     int ret = 0;
+ 
++    /* Defensive checks */
++    if(n_keep < 0)
++        n_keep = 0;
++    if(ctx == NULL || ctx->n_containers <= n_keep || ctx->containers == NULL)
++        return 0;
++
+     while(ctx->n_containers > n_keep) {
+         MD_CONTAINER* c = &ctx->containers[ctx->n_containers-1];
+         int is_ordered_list = FALSE;
++        CHAR ch = c->ch;
++
++        /* If the container char is invalid (possibly uninitialized), just drop it. */
++        if(!(ch == _T(')') || ch == _T('.') || ch == _T('-') || ch == _T('+') || ch == _T('*') || ch == _T('>'))) {
++            ctx->n_containers--;
++            continue;
++        }
+ 
+-        switch(c->ch) {
++        switch(ch) {
+             case _T(')'):
+             case _T('.'):
+                 is_ordered_list = TRUE;
+@@ -5555,13 +5616,20 @@ md_leave_child_containers(MD_CTX* ctx, int n_keep)
+             case _T('-'):
+             case _T('+'):
+             case _T('*'):
++            {
++                OFF task_off = c->task_mark_off;
++                unsigned task_ch = 0;
++                if(c->is_task && task_off < ctx->size)
++                    task_ch = CH(task_off);
++
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_LI,
+-                                c->task_mark_off, (c->is_task ? CH(c->task_mark_off) : 0),
++                                c->task_mark_off, task_ch,
+                                 MD_BLOCK_CONTAINER_CLOSER));
+                 MD_CHECK(md_push_container_bytes(ctx,
+                                 (is_ordered_list ? MD_BLOCK_OL : MD_BLOCK_UL), 0,
+-                                c->ch, MD_BLOCK_CONTAINER_CLOSER));
++                                (unsigned)ch, MD_BLOCK_CONTAINER_CLOSER));
+                 break;
++            }
+ 
+             case _T('>'):
+                 MD_CHECK(md_push_container_bytes(ctx, MD_BLOCK_QUOTE, 0,
+@@ -5569,8 +5637,9 @@ md_leave_child_containers(MD_CTX* ctx, int n_keep)
+                 break;
+ 
+             default:
+-                MD_UNREACHABLE();
+-                break;
++                /* Should not reach here due to validation above. */
++                ctx->n_containers--;
++                continue;
+         }
+ 
+         ctx->n_containers--;

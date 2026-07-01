@@ -1,0 +1,15 @@
+diff --git a/mrbgems/mruby-fiber/src/fiber.c b/mrbgems/mruby-fiber/src/fiber.c
+index 83153a9..9310475 100644
+--- a/mrbgems/mruby-fiber/src/fiber.c
++++ b/mrbgems/mruby-fiber/src/fiber.c
+@@ -201,9 +218,10 @@
+   if (c->status == MRB_FIBER_CREATED) {
+     mrb_value *b, *e;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (len >= c->stend - c->stack) {
+       mrb_raise(mrb, E_FIBER_ERROR, "too many arguments to fiber");
+     }
+     b = c->stack+1;
+     e = b + len;
+     while (b<e) {

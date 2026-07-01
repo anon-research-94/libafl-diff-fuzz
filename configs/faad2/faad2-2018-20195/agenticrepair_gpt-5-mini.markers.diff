@@ -1,0 +1,58 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..ce371b9 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -166,6 +166,7 @@
+                   real_t *time_out, real_t *overlap,
+                   uint8_t object_type, uint16_t frame_len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     int16_t i;
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..8d2689e 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -82,6 +82,7 @@
+ 
+ static void ic_predict(pred_state *state, real_t input, real_t *output, uint8_t pred)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     uint16_t tmp;
+     int16_t i, j;
+     real_t dr1;
+@@ -197,6 +206,7 @@
+ 
+ void pns_reset_pred_state(ic_stream *ics, pred_state *state)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     uint8_t sfb, g, b;
+     uint16_t i, offs, offs2;
+ 
+@@ -225,6 +235,7 @@
+ 
+ void reset_all_predictors(pred_state *state, uint16_t frame_len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     uint16_t i;
+ 
+     for (i = 0; i < frame_len; i++)
+@@ -235,6 +246,7 @@
+ void ic_prediction(ic_stream *ics, real_t *spec, pred_state *state,
+                    uint16_t frame_len, uint8_t sf_index)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     uint8_t sfb;
+     uint16_t bin;
+ 
+@@ -249,8 +261,9 @@
+ 
+             for (bin = low; bin < high; bin++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 ic_predict(&state[bin], spec[bin], &spec[bin],
+                     (ics->predictor_data_present && ics->pred.prediction_used[sfb]));
+             }
+         }
+ 

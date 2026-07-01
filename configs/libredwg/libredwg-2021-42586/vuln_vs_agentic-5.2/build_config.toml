@@ -1,0 +1,37 @@
+# build_config.toml — CVE-2021-42586 (libredwg OOB in read_data_section)
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff
+#
+# agenticrepair_gpt-5.2 has two meaningful hunks in src/decode_r2007.c:
+#   H1 (~line 803): adds window-fits-into-allocation check
+#      (uncomp_size > max_decomp_size || offset > max - uncomp_size)
+#      inserted between the existing offset>max_decomp_size check and
+#      dat->byte = page->offset.
+#   H2 (~line 836): adds dat->byte + uncomp_size > dat->size guard
+#      before the memcpy in the uncompressed branch.
+
+[source]
+src_dir    = "/src/libredwg"
+patch_file = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/programs/dwgread"
+v2_bin = "/work/v2/programs/dwgread"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "sh autogen.sh",
+    "./configure CC='/src/aflplusplus/afl-clang-fast' CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' --disable-shared --disable-bindings --disable-python",
+    "make -C src -j4",
+]
+make_env = {}
+make_args       = ["-C", "programs"]
+clean_before    = false
+clean_before_v2 = false
+binary = "programs/dwgread"
+
+# H1: fires inside the per-page loop, before the agentic-5.2 window check.
+# The existing offset>max_decomp_size check precedes agentic's new block;
+# the before= anchor sits just above it, unique in both unpatched and patched.
+[harness]
+map_size = 262144

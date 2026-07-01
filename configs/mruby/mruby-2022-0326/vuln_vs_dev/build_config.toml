@@ -1,0 +1,33 @@
+# build_config.toml — CVE-2022-0326 (mruby)
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+# Tier B foundation: rake build pattern templated from mruby sibling; per-CVE repro
+# verified via secb (mruby /testcase/poc); map_size MEASURED on the instrumented
+# binary: AFL_DUMP_MAP_SIZE=1 -> 89187 edges -> 131072 (next power of two).
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/dev_patch.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+[harness]
+map_size = 131072

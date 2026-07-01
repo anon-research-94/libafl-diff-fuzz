@@ -1,0 +1,39 @@
+diff --git a/src/scenegraph/vrml_proto.c b/src/scenegraph/vrml_proto.c
+index df30ed0..aa5f4d5 100644
+--- a/src/scenegraph/vrml_proto.c
++++ b/src/scenegraph/vrml_proto.c
+@@ -1272,15 +1272,17 @@
+ 	return n->sgprivate->tag;
+ }
+ 
+ GF_EXPORT
+ Bool gf_sg_proto_field_is_sftime_offset(GF_Node *node, GF_FieldInfo *field)
+ {
+ 	u32 i;
+ 	GF_Route *r;
+ 	GF_ProtoInstance *inst;
+ 	GF_FieldInfo inf;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (node->sgprivate->tag != TAG_ProtoNode) return 0;
+ 	if (field->fieldType != GF_SG_VRML_SFTIME) return 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 	inst = (GF_ProtoInstance *) node;
+ 	/*check in interface if this is ISed */
+@@ -1290,15 +1305,16 @@
+ 		/*only check eventIn/field/exposedField*/
+ 		if (r->FromNode || (r->FromField.fieldIndex != field->fieldIndex)) continue;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		gf_node_get_field(r->ToNode, r->ToField.fieldIndex, &inf);
+ 		/*IS to another proto*/
+ 		if (r->ToNode->sgprivate->tag == TAG_ProtoNode) return gf_sg_proto_field_is_sftime_offset(r->ToNode, &inf);
+ 		/*IS to a startTime/stopTime field*/
+ 		if (!stricmp(inf.name, "startTime") || !stricmp(inf.name, "stopTime")) return 1;
+ 	}
+ 	return 0;
+ }
+ 
+ GF_EXPORT
+ GF_Err gf_node_proto_set_grouping(GF_Node *node)
+ {

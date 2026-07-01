@@ -1,0 +1,26 @@
+diff --git a/src/interp/binary-reader-interp.cc b/src/interp/binary-reader-interp.cc
+index 47a2d25..6e051e9 100644
+--- a/src/interp/binary-reader-interp.cc
++++ b/src/interp/binary-reader-interp.cc
+@@ -1139,6 +1139,7 @@
+ 
+ Result BinaryReaderInterp::OnReturnCallIndirectExpr(Index sig_index,
+                                                     Index table_index) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   FuncType& func_type = module_.func_types[sig_index];
+ 
+   Index drop_count, keep_count, catch_drop_count;
+diff --git a/src/tools/wasm-interp.cc b/src/tools/wasm-interp.cc
+index 465ad61..d09f8f2 100644
+--- a/src/tools/wasm-interp.cc
++++ b/src/tools/wasm-interp.cc
+@@ -326,8 +326,9 @@
+   ParseOptions(argc, argv);
+   s_store.setFeatures(s_features);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   wabt::Result result = ReadAndRunModule(s_infile);
+   return result != wabt::Result::Ok;
+ }
+ 
+ int main(int argc, char** argv) {

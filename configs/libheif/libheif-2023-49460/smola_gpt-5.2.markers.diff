@@ -1,0 +1,164 @@
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..b8e6922 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -364,6 +364,7 @@
+ {
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type > 7) {
+       std::stringstream sstr;
+@@ -578,24 +583,26 @@
+   return bytes;
+ }
+ 
+ static long unsigned int get_tile_base_offset(uint32_t col, uint32_t row, const std::shared_ptr<Box_uncC>& uncC, const std::vector<heif_channel>& channels, uint32_t width, uint32_t height)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   uint32_t numTileColumns = uncC->get_number_of_tile_columns();
+   uint32_t numTileRows = uncC->get_number_of_tile_rows();
+   uint32_t tile_width = width / numTileColumns;
+   uint32_t tile_height = height / numTileRows;
+   long unsigned int content_bytes_per_tile = tile_width * tile_height * get_bytes_per_pixel(uncC);
+   uint32_t tile_align_size = uncC->get_tile_align_size();
+   long unsigned int tile_padding = 0;
+   if (tile_align_size > 0) {
+     tile_padding = tile_align_size - (content_bytes_per_tile % tile_align_size);
+   }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   long unsigned int bytes_per_tile = content_bytes_per_tile + tile_padding;
+   uint32_t tile_idx_y = row / tile_height;
+   uint32_t tile_idx_x = col / tile_width;
+   uint32_t tile_idx = tile_idx_y * numTileColumns + tile_idx_x;
+   long unsigned int tile_base_offset = tile_idx * bytes_per_tile;
+   return tile_base_offset;
+ }
+ 
+ 
+@@ -671,6 +693,7 @@
+   if (error) {
+     return error;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   img->create(width, height,
+               colourspace,
+               chroma);
+@@ -684,37 +744,44 @@
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type == component_type_Y ||
+         component_type == component_type_monochrome) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       img->add_plane(heif_channel_Y, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Y);
+       channel_to_pixelOffset.emplace(heif_channel_Y, componentOffset);
+     }
+     else if (component_type == component_type_Cb) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       img->add_plane(heif_channel_Cb, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Cb);
+       channel_to_pixelOffset.emplace(heif_channel_Cb, componentOffset);
+     }
+     else if (component_type == component_type_Cr) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+       img->add_plane(heif_channel_Cr, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Cr);
+       channel_to_pixelOffset.emplace(heif_channel_Cr, componentOffset);
+     }
+     else if (component_type == component_type_red) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+       img->add_plane(heif_channel_R, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_R);
+       channel_to_pixelOffset.emplace(heif_channel_R, componentOffset);
+     }
+     else if (component_type == component_type_green) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+       img->add_plane(heif_channel_G, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_G);
+       channel_to_pixelOffset.emplace(heif_channel_G, componentOffset);
+     }
+     else if (component_type == component_type_blue) {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+       img->add_plane(heif_channel_B, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_B);
+       channel_to_pixelOffset.emplace(heif_channel_B, componentOffset);
+     }
+     else if (component_type == component_type_alpha) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       img->add_plane(heif_channel_Alpha, width, height, component.component_bit_depth);
+       channels.push_back(heif_channel_Alpha);
+       channel_to_pixelOffset.emplace(heif_channel_Alpha, componentOffset);
+     }
+@@ -723,27 +811,31 @@
+     componentOffset++;
+   }
+ 
+   // TODO: properly interpret uncompressed_data per uncC config, subsampling etc.
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+   uint32_t bytes_per_channel = width * height;
+   uint32_t numTileColumns = uncC->get_number_of_tile_columns();
+   uint32_t numTileRows = uncC->get_number_of_tile_rows();
+   uint32_t tile_width = width / numTileColumns;
+   uint32_t tile_height = height / numTileRows;
+   if (uncC->get_interleave_type() == interleave_type_component) {
+     // Source is planar
+     // TODO: assumes 8 bits
+     long unsigned int content_bytes_per_tile = tile_width * tile_height * get_bytes_per_pixel(uncC);
+     uint32_t tile_align_size = uncC->get_tile_align_size();
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+     long unsigned int tile_padding = 0;
+     if (tile_align_size > 0) {
+       tile_padding = tile_align_size - (content_bytes_per_tile % tile_align_size);
+     };
+     long unsigned int bytes_per_tile = content_bytes_per_tile + tile_padding;
+     for (uint32_t c = 0; c < channels.size(); c++) {
+       int stride;
+       uint8_t* dst = img->get_plane(channels[c], &stride);
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+       if ((numTileRows == 1) && (numTileColumns == 1) && (((uint32_t) stride) == width)) {
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+         memcpy(dst, uncompressed_data.data() + c * bytes_per_channel, bytes_per_channel);
+       }
+       else {
+         int pixel_offset = channel_to_pixelOffset[channels[c]];
+@@ -755,6 +846,7 @@
+             long unsigned int tile_base_offset = tile_idx * bytes_per_tile;
+             long unsigned int src_offset = tile_base_offset + pixel_offset * tile_width * tile_height;
+             long unsigned int dst_offset = row * stride + col;
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+             memcpy(dst + dst_offset, uncompressed_data.data() + src_offset /** + row * tile_width **/, tile_width);   // TODO: ** is a hack
+           }
+         }
+@@ -771,6 +867,7 @@
+       int pixel_offset = channel_to_pixelOffset[channels[c]];
+       int stride;
+       uint8_t* dst = img->get_plane(channels[c], &stride);
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+       for (uint32_t row = 0; row < height; row++) {
+         long unsigned int tile_row_idx = row % tile_height;
+         size_t tile_row_offset = tile_width * tile_row_idx * channels.size();
+@@ -781,6 +882,7 @@
+           size_t tile_offset = tile_row_offset + tile_col * pixel_stride + pixel_offset;
+           size_t src_offset = tile_base_offset + tile_offset;
+           uint32_t dstPixelIndex = row * stride + col;
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+           dst[dstPixelIndex] = src[src_offset];
+         }
+         for (; col < (uint32_t) stride; col++) {
+@@ -798,6 +904,7 @@
+       int pixel_offset = channel_to_pixelOffset[channels[c]];
+       int stride;
+       uint8_t* dst = img->get_plane(channels[c], &stride);
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+       for (uint32_t row = 0; row < height; row++) {
+         long unsigned int tile_row_idx = row % tile_height;
+         size_t tile_row_offset = tile_width * (tile_row_idx * channels.size() + pixel_offset);
+@@ -808,6 +919,7 @@
+           size_t tile_offset = tile_row_offset + tile_col;
+           size_t src_offset = tile_base_offset + tile_offset;
+           uint32_t dst_offset = row * stride + col;
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+           memcpy(dst + dst_offset, uncompressed_data.data() + src_offset, tile_width);
+         }
+         for (; col < (uint32_t) stride; col++) {

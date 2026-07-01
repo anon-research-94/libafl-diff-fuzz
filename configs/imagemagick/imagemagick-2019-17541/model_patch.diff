@@ -1,0 +1,13 @@
+diff --git a/coders/jpeg.c b/coders/jpeg.c
+index 275be95..f31b6c1 100644
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -552,7 +552,7 @@ static boolean ReadICCProfile(j_decompress_ptr jpeg_info)
+         ResourceLimitError,"MemoryAllocationFailed","`%s'",image->filename);
+       return(FALSE);
+     }
+-  error_manager->profile=profile;
++  error_manager->profile=NULL;
+   p=GetStringInfoDatum(profile);
+   for (i=0; i < (ssize_t) length; i++)
+   {

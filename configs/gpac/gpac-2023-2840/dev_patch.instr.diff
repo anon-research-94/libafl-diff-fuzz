@@ -1,0 +1,15 @@
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index b742078..41d0717 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -2876,7 +2876,9 @@
+ 	//rewrite OD frames
+ 	if (traf->trex->track->Media->handler->handlerType == GF_ISOM_MEDIA_OD) {
+ 		//this may fail if dependencies are not well done ...
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-		Media_ParseODFrame(traf->trex->track->Media, sample, &od_sample);
++		GF_Err e = Media_ParseODFrame(traf->trex->track->Media, sample, &od_sample);
++		if (!od_sample) return e;
+ 		sample = od_sample;
+ 	}
+ 

@@ -1,0 +1,24 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..3f380be 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -4874,6 +4874,9 @@
+                         len_pad = len;
+                     else
+                         len_pad = len + 8 - (len % 8);
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++}
+                     matvar->name = (char*)malloc(len_pad + 1);
+                     if ( NULL != matvar->name ) {
+                         /* Variable name */
+@@ -4976,6 +4997,9 @@
+                     len_pad = len;
+                 else
+                     len_pad = len + 8 - (len % 8);
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++}
+                 matvar->name = (char*)malloc(len_pad + 1);
+                 if ( NULL != matvar->name ) {
+                     readresult = fread(matvar->name, 1, len_pad, (FILE*)mat->fp);

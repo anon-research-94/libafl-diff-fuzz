@@ -1,0 +1,27 @@
+# build_config.toml — CVE-2018-6405 (ImageMagick memory leak in ReadDCMImage)
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# DICOM palette leak: redmap/greenmap/bluemap re-allocated without freeing the prior buffer.
+# dev fix RelinquishMagickMemory() each before re-alloc. Standard ASAN autoconf build.
+# CFLAGS adds -Wno-incompatible-function-pointer-types: this base commit's MagickCore/static.c
+# coder-registration table trips clang's now-default-error function-pointer check.
+# map_size measured 90223 -> 131072.
+
+[source]
+src_dir    = "/src/imagemagick"
+patch_file = "/testcase/rq4-oh-5.2-nofuzz.diff"
+
+[output]
+v1_bin = "/work/v1/bin/magick"
+v2_bin = "/work/v2/bin/magick"
+
+[build_system]
+type = "autoconf"
+configure_env  = { CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -Wno-incompatible-pointer-types -Wno-incompatible-function-pointer-types -fsanitize=address -fsanitize-address-use-after-scope -O1" }
+configure_args = ["--disable-openmp", "--without-threads", "--disable-shared", "--disable-docs"]
+clean_before    = false
+clean_before_v2 = false
+binary          = "utilities/magick"
+
+[harness]
+map_size = 131072

@@ -1,0 +1,25 @@
+diff --git a/src/media_tools/mpegts.c b/src/media_tools/mpegts.c
+index 30fb2bb..eb87c81 100644
+--- a/src/media_tools/mpegts.c
++++ b/src/media_tools/mpegts.c
+@@ -824,7 +824,7 @@ static void gf_m2ts_process_sdt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF
+ 		pos += 5;
+ 
+ 		if (pos+descs_size > data_size) {
+-			GF_LOG(GF_LOG_WARNING, GF_LOG_CONTAINER, ("[MPEG-2 TS] Invalid descriptors size read from data (%u)\n"));
++			GF_LOG(GF_LOG_WARNING, GF_LOG_CONTAINER, ("[MPEG-2 TS] Invalid descriptors size read from data (%u)\n", descs_size));
+ 			return;
+ 		}
+ 
+@@ -946,6 +946,11 @@ static void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt
+ 		return;
+ 	}
+ 
++	if (data_size < 5) {
++		GF_LOG(GF_LOG_ERROR, GF_LOG_CONTAINER, ("[MPEG-2 TS] Section data size too small to read date (len: %u)\n", data_size));
++		goto error_exit;
++	}
++
+ 	/*UTC_time - see annex C of DVB-SI ETSI EN 300468*/
+ /* decodes an Modified Julian Date (MJD) into a Co-ordinated Universal Time (UTC)
+ See annex C of DVB-SI ETSI EN 300468 */

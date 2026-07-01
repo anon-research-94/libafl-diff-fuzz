@@ -1,0 +1,69 @@
+diff --git a/src/isomedia/box_code_base.c b/src/isomedia/box_code_base.c
+index db4ca56..5bc3e94 100644
+--- a/src/isomedia/box_code_base.c
++++ b/src/isomedia/box_code_base.c
+@@ -7560,12 +7560,14 @@
+ 	if (ptr->cache) gf_bs_del(ptr->cache);
+ 	if (ptr->sample_order) gf_free(ptr->sample_order);
+ 	if (ptr->sample_refs) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		while (gf_list_count(ptr->sample_refs)) {
+ 			GF_TrafSampleRef *sref = gf_list_pop_back(ptr->sample_refs);
+ 			if (!sref->ref) gf_free(sref->data);
+ 			gf_free(sref);
+ 		}
+ 		gf_list_del(ptr->sample_refs);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	}
+ 	gf_free(ptr);
+ }
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index b7f7ade..dfacf6d 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -928,6 +928,7 @@
+ 
+ void flush_ref_samples(GF_ISOFile *movie, u64 *out_seg_size, Bool use_seg_marker)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	u32 i=0;
+ 	if (movie->in_sidx_write) return;
+ 	u32 trun_count = gf_list_count(movie->moof->trun_list);
+@@ -1300,7 +1302,9 @@
+ 	if (!movie->use_segments) {
+ 		//remove from moof list (may happen in regular fragmentation when single traf per moof is used)
+ 		gf_list_del_item(movie->moof_list, movie->moof);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		gf_isom_box_del((GF_Box *) movie->moof);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		movie->moof = NULL;
+ 	}
+ 	return GF_OK;
+@@ -1491,7 +1501,9 @@
+ 		e = StoreFragment(movie, GF_FALSE, offset_diff, &moof_size, GF_FALSE);
+ 		if (e) goto exit;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 		gf_isom_box_del((GF_Box *) movie->moof);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 		movie->moof = NULL;
+ 	}
+ 
+@@ -2208,7 +2226,8 @@
+ 			if (!defer_moofs) defer_moofs = gf_list_new();
+ 			gf_list_add(defer_moofs, movie->moof);
+ 		} else {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 			gf_isom_box_del((GF_Box *) movie->moof);
+ 		}
+ 		movie->moof = NULL;
+ 	}
+@@ -2331,7 +2357,8 @@
+ 			flush_ref_samples(movie, out_seg_size, segment_marker_4cc ? GF_TRUE : GF_FALSE);
+ 
+ 			gf_free(movie->moof->moof_data);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 			gf_isom_box_del((GF_Box *) movie->moof);
+ 			movie->moof = NULL;
+ 		}
+ 		gf_list_del(defer_moofs);

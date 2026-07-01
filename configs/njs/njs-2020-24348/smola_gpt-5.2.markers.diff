@@ -1,0 +1,12 @@
+diff --git a/src/njs_json.c b/src/njs_json.c
+index 07767f9..2faed90 100644
+--- a/src/njs_json.c
++++ b/src/njs_json.c
+@@ -1297,6 +1297,7 @@
+                 njs_json_stringify_indent(stringify, &chain, 0);
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             if (state->index >= njs_array_len(&state->value)) {
+                 njs_json_stringify_indent(stringify, &chain, -1);
+                 njs_chb_append_literal(&chain,"]");

@@ -1,0 +1,130 @@
+diff --git a/src/filters/mux_isom.c b/src/filters/mux_isom.c
+index 57e9e78..ed76875 100644
+--- a/src/filters/mux_isom.c
++++ b/src/filters/mux_isom.c
+@@ -4881,9 +4881,10 @@
+ 					e = gf_isom_fragment_append_data(ctx->file, tkw->track_id, inband_xps, inband_xps_size, 0);
+ 				}
+ 				if (!e) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 					if (gf_filter_pck_is_blocking_ref(pck)) {
+ 						e = gf_isom_fragment_append_data(ctx->file, tkw->track_id, pck_data, pck_data_len, 0);
+ 					} else {
+ 						gf_filter_pck_ref(&pck);
+ 						GF_FilterPacket *ref = pck;
+ 						e = gf_isom_fragment_append_data_ex(ctx->file, tkw->track_id, pck_data, pck_data_len, 0, (void**)&ref, au_delim ? au_delim_size : 0);
+@@ -4907,17 +4906,19 @@
+ 			insert_subsample_dsi_size = inband_xps_size;
+ 		} else if (for_fragment) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ #ifndef GPAC_DISABLE_ISOM_FRAGMENTS
+ 			if (gf_filter_pck_is_blocking_ref(pck)) {
+ 				e = gf_isom_fragment_add_sample(ctx->file, tkw->track_id, &tkw->sample, sample_desc_index, duration, 0, 0, 0);
+ 			} else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 				gf_filter_pck_ref(&pck);
+ 				GF_FilterPacket *ref = pck;
+ 				e = gf_isom_fragment_add_sample_ex(ctx->file, tkw->track_id, &tkw->sample, sample_desc_index, duration, 0, 0, 0, (void**) &ref, 0);
+ 				if (!ref) {
+ 					gf_list_add(ctx->ref_pcks, pck);
+ 				} else {
+ 					gf_filter_pck_unref(pck);
+ 				}
+ 			}
+ #else
+ 			e = GF_NOT_SUPPORTED;
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index b7f7ade..aca6ca2 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -591,6 +593,7 @@
+ 		while (gf_list_count(traf->TrackRuns)) {
+ 			trun = (GF_TrackFragmentRunBox *)gf_list_get(traf->TrackRuns, 0);
+ 			gf_list_rem(traf->TrackRuns, 0);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 			gf_isom_box_del_parent(&traf->child_boxes, (GF_Box *)trun);
+ 		}
+ 		traf->tfhd->flags |= GF_ISOM_TRAF_DUR_EMPTY;
+@@ -642,7 +645,9 @@
+ 		//empty list
+ 		if (!first_ent) {
+ 			i--;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 			gf_list_rem(traf->TrackRuns, i);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 			continue;
+ 		}
+ 		trun->flags = 0;
+@@ -926,25 +931,30 @@
+ 
+ GF_Err gf_isom_write_compressed_box(GF_ISOFile *mov, GF_Box *root_box, u32 repl_type, GF_BitStream *bs, u32 *box_csize);
+ 
+ void flush_ref_samples(GF_ISOFile *movie, u64 *out_seg_size, Bool use_seg_marker)
+ {
+ 	u32 i=0;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 	if (movie->in_sidx_write) return;
+ 	u32 trun_count = gf_list_count(movie->moof->trun_list);
+ 	for (i=0; i<trun_count; i++) {
+ 		GF_TrackFragmentRunBox *trun = gf_list_get(movie->moof->trun_list, i);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 		u32 s_count = gf_list_count(trun->sample_refs);
+ 		while (s_count) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 			if (!use_seg_marker && movie->on_last_block_start && (i+1==trun_count) && (s_count==1)) {
+ 				movie->on_last_block_start(movie->on_block_out_usr_data);
+ 			}
+ 			GF_TrafSampleRef *sref = gf_list_pop_front(trun->sample_refs);
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+ 			movie->on_block_out(movie->on_block_out_usr_data, sref->data, sref->len, sref->ref, sref->ref_offset);
+ 			if (out_seg_size) *out_seg_size += sref->len;
+ 			if (!sref->ref) gf_free(sref->data);
+ 			gf_free(sref);
+ 			s_count--;
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+ 	}
+ }
+ 
+@@ -1139,9 +1156,10 @@
+ 		s_count = UpdateRuns(movie, traf);
+ 		//empty fragment destroy it
+ 		if (!traf->tfhd->EmptyDuration && !s_count) {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+ 			i--;
+ 			gf_list_rem(movie->moof->TrackList, i);
+ 			gf_isom_box_del_parent(&movie->moof->child_boxes, (GF_Box *) traf);
+ 			continue;
+ 		}
+ 	}
+@@ -1263,6 +1285,7 @@
+ 	if (e) return e;
+ 
+ 	if (trun_ref_size) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+ 		flush_ref_samples(movie, NULL, GF_FALSE);
+ 	} else {
+ 		if (movie->on_last_block_start && !gf_list_count(movie->moof_list))
+@@ -2328,6 +2352,7 @@
+ 			movie->on_block_out(movie->on_block_out_usr_data, movie->moof->moof_data, movie->moof->moof_data_len, NULL, 0);
+ 			if (out_seg_size) *out_seg_size += movie->moof->moof_data_len;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+ 			flush_ref_samples(movie, out_seg_size, segment_marker_4cc ? GF_TRUE : GF_FALSE);
+ 
+ 			gf_free(movie->moof->moof_data);
+@@ -2914,13 +2941,14 @@
+ 					sref->ref_offset = ref_offset;
+ 					*ref = NULL;
+ 				} else {
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+ 					sref->data = gf_malloc(sample->dataLength);
+ 					if (!sref->data) {
+ 						gf_free(sref);
+ 						return GF_OUT_OF_MEM;
+ 					}
+ 					memcpy(sref->data, sample->data, sample->dataLength);
+ 					sref->len = sample->dataLength;
+ 				}
+ 				res = sref->len;
+ 				traf->trun_ref_size += res;

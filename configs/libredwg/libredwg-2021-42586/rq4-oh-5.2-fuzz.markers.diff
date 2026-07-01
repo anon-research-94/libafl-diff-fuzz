@@ -1,0 +1,39 @@
+diff --git a/src/decode_r2007.c b/src/decode_r2007.c
+index 3b5af4c..daeef17 100644
+--- a/src/decode_r2007.c
++++ b/src/decode_r2007.c
+@@ -528,7 +528,10 @@
+       length = 0;
+ 
+       if (src >= src_end)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         return 0;
++}
+ 
+       opcode = *src++;
+ 
+@@ -568,6 +573,7 @@
+         }
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   return 0;
+ }
+ 
+@@ -803,6 +814,7 @@
+           return DWG_ERR_VALUEOUTOFBOUNDS;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       dat->byte = page->offset;
+       // only if compressed. TODO: Isn't there a compressed flag as with 2004+?
+       // theoretically the sizes could still be the same.
+@@ -820,6 +847,7 @@
+         }
+       else
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           memcpy (&decomp[section_page->offset], &dat->chain[dat->byte],
+                   section_page->uncomp_size);
+         }

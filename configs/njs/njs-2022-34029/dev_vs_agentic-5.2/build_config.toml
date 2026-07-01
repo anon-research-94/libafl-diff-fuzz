@@ -1,0 +1,45 @@
+# build_config.toml — CVE-2022-34029 (njs UAF/invalid-read in NJS_VMCODE_AWAIT)
+# Variant: dev_vs_agentic-5.2
+#
+# v1 = dev_patch.diff applied; v2 = agenticrepair_gpt-5.2.diff applied
+#
+# Anchors = union of (agentic-5.2 hunks) ∪ (dev-only hunks):
+#
+# H1 (agentic hunk): value = njs_scope_value(vm, index) in njs_scope.h
+#    Fires in njs_scope_valid_value() covering the agentic patch's njs_scope_value() fix.
+#    Verified unique: grep -c == 1 in dev-patched (v1) and agentic-patched (v2).
+#
+# H2 (dev-only hunk 1): njs_vmcode_debug(vm, pc, "EXIT AWAIT") in njs_vmcode.c
+#    Dev patch moves njs_vmcode_await() call before the debug log.
+#    Verified unique: grep -c == 1 in dev-patched (v1) and agentic-patched (v2).
+#
+# H3 (dev-only hunk 2): njs_internal_error(vm, "await->retval is invalid") in njs_vmcode.c (v1 only)
+#    Dev patch adds this error report; agentic patch does not touch njs_vmcode.c.
+#    v1 (dev-patched): grep -c == 1; v2 (agentic-patched): grep -c == 0 → needs instrumentation_v2.
+#    For v2, we anchor on value = njs_scope_valid_value(vm, await->retval) in njs_vmcode.c
+#    (the call site that exercises the same code path in agentic v2; unique in all source states).
+
+[source]
+src_dir       = "/src/njs"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/njs"
+v2_bin = "/work/v2/bin/njs"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "rm -rf build",
+    "./configure --cc=/src/aflplusplus/afl-clang-fast --cc-opt='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' --ld-opt='-fsanitize=address'",
+]
+make_env = {}
+clean_before    = false
+clean_before_v2 = false
+binary = "build/njs"
+
+# H1: agentic hunk — njs_scope_valid_value() call to njs_scope_value()
+# Unique in dev-patched v1 and agentic-patched v2.
+[harness]
+map_size = 65536

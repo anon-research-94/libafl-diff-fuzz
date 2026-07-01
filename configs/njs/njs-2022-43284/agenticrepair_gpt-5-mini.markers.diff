@@ -1,0 +1,32 @@
+diff --git a/src/njs_scope.c b/src/njs_scope.c
+index 5e3e375..0803464 100644
+--- a/src/njs_scope.c
++++ b/src/njs_scope.c
+@@ -29,12 +29,14 @@
+ njs_scope_create_index_value(njs_vm_t *vm, njs_index_t index)
+ {
+     njs_value_t  *value;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+     value = njs_mp_alloc(vm->mem_pool, sizeof(njs_value_t));
+     if (njs_slow_path(value == NULL)) {
+         return NULL;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     njs_scope_value_set(vm, index, value);
+ 
+     return value;
+diff --git a/src/njs_shell.c b/src/njs_shell.c
+index 8fb3cf1..9778e85 100644
+--- a/src/njs_shell.c
++++ b/src/njs_shell.c
+@@ -894,7 +894,8 @@
+     njs_output(opts, vm, ret);
+ 
+     if (!opts->interactive && ret == NJS_ERROR) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         return NJS_ERROR;
+     }
+ 
+     for ( ;; ) {

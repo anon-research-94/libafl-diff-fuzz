@@ -1,0 +1,292 @@
+diff --git a/examples/iec61850_client_example_control/client_example_control.c b/examples/iec61850_client_example_control/client_example_control.c
+index 33da635..37d6b6b 100644
+--- a/examples/iec61850_client_example_control/client_example_control.c
++++ b/examples/iec61850_client_example_control/client_example_control.c
+@@ -45,8 +45,11 @@
+ 
+     IedConnection_connect(con, &error, hostname, tcpPort);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    if (error == IED_ERROR_OK) {
+-
++    if (error == IED_ERROR_OK)
++    {
++        MmsValue* ctlVal = NULL;
++        MmsValue* stVal = NULL;
+ 
+         /************************
+          * Direct control
+@@ -55,99 +57,125 @@
+         ControlObjectClient control
+             = ControlObjectClient_create("simpleIOGenericIO/GGIO1.SPCSO1", con);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-        MmsValue* ctlVal = MmsValue_newBoolean(true);
++        if (control)
++        {
++            ctlVal = MmsValue_newBoolean(true);
+ 
+-        ControlObjectClient_setOrigin(control, NULL, 3);
++            ControlObjectClient_setOrigin(control, NULL, 3);
+ 
+-        if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
+-            printf("simpleIOGenericIO/GGIO1.SPCSO1 operated successfully\n");
+-        }
+-        else {
+-            printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO1\n");
+-        }
++            if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
++                printf("simpleIOGenericIO/GGIO1.SPCSO1 operated successfully\n");
++            }
++            else {
++                printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO1\n");
++            }
++
++            MmsValue_delete(ctlVal);
+ 
+-        MmsValue_delete(ctlVal);
++            ControlObjectClient_destroy(control);
+ 
+-        ControlObjectClient_destroy(control);
++            /* Check if status value has changed */
+ 
+-        /* Check if status value has changed */
++            stVal = IedConnection_readObject(con, &error, "simpleIOGenericIO/GGIO1.SPCSO1.stVal", IEC61850_FC_ST);
+ 
+-        MmsValue* stVal = IedConnection_readObject(con, &error, "simpleIOGenericIO/GGIO1.SPCSO1.stVal", IEC61850_FC_ST);
++            if (error == IED_ERROR_OK) {
++                bool state = MmsValue_getBoolean(stVal);
++                MmsValue_delete(stVal);
+ 
+-        if (error == IED_ERROR_OK) {
+-            bool state = MmsValue_getBoolean(stVal);
+-            MmsValue_delete(stVal);
++                printf("New status of simpleIOGenericIO/GGIO1.SPCSO1.stVal: %i\n", state);
++            }
++            else {
++                printf("Reading status for simpleIOGenericIO/GGIO1.SPCSO1 failed!\n");
++            }
+ 
+-            printf("New status of simpleIOGenericIO/GGIO1.SPCSO1.stVal: %i\n", state);
+         }
+         else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-            printf("Reading status for simpleIOGenericIO/GGIO1.SPCSO1 failed!\n");
++            printf("Control object simpleIOGenericIO/GGIO1.SPCSO1 not found in server\n");
+         }
+ 
+-
+         /************************
+          * Select before operate
+          ***********************/
+ 
+         control = ControlObjectClient_create("simpleIOGenericIO/GGIO1.SPCSO2", con);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-        if (ControlObjectClient_select(control)) {
++        if (control)
++        {
++            if (ControlObjectClient_select(control)) {
+ 
+-            ctlVal = MmsValue_newBoolean(true);
++                ctlVal = MmsValue_newBoolean(true);
+ 
+-            if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
+-                printf("simpleIOGenericIO/GGIO1.SPCSO2 operated successfully\n");
++                if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
++                    printf("simpleIOGenericIO/GGIO1.SPCSO2 operated successfully\n");
++                }
++                else {
++                    printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO2!\n");
++                }
++
++                MmsValue_delete(ctlVal);
+             }
+             else {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-                printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO2!\n");
++                printf("failed to select simpleIOGenericIO/GGIO1.SPCSO2!\n");
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-            MmsValue_delete(ctlVal);
++            ControlObjectClient_destroy(control);
+         }
+         else {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-            printf("failed to select simpleIOGenericIO/GGIO1.SPCSO2!\n");
++            printf("Control object simpleIOGenericIO/GGIO1.SPCSO2 not found in server\n");
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-        ControlObjectClient_destroy(control);
+-
+-
+         /****************************************
+          * Direct control with enhanced security
+          ****************************************/
+ 
+         control = ControlObjectClient_create("simpleIOGenericIO/GGIO1.SPCSO3", con);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-        ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
++        if (control)
++        {
++            ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
+ 
+-        ctlVal = MmsValue_newBoolean(true);
++            ctlVal = MmsValue_newBoolean(true);
+ 
+-        if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
+-            printf("simpleIOGenericIO/GGIO1.SPCSO3 operated successfully\n");
+-        }
+-        else {
+-            printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO3\n");
+-        }
++            if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
++                printf("simpleIOGenericIO/GGIO1.SPCSO3 operated successfully\n");
++            }
++            else {
++                printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO3\n");
++            }
+ 
+-        MmsValue_delete(ctlVal);
++            MmsValue_delete(ctlVal);
+ 
+-        /* Wait for command termination message */
+-        Thread_sleep(1000);
++            /* Wait for command termination message */
++            Thread_sleep(1000);
+ 
+-        ControlObjectClient_destroy(control);
++            ControlObjectClient_destroy(control);
+ 
+-        /* Check if status value has changed */
++            /* Check if status value has changed */
+ 
+-       stVal = IedConnection_readObject(con, &error, "simpleIOGenericIO/GGIO1.SPCSO3.stVal", IEC61850_FC_ST);
++            stVal = IedConnection_readObject(con, &error, "simpleIOGenericIO/GGIO1.SPCSO3.stVal", IEC61850_FC_ST);
+ 
+-        if (error == IED_ERROR_OK) {
+-            bool state = MmsValue_getBoolean(stVal);
++            if (error == IED_ERROR_OK) {
++                bool state = MmsValue_getBoolean(stVal);
+ 
+-            printf("New status of simpleIOGenericIO/GGIO1.SPCSO3.stVal: %i\n", state);
++                printf("New status of simpleIOGenericIO/GGIO1.SPCSO3.stVal: %i\n", state);
+ 
+-            MmsValue_delete(stVal);
++                MmsValue_delete(stVal);
++            }
++            else {
++                printf("Reading status for simpleIOGenericIO/GGIO1.SPCSO3 failed!\n");
++            }
+         }
+         else {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-            printf("Reading status for simpleIOGenericIO/GGIO1.SPCSO3 failed!\n");
++            printf("Control object simpleIOGenericIO/GGIO1.SPCSO3 not found in server\n");
+         }
+ 
+         /***********************************************
+@@ -156,56 +175,72 @@
+ 
+         control = ControlObjectClient_create("simpleIOGenericIO/GGIO1.SPCSO4", con);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-        ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
++        if (control)
++        {
++            ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
+ 
+-        ctlVal = MmsValue_newBoolean(true);
++            ctlVal = MmsValue_newBoolean(true);
+ 
+-        if (ControlObjectClient_selectWithValue(control, ctlVal)) {
++            if (ControlObjectClient_selectWithValue(control, ctlVal)) {
++
++                if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
++                    printf("simpleIOGenericIO/GGIO1.SPCSO4 operated successfully\n");
++                }
++                else {
++                    printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO4!\n");
++                }
+ 
+-            if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
+-                printf("simpleIOGenericIO/GGIO1.SPCSO4 operated successfully\n");
+             }
+             else {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-                printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO4!\n");
++                printf("failed to select simpleIOGenericIO/GGIO1.SPCSO4!\n");
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
++            MmsValue_delete(ctlVal);
++
++            /* Wait for command termination message */
++            Thread_sleep(1000);
++
++            ControlObjectClient_destroy(control);
+         }
+         else {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-            printf("failed to select simpleIOGenericIO/GGIO1.SPCSO4!\n");
++            printf("Control object simpleIOGenericIO/GGIO1.SPCSO4 not found in server\n");
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-        MmsValue_delete(ctlVal);
+-
+-        /* Wait for command termination message */
+-        Thread_sleep(1000);
+-
+-        ControlObjectClient_destroy(control);
+-
+-
+         /*********************************************************************
+          * Direct control with enhanced security (expect CommandTermination-)
+          *********************************************************************/
+ 
+         control = ControlObjectClient_create("simpleIOGenericIO/GGIO1.SPCSO9", con);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+-        ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
+-
+-        ctlVal = MmsValue_newBoolean(true);
++        if (control)
++        {
++            ControlObjectClient_setCommandTerminationHandler(control, commandTerminationHandler, NULL);
+ 
+-        if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
+-            printf("simpleIOGenericIO/GGIO1.SPCSO9 operated successfully\n");
+-        }
+-        else {
+-            printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO9\n");
+-        }
++            ctlVal = MmsValue_newBoolean(true);
+ 
+-        MmsValue_delete(ctlVal);
++            if (ControlObjectClient_operate(control, ctlVal, 0 /* operate now */)) {
++                printf("simpleIOGenericIO/GGIO1.SPCSO9 operated successfully\n");
++            }
++            else {
++                printf("failed to operate simpleIOGenericIO/GGIO1.SPCSO9\n");
++            }
+ 
+-        /* Wait for command termination message */
+-        Thread_sleep(1000);
++            MmsValue_delete(ctlVal);
+ 
+-        ControlObjectClient_destroy(control);
++            /* Wait for command termination message */
++            Thread_sleep(1000);
+ 
++            ControlObjectClient_destroy(control);
++        }
++        else {
++            printf("Control object simpleIOGenericIO/GGIO1.SPCSO9 not found in server\n");
++        }
+ 
+         IedConnection_close(con);
+     }

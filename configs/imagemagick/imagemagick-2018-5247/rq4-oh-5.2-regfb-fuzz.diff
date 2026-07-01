@@ -1,0 +1,58 @@
+diff --git a/coders/rla.c b/coders/rla.c
+index 548fec3..c542917 100644
+--- a/coders/rla.c
++++ b/coders/rla.c
+@@ -168,7 +168,7 @@ static Image *ReadRLAImage(const ImageInfo *image_info,ExceptionInfo *exception)
+ 
+   MagickOffsetType
+     offset,
+-    *scanlines;
++    *scanlines = (MagickOffsetType *) NULL;
+ 
+   register ssize_t
+     i,
+@@ -267,7 +267,10 @@ static Image *ReadRLAImage(const ImageInfo *image_info,ExceptionInfo *exception)
+     }
+   status=SetImageExtent(image,image->columns,image->rows,exception);
+   if (status == MagickFalse)
+-    return(DestroyImageList(image));
++    {
++      (void) CloseBlob(image);
++      return(DestroyImageList(image));
++    }
+   scanlines=(MagickOffsetType *) AcquireQuantumMemory(image->rows,
+     sizeof(*scanlines));
+   if (scanlines == (MagickOffsetType *) NULL)
+@@ -287,7 +290,11 @@ static Image *ReadRLAImage(const ImageInfo *image_info,ExceptionInfo *exception)
+   {
+     offset=SeekBlob(image,scanlines[image->rows-y-1],SEEK_SET);
+     if (offset < 0)
+-      ThrowReaderException(CorruptImageError,"ImproperImageHeader");
++      {
++        (void) ThrowMagickException(exception,GetMagickModule(),
++          CorruptImageError,"ImproperImageHeader","`%s'",image->filename);
++        goto cleanup;
++      }
+     for (channel=0; channel < (int) rla_info.number_channels; channel++)
+     {
+       length=ReadBlobMSBSignedShort(image);
+@@ -387,12 +394,18 @@ static Image *ReadRLAImage(const ImageInfo *image_info,ExceptionInfo *exception)
+     if (status == MagickFalse)
+       break;
+   }
+-  if (EOFBlob(image) != MagickFalse)
++  if ((status != MagickFalse) && (EOFBlob(image) != MagickFalse))
+     ThrowFileException(exception,CorruptImageError,"UnexpectedEndOfFile",
+       image->filename);
+   scanlines=(MagickOffsetType *) RelinquishMagickMemory(scanlines);
+   (void) CloseBlob(image);
+   return(GetFirstImageInList(image));
++
++cleanup:
++  scanlines=(MagickOffsetType *) RelinquishMagickMemory(scanlines);
++  (void) CloseBlob(image);
++  image=DestroyImageList(image);
++  return((Image *) NULL);
+ }
+ 
+ /*

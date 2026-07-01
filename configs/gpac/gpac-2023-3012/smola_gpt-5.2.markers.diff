@@ -1,0 +1,37 @@
+diff --git a/src/utils/xml_parser.c b/src/utils/xml_parser.c
+index 49df338..ad91603 100644
+--- a/src/utils/xml_parser.c
++++ b/src/utils/xml_parser.c
+@@ -968,6 +968,7 @@
+ static GF_Err xml_sax_append_string(GF_SAXParser *parser, char *string)
+ {
+ 	u32 size = parser->line_size;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	u32 nl_size = (u32) strlen(string);
+ 
+ 	if (!nl_size) return GF_OK;
+@@ -990,6 +992,7 @@
+ static XML_Entity *gf_xml_locate_entity(GF_SAXParser *parser, char *ent_start, Bool *needs_text)
+ {
+ 	u32 i, count;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	u32 len = (u32) strlen(ent_start);
+ 
+ 	*needs_text = GF_FALSE;
+@@ -1015,6 +1021,7 @@
+ static GF_Err gf_xml_sax_parse_intern(GF_SAXParser *parser, char *current)
+ {
+ 	u32 count;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	/*solve entities*/
+ 	count = gf_list_count(parser->entities);
+ 	while (count) {
+@@ -1030,7 +1037,8 @@
+ 			char *name;
+ 			entityEnd = strstr(current, ";");
+ 			if (!entityEnd) return xml_sax_append_string(parser, current);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 			entityStart = strrchr(parser->buffer, '&');
+ 
+ 			entityEnd[0] = 0;
+ 			len = (u32) strlen(entityStart) + (u32) strlen(current) + 1;

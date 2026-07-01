@@ -1,0 +1,22 @@
+diff --git a/mrbgems/mruby-compiler/core/codegen.c b/mrbgems/mruby-compiler/core/codegen.c
+index c36178c..3996824 100644
+--- a/mrbgems/mruby-compiler/core/codegen.c
++++ b/mrbgems/mruby-compiler/core/codegen.c
+@@ -1644,14 +1644,15 @@
+     }
+   }
+   if (update) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    if (len > 0) {
++    if (val && len > 0) {
+       pop_n(len*2+1);
+       genop_2(s, OP_HASHADD, cursp(), len);
+       push();
+     }
+     return -1;                  /* variable length */
+   }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-  if (update) return -1;
+   return len;
+ }
+ 

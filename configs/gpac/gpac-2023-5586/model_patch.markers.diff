@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_rawpcm.c b/src/filters/reframe_rawpcm.c
+index 37decc0..406c663 100644
+--- a/src/filters/reframe_rawpcm.c
++++ b/src/filters/reframe_rawpcm.c
+@@ -360,6 +360,7 @@
+ 			}
+ 			wav_ok = GF_FALSE;
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 		ctx->wav_hdr_size = (u32) gf_bs_get_position(bs);
+ 

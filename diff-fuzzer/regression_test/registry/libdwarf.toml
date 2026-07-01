@@ -1,0 +1,19 @@
+# Regression-test registry — libdwarf   (cmake, ctest)
+# `ctest -R self` runs the self-contained tests (bundled ELF objects); the full ctest
+# set includes non-self tests. DO_TESTING=ON builds the test programs (off by default,
+# so the build_harness fallback wouldn't build them -> explicit [build.fuzzer]).
+# Extractor: ctest.
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build -R self"]
+
+[build.native]
+commands = [
+    "cmake -S . -B build -DDO_TESTING=ON",
+    "cmake --build build -j8",
+]
+
+[build.fuzzer]
+commands = [
+    "cmake -S . -B build -DDO_TESTING=ON -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1'",
+    "cmake --build build -j8",
+]

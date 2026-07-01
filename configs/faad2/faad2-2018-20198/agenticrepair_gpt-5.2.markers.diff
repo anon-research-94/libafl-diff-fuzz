@@ -1,0 +1,20 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..62e557a 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -184,6 +184,7 @@
+     int64_t count = faad_get_ts();
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     /* select windows of current frame and previous frame (Sine or KBD) */
+ #ifdef LD_DEC
+     if (object_type == LD)
+@@ -314,6 +355,7 @@
+         for (i = 0; i < nlong; i++)
+             overlap[i] = MUL_F(transf_buf[nlong+i],window_long[nlong-1-i]);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		break;
+     }
+ 
+ #if 0

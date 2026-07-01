@@ -1,0 +1,81 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+index 1414684..3727d52 100644
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -337,29 +337,69 @@ static int stszin(int size)
+ {
+     int cnt;
+     uint32_t ofs;
++    uint32_t sample_size;
++    size_t alloc_elems;
++
++    /*
++     * stsz (Sample Size Box) layout (size excludes 8-byte atom header):
++     *   version/flags (4)
++     *   sample_size   (4)
++     *   entry_count   (4)
++     *   [entry_size[entry_count]] (4*entry_count) if sample_size == 0
++     */
++    if (size < 12)
++        return ERR_FAIL;
+ 
+     // version/flags
+     u32in();
+     // Sample size
+-    u32in();
++    sample_size = u32in();
+     // Number of entries
+     mp4config.frame.ents = u32in();
+-    // fixme: check atom size
+-    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+-                                  * (mp4config.frame.ents + 1));
++
++    /* Validate atom size and avoid integer wrap in (ents + 1) */
++    if (sample_size == 0)
++    {
++        /* remaining bytes must hold entry_count 32-bit sizes */
++        if ((uint64_t)mp4config.frame.ents > (uint64_t)(size - 12) / 4)
++            return ERR_FAIL;
++    }
++
++    alloc_elems = (size_t)mp4config.frame.ents + 1;
++    if (alloc_elems == 0 || alloc_elems > (SIZE_MAX / sizeof(*mp4config.frame.data)))
++        return ERR_FAIL;
++
++    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data) * alloc_elems);
+ 
+     if (!mp4config.frame.data)
+         return ERR_FAIL;
+ 
+     ofs = 0;
+     mp4config.frame.data[0] = ofs;
+-    for (cnt = 0; cnt < mp4config.frame.ents; cnt++)
++
++    if (sample_size != 0)
++    {
++        /* Constant sample size: generate cumulative offsets without reading a table */
++        mp4config.frame.maxsize = (int)sample_size;
++        for (cnt = 0; cnt < (int)mp4config.frame.ents; cnt++)
++        {
++            ofs += sample_size;
++            mp4config.frame.data[cnt + 1] = ofs;
++
++            if (ofs < mp4config.frame.data[cnt])
++                return ERR_FAIL;
++        }
++
++        return size;
++    }
++
++    for (cnt = 0; cnt < (int)mp4config.frame.ents; cnt++)
+     {
+         uint32_t fsize = u32in();
+ 
+         ofs += fsize;
+-        if (mp4config.frame.maxsize < fsize)
+-            mp4config.frame.maxsize = fsize;
++        if (mp4config.frame.maxsize < (int)fsize)
++            mp4config.frame.maxsize = (int)fsize;
+ 
+         mp4config.frame.data[cnt + 1] = ofs;
+ 

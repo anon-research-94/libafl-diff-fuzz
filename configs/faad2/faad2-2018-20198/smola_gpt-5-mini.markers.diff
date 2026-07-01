@@ -1,0 +1,133 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..542114f 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -179,6 +179,7 @@
+     uint16_t trans = nshort/2;
+ 
+     uint16_t nflat_ls = (nlong-nshort)/2;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ #ifdef PROFILE
+     int64_t count = faad_get_ts();
+@@ -220,19 +224,21 @@
+         /* add second half output of previous frame to windowed output of current frame */
+         for (i = 0; i < nlong; i+=4)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             time_out[i]   = overlap[i]   + MUL_F(transf_buf[i],window_long_prev[i]);
+             time_out[i+1] = overlap[i+1] + MUL_F(transf_buf[i+1],window_long_prev[i+1]);
+             time_out[i+2] = overlap[i+2] + MUL_F(transf_buf[i+2],window_long_prev[i+2]);
+             time_out[i+3] = overlap[i+3] + MUL_F(transf_buf[i+3],window_long_prev[i+3]);
+         }
+ 
+         /* window the second half and save as overlap for next frame */
+         for (i = 0; i < nlong; i+=4)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             overlap[i]   = MUL_F(transf_buf[nlong+i],window_long[nlong-1-i]);
+             overlap[i+1] = MUL_F(transf_buf[nlong+i+1],window_long[nlong-2-i]);
+             overlap[i+2] = MUL_F(transf_buf[nlong+i+2],window_long[nlong-3-i]);
+             overlap[i+3] = MUL_F(transf_buf[nlong+i+3],window_long[nlong-4-i]);
+         }
+         break;
+ 
+@@ -243,20 +247,30 @@
+         /* add second half output of previous frame to windowed output of current frame */
+         for (i = 0; i < nlong; i+=4)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             time_out[i]   = overlap[i]   + MUL_F(transf_buf[i],window_long_prev[i]);
+             time_out[i+1] = overlap[i+1] + MUL_F(transf_buf[i+1],window_long_prev[i+1]);
+             time_out[i+2] = overlap[i+2] + MUL_F(transf_buf[i+2],window_long_prev[i+2]);
+             time_out[i+3] = overlap[i+3] + MUL_F(transf_buf[i+3],window_long_prev[i+3]);
+         }
+ 
+         /* window the second half and save as overlap for next frame */
+         /* construct second half window using padding with 1's and 0's */
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             overlap[i] = transf_buf[nlong+i];
++}
+         for (i = 0; i < nshort; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+             overlap[nflat_ls+i] = MUL_F(transf_buf[nlong+nflat_ls+i],window_short[nshort-i-1]);
++}
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             overlap[nflat_ls+nshort+i] = 0;
++}
+         break;
+ 
+     case EIGHT_SHORT_SEQUENCE:
+@@ -272,29 +276,39 @@
+ 
+         /* add second half output of previous frame to windowed output of current frame */
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+             time_out[i] = overlap[i];
++}
+         for(i = 0; i < nshort; i++)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+             time_out[nflat_ls+         i] = overlap[nflat_ls+         i] + MUL_F(transf_buf[nshort*0+i],window_short_prev[i]);
+             time_out[nflat_ls+1*nshort+i] = overlap[nflat_ls+nshort*1+i] + MUL_F(transf_buf[nshort*1+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*2+i],window_short[i]);
+             time_out[nflat_ls+2*nshort+i] = overlap[nflat_ls+nshort*2+i] + MUL_F(transf_buf[nshort*3+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*4+i],window_short[i]);
+             time_out[nflat_ls+3*nshort+i] = overlap[nflat_ls+nshort*3+i] + MUL_F(transf_buf[nshort*5+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*6+i],window_short[i]);
+             if (i < trans)
++{
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+                 time_out[nflat_ls+4*nshort+i] = overlap[nflat_ls+nshort*4+i] + MUL_F(transf_buf[nshort*7+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*8+i],window_short[i]);
++}
+         }
+ 
+         /* window the second half and save as overlap for next frame */
+         for(i = 0; i < nshort; i++)
+         {
+             if (i >= trans)
+                 overlap[nflat_ls+4*nshort+i-nlong] = MUL_F(transf_buf[nshort*7+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*8+i],window_short[i]);
+             overlap[nflat_ls+5*nshort+i-nlong] = MUL_F(transf_buf[nshort*9+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*10+i],window_short[i]);
+             overlap[nflat_ls+6*nshort+i-nlong] = MUL_F(transf_buf[nshort*11+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*12+i],window_short[i]);
+             overlap[nflat_ls+7*nshort+i-nlong] = MUL_F(transf_buf[nshort*13+i],window_short[nshort-1-i]) + MUL_F(transf_buf[nshort*14+i],window_short[i]);
+             overlap[nflat_ls+8*nshort+i-nlong] = MUL_F(transf_buf[nshort*15+i],window_short[nshort-1-i]);
+         }
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+             overlap[nflat_ls+nshort+i] = 0;
++}
+         break;
+ 
+     case LONG_STOP_SEQUENCE:
+@@ -304,15 +308,27 @@
+         /* add second half output of previous frame to windowed output of current frame */
+         /* construct first half window using padding with 1's and 0's */
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+             time_out[i] = overlap[i];
++}
+         for (i = 0; i < nshort; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+             time_out[nflat_ls+i] = overlap[nflat_ls+i] + MUL_F(transf_buf[nflat_ls+i],window_short_prev[i]);
++}
+         for (i = 0; i < nflat_ls; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+             time_out[nflat_ls+nshort+i] = overlap[nflat_ls+nshort+i] + transf_buf[nflat_ls+nshort+i];
++}
+ 
+         /* window the second half and save as overlap for next frame */
+         for (i = 0; i < nlong; i++)
++{
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+             overlap[i] = MUL_F(transf_buf[nlong+i],window_long[nlong-1-i]);
++}
+ 		break;
+     }
+ 

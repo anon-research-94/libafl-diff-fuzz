@@ -1,0 +1,22 @@
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..dcc6329 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -142,6 +142,7 @@
+     njs_value_t        index, value;
+     njs_object_prop_t  *prop;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     njs_set_array(&value, array);
+     array->object.fast_array = 0;
+ 
+@@ -162,7 +173,9 @@
+     /* GC: release value. */
+ 
+     njs_mp_free(vm->mem_pool, array->start);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     array->start = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+     return NJS_OK;
+ }

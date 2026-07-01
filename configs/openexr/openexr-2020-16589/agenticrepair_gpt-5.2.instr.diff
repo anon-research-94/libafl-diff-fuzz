@@ -1,0 +1,181 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,13 @@
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/IlmImf/ImfTileOffsets.cpp b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+index 695076e..182ede4 100644
+--- a/OpenEXR/IlmImf/ImfTileOffsets.cpp
++++ b/OpenEXR/IlmImf/ImfTileOffsets.cpp
+@@ -466,6 +466,26 @@
+ Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly)
+ {
++    //
++    // NOTE: This accessor is used on data that can be influenced by file
++    // contents (tile/level coordinates read from an input file and later
++    // copied/written).
++    //
++    // Historically this function performed unchecked std::vector indexing.
++    // Malformed/crafted files could trigger out-of-range indices and cause
++    // heap buffer overflows.
++    //
++    // Defensively validate indices before indexing into the nested vectors.
++    //
++
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (!isValidTile (dx, dy, lx, ly))
++    {
++        THROW (IEX_NAMESPACE::ArgExc,
++               "Invalid tile coordinates (" << dx << ", " << dy << ", " <<
++               lx << ", " << ly << ")");
++    }
++
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+@@ -506,6 +525,15 @@
+ const Int64 &
+ TileOffsets::operator () (int dx, int dy, int lx, int ly) const
+ {
++    // See non-const operator() for rationale.
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    if (!isValidTile (dx, dy, lx, ly))
++    {
++        THROW (IEX_NAMESPACE::ArgExc,
++               "Invalid tile coordinates (" << dx << ", " << dy << ", " <<
++               lx << ", " << ly << ")");
++    }
++
+     //
+     // Looks up the value of the tile with tile coordinate (dx, dy)
+     // and level number (lx, ly) in the _offsets array, and returns
+diff --git a/OpenEXR/IlmImf/ImfTiledInputFile.cpp b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+index 15c51c5..0b8b41f 100644
+--- a/OpenEXR/IlmImf/ImfTiledInputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledInputFile.cpp
+@@ -1306,6 +1306,26 @@
+         readNextTileData (_data->_streamData, _data, dx, dy, lx, ly,
+ 			  tileBuffer->buffer,
+                           pixelDataSize);
++
++        //
++        // For non-multipart files, readNextTileData() reads the tile header
++        // from the stream and can update (dx,dy,lx,ly) with values coming
++        // directly from the file. A crafted file can place arbitrary tile
++        // coordinates in the tile header, which could later be used for
++        // indexing tile offset tables during a copyPixels() operation.
++        //
++        // Ensure we never propagate invalid or unexpected coordinates
++        // to callers: if the tile header does not match the requested
++        // coordinates (or is out of range), keep the requested coordinates.
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++        if (dx != old_dx || dy != old_dy || lx != old_lx || ly != old_ly ||
++            !isValidTile (dx, dy, lx, ly))
++        {
++            dx = old_dx;
++            dy = old_dy;
++            lx = old_lx;
++            ly = old_ly;
++        }
+         if(isMultiPart(version()))
+         {
+             if (old_dx!=dx || old_dy !=dy || old_lx!=lx || old_ly!=ly)
+diff --git a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+index de6cafe..e023568 100644
+--- a/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
++++ b/OpenEXR/IlmImf/ImfTiledOutputFile.cpp
+@@ -1503,6 +1503,17 @@
+         throw IEX_NAMESPACE::ArgExc ("Unknown LevelMode format.");
+     }
+ 
++
++    //
++    // A tiled file can legitimately have an empty data window, which means
++    // there are no tiles to copy. Older code would still try to query the
++    // input tile order and then dereference empty vectors, leading to
++    // uninitialized/invalid tile coordinates and potential out-of-bounds
++    // access when looking up tile offsets.
++    //
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++    if (numAllTiles <= 0)
++        return;
+      bool random_y = _data->lineOrder==RANDOM_Y;
+ 
+     std::vector<int> dx_table(random_y ? numAllTiles : 1);

@@ -1,0 +1,26 @@
+diff --git a/liblouis/compileTranslationTable.c b/liblouis/compileTranslationTable.c
+index cbc6ae1..d48372c 100644
+--- a/liblouis/compileTranslationTable.c
++++ b/liblouis/compileTranslationTable.c
+@@ -59,7 +59,8 @@
+ 	static char dataPath[MAXSTRING];
+ 	dataPathPtr = NULL;
+ 	if (path == NULL) return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	strcpy(dataPath, path);
+ 	dataPathPtr = dataPath;
+ 	return dataPathPtr;
+ }
+diff --git a/liblouis/logging.c b/liblouis/logging.c
+index 9f470b4..5726f5f 100644
+--- a/liblouis/logging.c
++++ b/liblouis/logging.c
+@@ -127,7 +127,8 @@
+ 		logFile = NULL;
+ 	}
+ 	if (fileName == NULL || fileName[0] == 0) return;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if (initialLogFileName[0] == 0) strcpy(initialLogFileName, fileName);
+ 	logFile = fopen(fileName, "a");
+ 	if (logFile == NULL && initialLogFileName[0] != 0)
+ 		logFile = fopen(initialLogFileName, "a");

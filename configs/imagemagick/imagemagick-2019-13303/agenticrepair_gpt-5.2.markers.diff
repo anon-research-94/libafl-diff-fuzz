@@ -1,0 +1,16 @@
+diff --git a/MagickCore/composite.c b/MagickCore/composite.c
+index 78d6dff..170c511 100644
+--- a/MagickCore/composite.c
++++ b/MagickCore/composite.c
+@@ -662,8 +662,11 @@
+               channel);
+             if (traits == UndefinedPixelTrait)
+               continue;
+             if (source_traits != UndefinedPixelTrait)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+               SetPixelChannel(image,channel,p[i],q);
++}
+             else if (channel == AlphaPixelChannel)
+               SetPixelChannel(image,channel,OpaqueAlpha,q);
+           }

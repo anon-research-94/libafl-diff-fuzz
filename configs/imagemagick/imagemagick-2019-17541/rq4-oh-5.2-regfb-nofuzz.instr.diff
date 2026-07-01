@@ -1,0 +1,75 @@
+diff --git a/coders/jpeg.c b/coders/jpeg.c
+index 275be95..7a408ac 100644
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -564,15 +564,26 @@
+       break;
+     *p++=(unsigned char) c;
+   }
++  /*
++    The in-flight profile is tracked in error_manager->profile so that the
++    setjmp/longjmp recovery in ReadJPEGImage() can safely free it.  If we are
++    returning normally (success or failure), clear the pointer before any local
++    DestroyStringInfo() to avoid a stale pointer being freed again during error
++    recovery.
++  */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  error_manager->profile=NULL;
+   if (i != (ssize_t) length)
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+-        CorruptImageError,"InsufficientImageDataInFile","`%s'",
++        CorruptImageWarning,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-      return(FALSE);
++      return(TRUE);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-  error_manager->profile=NULL;
+   icc_profile=(StringInfo *) GetImageProfile(image,"icc");
+   if (icc_profile != (StringInfo *) NULL)
+     {
+@@ -694,9 +701,11 @@
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+-        CorruptImageError,"InsufficientImageDataInFile","`%s'",
++        CorruptImageWarning,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-      return(FALSE);
++      return(TRUE);
+     }
+   /* The IPTC profile is actually an 8bim */
+   iptc_profile=(StringInfo *) GetImageProfile(image,"8bim");
+@@ -794,9 +801,11 @@
+     {
+       profile=DestroyStringInfo(profile);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+       (void) ThrowMagickException(exception,GetMagickModule(),
+-        CorruptImageError,"InsufficientImageDataInFile","`%s'",
++        CorruptImageWarning,"InsufficientImageDataInFile","`%s'",
+         image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-      return(FALSE);
++      return(TRUE);
+     }
+   if (marker == 1)
+     {
+@@ -1196,10 +1203,8 @@
+       if (error_manager.profile != (StringInfo *) NULL)
+         error_manager.profile=DestroyStringInfo(error_manager.profile);
+       (void) CloseBlob(image);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-      number_pixels=(MagickSizeType) image->columns*image->rows;
+-      if (number_pixels != 0)
+-        return(GetFirstImageInList(image));
+-      return(DestroyImage(image));
++      return(DestroyImageList(image));
+     }
+   jpeg_info.client_data=(void *) &error_manager;
+   jpeg_create_decompress(&jpeg_info);

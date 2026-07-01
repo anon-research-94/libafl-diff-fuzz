@@ -1,0 +1,54 @@
+# njs-2022-31307 vuln_vs_smola-5.2: v1 vs v2 = vuln / smola-5.2
+#
+# Variant: vuln_vs_agentic-5.2
+#   v1 = unpatched (vulnerable) | v2 = agenticrepair_gpt-5.2.diff applied
+#
+# agenticrepair_gpt-5.2 changes: null/type guard in njs_object_set_prototype,
+# NJS_ERROR→NJS_OK in njs_shell.c error paths, njs_is_object macro tightening.
+
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/njs"
+v2_bin  = "/work/v2/bin/njs"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 5000
+
+[output]
+comparison     = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 5
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-smola-5.2"
+file_extension = "js"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

@@ -1,0 +1,48 @@
+diff --git a/programs/escape.c b/programs/escape.c
+index 8a90741..78073ee 100644
+--- a/programs/escape.c
++++ b/programs/escape.c
+@@ -81,9 +81,10 @@
+   while ((c = *tmp++))
+     len++;
+   len += 16;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  d = dest = malloc (len);
++  d = dest = calloc (len, 1);
+ 
+-  while (*wstr++)
++  while (*wstr)
+     {
+       const int off = d - dest;
+       if (off >= len - 8)
+@@ -91,6 +91,8 @@
+           len += 16;
+           dest = realloc (dest, len);
+           d = dest + off;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++          *d = 0;
+         }
+       switch (*wstr)
+         {
+@@ -107,10 +108,20 @@
+             {
+               sprintf (d, "&#x%X;", *wstr);
+               d += strlen (d);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++              *d = 0;
+             }
+           else if (*wstr >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-            *d++ = *wstr;
++            {
++              *d++ = *wstr;
++              *d = 0;
++            }
++}
+         }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++      wstr++;
+     }
+   *d = 0;
+   return dest;

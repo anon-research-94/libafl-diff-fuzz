@@ -1,0 +1,26 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 8e092f9..fc13faa 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -804,7 +804,10 @@
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
+ 
+ 				if (ctx->src_pck) gf_filter_pck_merge_properties(ctx->src_pck, dst_pck);
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				memcpy(pck_data, start, (size_t) size);
++}
+ 				gf_filter_pck_set_framing(dst_pck, GF_FALSE, GF_FALSE);
+ 				gf_filter_pck_set_cts(dst_pck, GF_FILTER_NO_TS);
+ 				gf_filter_pck_set_dts(dst_pck, GF_FILTER_NO_TS);
+@@ -1163,7 +1167,10 @@
+ 			if (byte_offset != GF_FILTER_NO_BO) {
+ 				gf_filter_pck_set_byte_offset(dst_pck, byte_offset - bytes_from_store);
+ 			}
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			memcpy(pck_data + bytes_from_store, start, (size_t) size);
++}
+ 		} else {
+ 			//bytes only come the data packet
+ 			memcpy(pck_data, start, (size_t) size);

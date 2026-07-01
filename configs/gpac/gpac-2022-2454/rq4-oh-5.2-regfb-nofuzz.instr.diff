@@ -1,0 +1,136 @@
+diff --git a/applications/mp4box/filedump.c b/applications/mp4box/filedump.c
+index 9eb463a..f7fd964 100644
+--- a/applications/mp4box/filedump.c
++++ b/applications/mp4box/filedump.c
+@@ -72,7 +72,8 @@
+ {
+ 	va_list vl;
+ 	va_start(vl, fmt);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-	vfprintf(stderr, fmt, vlist);
++	vfprintf(stderr, fmt, vl);
+ 	fflush(stderr);
+ 	va_end(vl);
+ }
+@@ -144,6 +144,8 @@
+ 	GF_FileType ftype;
+ 	gf_log_cbk prev_logs = NULL;
+ 	FILE *logs = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++	Bool non_compliant = GF_FALSE;
+ 
+ 	sg = gf_sg_new();
+ 	ctx = gf_sm_new(sg);
+@@ -202,12 +203,18 @@
+ 	e = gf_sm_load_init(&load);
+ 	if (!e) e = gf_sm_load_run(&load);
+ 	gf_sm_load_done(&load);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++	if (e==GF_NON_COMPLIANT_BITSTREAM) {
++		non_compliant = GF_TRUE;
++		e = GF_OK;
++	}
+ 	if (logs) {
+ 		gf_log_set_tool_level(GF_LOG_CODING, GF_LOG_ERROR);
+ 		gf_log_set_callback(NULL, prev_logs);
+ 		gf_fclose(logs);
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-	if (!e && dump_mode != GF_SM_DUMP_SVG) {
++	if (!e && !non_compliant && dump_mode != GF_SM_DUMP_SVG) {
+ 		u32 count = gf_list_count(ctx->streams);
+ 		if (count)
+ 			fprintf(stderr, "Scene loaded - dumping %d systems streams\n", count);
+@@ -219,6 +224,8 @@
+ 
+ 	gf_sm_del(ctx);
+ 	gf_sg_del(sg);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++	if (non_compliant) M4_LOG(GF_LOG_WARNING, ("Non-compliant scene bitstream - dump aborted\n"));
+ 	if (e) M4_LOG(GF_LOG_ERROR, ("Error loading scene: %s\n", gf_error_to_string(e)));
+ 	if (load.isom) gf_isom_delete(load.isom);
+ 	return e;
+diff --git a/src/laser/lsr_dec.c b/src/laser/lsr_dec.c
+index 99d16aa..7247be1 100644
+--- a/src/laser/lsr_dec.c
++++ b/src/laser/lsr_dec.c
+@@ -838,9 +838,15 @@
+ 
+ static Fixed lsr_translate_coords(GF_LASeRCodec *lsr, u32 val, u32 nb_bits)
+ {
++	/* nb_bits comes from the (untrusted) bitstream. Avoid undefined shifts. */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++	if (!nb_bits) return 0;
++	/* Values are carried in a u32, so more than 32 bits is meaningless here. */
++	if (nb_bits > 32) nb_bits = 32;
+ #ifdef GPAC_FIXED_POINT
+ 	if (val >> (nb_bits-1) ) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-		s32 neg = (s32) val - (1<<nb_bits);
++		s32 neg = (s32) ((s64)val - ((s64)1 << nb_bits));
+ 		if (neg < -FIX_ONE / 2)
+ 			return 2 * gf_divfix(INT2FIX(neg/2), lsr->res_factor);
+ 		return gf_divfix(INT2FIX(neg), lsr->res_factor);
+@@ -851,7 +855,8 @@
+ 	}
+ #else
+ 	if (val >> (nb_bits-1) ) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-		s32 neg = (s32) val - (1<<nb_bits);
++		s32 neg = (s32) ((s64)val - ((s64)1 << nb_bits));
+ 		return gf_divfix(INT2FIX(neg), lsr->res_factor);
+ 	} else {
+ 		return gf_divfix(INT2FIX(val), lsr->res_factor);
+@@ -861,11 +865,19 @@
+ 
+ static Fixed lsr_translate_scale(GF_LASeRCodec *lsr, u32 val)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-	if (val >> (lsr->coord_bits-1) ) {
+-		s32 v = val - (1<<lsr->coord_bits);
+-		return INT2FIX(v) / 256 ;
+-	} else {
+-		return INT2FIX(val) / 256;
++	/* coord_bits is derived from the bitstream config and can be 0 or exceed 31
++	   (e.g., coord_bits += scale_bits). Avoid undefined shifts. */
++	if (!lsr->coord_bits) return 0;
++	{
++		u32 cb = lsr->coord_bits;
++		if (cb > 32) cb = 32;
++		if (val >> (cb-1) ) {
++			s32 v = (s32) ((s64)val - ((s64)1 << cb));
++			return INT2FIX(v) / 256 ;
++		} else {
++			return INT2FIX(val) / 256;
++		}
+ 	}
+ }
+ static void lsr_read_matrix(GF_LASeRCodec *lsr, SVG_Transform *mx)
+diff --git a/src/utils/bitstream.c b/src/utils/bitstream.c
+index d387ba1..0e91e84 100644
+--- a/src/utils/bitstream.c
++++ b/src/utils/bitstream.c
+@@ -464,6 +464,11 @@
+ 	u32 ret;
+ 	bs->total_bits_read+= nBits;
+ 
++	/* reading 0 bits is valid and should not trigger unsigned underflow
++	   in the generic bit-reading loop below */
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++	if (!nBits) return 0;
++
+ #ifndef NO_OPTS
+ 	if (nBits + bs->nbBits <= 8) {
+ 		bs->nbBits += nBits;
+@@ -472,7 +476,10 @@
+ 	}
+ #endif
+ 	ret = 0;
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-	while (nBits-- > 0) {
++	while (nBits) {
++		nBits--;
++
+ 		ret <<= 1;
+ 		ret |= gf_bs_read_bit(bs);
+ 	}

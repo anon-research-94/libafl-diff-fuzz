@@ -1,0 +1,56 @@
+diff --git a/programs/sndfile-deinterleave.c b/programs/sndfile-deinterleave.c
+index e27593e..e2875d0 100644
+--- a/programs/sndfile-deinterleave.c
++++ b/programs/sndfile-deinterleave.c
+@@ -89,6 +89,7 @@
+ 		exit (1) ;
+ 		} ;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	state.channels = sfinfo.channels ;
+ 	sfinfo.channels = 1 ;
+ 
+@@ -168,6 +173,7 @@
+ 		for (ch = 0 ; ch < state->channels ; ch ++)
+ 		{	for (k = 0 ; k < read_len ; k++)
+ 				state->dout.i [k] = state->din.i [k * state->channels + ch] ;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			sf_write_int (state->outfile [ch], state->dout.i, read_len) ;
+ 			} ;
+ 		}
+@@ -186,6 +192,7 @@
+ 		for (ch = 0 ; ch < state->channels ; ch ++)
+ 		{	for (k = 0 ; k < read_len ; k++)
+ 				state->dout.d [k] = state->din.d [k * state->channels + ch] ;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			sf_write_double (state->outfile [ch], state->dout.d, read_len) ;
+ 			} ;
+ 		}
+diff --git a/src/sndfile.c b/src/sndfile.c
+index b76bfe9..8f6cb27 100644
+--- a/src/sndfile.c
++++ b/src/sndfile.c
+@@ -1642,6 +1642,7 @@
+ 
+ 	VALIDATE_SNDFILE_AND_ASSIGN_PSF (sndfile, psf, 1) ;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	if (len <= 0)
+ 	{	psf->error = SFE_NEGATIVE_RW_LEN ;
+ 		return 0 ;
+@@ -2250,6 +2253,7 @@
+ sf_write_int	(SNDFILE *sndfile, const int *ptr, sf_count_t len)
+ {	SF_PRIVATE 	*psf ;
+ 	sf_count_t	count ;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+ 	if (len == 0)
+ 		return 0 ;
+@@ -2286,6 +2292,7 @@
+ 		} ;
+ 	psf->have_written = SF_TRUE ;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	count = psf->write_int (psf, ptr, len) ;
+ 
+ 	psf->write_current += count / psf->sf.channels ;

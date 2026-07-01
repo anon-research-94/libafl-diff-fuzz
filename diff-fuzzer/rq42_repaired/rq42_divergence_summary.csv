@@ -1,0 +1,4 @@
+variant,arm,label,n_cves,n_meaningful,n_none,V2CrashOnly,ExitCodesDiffer,OutputsDiffer,BothCrash,sum_divergences
+vuln_vs_agentic-5.2,baseline_ar5.2,AR+5.2,46,46,0,5,27,22,15,1304516
+vuln_vs_rq4-oh-5.2-regfb-nofuzz,arm1_oh_nofuzz,OH no-fuzz,46,37,9,4,20,19,17,490378
+vuln_vs_rq4-oh-5.2-regfb-fuzz,arm2_oh_fuzz,OH +fuzz,46,29,17,2,12,19,21,427580

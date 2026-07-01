@@ -1,0 +1,77 @@
+diff --git a/src/isomedia/box_code_base.c b/src/isomedia/box_code_base.c
+index baf07ff..dad3eca 100644
+--- a/src/isomedia/box_code_base.c
++++ b/src/isomedia/box_code_base.c
+@@ -10234,6 +10234,7 @@
+ 
+ 	ISOM_DECREASE_SIZE(p, 8);
+ 	p->grouping_type = gf_bs_read_u32(bs);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 	if (p->version>=1) {
+ 		ISOM_DECREASE_SIZE(p, 4);
+diff --git a/src/isomedia/box_funcs.c b/src/isomedia/box_funcs.c
+index 98ff6bb..4974200 100644
+--- a/src/isomedia/box_funcs.c
++++ b/src/isomedia/box_funcs.c
+@@ -1994,6 +1994,7 @@
+ {
+ 	GF_Err e;
+ 	if (!a) return GF_BAD_PARAM;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if (a->registry->disabled) {
+ 		a->size = 0;
+ 		return GF_OK;
+diff --git a/src/isomedia/isom_read.c b/src/isomedia/isom_read.c
+index ba474c3..79812cf 100644
+--- a/src/isomedia/isom_read.c
++++ b/src/isomedia/isom_read.c
+@@ -5859,21 +5859,23 @@
+ 		return GF_FALSE;
+ 
+ 	bs1 = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if (grouping_type) {
+ 		sgpd_write_entry(grouping_type, ptr1, bs1);
+ 	} else {
+ 		gf_isom_box_size((GF_Box *)ptr1);
+ 		gf_isom_box_write((GF_Box *)ptr1, bs1);
+ 	}
+ 	gf_bs_get_content(bs1, &buf1, &len1);
+ 	gf_bs_del(bs1);
+ 
+ 	bs2 = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	if (grouping_type) {
+ 		sgpd_write_entry(grouping_type, ptr2, bs2);
+ 	} else {
+ 		gf_isom_box_write((GF_Box *)ptr2, bs2);
+ 	}
+ 	gf_bs_get_content(bs2, &buf2, &len2);
+ 	gf_bs_del(bs2);
+ 
+diff --git a/src/isomedia/track.c b/src/isomedia/track.c
+index a33b015..ae0b178 100644
+--- a/src/isomedia/track.c
++++ b/src/isomedia/track.c
+@@ -895,7 +895,8 @@
+ 			else {
+ 				u32 count;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 				is_identical_sgpd = gf_isom_is_identical_sgpd(new_sgdesc, sgdesc, 0);
+ 				if (is_identical_sgpd)
+ 					continue;
+ 
+diff --git a/src/scene_manager/scene_dump.c b/src/scene_manager/scene_dump.c
+index 1e47fc7..2bbf16f 100644
+--- a/src/scene_manager/scene_dump.c
++++ b/src/scene_manager/scene_dump.c
+@@ -3442,6 +3442,7 @@
+ 	num_scene = num_od = 0;
+ 	indent = 0;
+ 	dumper = gf_sm_dumper_new(ctx->scene_graph, rad_name, is_final_name, ' ', dump_mode);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	e = GF_OK;
+ 	/*configure all systems streams we're dumping*/
+ 	i=0;

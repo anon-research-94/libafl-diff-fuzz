@@ -1,0 +1,81 @@
+diff --git a/src/njs_json.c b/src/njs_json.c
+index 07767f9..562448b 100644
+--- a/src/njs_json.c
++++ b/src/njs_json.c
+@@ -1314,7 +1314,37 @@ njs_json_stringify_iterator(njs_vm_t *vm, njs_json_stringify_t *stringify,
+                 njs_json_stringify_indent(stringify, &chain, 0);
+             }
+ 
+-            stringify->retval = njs_array_start(&state->value)[state->index++];
++            /*
++             * Fast arrays can have a logical length larger than the allocated
++             * backing store (e.g. after setting a large length on a sparse
++             * array).  Do not index the backing store directly unless it is
++             * present and large enough.
++             */
++            {
++                njs_array_t  *arr;
++                int64_t      i;
++
++                i = state->index++;
++                arr = njs_array(&state->value);
++
++                if (njs_fast_path(arr->start != NULL
++                                  && (uint32_t) i < arr->size))
++                {
++                    stringify->retval = arr->start[i];
++
++                } else {
++                    ret = njs_value_property_i64(vm, &state->value, i,
++                                                 &stringify->retval);
++                    if (njs_slow_path(ret == NJS_ERROR)) {
++                        return ret;
++                    }
++
++                    if (ret == NJS_DECLINED) {
++                        njs_set_null(&stringify->retval);
++                    }
++                }
++            }
++
+             value = &stringify->retval;
+ 
+             ret = njs_json_stringify_to_json(stringify, state, NULL, value);
+@@ -2327,7 +2357,36 @@ njs_vm_value_dump(njs_vm_t *vm, njs_str_t *retval, njs_value_t *value,
+                 njs_json_stringify_indent(stringify, &chain, 1);
+             }
+ 
+-            val = &njs_array_start(&state->value)[state->index++];
++            /*
++             * Same safety as JSON.stringify() iterator: do not assume that
++             * backing store exists/has enough items for the logical length.
++             */
++            {
++                njs_array_t  *arr;
++                int64_t      i;
++
++                i = state->index++;
++                arr = njs_array(&state->value);
++
++                if (njs_fast_path(arr->start != NULL
++                                  && (uint32_t) i < arr->size))
++                {
++                    val = &arr->start[i];
++
++                } else {
++                    ret = njs_value_property_i64(vm, &state->value, i,
++                                                 &stringify->retval);
++                    if (njs_slow_path(ret == NJS_ERROR)) {
++                        return ret;
++                    }
++
++                    if (ret == NJS_DECLINED) {
++                        njs_set_null(&stringify->retval);
++                    }
++
++                    val = &stringify->retval;
++                }
++            }
+ 
+             if (njs_dump_is_recursive(val)) {
+                 if (njs_slow_path(njs_dump_visited(&visited, val))) {

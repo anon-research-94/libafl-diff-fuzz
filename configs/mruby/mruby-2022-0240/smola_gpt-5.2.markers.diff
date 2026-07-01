@@ -1,0 +1,36 @@
+diff --git a/src/class.c b/src/class.c
+index ec9c648..f2a6a00 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -357,6 +357,7 @@
+ {
+   struct RClass *sc, *c;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   if (o->c->tt == MRB_TT_SCLASS) return;
+   sc = MRB_OBJ_ALLOC(mrb, MRB_TT_SCLASS, mrb->class_class);
+   sc->flags |= MRB_FL_CLASS_IS_INHERITED;
+@@ -368,20 +375,23 @@
+       sc->super = mrb->class_class;
+     }
+     else {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       sc->super = c->super->c;
+     }
+   }
+   else if (o->tt == MRB_TT_SCLASS) {
+     c = (struct RClass*)o;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     while (c->super->tt == MRB_TT_ICLASS)
+       c = c->super;
+     make_metaclass(mrb, c->super);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     sc->super = c->super->c;
+   }
+   else {
+     sc->super = o->c;
+     prepare_singleton_class(mrb, (struct RBasic*)sc);
+   }
+   o->c = sc;
+   mrb_field_write_barrier(mrb, (struct RBasic*)o, (struct RBasic*)sc);
+   mrb_field_write_barrier(mrb, (struct RBasic*)sc, (struct RBasic*)o);

@@ -1,0 +1,49 @@
+diff --git a/src/scenegraph/commands.c b/src/scenegraph/commands.c
+index 505719d..5f0ec71 100644
+--- a/src/scenegraph/commands.c
++++ b/src/scenegraph/commands.c
+@@ -61,7 +77,8 @@
+ 
+ 			switch (inf->fieldType) {
+ 			case GF_SG_VRML_SFNODE:
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				if (inf->new_node) gf_node_try_destroy(com->in_scene, inf->new_node, NULL);
+ 				break;
+ 			case GF_SG_VRML_MFNODE:
+ 				if (inf->field_ptr) {
+@@ -69,7 +85,8 @@
+ 					child = inf->node_list;
+ 					while (child) {
+ 						GF_ChildNodeItem *cur = child;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 						gf_node_try_destroy(com->in_scene, child->node, NULL);
+ 						child = child->next;
+ 						gf_free(cur);
+ 					}
+@@ -89,13 +105,17 @@
+ 			gf_list_rem(com->command_fields, 0);
+ 
+ 			if (inf->new_node)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 				gf_node_try_destroy(com->in_scene, inf->new_node, NULL);
++}
+ 			else if (inf->node_list) {
+ 				GF_ChildNodeItem *child;
+ 				child = inf->node_list;
+ 				while (child) {
+ 					GF_ChildNodeItem *cur = child;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 					gf_node_try_destroy(com->in_scene, child->node, NULL);
+ 					child = child->next;
+ 					gf_free(cur);
+ 				}
+@@ -117,7 +133,8 @@
+ #endif
+ 
+ 	if (com->node) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		gf_node_try_destroy(com->in_scene, com->node, NULL);
+ 	}
+ 
+ 	if (com->del_proto_list) gf_free(com->del_proto_list);

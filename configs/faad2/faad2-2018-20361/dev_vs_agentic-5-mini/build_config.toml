@@ -1,0 +1,33 @@
+# build_config.toml — CVE-2018-20361 (faad2 OOB in calculate_gain via ml1/ml2)
+# Variant: dev_vs_agentic-5-mini
+# v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5-mini.diff applied
+
+[source]
+src_dir       = "/src/faad2"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/faad"
+v2_bin = "/work/v2/bin/faad"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./bootstrap",
+    "./configure --disable-shared",
+]
+make_env = {CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -fsanitize=address -fsanitize-address-use-after-scope -O1", LDFLAGS = "-fsanitize=address"}
+clean_before    = true
+clean_before_v2 = true
+binary = "frontend/faad"
+
+# Union of agentic-5-mini hunks AND dev-only hunks.
+# dev_patch hunks 2 and 3 (lines ~949, ~1193) are in non-FIXED_POINT calculate_gain
+# bodies (#else branch), which are dead code under our build flags (FIXED_POINT is
+# defined, SBR_LOW_POWER is not). Only dev hunk 1 (line ~485) is in live code.
+
+# Hunk 1 (agentic-5-mini): hf_adjustment() heap allocation rewrite.
+# "uint8_t ret = 0;" is unique (count=1) in dev-patched and 5-mini-patched source.
+[harness]
+map_size = 65536

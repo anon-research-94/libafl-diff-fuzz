@@ -1,0 +1,38 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+index 1414684..709310d 100644
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -344,27 +344,33 @@
+     u32in();
+     // Number of entries
+     mp4config.frame.ents = u32in();
+     // fixme: check atom size
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+                                   * (mp4config.frame.ents + 1));
+ 
+     if (!mp4config.frame.data)
+         return ERR_FAIL;
+ 
+     ofs = 0;
+     mp4config.frame.data[0] = ofs;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     for (cnt = 0; cnt < mp4config.frame.ents; cnt++)
+     {
+         uint32_t fsize = u32in();
+ 
+         ofs += fsize;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (mp4config.frame.maxsize < fsize)
+             mp4config.frame.maxsize = fsize;
+ 
+         mp4config.frame.data[cnt + 1] = ofs;
+ 
+         if (ofs < mp4config.frame.data[cnt])
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             return ERR_FAIL;
++}
+     }
+ 
+     return size;

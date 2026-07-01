@@ -1,0 +1,27 @@
+# Regression-test registry — imagemagick   (prebuilt-binary harness)
+# `make check` runs the built tree; toolchain is fixed at ./configure time.
+#   --build fuzzer  → config-derived build_harness build (afl-clang-fast+ASAN)
+#   --build native  → ./configure (same args as build_config, minus sanitizer/CC) + make
+harness_type  = "prebuilt"
+test_commands = ["make check"]
+
+[build.native]
+# Normal configure (NOT build_config flags): --without-threads broke Magick++
+# test linking (pthread). make check builds Magick++ tests the fuzzer build skips.
+commands = [
+    "make clean || true",
+    "./configure --disable-docs",
+    "make -j8",                  # -j capped (not nproc): parallel regression builds saturate disk I/O
+]
+
+[build.fuzzer]
+# afl-clang-fast(+ ++ for Magick++ C++) + ASAN, but threads ON — build_config's
+# --without-threads breaks make check's Magick++ test linking. Overrides build_harness.
+# -Wno-incompatible-(function-)pointer-types: older IM coder tables (e.g. 2018-6405's
+# static.c) trip clang's now-default-error pointer checks; -w silences warnings, not
+# these errors. Harmless to IM versions that don't hit them.
+commands = [
+    "make clean || true",
+    "./configure --disable-docs CC=/src/aflplusplus/afl-clang-fast CXX=/src/aflplusplus/afl-clang-fast++ CFLAGS='-w -Wno-incompatible-pointer-types -Wno-incompatible-function-pointer-types -fsanitize=address -fsanitize-address-use-after-scope -O1' CXXFLAGS='-w -Wno-incompatible-pointer-types -Wno-incompatible-function-pointer-types -fsanitize=address -fsanitize-address-use-after-scope -O1' LDFLAGS='-fsanitize=address'",
+    "make -j8",
+]

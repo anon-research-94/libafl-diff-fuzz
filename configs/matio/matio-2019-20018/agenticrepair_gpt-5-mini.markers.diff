@@ -1,0 +1,14 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..62f41c5 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -983,6 +983,9 @@
+                     cells[i]->rank = uncomp_buf[1];
+                     nbytes -= cells[i]->rank;
+                     cells[i]->rank /= 4;
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++}
+                     cells[i]->dims = (size_t*)malloc(cells[i]->rank*sizeof(*cells[i]->dims));
+                     if ( mat->byteswap ) {
+                         for ( j = 0; j < cells[i]->rank; j++ )

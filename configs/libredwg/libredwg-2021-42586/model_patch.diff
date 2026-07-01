@@ -1,0 +1,18 @@
+diff --git a/src/decode_r2007.c b/src/decode_r2007.c
+index 3b5af4c..3480aa5 100644
+--- a/src/decode_r2007.c
++++ b/src/decode_r2007.c
+@@ -802,6 +802,13 @@ read_data_section (Bit_Chain *sec_dat, Bit_Chain *dat,
+                      (long)section_page->offset, (long)max_decomp_size)
+           return DWG_ERR_VALUEOUTOFBOUNDS;
+         }
++      if (max_decomp_size < section_page->uncomp_size)
++        {
++          free (decomp);
++          LOG_ERROR ("Invalid section size %ld < %ld",
++                     (long)max_decomp_size, (long)section_page->uncomp_size)
++          return DWG_ERR_VALUEOUTOFBOUNDS;
++        }
+ 
+       dat->byte = page->offset;
+       // only if compressed. TODO: Isn't there a compressed flag as with 2004+?

@@ -1,0 +1,14 @@
+diff --git a/src/tiffimage.cpp b/src/tiffimage.cpp
+index f20c69e..b302001 100644
+--- a/src/tiffimage.cpp
++++ b/src/tiffimage.cpp
+@@ -200,8 +200,9 @@
+         Exiv2::ExifKey            key("Exif.Image.InterColorProfile");
+         Exiv2::ExifData::iterator pos   = exifData_.findKey(key);
+         if ( pos != exifData_.end()  ) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             iccProfile_.alloc(pos->count());
+             pos->copy(iccProfile_.pData_,bo);
+         }
+ 
+     } // TiffImage::readMetadata

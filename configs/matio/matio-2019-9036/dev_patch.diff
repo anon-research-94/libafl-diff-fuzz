@@ -1,0 +1,21 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index 2841b58..babbb19 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -1824,8 +1824,15 @@ ReadNextFunctionHandle(mat_t *mat, matvar_t *matvar)
+     int j;
+     size_t bytesread = 0, nfunctions = 1;
+ 
+-    for ( j = 0; j < matvar->rank; j++ )
++    for ( j = 0; j < matvar->rank; j++ ) {
++        if ( matvar->dims[j] != 0 && nfunctions > SIZE_MAX / matvar->dims[j] ) {
++            return bytesread;
++        }
+         nfunctions *= matvar->dims[j];
++    }
++    if ( nfunctions > SIZE_MAX / sizeof(matvar_t *) ) {
++        return bytesread;
++    }
+ 
+     matvar->data = malloc(nfunctions*sizeof(matvar_t *));
+     if ( matvar->data != NULL ) {

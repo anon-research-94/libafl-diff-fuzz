@@ -1,0 +1,82 @@
+diff --git a/src/decode_r11.c b/src/decode_r11.c
+index 7db9052..e7faf6a 100644
+--- a/src/decode_r11.c
++++ b/src/decode_r11.c
+@@ -136,8 +136,9 @@
+   tbl->number = bit_read_RS (dat);
+   tbl->flags = bit_read_RS (dat);
+   tbl->address = bit_read_RL (dat);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   strncpy (tbl->name, name, sizeof(tbl->name) - 1);
+   tbl->name[63] = '\0';
+   LOG_TRACE ("ptr table %-8s [%2d]: size:%-4u num:%-2d (0x%lx-0x%lx) flags:0x%x\n",
+              tbl->name, id, tbl->size, tbl->number, (unsigned long)tbl->address,
+              (unsigned long)(tbl->address + (tbl->number * tbl->size)),
+@@ -186,11 +188,14 @@
+     default:
+       LOG_ERROR ("Yet unhandled section id %d", id);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   if (tbl->number && (tbl->address + (tbl->number * tbl->size) > dat->size))
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       LOG_ERROR ("%s.size overflow", tbl->name)
+       return DWG_ERR_INVALIDDWG;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   return 0;
+ }
+ 
+@@ -305,7 +327,9 @@
+               return DWG_ERR_INVALIDDWG;
+             flag = bit_read_RC (dat);
+             name = bit_read_TF (dat, 32);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             _obj = dwg_add_BLOCK_HEADER (dwg, (const char *)name);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+             _obj->flag = flag;
+             LOG_TRACE ("\n-- table entry BLOCK_HEADER [%d]: 0x%lx\n", i, pos);
+             LOG_TRACE ("flag: %u [RC 70]\n", flag);
+@@ -318,11 +344,13 @@
+                 obj->address = pos;
+               }
+             ctrl = dwg_get_first_object (dwg, DWG_TYPE_BLOCK_CONTROL);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             if (ctrl)
+               {
+                 _ctrl = ctrl->tio.object->tio.BLOCK_CONTROL;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+                 _ctrl->entries[i]
+                     = dwg_add_handleref (dwg, 2, obj->handle.value, obj);
+               }
+ 
+             // TODO move to => dwg.spec
+@@ -785,23 +812,28 @@
+     {
+       dat->byte = 0x3ef;
+       LOG_TRACE ("@0x%lx\n", dat->byte);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+       decode_preR13_section_hdr ("UCS", SECTION_UCS, dat, dwg);
+       dat->byte = 0x500;
+       LOG_TRACE ("@0x%lx\n", dat->byte);
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+       decode_preR13_section_hdr ("VPORT", SECTION_VPORT, dat, dwg);
+       dat->byte = 0x512;
+       LOG_TRACE ("@0x%lx\n", dat->byte);
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       decode_preR13_section_hdr ("APPID", SECTION_APPID, dat, dwg);
+       dat->byte = entities_start;
+     }
+   if (dwg->header.numheader_vars > 160) // r11
+     {
+       dat->byte = 0x522;
+       LOG_TRACE ("@0x%lx\n", dat->byte);
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+       decode_preR13_section_hdr ("DIMSTYLE", SECTION_DIMSTYLE, dat, dwg);
+       dat->byte = 0x69f;
+       LOG_TRACE ("@0x%lx\n", dat->byte);
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+       decode_preR13_section_hdr ("VX", SECTION_VX, dat, dwg);
+       dat->byte = entities_start;
+     }
+ 

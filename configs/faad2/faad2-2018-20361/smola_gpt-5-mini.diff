@@ -1,0 +1,112 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..f25b257 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -58,8 +58,11 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+ #endif
+                       ,uint8_t ch)
+ {
+-    ALIGN sbr_hfadj_info adj = {{{0}}};
++    /* adj structure can be large; allocate on heap to avoid stack overflow */
++    sbr_hfadj_info *adj = (sbr_hfadj_info *)faad_malloc(8192);
+     uint8_t ret = 0;
++    if (adj == NULL) return 1;
++    memset(adj, 0, 8192);
+ 
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+@@ -76,18 +79,19 @@ uint8_t hf_adjustment(sbr_info *sbr, qmf_t Xsbr[MAX_NTSRHFG][64]
+             sbr->l_A[ch] = sbr->L_E[ch] + 1 - sbr->bs_pointer[ch];
+     }
+ 
+-    ret = estimate_current_envelope(sbr, &adj, Xsbr, ch);
+-    if (ret > 0)
+-        return 1;
++    ret = estimate_current_envelope(sbr, adj, Xsbr, ch);
++    if (ret > 0) { faad_free(adj); return 1; }
+ 
+-    calculate_gain(sbr, &adj, ch);
++    calculate_gain(sbr, adj, ch);
+ 
+ #ifdef SBR_LOW_POWER
+-    calc_gain_groups(sbr, &adj, deg, ch);
+-    aliasing_reduction(sbr, &adj, deg, ch);
++    calc_gain_groups(sbr, adj, deg, ch);
++    aliasing_reduction(sbr, adj, deg, ch);
+ #endif
+ 
+-    hf_assembly(sbr, &adj, Xsbr, ch);
++    hf_assembly(sbr, adj, Xsbr, ch);
++
++    faad_free(adj);
+ 
+     return 0;
+ }
+@@ -1659,8 +1663,12 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+ #ifndef FIXED_POINT
+                     if ((m == 0) && (phi_re[i_plus1] != 0))
+                     {
+-                        QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx - 1]) +=
++                        								if (base > 0) {
++if (base > 0) {
++QMF_RE(Xsbr[i + sbr->tHFAdj][base - 1]) +=
+                             (rev*phi_re[i_plus1] * MUL_F(adj->S_M_boost[l][0], FRAC_CONST(0.00815)));
++				}
++				}
+                         if (sbr->M != 0)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+@@ -1684,17 +1692,21 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_min1] * MUL_F(adj->S_M_boost[l][m - 1], FRAC_CONST(0.00815)));
+                         }
+-                        if (m + sbr->kx < 64)
++                        if (base + 1 < 64)
+                         {
+-                            QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx + 1]) +=
++                            QMF_RE(Xsbr[i + sbr->tHFAdj][base + 1]) +=
+                                 (rev*phi_re[i_min1] * MUL_F(adj->S_M_boost[l][m], FRAC_CONST(0.00815)));
+                         }
+                     }
+ #else
+                     if ((m == 0) && (phi_re[i_plus1] != 0))
+                     {
+-                        QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx - 1]) +=
++                        								if (base > 0) {
++if (base > 0) {
++QMF_RE(Xsbr[i + sbr->tHFAdj][base - 1]) +=
+                             (rev*phi_re[i_plus1] * MUL_F((adj->S_M_boost[l][0]<<REAL_BITS), FRAC_CONST(0.00815)));
++				}
++				}
+                         if (sbr->M != 0)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+@@ -1718,9 +1730,9 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_min1] * MUL_F((adj->S_M_boost[l][m - 1]<<REAL_BITS), FRAC_CONST(0.00815)));
+                         }
+-                        if (m + sbr->kx < 64)
++                        if (base + 1 < 64)
+                         {
+-                            QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx + 1]) +=
++                            QMF_RE(Xsbr[i + sbr->tHFAdj][base + 1]) +=
+                                 (rev*phi_re[i_min1] * MUL_F((adj->S_M_boost[l][m]<<REAL_BITS), FRAC_CONST(0.00815)));
+                         }
+                     }
+diff --git a/libfaad/sbr_hfadj.h b/libfaad/sbr_hfadj.h
+index 03ef71a..f91cf5b 100644
+--- a/libfaad/sbr_hfadj.h
++++ b/libfaad/sbr_hfadj.h
+@@ -37,9 +37,9 @@ extern "C" {
+ 
+ typedef struct
+ {
+-    real_t G_lim_boost[MAX_L_E][MAX_M];
+-    real_t Q_M_lim_boost[MAX_L_E][MAX_M];
+-    real_t S_M_boost[MAX_L_E][MAX_M];
++    real_t G_lim_boost[MAX_L_E][64];
++    real_t Q_M_lim_boost[MAX_L_E][64];
++    real_t S_M_boost[MAX_L_E][64];
+ } sbr_hfadj_info;
+ 
+ 

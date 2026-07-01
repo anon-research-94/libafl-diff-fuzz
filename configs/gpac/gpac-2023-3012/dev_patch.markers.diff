@@ -1,0 +1,21 @@
+diff --git a/src/utils/xml_parser.c b/src/utils/xml_parser.c
+index 49df338..11f6f2f 100644
+--- a/src/utils/xml_parser.c
++++ b/src/utils/xml_parser.c
+@@ -704,6 +704,7 @@
+ 		}
+ 	}
+ 	if (ent_name) gf_free(ent_name);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	xml_sax_store_text(parser, i);
+ }
+ 
+@@ -968,7 +970,8 @@
+ static GF_Err xml_sax_append_string(GF_SAXParser *parser, char *string)
+ {
+ 	u32 size = parser->line_size;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	u32 nl_size = (u32) strlen(string);
+ 
+ 	if (!nl_size) return GF_OK;
+ 

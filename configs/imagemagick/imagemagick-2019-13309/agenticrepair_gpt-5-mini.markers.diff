@@ -1,0 +1,15 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index 9005da5..c763d97 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -4170,8 +4170,10 @@
+           else
+             {
+                index_image=GetImageFromList(_images,index-1);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                if (index_image == (Image *) NULL)
+                  CLIWandExceptArgBreak(OptionError,"NoSuchImage",option,arg1);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+               InsertImageInList(&index_image,insert_image);
+             }
+           _images=GetFirstImageInList(index_image);

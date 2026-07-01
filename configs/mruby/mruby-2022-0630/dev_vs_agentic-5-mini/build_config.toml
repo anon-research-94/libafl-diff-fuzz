@@ -1,0 +1,39 @@
+# build_config.toml — CVE-2022-0630 (mruby Hash#merge type-confusion crash)
+# dev_vs_agentic-5-mini: v1 = dev_patch, v2 = agenticrepair_gpt-5-mini.diff
+#
+# Anchor union (no overlapping locations between the two patches):
+#   H1 (5-mini): mruby.h mrb_check_frozen entry-guard.
+#   H2 (5-mini): hash.c hash_modify early-return.
+#   H3 (5-mini): object.c mrb_ensure_hash_type non-raising return.
+#   H4 (dev-only): src/vm.c CASE(OP_HASHCAT) — replaces mrb_assert with
+#       mrb_ensure_hash_type call. Anchor on the unchanged mrb_hash_merge
+#       call line that follows the patched line.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+[harness]
+map_size = 131072

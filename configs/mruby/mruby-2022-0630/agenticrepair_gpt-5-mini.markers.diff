@@ -1,0 +1,26 @@
+diff --git a/src/hash.c b/src/hash.c
+index fc6b6fa..bf70355 100644
+--- a/src/hash.c
++++ b/src/hash.c
+@@ -1151,6 +1151,7 @@
+ static void
+ hash_modify(mrb_state *mrb, mrb_value hash)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   mrb_check_frozen(mrb, mrb_hash_ptr(hash));
+ }
+ 
+diff --git a/src/object.c b/src/object.c
+index a422930..0c1522d 100644
+--- a/src/object.c
++++ b/src/object.c
+@@ -590,8 +590,9 @@
+ MRB_API mrb_value
+ mrb_ensure_hash_type(mrb_state *mrb, mrb_value hash)
+ {
+   if (!mrb_hash_p(hash)) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     mrb_raisef(mrb, E_TYPE_ERROR, "%Y cannot be converted to Hash", hash);
+   }
+   return hash;
+ }

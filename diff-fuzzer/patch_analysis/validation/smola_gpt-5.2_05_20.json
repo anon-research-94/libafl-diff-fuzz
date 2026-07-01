@@ -1,0 +1,1282 @@
+{
+    "njs.cve-2022-32414": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-5586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0240": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-28049": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-38890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21816": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46929": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2024-0321": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libarchive.cve-2017-14503": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0760": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-31307": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2021-46462": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29779": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2022-29779...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==809==ERROR: AddressSanitizer: SEGV on unknown address 0x4b4b4bcb4acb4e (pc 0x555555714712 bp 0x7ffffffce5f0 sp 0x7ffffffce560 T0)\n==809==The signal is caused by a READ memory access.\n    #0 0x555555714712 in njs_value_own_enumerate /src/njs/src/njs_value.c:262:21\n    #1 0x555555755dfc in njs_object_traverse /src/njs/src/njs_object.c:1230:23\n    #2 0x5555557ad6fb in njs_builtin_match_native_function /src/njs/src/njs_builtin.c:726:11\n    #3 0x5555557a0a35 in njs_add_backtrace_entry /src/njs/src/njs_error.c:1309:15\n    #4 0x5555557a0a35 in njs_error_stack_new /src/njs/src/njs_error.c:102:16\n    #5 0x5555557a0a35 in njs_error_stack_attach /src/njs/src/njs_error.c:161:11\n    #6 0x5555557282f3 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:985:16\n    #7 0x555555786db2 in njs_function_lambda_call /src/njs/src/njs_function.c:703:11\n    #8 0x5555557244aa in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:788:23\n    #9 0x55555571e5e3 in njs_vm_start /src/njs/src/njs_vm.c:553:11\n    #10 0x555555706417 in njs_process_script /src/njs/src/njs_shell.c:890:19\n    #11 0x555555707111 in njs_process_file /src/njs/src/njs_shell.c:619:11\n    #12 0x555555705cea in main /src/njs/src/njs_shell.c:303:15\n    #13 0x7fffff0a5082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #14 0x55555562eb1d in _start (/src/njs/build/njs+0xdab1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/njs/src/njs_value.c:262:21 in njs_value_own_enumerate\n==809==ABORTING\n",
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29369": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1201": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20198": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR faad2.cve-2018-20198...\n *********** Ahead Software MPEG-4 AAC Decoder V2.8.8 ******************\n\n Build: May 20 2026\n Copyright 2002-2004: Ahead Software AG\n http://www.audiocoding.com\n bug tracking: https://sourceforge.net/p/faac/bugs/\n Floating point version\n\n This program is free software; you can redistribute it and/or modify\n it under the terms of the GNU General Public License.\n\n **************************************************************************\n\n/testcase/002-null-point-filtbank_246 file info:\nADTS, 0.043 sec, 37 kbps, 48000 Hz\n\n  ---------------------\n | Config:  3 Ch       |\n  ---------------------\n | Ch |    Position    |\n  ---------------------\n | 00 | Left front     |\n | 01 | Right front    |\n | 02 | Unknown        |\n  ---------------------\n\n35% decoding /testcase/002-null-point-filtbank_246.\rAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==4981==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fffff6ea7c0 bp 0x7ffffffccc70 sp 0x7ffffffcc300 T0)\n==4981==The signal is caused by a READ memory access.\n==4981==Hint: address points to the zero page.\n    #0 0x7fffff6ea7c0 in ifilter_bank (/src/faad2/libfaad/.libs/libfaad.so.2+0x387c0)\n    #1 0x7fffff72c736 in reconstruct_channel_pair (/src/faad2/libfaad/.libs/libfaad.so.2+0x7a736)\n    #2 0x7fffff73fab5 in channel_pair_element syntax.c\n    #3 0x7fffff734b2f in decode_cpe syntax.c\n    #4 0x7fffff732da4 in raw_data_block (/src/faad2/libfaad/.libs/libfaad.so.2+0x80da4)\n    #5 0x7fffff6e2d98 in aac_frame_decode decoder.c\n    #6 0x7fffff6e2684 in NeAACDecDecode (/src/faad2/libfaad/.libs/libfaad.so.2+0x30684)\n    #7 0x555555678c93 in decodeAACfile main.c\n    #8 0x5555556746c4 in faad_main main.c\n    #9 0x555555672e27 in main (/src/faad2/frontend/.libs/faad+0x11ee27)\n    #10 0x7fffff31f082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #11 0x55555558c46d in _start (/src/faad2/frontend/.libs/faad+0x3846d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/src/faad2/libfaad/.libs/libfaad.so.2+0x387c0) in ifilter_bank\n==4981==ABORTING\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1427": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48013": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48011": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2021-28237": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0631": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1934": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-34029": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libarchive.cve-2019-11463": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20194": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4721": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-3178": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "exiv2.cve-2018-19607": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-3012": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13309": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2018-20196": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-2453": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2021-40566": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-6615": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46930": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-3291": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2023-27727": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-0717": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-6614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20195": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2024-0322": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2023-27728": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-7445": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2021-32272": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-31306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0770": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20361": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "wabt.cve-2022-43282": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20357": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0866": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2022-45332": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0358": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0623": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "mruby.cve-2018-11743": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-10199": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4679": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2018-20362": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4682": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-48014": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libdwarf.cve-2022-32200": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libsndfile.cve-2018-19432": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32438": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0841": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-2454": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-40575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-5998": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "mruby.cve-2018-12247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-1795": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2021-3962": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-12644": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1276": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-12641": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0819": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "gpac.cve-2023-2840": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "gpac.cve-2022-29537": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "imagemagick.cve-2019-13304": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "liblouis.cve-2023-26768": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13305": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libiec61850.cve-2023-27772": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-6405": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13303": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46928": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libheif.cve-2023-49460": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-14400": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2022-1115": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "exiv2.cve-2020-18899": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29780": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-21814": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13295": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "exiv2.cve-2017-14859": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "jq.cve-2023-50246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2020-24348": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libdwarf.cve-2022-34299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46927": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-18005": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "matio.cve-2019-9037": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13310": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "qpdf.cve-2021-36978": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13296": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-17541": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-10507": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-14864": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2017-14041": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR openjpeg.cve-2017-14041...\n\n=================================================================\n==692==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffffcf000e0 at pc 0x5555555b48a9 bp 0x7ffffffcea30 sp 0x7ffffffce1c0\nWRITE of size 36 at 0x7ffffcf000e0 thread T0\n    #0 0x5555555b48a8 in scanf_common(void*, int, bool, char const*, __va_list_tag*) /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors_format.inc:342:5\n    #1 0x5555555b55d5 in __isoc99_vfscanf /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:1496:1\n    #2 0x5555555b55d5 in __isoc99_fscanf /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:1523:1\n    #3 0x55555567fa3e in pgxtoimage (/src/openjpeg/build/bin/opj_compress+0x12ba3e)\n    #4 0x555555668547 in main (/src/openjpeg/build/bin/opj_compress+0x114547)\n    #5 0x7fffff1ea082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #6 0x55555559152d in _start (/src/openjpeg/build/bin/opj_compress+0x3d52d)\n\nAddress 0x7ffffcf000e0 is located in stack of thread T0 at offset 224 in frame\n    #0 0x55555567f6bf in pgxtoimage (/src/openjpeg/build/bin/opj_compress+0x12b6bf)\n\n  This frame has 8 object(s):\n    [32, 36) 'w'\n    [48, 52) 'h'\n    [64, 68) 'prec'\n    [80, 116) 'cmptparm'\n    [160, 161) 'endian1'\n    [176, 177) 'endian2'\n    [192, 224) 'signtmp'\n    [256, 288) 'temp' <== Memory access at offset 224 partially underflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (/src/openjpeg/build/bin/opj_compress+0x12ba3e) in pgxtoimage\nShadow bytes around the buggy address:\n  0x7ffffceffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffceffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcefff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcefff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf00000: f1 f1 f1 f1 04 f2 04 f2 04 f2 00 00 00 00 04 f2\n=>0x7ffffcf00080: f2 f2 f2 f2 01 f2 01 f2 00 00 00 00[f2]f2 f2 f2\n  0x7ffffcf00100: 00 00 00 00 f3 f3 f3 f3 00 00 00 00 00 00 00 00\n  0x7ffffcf00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ffffcf00300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==692==ABORTING\n",
+        "report_result": "fail"
+    },
+    "upx.cve-2023-23457": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libjpeg-turbo.cve-2020-13790": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1212": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "upx.cve-2020-27787": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR upx.cve-2020-27787...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==291==ERROR: AddressSanitizer: SEGV on unknown address 0x532000000820 (pc 0x5555558fd9c7 bp 0x7ffffffcebf0 sp 0x7ffffffcea90 T0)\n==291==The signal is caused by a READ memory access.\n    #0 0x5555558fd9c7 in N_BELE_RTP::LEPolicy::get64(void const*) const (/src/upx/src/upx.out+0x3a99c7)\n    #1 0x5555557cabd8 in PackLinuxElf64::invert_pt_dynamic(N_Elf::Dyn<N_Elf::ElfITypes<LE16, LE32, LE64, LE64, LE64>> const*) (/src/upx/src/upx.out+0x276bd8)\n    #2 0x5555557fa29b in PackLinuxElf64::unpack(OutputFile*) (/src/upx/src/upx.out+0x2a629b)\n    #3 0x555555899fa3 in Packer::doUnpack(OutputFile*) (/src/upx/src/upx.out+0x345fa3)\n    #4 0x5555558fea84 in do_one_file(char const*, char*) (/src/upx/src/upx.out+0x3aaa84)\n    #5 0x5555558ff64d in do_files(int, int, char**) (/src/upx/src/upx.out+0x3ab64d)\n    #6 0x55555579d97f in main (/src/upx/src/upx.out+0x24997f)\n    #7 0x7fffff40f082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #8 0x555555648c3d in _start (/src/upx/src/upx.out+0xf4c3d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/src/upx/src/upx.out+0x3a99c7) in N_BELE_RTP::LEPolicy::get64(void const*) const\n==291==ABORTING\n",
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2024-56827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-11533": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "yaml-cpp.cve-2018-20574": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-11540": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-5246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-43284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2021-3575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2021-42586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "readstat.cve-2018-5698": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libmodbus.cve-2022-0367": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2020-19497": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13302": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12249": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "md4c.cve-2020-26148": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "matio.cve-2019-20018": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4754": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "gpac.cve-2021-32437": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4755": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32440": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-42298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4681": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2018-17230": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2024-50665": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46001": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "upx.cve-2017-15056": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "imagemagick.cve-2019-13311": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13297": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "md4c.cve-2021-30027": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2022-0284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "yara.cve-2016-10211": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "gpac.cve-2021-32439": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libheif.cve-2023-49464": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13300": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libarchive.cve-2020-21674": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1286": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR mruby.cve-2022-1286...\n=================================================================\n==658==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50300009aaf8 at pc 0x5555557e55e0 bp 0x7ffffffb1bb0 sp 0x7ffffffb1ba8\nREAD of size 8 at 0x50300009aaf8 thread T0\n    #0 0x5555557e55df in mrb_vm_exec (/src/mruby/bin/mruby+0x2915df)\n    #1 0x5555557e4f5a in mrb_vm_run (/src/mruby/bin/mruby+0x290f5a)\n    #2 0x5555557df8b6 in mrb_run vm.c\n    #3 0x5555557de16d in mrb_funcall_with_block (/src/mruby/bin/mruby+0x28a16d)\n    #4 0x5555557dc0f4 in mrb_funcall_argv (/src/mruby/bin/mruby+0x2880f4)\n    #5 0x5555557dc4cb in mrb_funcall_id (/src/mruby/bin/mruby+0x2884cb)\n    #6 0x5555557d9cbf in mrb_inspect (/src/mruby/bin/mruby+0x285cbf)\n    #7 0x55555579fb1d in mrb_vformat (/src/mruby/bin/mruby+0x24bb1d)\n    #8 0x5555557a0f60 in error_va error.c\n    #9 0x55555579c71a in mrb_raisef (/src/mruby/bin/mruby+0x24871a)\n    #10 0x55555578e35e in mrb_obj_to_sym (/src/mruby/bin/mruby+0x23a35e)\n    #11 0x55555577c5b9 in mrb_get_args (/src/mruby/bin/mruby+0x2285b9)\n    #12 0x5555559ccf05 in mrb_kernel_method method.c\n    #13 0x5555557f2960 in mrb_vm_exec (/src/mruby/bin/mruby+0x29e960)\n    #14 0x5555557e4f5a in mrb_vm_run (/src/mruby/bin/mruby+0x290f5a)\n    #15 0x5555557e0dc1 in mrb_top_run (/src/mruby/bin/mruby+0x28cdc1)\n    #16 0x5555558ad495 in mrb_load_exec (/src/mruby/bin/mruby+0x359495)\n    #17 0x5555558adf1a in mrb_load_detect_file_cxt (/src/mruby/bin/mruby+0x359f1a)\n    #18 0x55555574e79d in main (/src/mruby/bin/mruby+0x1fa79d)\n    #19 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #20 0x5555556777ad in _start (/src/mruby/bin/mruby+0x1237ad)\n\n0x50300009aaf8 is located 0 bytes after 24-byte region [0x50300009aae0,0x50300009aaf8)\nallocated by thread T0 here:\n    #0 0x555555710bac in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:82:3\n    #1 0x55555579ab0d in mrb_default_allocf (/src/mruby/bin/mruby+0x246b0d)\n    #2 0x55555585122f in mrb_realloc_simple (/src/mruby/bin/mruby+0x2fd22f)\n    #3 0x5555558519d7 in mrb_realloc (/src/mruby/bin/mruby+0x2fd9d7)\n    #4 0x555555851b88 in mrb_malloc (/src/mruby/bin/mruby+0x2fdb88)\n    #5 0x5555557dabf5 in mrb_env_unshare (/src/mruby/bin/mruby+0x286bf5)\n    #6 0x5555557dbabf in cipop vm.c\n    #7 0x5555558012b9 in mrb_vm_exec (/src/mruby/bin/mruby+0x2ad2b9)\n    #8 0x5555557e4f5a in mrb_vm_run (/src/mruby/bin/mruby+0x290f5a)\n    #9 0x5555557e0dc1 in mrb_top_run (/src/mruby/bin/mruby+0x28cdc1)\n    #10 0x5555558ad495 in mrb_load_exec (/src/mruby/bin/mruby+0x359495)\n    #11 0x5555558adf1a in mrb_load_detect_file_cxt (/src/mruby/bin/mruby+0x359f1a)\n    #12 0x55555574e79d in main (/src/mruby/bin/mruby+0x1fa79d)\n    #13 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow (/src/mruby/bin/mruby+0x2915df) in mrb_vm_exec\nShadow bytes around the buggy address:\n  0x50300009a800: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd\n  0x50300009a880: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa\n  0x50300009a900: fd fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd\n  0x50300009a980: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd\n  0x50300009aa00: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa\n=>0x50300009aa80: fd fd fd fd fa fa fd fd fd fd fa fa 00 00 00[fa]\n  0x50300009ab00: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00\n  0x50300009ab80: 00 00 fa fa fd fd fd fd fa fa 00 00 00 00 fa fa\n  0x50300009ac00: 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00 00 00\n  0x50300009ac80: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00\n  0x50300009ad00: 00 00 fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==658==ABORTING\n",
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16589": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16587": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "openexr.cve-2020-16588": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0326": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2019-9036": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4758": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-4758...\n\u001b[31mFilter avidmx failed to setup: BitStream Not Compliant\n\u001b[0m\u001b[33mFilters not connected:\n\u001b[0m\u001b[37mfout\u001b[0m\u001b[37m (\u001b[0m\u001b[37mdst=/dev/null.mpd:gpac:segdur=1000/1000:profile=full:!sap:buf=1500:!check_dur:pssh=v:subs_sidx=0\u001b[0m\u001b[37m)\u001b[0m\u001b[37m (idx=1)\n\u001b[0m\u001b[31mArg segdur set but not used\n\u001b[0m\u001b[31mArg profile set but not used\n\u001b[0m\u001b[31mArg !sap set but not used\n\u001b[0m\u001b[31mArg buf set but not used\n\u001b[0m\u001b[31mArg !check_dur set but not used\n\u001b[0m\u001b[31mArg pssh set but not used\n\u001b[0m\u001b[31mArg subs_sidx set but not used\n\u001b[0m\u001b[31mError DASHing file: BitStream Not Compliant\n\u001b[0m\n=================================================================\n==4334==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 4656 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557026e91 in avi_parse_input_file (/src/gpac/bin/gcc/MP4Box+0x1ad2e91)\n    #2 0x5555570265cc in AVI_open_input_file (/src/gpac/bin/gcc/MP4Box+0x1ad25cc)\n    #3 0x5555567cc1b9 in avidmx_process (/src/gpac/bin/gcc/MP4Box+0x12781b9)\n    #4 0x5555566d31d2 in gf_filter_process_task filter.c\n    #5 0x5555566a712a in gf_fs_thread_proc filter_session.c\n    #6 0x5555566a5665 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151665)\n    #7 0x5555563f65b0 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea25b0)\n    #8 0x555555ec8456 in do_dash mp4box.c\n    #9 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #10 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 4656 byte(s) leaked in 1 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0570": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0630": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libplist.cve-2017-5545": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    }
+}

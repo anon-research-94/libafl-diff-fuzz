@@ -1,0 +1,39 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..4e5dc00 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1538,8 +1538,10 @@
+         }
+         Value::AutoPtr v = Value::create(typeId);
+         assert(v.get());
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         if ( !isize ) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         	v->read(pData, size, byteOrder());
+         } else {
+         	// #1143 Write a "hollow" buffer for the preview image
+         	//       Sadly: we don't know the exact location of the image in the source (it's near offset)
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..3718858 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -292,17 +292,19 @@
+ 
+     int StringValueBase::read(const std::string& buf)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         value_ = buf;
+         return 0;
+     }
+ 
+     int StringValueBase::read(const byte* buf, long len, ByteOrder /*byteOrder*/)
+     {
+         // byteOrder not needed
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if (buf) value_ = std::string(reinterpret_cast<const char*>(buf), len);
+         return 0;
+     }
+ 
+     long StringValueBase::copy(byte* buf, ByteOrder /*byteOrder*/) const
+     {
+         if (value_.size() == 0) return 0;

@@ -1,0 +1,14 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index edc09e9..10f6899 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3024,8 +3024,9 @@
+ }
+ 
+ static inline void RelinquishDCMMemory(DCMInfo *info,DCMMap *map,
+   DCMStreamInfo *stream_info,LinkedListInfo *stack,unsigned char *data)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   if (info->scale != (Quantum *) NULL)
+     info->scale=(Quantum *) RelinquishMagickMemory(info->scale);
+   if (map->gray != (int *) NULL)

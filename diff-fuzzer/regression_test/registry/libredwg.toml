@@ -1,0 +1,24 @@
+# Regression-test registry — libredwg   (prebuilt-binary harness, autotools)
+# NATIVE-ONLY (no [build.fuzzer], by design): dwg_api.c wraps its entire
+# dwg_ent_*_get_*/set_* API in `#ifndef __AFL_COMPILER`. afl-clang-fast defines
+# __AFL_COMPILER, so the fuzzer build omits that API — and test/unit-testing links
+# against exactly it, so the suite cannot link under the fuzzer toolchain. Forcing
+# the API back in would test code absent from the fuzzed binary, defeating the point.
+# Native (gcc, no __AFL_COMPILER) links fine: 50 unit tests pass.
+#
+# Suite scoped to test/unit-testing: full `make check` also builds xmlsuite, which
+# needs libxml2 headers (absent in the image) and hard-fails to compile.
+harness_type  = "prebuilt"
+test_commands = ["make -C test/unit-testing check"]
+# fuzzer mode can't link the suite (see header) -> clean-skip, not a build error.
+unsupported_build_modes = ["fuzzer"]
+
+[build.native]
+# configure is not pre-generated in the image; autogen.sh isn't +x → run via `sh`.
+commands = [
+    "sh autogen.sh",
+    "./configure --disable-shared",
+    "make -j8",
+]
+# [build.fuzzer] intentionally OMITTED — see header. A --build fuzzer run is
+# unsupported for libredwg (would fall back to build_harness and fail to link).

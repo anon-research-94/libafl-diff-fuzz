@@ -1,0 +1,28 @@
+diff --git a/src/njs_object.c b/src/njs_object.c
+index ad03bc3..d3de244 100644
+--- a/src/njs_object.c
++++ b/src/njs_object.c
+@@ -2113,6 +2113,7 @@
+ {
+     const njs_object_t *proto;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     proto = njs_object(value);
+ 
+     if (njs_slow_path(object->__proto__ == proto)) {
+@@ -2128,14 +2138,15 @@
+         return NJS_OK;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     do {
+         if (proto == object) {
+             return NJS_ERROR;
+         }
+ 
+         proto = proto->__proto__;
+ 
+     } while (proto != NULL);
+ 
+     object->__proto__ = njs_object(value);
+ 

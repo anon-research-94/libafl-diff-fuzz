@@ -1,0 +1,51 @@
+diff --git a/src/p_lx_elf.cpp b/src/p_lx_elf.cpp
+index 96f5838..9cc7c27 100644
+--- a/src/p_lx_elf.cpp
++++ b/src/p_lx_elf.cpp
+@@ -777,13 +777,14 @@
+         }
+ 
+         Elf64_Phdr const *phdr= phdri;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         for (int j = e_phnum; --j>=0; ++phdr)
+         if (Elf64_Phdr::PT_DYNAMIC==get_te64(&phdr->p_type)) {
+             dynseg= (Elf64_Dyn const *)(check_pt_dynamic(phdr) + file_image);
+             invert_pt_dynamic(dynseg);
+         }
+         else if (PT_LOAD64==get_te32(&phdr->p_type)) {
+             check_pt_load(phdr);
+         }
+         // elf_find_dynamic() returns 0 if 0==dynseg.
+         dynstr =      (char const *)elf_find_dynamic(Elf64_Dyn::DT_STRTAB);
+@@ -1575,6 +1581,7 @@
+     unsigned ndx = 1+ 0;
+     if (dynp)
+     for (; ; ++ndx, ++dynp) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         unsigned const d_tag = get_te32(&dynp->d_tag);
+         if (d_tag < DT_NUM) {
+             if (Elf32_Dyn::DT_NEEDED != d_tag
+@@ -5067,7 +5079,8 @@
+     Elf64_Dyn const *const dynp0 = dynp;
+     unsigned ndx = 1+ 0;
+     if (dynp)
+     for (; ; ++ndx, ++dynp) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         upx_uint64_t const d_tag = get_te64(&dynp->d_tag);
+         if (d_tag>>32) { // outrageous
+             char msg[50]; snprintf(msg, sizeof(msg),
+@@ -5076,13 +5108,14 @@
+         }
+         if (d_tag < DT_NUM) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             if (Elf64_Dyn::DT_NEEDED != d_tag
+             &&  dt_table[d_tag]
+             &&    get_te64(&dynp->d_val)
+                != get_te64(&dynp0[-1+ dt_table[d_tag]].d_val)) {
+                 char msg[50]; snprintf(msg, sizeof(msg),
+                     "duplicate DT_%#x: [%#x] [%#x]",
+                     (unsigned)d_tag, -1+ dt_table[d_tag], -1+ ndx);
+                 throwCantPack(msg);
+             }
+             dt_table[d_tag] = ndx;
+         }

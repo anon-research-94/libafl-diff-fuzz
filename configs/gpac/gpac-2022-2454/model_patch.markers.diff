@@ -1,0 +1,12 @@
+diff --git a/src/laser/lsr_dec.c b/src/laser/lsr_dec.c
+index 99d16aa..488babb 100644
+--- a/src/laser/lsr_dec.c
++++ b/src/laser/lsr_dec.c
+@@ -838,6 +838,7 @@
+ 
+ static Fixed lsr_translate_coords(GF_LASeRCodec *lsr, u32 val, u32 nb_bits)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ #ifdef GPAC_FIXED_POINT
+ 	if (val >> (nb_bits-1) ) {
+ 		s32 neg = (s32) val - (1<<nb_bits);

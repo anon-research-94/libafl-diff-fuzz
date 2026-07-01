@@ -1,0 +1,31 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+index 24b3824..994b41a 100644
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -263,7 +263,25 @@
+       register ssize_t
+         i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-      for (i=0; i < (ssize_t) GetPixelChannels(Cr_image); i++)
++      /* Determine the number of channels safe to process: use the minimum
++         across all participating images to avoid out-of-bounds accesses. */
++      size_t
++        channels;
++
++      channels=GetPixelChannels(Cr_image);
++      if (GetPixelChannels(Ar_image) < (ssize_t) channels)
++        channels=GetPixelChannels(Ar_image);
++      if (GetPixelChannels(Ai_image) < (ssize_t) channels)
++        channels=GetPixelChannels(Ai_image);
++      if (GetPixelChannels(Br_image) < (ssize_t) channels)
++        channels=GetPixelChannels(Br_image);
++      if (GetPixelChannels(Bi_image) < (ssize_t) channels)
++        channels=GetPixelChannels(Bi_image);
++      if (GetPixelChannels(Ci_image) < (ssize_t) channels)
++        channels=GetPixelChannels(Ci_image);
++
++      for (i=0; i < (ssize_t) channels; i++)
+       {
+         switch (op)
+         {

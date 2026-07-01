@@ -1,0 +1,21 @@
+# Regression-test registry — liblouis   (autotools, automake make check)
+# The YAML test suite (the bulk: 197 of 215 tests) only runs if libyaml is present at
+# configure time, so each build installs libyaml-dev first. Extractor: automake TAP.
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 make check"]
+
+[build.native]
+commands = [
+    "apt-get update -qq && apt-get install -y -qq libyaml-dev",
+    "./autogen.sh",
+    "./configure",
+    "make -j8",
+]
+
+[build.fuzzer]
+commands = [
+    "apt-get update -qq && apt-get install -y -qq libyaml-dev",
+    "./autogen.sh",
+    "CC=/src/aflplusplus/afl-clang-fast CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ./configure",
+    "make -j8",
+]

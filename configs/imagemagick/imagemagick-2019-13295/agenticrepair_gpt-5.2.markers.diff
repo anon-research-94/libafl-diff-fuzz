@@ -1,0 +1,73 @@
+diff --git a/MagickCore/threshold.c b/MagickCore/threshold.c
+index a3bb96a..6b0090f 100644
+--- a/MagickCore/threshold.c
++++ b/MagickCore/threshold.c
+@@ -181,6 +181,7 @@
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ #define AdaptiveThresholdImageTag  "AdaptiveThreshold/Image"
+ 
+   CacheView
+     *image_view,
+     *threshold_view;
+@@ -209,6 +213,7 @@
+     (void) LogMagickEvent(TraceEvent,GetMagickModule(),"%s",image->filename);
+   assert(exception != (ExceptionInfo *) NULL);
+   assert(exception->signature == MagickCoreSignature);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   threshold_image=CloneImage(image,0,0,MagickTrue,exception);
+   if (threshold_image == (Image *) NULL)
+     return((Image *) NULL);
+@@ -223,7 +237,8 @@
+   */
+   status=MagickTrue;
+   progress=0;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   number_pixels=(MagickSizeType) width*height;
+   image_view=AcquireVirtualCacheView(image,exception);
+   threshold_view=AcquireAuthenticCacheView(threshold_image,exception);
+ #if defined(MAGICKCORE_OPENMP_SUPPORT)
+@@ -254,8 +268,9 @@
+ 
+     if (status == MagickFalse)
+       continue;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     p=GetCacheViewVirtualPixels(image_view,-((ssize_t) width/2L),y-(ssize_t)
+       (height/2L),image->columns+width,height,exception);
+     q=QueueCacheViewAuthenticPixels(threshold_view,0,y,threshold_image->columns,
+       1,exception);
+     if ((p == (const Quantum *) NULL) || (q == (Quantum *) NULL))
+@@ -263,8 +278,9 @@
+         status=MagickFalse;
+         continue;
+       }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     center=(ssize_t) GetPixelChannels(image)*(image->columns+width)*(height/2L)+
+       GetPixelChannels(image)*(width/2);
+     for (i=0; i < (ssize_t) GetPixelChannels(image); i++)
+     {
+       PixelChannel channel = GetPixelChannelChannel(image,i);
+@@ -282,11 +297,14 @@
+       pixels=p;
+       channel_bias[channel]=0.0;
+       channel_sum[channel]=0.0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       for (v=0; v < (ssize_t) height; v++)
+       {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+         for (u=0; u < (ssize_t) width; u++)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+           if (u == (ssize_t) (width-1))
+             channel_bias[channel]+=pixels[i];
+           channel_sum[channel]+=pixels[i];
+           pixels+=GetPixelChannels(image);
+@@ -319,7 +334,8 @@
+         for (v=0; v < (ssize_t) height; v++)
+         {
+           channel_bias[channel]+=pixels[i];
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+           pixels+=(width-1)*GetPixelChannels(image);
+           channel_sum[channel]+=pixels[i];
+           pixels+=GetPixelChannels(image)*(image->columns+1);
+         }

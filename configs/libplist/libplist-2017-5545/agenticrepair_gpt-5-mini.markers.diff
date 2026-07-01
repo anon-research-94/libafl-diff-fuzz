@@ -1,0 +1,20 @@
+diff --git a/tools/plistutil.c b/tools/plistutil.c
+index 6451604..80d3ad1 100644
+--- a/tools/plistutil.c
++++ b/tools/plistutil.c
+@@ -128,13 +128,15 @@
+         return 1;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     stat(options->in_file, &filestats);
+     plist_entire = (char *) malloc(sizeof(char) * (filestats.st_size + 1));
+     read_size = fread(plist_entire, sizeof(char), filestats.st_size, iplist);
+     fclose(iplist);
+ 
+     // convert from binary to xml or vice-versa
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     if (memcmp(plist_entire, "bplist00", 8) == 0)
+     {
+         plist_from_bin(plist_entire, read_size, &root_node);
+         plist_to_xml(root_node, &plist_out, &size);

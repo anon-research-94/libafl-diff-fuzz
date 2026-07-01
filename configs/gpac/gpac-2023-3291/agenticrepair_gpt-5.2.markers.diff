@@ -1,0 +1,55 @@
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+index 917e3ab..bfdad2b 100644
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -1626,8 +1626,9 @@
+ GF_Err gf_filter_pck_set_sap(GF_FilterPacket *pck, GF_FilterSAPType sap_type)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	PCK_SETTER_CHECK("SAP")
+ 	pck->info.flags &= ~GF_PCK_SAP_MASK;
+ 	pck->info.flags |= (sap_type)<<GF_PCK_SAP_POS;
+ 
+ 	return GF_OK;
+ }
+diff --git a/src/filter_core/filter_pid.c b/src/filter_core/filter_pid.c
+index ba73c59..bf53a5b 100644
+--- a/src/filter_core/filter_pid.c
++++ b/src/filter_core/filter_pid.c
+@@ -3152,7 +3152,8 @@
+ 		reg_desc->cap_idx = 0;
+ 		reg_desc->in_edges_enabling = 0;
+ 		//set node distance and priority to infinity, whether we are in the final dijsktra set or not
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		reg_desc->dist = -1;
+ 		reg_desc->priority = 0xFF;
+ 
+ 		//remember our source descriptor - it may be absent of the final node set in case we want reconfigurable only filters
+diff --git a/src/filters/reframe_h263.c b/src/filters/reframe_h263.c
+index 4b9da7e..156a4b6 100644
+--- a/src/filters/reframe_h263.c
++++ b/src/filters/reframe_h263.c
+@@ -347,7 +347,8 @@
+ 	v = 0xffffffff;
+ 	while (!end) {
+ 		if (bpos == size) return -1;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		v = (v<<8) | data[bpos];
+ 		bpos++;
+ 		if ((v >> (32-22)) == 0x20) end = start + bpos - 4;
+ 	}
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+index e81dd17..ed56c63 100644
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -265,9 +265,10 @@
+ 			break;
+ 		}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		if (buf_alloc<=fsize) {
+ 			_buf = gf_realloc(_buf, fsize+3);
+ 			buf_alloc = fsize+3;
+ 		}
+ 		//read into _buf+1 so that buf+1 is always %2 mem aligned as it can be loaded as unsigned short
+ 		gf_bs_read_data(bs, _buf+1, fsize);

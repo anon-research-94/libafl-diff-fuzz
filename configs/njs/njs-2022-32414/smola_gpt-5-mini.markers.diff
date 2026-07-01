@@ -1,0 +1,14 @@
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index ec47865..e05550b 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -797,7 +797,9 @@
+                 pnext = (njs_vmcode_prop_next_t *) pc;
+                 retval = njs_scope_value(vm, pnext->retval);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                 next = value2->data.u.next;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+                 if (next->index < next->array->length) {
+                     *retval = next->array->start[next->index++];

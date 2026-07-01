@@ -1,0 +1,40 @@
+diff --git a/src/scene_manager/swf_parse.c b/src/scene_manager/swf_parse.c
+index f4b974a..a3d340d 100644
+--- a/src/scene_manager/swf_parse.c
++++ b/src/scene_manager/swf_parse.c
+@@ -1421,12 +1421,15 @@
+ 	gf_list_add(read->fonts, ft);
+ 
+ 	if (revision==0) {
+ 		start = swf_get_file_pos(read);
+ 
+ 		count = swf_get_16(read);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		ft->nbGlyphs = count / 2;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		offset_table = (u32*)gf_malloc(sizeof(u32) * ft->nbGlyphs);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		offset_table[0] = 0;
+ 		for (i=1; i<ft->nbGlyphs; i++) offset_table[i] = swf_get_16(read);
+ 
+ 		for (i=0; i<ft->nbGlyphs; i++) {
+@@ -2405,8 +2424,9 @@
+ 
+ 	diff -= swf_get_file_pos(read);
+ 	if (diff<0) {
+ 		swf_report(read, GF_IO_ERR, "tag %s over-read of %d bytes (size %d)", swf_get_tag_name(read->tag), -1*diff, read->size);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		return GF_IO_ERR;
+ 	} else {
+ 		gf_bs_skip_bytes(read->bs, diff);
+ 	}
+@@ -2417,8 +2438,9 @@
+ 	}
+ 
+ 	if (read->ioerr) {
+ 		swf_report(read, GF_IO_ERR, "bitstream IO err (tag size %d)", read->size);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		return read->ioerr;
+ 	}
+ 	return e;
+ }

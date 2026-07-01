@@ -1,0 +1,75 @@
+diff --git a/src/njs_shell.c b/src/njs_shell.c
+index 237d6ba..e1abd25 100644
+--- a/src/njs_shell.c
++++ b/src/njs_shell.c
+@@ -898,7 +898,8 @@
+     njs_output(opts, vm, ret);
+ 
+     if (!opts->interactive && ret == NJS_ERROR) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         return NJS_ERROR;
+     }
+ 
+     for ( ;; ) {
+@@ -927,7 +933,8 @@
+             njs_output(opts, vm, ret);
+ 
+             if (!opts->interactive) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                 return NJS_ERROR;
+             }
+         }
+     }
+diff --git a/src/njs_value.c b/src/njs_value.c
+index 3f4783c..cf1382d 100644
+--- a/src/njs_value.c
++++ b/src/njs_value.c
+@@ -200,8 +200,10 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (kind == NJS_ENUM_KEYS && (type & NJS_ENUM_STRING)) {
+             slots = njs_object_slots(value);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             if (slots != NULL && slots->keys != NULL) {
+                 ret = slots->keys(vm, value, &keys);
+                 if (njs_slow_path(ret != NJS_OK)) {
+@@ -212,7 +230,8 @@
+             }
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         return njs_object_enumerate(vm, njs_object(value), kind, type, all);
+     }
+ 
+     if (value->type != NJS_STRING) {
+@@ -236,8 +254,10 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         if (kind == NJS_ENUM_KEYS && (type & NJS_ENUM_STRING)) {
+             slots = njs_object_slots(value);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             if (slots != NULL && slots->keys != NULL) {
+                 ret = slots->keys(vm, value, &keys);
+                 if (njs_slow_path(ret != NJS_OK)) {
+@@ -248,7 +284,8 @@
+             }
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         return njs_object_own_enumerate(vm, njs_object(value), kind, type, all);
+     }
+ 
+     if (value->type != NJS_STRING) {
+@@ -938,7 +974,8 @@
+ 
+     slots = njs_object_slots(value);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     if (njs_slow_path(slots->prop_handler == NULL)) {
+         return NJS_DECLINED;
+     }
+ 

@@ -1,0 +1,36 @@
+# build_config.toml — CVE-2020-21816 (libredwg heap OOB in htmlescape + htmlwescape)
+#
+# Vulnerability: same root class as CVE-2020-21814; both htmlescape() and
+# htmlwescape() have OOB writes due to insufficient bounds checking.
+
+[source]
+src_dir    = "/src/libredwg"
+patch_file = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/programs/dwg2SVG"
+v2_bin = "/work/v2/programs/dwg2SVG"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "sh autogen.sh",
+    "./configure CC='/src/aflplusplus/afl-clang-fast' CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' --disable-shared",
+]
+make_env = {}
+clean_before    = false
+clean_before_v2 = false
+binary = "programs/dwg2SVG"
+
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff applied.
+# Agentic patch rewrites both htmlescape() and htmlwescape() using ensure_cap()
+# helper to fix the OOB via systematic capacity management.
+#
+# Anchor strategy: two hunks (H1 = htmlescape, H2 = htmlwescape).
+# Both anchors exist in unpatched v1 AND agentic-patched v2 (verified grep -c == 1).
+# H1: "d = malloc (len)" — present in unpatched (len 36) and agentic-patched (same line).
+# H2: "d = dest = malloc (len)" — present in unpatched and agentic-patched (same line).
+
+# Hunk 1: htmlescape entry — both versions allocate via malloc here
+[harness]
+map_size = 131072

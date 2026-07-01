@@ -1,0 +1,13 @@
+diff --git a/src/njs_string.c b/src/njs_string.c
+index 83cede5..62bece0 100644
+--- a/src/njs_string.c
++++ b/src/njs_string.c
+@@ -2849,6 +2849,8 @@
+ 
+             for ( ;; ) {
+                 if (start == prev) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++                    end = prev;
+                     break;
+                 }
+ 

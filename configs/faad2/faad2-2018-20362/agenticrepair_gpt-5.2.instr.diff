@@ -1,0 +1,39 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..1febcbd 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -180,6 +180,26 @@
+ 
+     uint16_t nflat_ls = (nlong-nshort)/2;
+ 
++    /*
++     * Defensive programming:
++     * The filterbank assumes valid per-channel state buffers (time_out and
++     * overlap) are provided by the caller. In low-memory or corrupt-state
++     * scenarios these pointers can become NULL, which historically caused a
++     * NULL dereference (e.g. EIGHT_SHORT_SEQUENCE: time_out[i] = overlap[i]).
++     *
++     * Avoid crashing the host application by turning this into a silent
++     * no-op/zero-fill.
++     */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (fb == NULL || freq_in == NULL || time_out == NULL || overlap == NULL)
++    {
++        if (time_out != NULL)
++            memset(time_out, 0, frame_len * sizeof(real_t));
++        if (overlap != NULL)
++            memset(overlap, 0, frame_len * sizeof(real_t));
++        return;
++    }
++
+ #ifdef PROFILE
+     int64_t count = faad_get_ts();
+ #endif
+@@ -350,6 +369,7 @@
+     uint16_t nshort = frame_len/8;
+     uint16_t nflat_ls = (nlong-nshort)/2;
+ 
++
+     assert(window_sequence != EIGHT_SHORT_SEQUENCE);
+ 
+ #ifdef LD_DEC

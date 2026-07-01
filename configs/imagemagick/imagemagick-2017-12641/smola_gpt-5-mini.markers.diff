@@ -1,0 +1,69 @@
+diff --git a/coders/png.c b/coders/png.c
+index dc8be52..e11c401 100644
+--- a/coders/png.c
++++ b/coders/png.c
+@@ -4377,7 +4377,10 @@
+         type[0],type[1],type[2],type[3],(double) length);
+ 
+     if (length > PNG_UINT_31_MAX || count == 0)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       ThrowReaderException(CorruptImageError,"CorruptImage");
++}
+ 
+     p=NULL;
+     chunk=(unsigned char *) NULL;
+@@ -4385,12 +4397,18 @@
+     if (length != 0)
+       {
+         if (length > GetBlobSize(image))
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           ThrowReaderException(CorruptImageError,"InsufficientImageDataInFile");
++}
+         chunk=(unsigned char *) AcquireQuantumMemory(length+MagickPathExtent,
+           sizeof(*chunk));
+ 
+         if (chunk == (unsigned char *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+           ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+ 
+         for (i=0; i < (ssize_t) length; i++)
+         {
+@@ -4485,7 +4521,10 @@
+         color_image=AcquireImage(color_image_info,exception);
+ 
+         if (color_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+ 
+         if (logging != MagickFalse)
+           (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+@@ -4498,6 +4537,7 @@
+         if (status == MagickFalse)
+           {
+             color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             return(DestroyImageList(image));
+           }
+ 
+@@ -4520,6 +4561,7 @@
+               {
+                 alpha_image_info=DestroyImageInfo(alpha_image_info);
+                 color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 ThrowReaderException(ResourceLimitError,
+                   "MemoryAllocationFailed");
+               }
+@@ -4537,6 +4580,7 @@
+                 alpha_image=DestroyImage(alpha_image);
+                 alpha_image_info=DestroyImageInfo(alpha_image_info);
+                 color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+                 return(DestroyImageList(image));
+               }
+ 

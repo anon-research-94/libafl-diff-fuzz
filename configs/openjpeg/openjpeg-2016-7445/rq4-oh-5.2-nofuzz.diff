@@ -1,0 +1,117 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index c130b3b..c6a530b 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1328,10 +1328,13 @@ struct pnm_header
+ 
+ static char *skip_white(char *s)
+ {
++    if (s == NULL) {
++        return NULL;
++    }
+     while(*s)
+     {
+         if(*s == '\n' || *s == '\r') return NULL;
+-        if(isspace(*s)) { ++s; continue; }
++        if(isspace((unsigned char)*s)) { ++s; continue; }
+         return s;
+     }
+     return NULL;
+@@ -1350,7 +1353,7 @@ static char *skip_int(char *start, int *out_n)
+ 
+     while(*s)
+     {
+-        if( !isdigit(*s)) break;
++        if( !isdigit((unsigned char)*s)) break;
+         ++s;
+     }
+     c = *s; *s = 0; *out_n = atoi(start); *s = c;
+@@ -1368,10 +1371,10 @@ static char *skip_idf(char *start, char out_idf[256])
+ 
+     while(*s)
+     {
+-        if(isalpha(*s) || *s == '_') { ++s; continue; }
++        if(isalpha((unsigned char)*s) || *s == '_') { ++s; continue; }
+         break;
+     }
+-    c = *s; *s = 0; strncpy(out_idf, start, 255); *s = c;
++    c = *s; *s = 0; strncpy(out_idf, start, 255); out_idf[255] = 0; *s = c;
+     return s;
+ }
+ 
+@@ -1404,9 +1407,22 @@ static void read_pnm_header(FILE *reader, struct pnm_header *ph)
+     {
+         char *s;
+ 
+-        if(*line == '#') continue;
+-
+         s = line;
++        if (*s == '#') {
++            /* Some fuzzed PNM files may embed a non-standard separator (e.g. 0x8A)
++             * in the comment line and then append the actual header values after it.
++             * If present, continue parsing after the separator; otherwise, skip
++             * the whole comment line. */
++            char *sep = strchr(s, (char)0x8a);
++            if (sep == NULL) {
++                sep = strchr(s, (char)0x85);
++            }
++            if (sep == NULL || *(sep + 1) == 0) {
++                continue;
++            }
++            s = sep + 1;
++        }
++
+ 
+         if(format == 7)
+         {
+@@ -1481,8 +1497,10 @@ static void read_pnm_header(FILE *reader, struct pnm_header *ph)
+         if( !have_wh)
+         {
+             s = skip_int(s, &ph->width);
++            if (s == NULL || *s == 0) return;
+ 
+             s = skip_int(s, &ph->height);
++            if (s == NULL || *s == 0) return;
+ 
+             have_wh = 1;
+ 
+@@ -1490,13 +1508,12 @@ static void read_pnm_header(FILE *reader, struct pnm_header *ph)
+ 					
+             if(format == 2 || format == 3 || format == 5 || format == 6)
+             {
+-                if (skip_int(s, &ph->maxval) != NULL) {
++                char *s_max = skip_int(s, &ph->maxval);
++                if (s_max != NULL) {
+                     if(ph->maxval > 65535) {
+                         return;
+                     }
+-                    else {
+-                        break;
+-                    }
++                    break;
+                 }
+             }
+             continue;
+@@ -1505,6 +1522,7 @@ static void read_pnm_header(FILE *reader, struct pnm_header *ph)
+         {
+             /* P2, P3, P5, P6: */
+             s = skip_int(s, &ph->maxval);
++            if (s == NULL || *s == 0) return;
+ 
+             if(ph->maxval > 65535) return;
+         }
+diff --git a/src/bin/jp2/opj_compress.c b/src/bin/jp2/opj_compress.c
+index 5a63a9d..2d41062 100644
+--- a/src/bin/jp2/opj_compress.c
++++ b/src/bin/jp2/opj_compress.c
+@@ -1846,7 +1846,9 @@ int main(int argc, char **argv) {
+ 
+         /* open a byte stream for writing and allocate memory for all tiles */
+         l_stream = opj_stream_create_default_file_stream(parameters.outfile,OPJ_FALSE);
+-        if (! l_stream){
++        if (!l_stream) {
++            opj_destroy_codec(l_codec);
++            opj_image_destroy(image);
+             return 1;
+         }
+ 

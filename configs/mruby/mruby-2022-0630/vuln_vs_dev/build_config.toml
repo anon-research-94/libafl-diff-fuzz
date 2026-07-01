@@ -1,0 +1,37 @@
+# build_config.toml — CVE-2022-0630 (mruby Hash#merge type-confusion crash)
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# dev_patch replaces the mrb_assert at OP_HASHCAT dispatch with a runtime
+# mrb_ensure_hash_type() call that raises TypeError on non-hash values.
+# Anchor on the preceding unchanged line so fprintf fires regardless of
+# which body line follows (the patched line differs between v1 and v2).
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/dev_patch.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# Fires after the unchanged hash variable assignment at OP_HASHCAT entry —
+# right before the patched assert/ensure_hash_type call.
+[harness]
+map_size = 131072

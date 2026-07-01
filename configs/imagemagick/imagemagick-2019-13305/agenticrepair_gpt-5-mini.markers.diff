@@ -1,0 +1,38 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index a54bc60..dedd0c4 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1824,14 +1824,16 @@
+                 count=(ssize_t) FormatLocaleString(buffer,MagickPathExtent,
+                   "%u ",ScaleQuantumToLong(index));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             (void) strncpy((char *) q,buffer,extent);
+             q+=extent;
+             if ((q-pixels+extent+2) >= sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';
+@@ -1899,14 +1899,16 @@
+                   ScaleQuantumToLong(GetPixelGreen(image,p)),
+                   ScaleQuantumToLong(GetPixelBlue(image,p)));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             (void) strncpy((char *) q,buffer,extent);
+             q+=extent;
+             if ((q-pixels+extent+2) >= sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';

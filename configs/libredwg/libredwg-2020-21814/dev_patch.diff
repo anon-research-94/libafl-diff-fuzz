@@ -1,0 +1,41 @@
+diff --git a/programs/escape.c b/programs/escape.c
+index 8a90741..78073ee 100644
+--- a/programs/escape.c
++++ b/programs/escape.c
+@@ -81,9 +81,9 @@ htmlwescape (BITCODE_TU wstr)
+   while ((c = *tmp++))
+     len++;
+   len += 16;
+-  d = dest = malloc (len);
++  d = dest = calloc (len, 1);
+ 
+-  while (*wstr++)
++  while (*wstr)
+     {
+       const int off = d - dest;
+       if (off >= len - 8)
+@@ -91,6 +91,7 @@ htmlwescape (BITCODE_TU wstr)
+           len += 16;
+           dest = realloc (dest, len);
+           d = dest + off;
++          *d = 0;
+         }
+       switch (*wstr)
+         {
+@@ -107,10 +108,15 @@ htmlwescape (BITCODE_TU wstr)
+             {
+               sprintf (d, "&#x%X;", *wstr);
+               d += strlen (d);
++              *d = 0;
+             }
+           else if (*wstr >= 20)
+-            *d++ = *wstr;
++            {
++              *d++ = *wstr;
++              *d = 0;
++            }
+         }
++      wstr++;
+     }
+   *d = 0;
+   return dest;

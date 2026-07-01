@@ -1,0 +1,53 @@
+diff --git a/mrbgems/mruby-io/src/io.c b/mrbgems/mruby-io/src/io.c
+index 58bcdd1..51eeea6 100644
+--- a/mrbgems/mruby-io/src/io.c
++++ b/mrbgems/mruby-io/src/io.c
+@@ -556,38 +556,48 @@
+ {
+   mrb_value orig;
+   mrb_value buf;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   struct mrb_io *fptr_copy;
+   struct mrb_io *fptr_orig;
+   mrb_bool failed = TRUE;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+   mrb_get_args(mrb, "o", &orig);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   fptr_copy = (struct mrb_io *)DATA_PTR(copy);
+   if (fptr_copy != NULL) {
+     fptr_finalize(mrb, fptr_copy, FALSE);
+     mrb_free(mrb, fptr_copy);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   fptr_copy = (struct mrb_io *)mrb_io_alloc(mrb);
+   fptr_orig = io_get_open_fptr(mrb, orig);
+ 
+   DATA_TYPE(copy) = &mrb_io_type;
+   DATA_PTR(copy) = fptr_copy;
+ 
+   buf = mrb_iv_get(mrb, orig, mrb_intern_cstr(mrb, "@buf"));
+   mrb_iv_set(mrb, copy, mrb_intern_cstr(mrb, "@buf"), buf);
+ 
+   fptr_copy->fd = mrb_dup(mrb, fptr_orig->fd, &failed);
+   if (failed) {
+     mrb_sys_fail(mrb, 0);
+   }
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   mrb_fd_cloexec(mrb, fptr_copy->fd);
+ 
+   if (fptr_orig->fd2 != -1) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     fptr_copy->fd2 = mrb_dup(mrb, fptr_orig->fd2, &failed);
+     if (failed) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+       close(fptr_copy->fd);
+       mrb_sys_fail(mrb, 0);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     mrb_fd_cloexec(mrb, fptr_copy->fd2);
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+   }
+ 
+   fptr_copy->pid = fptr_orig->pid;

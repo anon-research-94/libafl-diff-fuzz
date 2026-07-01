@@ -1,0 +1,159 @@
+diff --git a/coders/png.c b/coders/png.c
+index dc8be52..24d7e7c 100644
+--- a/coders/png.c
++++ b/coders/png.c
+@@ -4267,6 +4267,7 @@
+   MagickBooleanType
+     logging;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   ssize_t
+     y;
+ 
+@@ -4317,6 +4321,7 @@
+   alpha_image_info=(ImageInfo *) NULL;
+   color_image_info=(ImageInfo *) NULL;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   logging=LogMagickEvent(CoderEvent,GetMagickModule(),
+     "  Enter ReadOneJNGImage()");
+ 
+@@ -4370,27 +4407,35 @@
+     (void) ConcatenateMagickString(type,"errr",MagickPathExtent);
+     length=ReadBlobMSBLong(image);
+     count=(unsigned int) ReadBlob(image,4,(unsigned char *) type);
+ 
+     if (logging != MagickFalse)
+       (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+         "  Reading JNG chunk type %c%c%c%c, length: %.20g",
+         type[0],type[1],type[2],type[3],(double) length);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if (length > PNG_UINT_31_MAX || count == 0)
+       ThrowReaderException(CorruptImageError,"CorruptImage");
+ 
+     p=NULL;
+     chunk=(unsigned char *) NULL;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     if (length != 0)
+       {
+         if (length > GetBlobSize(image))
++{
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+           ThrowReaderException(CorruptImageError,"InsufficientImageDataInFile");
++}
+         chunk=(unsigned char *) AcquireQuantumMemory(length+MagickPathExtent,
+           sizeof(*chunk));
+ 
+         if (chunk == (unsigned char *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+           ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+ 
+         for (i=0; i < (ssize_t) length; i++)
+         {
+@@ -4457,6 +4569,7 @@
+                   jng_alpha_interlace_method);
+               }
+           }
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 
+         if (length != 0)
+           chunk=(unsigned char *) RelinquishMagickMemory(chunk);
+@@ -4469,6 +4617,7 @@
+         ((memcmp(type,mng_JDAT,4) == 0) || (memcmp(type,mng_JdAA,4) == 0) ||
+          (memcmp(type,mng_IDAT,4) == 0) || (memcmp(type,mng_JDAA,4) == 0)))
+       {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         /*
+            o create color_image
+            o open color_blob, attached to color_image
+@@ -4479,25 +4639,34 @@
+         color_image_info=(ImageInfo *)AcquireMagickMemory(sizeof(ImageInfo));
+ 
+         if (color_image_info == (ImageInfo *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+           ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+ 
+         GetImageInfo(color_image_info);
+         color_image=AcquireImage(color_image_info,exception);
+ 
+         if (color_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+           ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+ 
+         if (logging != MagickFalse)
+           (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+             "    Creating color_blob.");
+ 
+         (void) AcquireUniqueFilename(color_image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+         status=OpenBlob(color_image_info,color_image,WriteBinaryBlobMode,
+           exception);
+ 
+         if (status == MagickFalse)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+             color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+             return(DestroyImageList(image));
+           }
+ 
+@@ -4508,7 +4672,9 @@
+ 
+             if (alpha_image_info == (ImageInfo *) NULL)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+                 color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+                 ThrowReaderException(ResourceLimitError,
+                   "MemoryAllocationFailed");
+               }
+@@ -4519,7 +4686,9 @@
+             if (alpha_image == (Image *) NULL)
+               {
+                 alpha_image_info=DestroyImageInfo(alpha_image_info);
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+                 color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+                 ThrowReaderException(ResourceLimitError,
+                   "MemoryAllocationFailed");
+               }
+@@ -4529,14 +4699,18 @@
+                 "    Creating alpha_blob.");
+ 
+             (void) AcquireUniqueFilename(alpha_image->filename);
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+             status=OpenBlob(alpha_image_info,alpha_image,WriteBinaryBlobMode,
+               exception);
+ 
+             if (status == MagickFalse)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+                 alpha_image=DestroyImage(alpha_image);
+                 alpha_image_info=DestroyImageInfo(alpha_image_info);
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+                 color_image=DestroyImage(color_image);
++if (__dfw_bitmap) __dfw_bitmap[65515] = 1; /* PATCH_20 */
+                 return(DestroyImageList(image));
+               }
+ 
+@@ -4792,11 +4968,12 @@
+ 
+        o destroy the secondary image.
+   */
+ 
+   if (color_image_info == (ImageInfo *) NULL)
+     {
+       assert(color_image == (Image *) NULL);
+       assert(alpha_image == (Image *) NULL);
++if (__dfw_bitmap) __dfw_bitmap[65514] = 1; /* PATCH_21 */
+       return(DestroyImageList(image));
+     }
+ 

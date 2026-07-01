@@ -1,0 +1,131 @@
+diff --git a/src/filters/dasher.c b/src/filters/dasher.c
+index 2619d22..36faa48 100644
+--- a/src/filters/dasher.c
++++ b/src/filters/dasher.c
+@@ -10065,7 +10065,8 @@
+ {
+ 	GF_Err e;
+ 	GF_DasherCtx *ctx = gf_filter_get_udta(filter);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	gf_filter_set_max_extra_input_pids(filter, -1);
+ 
+ 	ctx->pids = gf_list_new();
+ 	ctx->postponed_pids = gf_list_new();
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..a3af87c 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -521,7 +521,8 @@
+ 			if (size > 4) {
+ 				GF_FilterPacket *dst_pck = gf_filter_pck_new_alloc(ctx->v_opid, size, &pck_data);
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				AVI_read_frame(ctx->avi, pck_data, &key);
+ 				gf_filter_pck_set_byte_offset(dst_pck, file_offset);
+ 				gf_filter_pck_set_cts(dst_pck, cts);
+ 				gf_filter_pck_set_duration(dst_pck, ctx->fps.den);
+diff --git a/src/filters/ff_avf.c b/src/filters/ff_avf.c
+index 12e0126..a8a43a2 100644
+--- a/src/filters/ff_avf.c
++++ b/src/filters/ff_avf.c
+@@ -348,7 +348,8 @@
+ 	ctx->filter_graph = avfilter_graph_alloc();
+ 
+ 	if (dyn_inputs) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		gf_filter_set_max_extra_input_pids(filter, -1);
+ 	} else if (nb_v_in + nb_a_in > 1)
+ 		gf_filter_set_max_extra_input_pids(filter, nb_v_in + nb_a_in - 1);
+ 
+diff --git a/src/filters/mux_isom.c b/src/filters/mux_isom.c
+index 08f9ff5..a959133 100644
+--- a/src/filters/mux_isom.c
++++ b/src/filters/mux_isom.c
+@@ -7525,7 +7525,8 @@
+ static GF_Err mp4_mux_initialize(GF_Filter *filter)
+ {
+ 	GF_MP4MuxCtx *ctx = gf_filter_get_udta(filter);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	gf_filter_set_max_extra_input_pids(filter, -1);
+ 	ctx->filter = filter;
+ #ifdef GPAC_DISABLE_ISOM_FRAGMENTS
+ 	if (ctx->store>=MP4MX_MODE_FRAG) {
+diff --git a/src/filters/mux_ts.c b/src/filters/mux_ts.c
+index a79955f..2dad6a7 100644
+--- a/src/filters/mux_ts.c
++++ b/src/filters/mux_ts.c
+@@ -1894,7 +1894,8 @@
+ static GF_Err tsmux_initialize(GF_Filter *filter)
+ {
+ 	GF_TSMuxCtx *ctx = gf_filter_get_udta(filter);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	gf_filter_set_max_extra_input_pids(filter, -1);
+ 
+ 	ctx->mux = gf_m2ts_mux_new(ctx->rate, ctx->pat_rate, ctx->realtime);
+ 	ctx->mux->flush_pes_at_rap = ctx->flush_rap;
+diff --git a/src/filters/reframe_h263.c b/src/filters/reframe_h263.c
+index 4b9da7e..1fc1e1c 100644
+--- a/src/filters/reframe_h263.c
++++ b/src/filters/reframe_h263.c
+@@ -109,7 +109,8 @@
+ #define H263_CACHE_SIZE	4096
+ static u32 h263dmx_next_start_code_bs(GF_BitStream *bs)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	u32 v, bpos;
+ 	unsigned char h263_cache[H263_CACHE_SIZE];
+ 	u64 end, cache_start, load_size;
+ 	u64 start = gf_bs_get_position(bs);
+@@ -336,7 +336,8 @@
+ 
+ static s32 h263dmx_next_start_code(u8 *data, u32 size)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 	u32 v, bpos;
+ 	s64 end;
+ 	s64 start = 0;
+ 
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index 619e31b..ebd538f 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -1612,7 +1612,8 @@
+ 	GF_TrackFragmentBox *traf=NULL;
+ 	GF_TrackFragmentRunBox *trun;
+ 	u32 timescale;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 	u64 min_next_cts = -1;
+ 
+ 	GF_MovieFragmentBox *moof = gf_list_get(movie->moof_list, 0);
+ 
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 3e4164f..4fd6155 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -329,7 +329,8 @@
+ 	load_size = 0;
+ 	end = 0;
+ 	cache_start = 0;
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 	v = 0xffffffff;
+ 	while (!end) {
+ 		/*refill cache*/
+ 		if (bpos == (u32)load_size) {
+@@ -340,7 +340,8 @@
+ 			cache_start = gf_bs_get_position(m4v->bs);
+ 			gf_bs_read_data(m4v->bs, m4v_cache, (u32)load_size);
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+ 		v = ((v << 8) & 0xFFFFFF00) | ((u8)m4v_cache[bpos]);
+ 		bpos++;
+ 		if ((v & 0xFFFFFF00) == 0x00000100) {
+ 			end = cache_start + bpos - 4;
+@@ -4843,7 +4843,8 @@
+ 	const u8 *cur = data;
+ 
+ 	while (cur) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+ 		u32 v, bpos;
+ 		u8 *next_zero = memchr(cur, 0, avail);
+ 		if (!next_zero) return data_len;
+ 

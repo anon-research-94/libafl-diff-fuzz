@@ -1,0 +1,57 @@
+diff --git a/src/bin/readstat.c b/src/bin/readstat.c
+index 032dce5..659adf2 100644
+--- a/src/bin/readstat.c
++++ b/src/bin/readstat.c
+@@ -299,6 +299,7 @@
+     if (error != READSTAT_OK) {
+         fprintf(stderr, "Error processing %s: %s\n", error_filename, readstat_error_message(error));
+         unlink(output_filename);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         return 1;
+     }
+ 
+@@ -346,6 +349,7 @@
+ 
+     if (error != READSTAT_OK) {
+         fprintf(stderr, "Error processing %s: %s\n", input_filename, readstat_error_message(error));
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         return 1;
+     }
+ 
+diff --git a/src/stata/readstat_dta_parse_timestamp.c b/src/stata/readstat_dta_parse_timestamp.c
+index 9593743..4faed32 100644
+--- a/src/stata/readstat_dta_parse_timestamp.c
++++ b/src/stata/readstat_dta_parse_timestamp.c
+@@ -317,7 +318,8 @@
+ 
+     if (cs < 40|| p != pe) {
+         if (ctx->error_handler) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             snprintf(ctx->error_buf, sizeof(ctx->error_buf), "Invalid timestamp string (length=%d): %*s", (int)len, (int)-len, data);
+             ctx->error_handler(ctx->error_buf, ctx->user_ctx);
+         }
+         retval = READSTAT_ERROR_BAD_TIMESTAMP;
+diff --git a/src/stata/readstat_dta_read.c b/src/stata/readstat_dta_read.c
+index 975ee3c..800f5c6 100644
+--- a/src/stata/readstat_dta_read.c
++++ b/src/stata/readstat_dta_read.c
+@@ -845,16 +845,19 @@
+                 memmove(timestamp_buffer+1, timestamp_buffer, timestamp_len-1);
+                 timestamp_buffer[0] = last_data_label_char;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             if ((retval = dta_parse_timestamp(timestamp_buffer, timestamp_len, &timestamp, ctx)) != READSTAT_OK) {
+                 goto cleanup;
+             }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             ctx->timestamp = mktime(&timestamp);
+         }
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     if ((retval = dta_read_tag(ctx, "</timestamp>")) != READSTAT_OK) {
+         goto cleanup;
+     }
+ 
+ cleanup:

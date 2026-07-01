@@ -1,0 +1,59 @@
+diff --git a/src/isomedia/isom_read.c b/src/isomedia/isom_read.c
+index 5a8109e..7b70b70 100644
+--- a/src/isomedia/isom_read.c
++++ b/src/isomedia/isom_read.c
+@@ -2747,12 +2747,14 @@
+ 	GF_TrackBox *trak;
+ 	GF_UserDataBox *udta;
+ 	bin128 t;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	u32 i, count;
+ 
+ 	if (!movie || !movie->moov) return 0;
+ 
+ 	if (UserDataType == GF_ISOM_BOX_TYPE_UUID) UserDataType = 0;
+ 	memset(t, 1, 16);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 	if (trackNumber) {
+ 		trak = gf_isom_get_track_from_file(movie, trackNumber);
+@@ -2768,7 +2772,8 @@
+ 	while ((map = (GF_UserDataMap*)gf_list_enum(udta->recordList, &i))) {
+ 		count = gf_list_count(map->boxes);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		if ((map->boxType == GF_ISOM_BOX_TYPE_UUID) && !memcmp(map->uuid, UUID, 16)) return count;
+ 		else if (map->boxType == UserDataType) return count;
+ 	}
+ 	return 0;
+@@ -2782,6 +2786,7 @@
+ 	GF_BitStream *bs;
+ 	u32 i;
+ 	bin128 t;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	GF_TrackBox *trak;
+ 	GF_UserDataBox *udta;
+ 
+@@ -2799,12 +2804,14 @@
+ 
+ 	if (UserDataType == GF_ISOM_BOX_TYPE_UUID) UserDataType = 0;
+ 	memset(t, 1, 16);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+ 	if (!userData || !userDataSize || *userData) return GF_BAD_PARAM;
+ 
+ 	i=0;
+ 	while ((map = (GF_UserDataMap*)gf_list_enum(udta->recordList, &i))) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 		if ((map->boxType == GF_ISOM_BOX_TYPE_UUID) && !memcmp(map->uuid, UUID, 16)) goto found;
+ 		else if (map->boxType == UserDataType) goto found;
+ 
+ 	}
+@@ -2814,6 +2822,7 @@
+ 	if (UserDataIndex) {
+ 		if (UserDataIndex > gf_list_count(map->boxes) ) return GF_BAD_PARAM;
+ 		ptr = (GF_UnknownBox*)gf_list_get(map->boxes, UserDataIndex-1);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 
+ 		if (ptr->type == GF_ISOM_BOX_TYPE_UNKNOWN) {
+ 			if (!ptr->dataSize) {

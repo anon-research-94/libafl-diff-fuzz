@@ -1,0 +1,204 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index 5459f7d..c8e7d39 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1165,9 +1165,6 @@ opj_image_t* pgxtoimage(const char *filename, opj_cparameters_t *parameters)
+     int adjustS, ushift, dshift, force8;
+ 
+     char endian1, endian2, sign;
+-    char signtmp[32];
+-
+-    char temp[32];
+     int bigendian;
+     opj_image_comp_t *comp = NULL;
+ 
+@@ -1185,24 +1182,73 @@ opj_image_t* pgxtoimage(const char *filename, opj_cparameters_t *parameters)
+     }
+ 
+     fseek(f, 0, SEEK_SET);
+-    if (fscanf(f, "PG%[ \t]%c%c%[ \t+-]%d%[ \t]%d%[ \t]%d", temp, &endian1,
+-               &endian2, signtmp, &prec, temp, &w, temp, &h) != 9) {
+-        fclose(f);
+-        fprintf(stderr,
+-                "ERROR: Failed to read the right number of element from the fscanf() function!\n");
+-        return NULL;
+-    }
++    /*
++     * Harden PGX header parsing: the previous implementation used fscanf()
++     * with unbounded %[... ] conversions into fixed-size stack buffers,
++     * enabling a stack-based buffer overflow with crafted headers.
++     *
++     * Use fgets() to read the header line into a bounded buffer and
++     * parse it with explicit length/character checks.
++     */
++    {
++        char header[4096];
++        char *ptr;
++        int neg = 0;
++
++        if (fgets(header, (int)sizeof(header), f) == NULL) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
+ 
+-    i = 0;
+-    sign = '+';
+-    while (signtmp[i] != '\0') {
+-        if (signtmp[i] == '-') {
+-            sign = '-';
++        if (header[0] != 'P' || header[1] != 'G') {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++
++        ptr = header + 2;
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        endian1 = *ptr++;
++        endian2 = *ptr++;
++        if (endian1 == 0 || endian2 == 0) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++
++        /* Optional sign/whitespace sequence may be present or omitted. */
++        while (*ptr && (isspace((unsigned char)*ptr) || *ptr == '+' || *ptr == '-')) {
++            if (*ptr == '-') {
++                neg = 1;
++            }
++            ptr++;
++        }
++
++        sign = neg ? '-' : '+';
++
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++        prec = (int)strtol(ptr, &ptr, 10);
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++        w = (int)strtol(ptr, &ptr, 10);
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
+         }
+-        i++;
++        h = (int)strtol(ptr, &ptr, 10);
+     }
+ 
+-    fgetc(f);
+     if (endian1 == 'M' && endian2 == 'L') {
+         bigendian = 1;
+     } else if (endian2 == 'M' && endian1 == 'L') {
+diff --git a/src/bin/jpwl/convert.c b/src/bin/jpwl/convert.c
+index d0ec4bd..1079f13 100644
+--- a/src/bin/jpwl/convert.c
++++ b/src/bin/jpwl/convert.c
+@@ -1328,9 +1328,6 @@ opj_image_t* pgxtoimage(const char *filename, opj_cparameters_t *parameters)
+     int adjustS, ushift, dshift, force8;
+ 
+     char endian1, endian2, sign;
+-    char signtmp[32];
+-
+-    char temp[32];
+     int bigendian;
+     opj_image_comp_t *comp = NULL;
+ 
+@@ -1348,24 +1345,73 @@ opj_image_t* pgxtoimage(const char *filename, opj_cparameters_t *parameters)
+     }
+ 
+     fseek(f, 0, SEEK_SET);
+-    if (fscanf(f, "PG%[ \t]%c%c%[ \t+-]%d%[ \t]%d%[ \t]%d", temp, &endian1,
+-               &endian2, signtmp, &prec, temp, &w, temp, &h) != 9) {
+-        fprintf(stderr,
+-                "ERROR: Failed to read the right number of element from the fscanf() function!\n");
+-        fclose(f);
+-        return NULL;
+-    }
++    /*
++     * Harden PGX header parsing: the previous implementation used fscanf()
++     * with unbounded %[... ] conversions into fixed-size stack buffers,
++     * enabling a stack-based buffer overflow with crafted headers.
++     *
++     * Use fgets() to read the header line into a bounded buffer and
++     * parse it with explicit length/character checks.
++     */
++    {
++        char header[4096];
++        char *ptr;
++        int neg = 0;
++
++        if (fgets(header, (int)sizeof(header), f) == NULL) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++
++        if (header[0] != 'P' || header[1] != 'G') {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++
++        ptr = header + 2;
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        endian1 = *ptr++;
++        endian2 = *ptr++;
++        if (endian1 == 0 || endian2 == 0) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++
++        /* Optional sign/whitespace sequence may be present or omitted. */
++        while (*ptr && (isspace((unsigned char)*ptr) || *ptr == '+' || *ptr == '-')) {
++            if (*ptr == '-') {
++                neg = 1;
++            }
++            ptr++;
++        }
+ 
+-    i = 0;
+-    sign = '+';
+-    while (signtmp[i] != '\0') {
+-        if (signtmp[i] == '-') {
+-            sign = '-';
++        sign = neg ? '-' : '+';
++
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++        prec = (int)strtol(ptr, &ptr, 10);
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
++        }
++        w = (int)strtol(ptr, &ptr, 10);
++        while (*ptr && isspace((unsigned char)*ptr)) ptr++;
++        if (!isdigit((unsigned char)*ptr)) {
++            fclose(f);
++            fprintf(stderr, "Bad pgx header, please check input file\n");
++            return NULL;
+         }
+-        i++;
++        h = (int)strtol(ptr, &ptr, 10);
+     }
+ 
+-    fgetc(f);
+     if (endian1 == 'M' && endian2 == 'L') {
+         bigendian = 1;
+     } else if (endian2 == 'M' && endian1 == 'L') {

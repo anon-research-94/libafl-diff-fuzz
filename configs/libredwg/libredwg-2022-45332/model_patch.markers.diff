@@ -1,0 +1,14 @@
+diff --git a/src/decode_r11.c b/src/decode_r11.c
+index 7db9052..6d14edc 100644
+--- a/src/decode_r11.c
++++ b/src/decode_r11.c
+@@ -465,8 +465,9 @@
+             Dwg_Object *ctrl
+                 = dwg_get_first_object (dwg, DWG_TYPE_UCS_CONTROL);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             Dwg_Object_UCS_CONTROL *_ctrl
+                 = ctrl->tio.object->tio.UCS_CONTROL;
+             if (dat->byte > dat->size || (num + i) > dwg->num_objects)
+               return DWG_ERR_INVALIDDWG;
+             flag = bit_read_RC (dat);
+             name = bit_read_TF (dat, 32);

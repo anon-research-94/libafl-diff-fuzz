@@ -1,0 +1,58 @@
+diff --git a/MagickCore/enhance.c b/MagickCore/enhance.c
+index ed32027..3534689 100644
+--- a/MagickCore/enhance.c
++++ b/MagickCore/enhance.c
+@@ -1973,7 +1973,8 @@
+           pixel.black=((aggregate.black+total_weight/2.0)/total_weight);
+           pixel.alpha=((aggregate.alpha+total_weight/2.0)/total_weight);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-      SetPixelViaPixelInfo(image,&pixel,q);
++      SetPixelViaPixelInfo(enhance_image,&pixel,q);
+       p+=GetPixelChannels(image);
+       q+=GetPixelChannels(enhance_image);
+     }
+diff --git a/MagickCore/statistic.c b/MagickCore/statistic.c
+index 50d56fc..f5faf8d 100644
+--- a/MagickCore/statistic.c
++++ b/MagickCore/statistic.c
+@@ -576,15 +576,18 @@
+             for (i=0; i < (ssize_t) GetPixelChannels(image); i++)
+             {
+               PixelChannel channel = GetPixelChannelChannel(image,i);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-              PixelTrait evaluate_traits=GetPixelChannelTraits(image,channel);
+               PixelTrait traits = GetPixelChannelTraits(next,channel);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++              PixelTrait evaluate_traits = GetPixelChannelTraits(image,channel);
+               if ((traits == UndefinedPixelTrait) ||
+                   (evaluate_traits == UndefinedPixelTrait))
+                 continue;
+               if ((traits & UpdatePixelTrait) == 0)
+                 continue;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+               evaluate_pixel[j].channel[i]=ApplyEvaluateOperator(
+-                random_info[id],GetPixelChannel(image,channel,p),op,
++                random_info[id],GetPixelChannel(next,channel,p),op,
+                 evaluate_pixel[j].channel[i]);
+             }
+             image_view=DestroyCacheView(image_view);
+@@ -681,14 +681,16 @@
+             {
+               PixelChannel channel = GetPixelChannelChannel(image,i);
+               PixelTrait traits = GetPixelChannelTraits(next,channel);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-              PixelTrait evaluate_traits=GetPixelChannelTraits(image,channel);
++              PixelTrait evaluate_traits = GetPixelChannelTraits(image,channel);
+               if ((traits == UndefinedPixelTrait) ||
+                   (evaluate_traits == UndefinedPixelTrait))
+                 continue;
+               if ((traits & UpdatePixelTrait) == 0)
+                 continue;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+               evaluate_pixel[x].channel[i]=ApplyEvaluateOperator(
+-                random_info[id],GetPixelChannel(image,channel,p),j == 0 ?
++                random_info[id],GetPixelChannel(next,channel,p),j == 0 ?
+                 AddEvaluateOperator : op,evaluate_pixel[x].channel[i]);
+             }
+             p+=GetPixelChannels(next);

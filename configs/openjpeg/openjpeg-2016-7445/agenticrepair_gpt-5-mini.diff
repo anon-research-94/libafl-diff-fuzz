@@ -1,0 +1,88 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index c130b3b..a049553 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1328,6 +1328,7 @@ struct pnm_header
+ 
+ static char *skip_white(char *s)
+ {
++    if (s == NULL) return NULL;
+     while(*s)
+     {
+         if(*s == '\n' || *s == '\r') return NULL;
+diff --git a/src/bin/jp2/opj_compress.c b/src/bin/jp2/opj_compress.c
+index 5a63a9d..f39b246 100644
+--- a/src/bin/jp2/opj_compress.c
++++ b/src/bin/jp2/opj_compress.c
+@@ -1714,7 +1714,7 @@ int main(int argc, char **argv) {
+             image = pgxtoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load pgx file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1722,7 +1722,7 @@ int main(int argc, char **argv) {
+             image = pnmtoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load pnm file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1730,7 +1730,7 @@ int main(int argc, char **argv) {
+             image = bmptoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load bmp file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1739,7 +1739,7 @@ int main(int argc, char **argv) {
+             image = tiftoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load tiff file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ #endif /* OPJ_HAVE_LIBTIFF */
+@@ -1748,7 +1748,7 @@ int main(int argc, char **argv) {
+             image = rawtoimage(parameters.infile, &parameters, &raw_cp);
+             if (!image) {
+                 fprintf(stderr, "Unable to load raw file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1756,7 +1756,7 @@ int main(int argc, char **argv) {
+             image = rawltoimage(parameters.infile, &parameters, &raw_cp);
+             if (!image) {
+                 fprintf(stderr, "Unable to load raw file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1764,7 +1764,7 @@ int main(int argc, char **argv) {
+             image = tgatoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load tga file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ 
+@@ -1773,7 +1773,7 @@ int main(int argc, char **argv) {
+             image = pngtoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load png file\n");
+-                return 1;
++                continue;
+             }
+             break;
+ #endif /* OPJ_HAVE_LIBPNG */

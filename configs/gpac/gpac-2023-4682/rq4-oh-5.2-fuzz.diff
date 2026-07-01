@@ -1,0 +1,36 @@
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..f8c8eba 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -508,8 +508,17 @@ GF_Err avidmx_process(GF_Filter *filter)
+ 		u32 key;
+ 		u64 file_offset, cts;
+ 		u8 *pck_data;
++		/*
++		 * AVI_read_frame() reads using the internal AVI->video_pos cursor while
++		 * we drive demux based on ctx->cur_frame. If these get out of sync (seek,
++		 * unequal stream durations, etc.), AVI_read_frame may read a different
++		 * frame than the one we sized the packet for, resulting in a heap
++		 * overflow. Always synchronize the AVI cursor with the frame we are about
++		 * to process.
++		 */
++		AVI_set_video_position(ctx->avi, ctx->cur_frame);
+ 		s32 size = AVI_frame_size(ctx->avi, ctx->cur_frame);
+-		if (!size) {
++		if (size <= 0) {
+ 			AVI_read_frame(ctx->avi, NULL, &key);
+ 			ctx->dummy++;
+ 		}
+@@ -518,7 +527,11 @@ GF_Err avidmx_process(GF_Filter *filter)
+ 			file_offset = (u64) AVI_get_video_position(ctx->avi, ctx->cur_frame);
+ 			cts = ctx->nb_frame_sent * ctx->fps.den;
+ 
+-			if (size > 4) {
++			if (ctx->file_size && ((file_offset >= ctx->file_size) || ((u64) size > ctx->file_size) || (file_offset + (u64) size > ctx->file_size))) {
++				AVI_read_frame(ctx->avi, NULL, &key);
++				ctx->dummy++;
++			}
++			else if (size > 4) {
+ 				GF_FilterPacket *dst_pck = gf_filter_pck_new_alloc(ctx->v_opid, size, &pck_data);
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
+ 				AVI_read_frame(ctx->avi, pck_data, &key);

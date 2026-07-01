@@ -1,0 +1,29 @@
+diff --git a/src/class.c b/src/class.c
+index ec9c648..3907002 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -355,9 +355,11 @@
+ static void
+ prepare_singleton_class(mrb_state *mrb, struct RBasic *o)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   struct RClass *sc, *c;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   if (o->c->tt == MRB_TT_SCLASS) return;
+   sc = MRB_OBJ_ALLOC(mrb, MRB_TT_SCLASS, mrb->class_class);
+   sc->flags |= MRB_FL_CLASS_IS_INHERITED;
+   sc->mt = mt_new(mrb);
+@@ -373,10 +375,12 @@
+   }
+   else if (o->tt == MRB_TT_SCLASS) {
+     c = (struct RClass*)o;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     while (c->super->tt == MRB_TT_ICLASS)
+       c = c->super;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     make_metaclass(mrb, c->super);
+     sc->super = c->super->c;
+   }
+   else {
+     sc->super = o->c;

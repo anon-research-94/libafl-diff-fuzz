@@ -1,0 +1,46 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..78e2f4f 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -1009,9 +1009,10 @@
+                     if ( uncomp_buf[0] == MAT_T_INT8 ) {    /* Name not in tag */
+                         mat_uint32_t len = uncomp_buf[1];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                         if ( len % 8 > 0 )
+                             len = len+(8-(len % 8));
+                         cells[i]->name = (char*)malloc(len+1);
+                         nbytes -= len;
+                         if ( NULL != cells[i]->name ) {
+                             /* Variable name */
+@@ -1079,7 +1086,8 @@
+         mat_uint32_t array_flags;
+ 
+         for ( i = 0; i < nelems; i++ ) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             int cell_bytes_read,name_len;
+             cells[i] = Mat_VarCalloc();
+             if ( !cells[i] ) {
+                 Mat_Critical("Couldn't allocate memory for cell %" SIZE_T_FMTSTR, i);
+@@ -4872,8 +4886,10 @@
+ 
+                     if ( len % 8 == 0 )
+                         len_pad = len;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                     else
+                         len_pad = len + 8 - (len % 8);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+                     matvar->name = (char*)malloc(len_pad + 1);
+                     if ( NULL != matvar->name ) {
+                         /* Variable name */
+@@ -4974,8 +4993,10 @@
+                     len = buf[1];
+                 if ( len % 8 == 0 )
+                     len_pad = len;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+                 else
+                     len_pad = len + 8 - (len % 8);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 matvar->name = (char*)malloc(len_pad + 1);
+                 if ( NULL != matvar->name ) {
+                     readresult = fread(matvar->name, 1, len_pad, (FILE*)mat->fp);

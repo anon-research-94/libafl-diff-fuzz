@@ -1,0 +1,115 @@
+diff --git a/src/decode.c b/src/decode.c
+index 96b48ef..47a0176 100644
+--- a/src/decode.c
++++ b/src/decode.c
+@@ -2256,8 +2257,9 @@
+                               Bit_Chain *sec_dat, Dwg_Section_Type type)
+ {
+   uint32_t address, sec_mask, initial_address;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   uint32_t max_decomp_size;
+   long bytes_left;
+   Dwg_Section_Info *info = NULL;
+   encrypted_section_header es;
+   BITCODE_RC *decomp;
+@@ -2295,9 +2296,11 @@
+                  info->compressed == 2 ? "" : "un");
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   max_decomp_size = info->num_sections * info->max_decomp_size;
+   if (info->num_sections == 0)
+     return 0;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   if (max_decomp_size == 0 || max_decomp_size > 0x2f000000) // 790Mb
+     {
+       LOG_ERROR ("Invalid section %s count or max decompression size. "
+@@ -2321,11 +2340,13 @@
+ 
+   for (i = 0; i < info->num_sections; ++i)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+       if (!info->sections[i])
+         {
+           LOG_WARN ("Skip empty section %u %s", i, info->name);
+           continue;
+         }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       address = info->sections[i]->address;
+       dat->byte = address;
+       bit_read_fixed (dat, es.char_data, 32);
+@@ -2364,15 +2407,16 @@
+       LOG_INSANE ("max_decomp_size:          %lu (0x%lx)\n",
+                   (unsigned long)max_decomp_size,
+                   (unsigned long)max_decomp_size)
+       LOG_INSANE ("bytes_left:               %ld\n", bytes_left);
+ 
+       // check if compressed at all
+       if (info->compressed == 2
+           && bytes_left > 0
+           && (i * info->max_decomp_size) <= max_decomp_size)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+           error = decompress_R2004_section (
+               dat, &decomp[i * info->max_decomp_size], // offset
+               info->max_decomp_size, es.fields.data_size);
+           if (error > DWG_ERR_CRITICAL)
+             {
+@@ -2380,18 +2422,20 @@
+               free (decomp);
+               return error;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+           bytes_left -= info->max_decomp_size;
+           sec_dat->size = max_decomp_size;
+         }
+       else
+         {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+           if (info->compressed == 2
+               || info->size > max_decomp_size
+               || bytes_left < 0
+             /*|| ((unsigned long)(address + es.fields.address + 32
+                                    + info->size)
+                                    > dat->size) */
+               )
+             {
+               LOG_ERROR ("Some section size out of bounds")
+               sec_dat->chain = NULL;
+@@ -2399,10 +2441,11 @@
+               return type < SECTION_REVHISTORY ? DWG_ERR_INVALIDDWG
+                                                : DWG_ERR_VALUEOUTOFBOUNDS;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+           memcpy (&decomp[i * info->size],
+                   &dat->chain[address + es.fields.address + 32],
+                   MIN (bytes_left, info->size));
+           bytes_left -= info->size;
+           sec_dat->size = max_decomp_size;
+         }
+     }
+@@ -2769,6 +2830,7 @@
+   // not compressed, page size: 0x100
+   int error = read_2004_compressed_section (dat, dwg, &sec_dat,
+                                         SECTION_SUMMARYINFO); // always 9
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+   if (error >= DWG_ERR_CRITICAL || !sec_dat.chain)
+     {
+       LOG_ERROR ("Failed to read uncompressed %s section", "SummaryInfo");
+@@ -3084,6 +3150,7 @@
+   error = read_2004_compressed_section (dat, dwg, &sec_dat, SECTION_TEMPLATE);
+   if (error >= DWG_ERR_CRITICAL || !sec_dat.chain)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+       UNTIL (R_2004)
+         {
+           LOG_INFO ("%s section not found\n", "Template")
+@@ -3093,7 +3167,8 @@
+         {
+           LOG_ERROR ("%s section not found\n", "Template")
+         }
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+       return error | DWG_ERR_SECTIONNOTFOUND;
+     }
+ 
+   LOG_TRACE ("Template\n-------------------\n")

@@ -1,0 +1,19 @@
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..4364801 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -613,6 +613,14 @@
+   if (error) {
+     return error;
+   }
++
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  if (!(uncompressed_data.data())) {
++    return Error(heif_error_Invalid_input,
++                 heif_suberror_Unspecified,
++                 "Invalid data: uncompressed_data.data() is null for uncompressed codec");
++  }
++
+   uint32_t width = 0;
+   uint32_t height = 0;
+   bool found_ispe = false;

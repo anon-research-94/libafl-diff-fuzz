@@ -1,0 +1,17 @@
+# Regression-test registry — matio   (autotools, autotest suite)
+# `make check` runs matio's autotest suite (~2262 tests). Variants needing HDF5/zlib
+# skip if those libs are absent (common-mode). Extractor: matio (autotest numbers).
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 make check"]
+
+[build.native]
+commands = ["./autogen.sh", "./configure", "make -j8"]
+
+[build.fuzzer]
+# Full build with afl-clang-fast + ASAN (mirrors build_config) so the test programs
+# build too (build_harness alone would build only the fuzz target).
+commands = [
+    "./autogen.sh",
+    "CC=/src/aflplusplus/afl-clang-fast CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ./configure --disable-shared",
+    "make -j8",
+]

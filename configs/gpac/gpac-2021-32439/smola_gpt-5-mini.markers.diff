@@ -1,0 +1,28 @@
+diff --git a/src/isomedia/stbl_write.c b/src/isomedia/stbl_write.c
+index 843a308..592b0dd 100644
+--- a/src/isomedia/stbl_write.c
++++ b/src/isomedia/stbl_write.c
+@@ -1621,6 +1621,7 @@
+ 	u32 i;
+ 	if (!nb_pack) nb_pack = 1;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (!stbl->SampleSize->sampleCount) {
+ 		stbl->SampleSize->sampleSize = size;
+ 		stbl->SampleSize->sampleCount += nb_pack;
+@@ -1636,6 +1642,7 @@
+ 		if (stbl->SampleSize->sampleCount+nb_pack > stbl->SampleSize->alloc_size)
+ 			stbl->SampleSize->alloc_size = stbl->SampleSize->sampleCount+nb_pack;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		stbl->SampleSize->sizes = (u32 *)gf_realloc(stbl->SampleSize->sizes, sizeof(u32)*stbl->SampleSize->alloc_size);
+ 		if (!stbl->SampleSize->sizes) return GF_OUT_OF_MEM;
+ 		memset(&stbl->SampleSize->sizes[stbl->SampleSize->sampleCount], 0, sizeof(u32) * (stbl->SampleSize->alloc_size - stbl->SampleSize->sampleCount) );
+@@ -1646,6 +1655,7 @@
+ 		}
+ 	}
+ 	stbl->SampleSize->sampleSize = 0;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	for (i=0; i<nb_pack; i++) {
+ 		stbl->SampleSize->sizes[stbl->SampleSize->sampleCount+i] = size;
+ 	}

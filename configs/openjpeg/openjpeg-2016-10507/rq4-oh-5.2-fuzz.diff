@@ -1,0 +1,201 @@
+diff --git a/src/bin/jp2/convertbmp.c b/src/bin/jp2/convertbmp.c
+index d264823..d6ab616 100644
+--- a/src/bin/jp2/convertbmp.c
++++ b/src/bin/jp2/convertbmp.c
+@@ -41,6 +41,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <ctype.h>
++#include <limits.h>
+ 
+ #include "openjpeg.h"
+ #include "convert.h"
+@@ -137,12 +138,14 @@ static void bmp24toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_image_t*
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++	OPJ_SIZE_T src_index;
+ 
+ 	width  = image->comps[0].w;
+ 	height = image->comps[0].h;
+ 	
+ 	index = 0;
+-	pSrc = pData + (height - 1U) * stride;
++	src_index = (OPJ_SIZE_T)(height - 1U) * (OPJ_SIZE_T)stride;
++	pSrc = pData + src_index;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -181,6 +184,7 @@ static void bmpmask32toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_imag
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++	OPJ_SIZE_T src_index;
+ 	OPJ_BOOL hasAlpha;
+ 	OPJ_UINT32 redShift,   redPrec;
+ 	OPJ_UINT32 greenShift, greenPrec;
+@@ -209,7 +213,8 @@ static void bmpmask32toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_imag
+ 	}
+ 	
+ 	index = 0;
+-	pSrc = pData + (height - 1U) * stride;
++	src_index = (OPJ_SIZE_T)(height - 1U) * (OPJ_SIZE_T)stride;
++	pSrc = pData + src_index;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -239,6 +244,7 @@ static void bmpmask16toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_imag
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++	OPJ_SIZE_T src_index;
+ 	OPJ_BOOL hasAlpha;
+ 	OPJ_UINT32 redShift,   redPrec;
+ 	OPJ_UINT32 greenShift, greenPrec;
+@@ -267,7 +273,8 @@ static void bmpmask16toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_imag
+ 	}
+ 	
+ 	index = 0;
+-	pSrc = pData + (height - 1U) * stride;
++	src_index = (OPJ_SIZE_T)(height - 1U) * (OPJ_SIZE_T)stride;
++	pSrc = pData + src_index;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -297,7 +304,7 @@ static opj_image_t* bmp8toimage(const OPJ_UINT8* pData, OPJ_UINT32 stride, opj_i
+ 	width  = image->comps[0].w;
+ 	height = image->comps[0].h;
+ 	
+-	pSrc = pData + (height - 1U) * stride;
++	pSrc = pData + (OPJ_SIZE_T)(height - 1U) * (OPJ_SIZE_T)stride;
+ 	if (image->numcomps == 1U) {
+ 		opj_applyLUT8u_8u32s_C1R(pSrc, -(OPJ_INT32)stride, image->comps[0].data, (OPJ_INT32)width, pLUT[0], width, height);
+ 	}
+@@ -374,6 +381,15 @@ static OPJ_BOOL bmp_read_info_header(FILE* IN, OPJ_BITMAPINFOHEADER* header)
+ 	header->biHeight |= (OPJ_UINT32)getc(IN) << 16;
+ 	header->biHeight |= (OPJ_UINT32)getc(IN) << 24;
+ 	
++	{
++		const OPJ_INT32 sWidth = (OPJ_INT32)header->biWidth;
++		const OPJ_INT32 sHeight = (OPJ_INT32)header->biHeight;
++		if (sWidth <= 0 || sHeight <= 0) {
++			fprintf(stderr, "Invalid BMP dimensions\n");
++			return OPJ_FALSE;
++		}
++	}
++	
+ 	header->biPlanes  = (OPJ_UINT16)getc(IN);
+ 	header->biPlanes |= (OPJ_UINT16)((OPJ_UINT32)getc(IN) << 8);
+ 	
+@@ -488,8 +504,14 @@ static OPJ_BOOL bmp_read_info_header(FILE* IN, OPJ_BITMAPINFOHEADER* header)
+ static OPJ_BOOL bmp_read_raw_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride, OPJ_UINT32 width, OPJ_UINT32 height)
+ {
+ 	OPJ_ARG_NOT_USED(width);
++	/* Use size_t and check for overflow in stride * height */
++	if (height != 0U && (size_t)stride > SIZE_MAX / (size_t)height) {
++		fprintf(stderr, "\nError: BMP dimensions too large.\n");
++		return OPJ_FALSE;
++	}
++	const size_t l_size = (size_t)stride * (size_t)height;
+ 	
+-	if ( fread(pData, sizeof(OPJ_UINT8), stride * height, IN) != (stride * height) )
++	if ( fread(pData, sizeof(OPJ_UINT8), l_size, IN) != l_size )
+ 	{
+ 		fprintf(stderr, "\nError: fread return a number of element different from the expected.\n");
+ 		return OPJ_FALSE;
+@@ -497,6 +519,19 @@ static OPJ_BOOL bmp_read_raw_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride,
+ 	return OPJ_TRUE;
+ }
+ 
++static OPJ_BOOL bmp_safe_mul_size_t(OPJ_SIZE_T a, OPJ_SIZE_T b, OPJ_SIZE_T* r)
++{
++	if (a == 0U || b == 0U) {
++		*r = 0U;
++		return OPJ_TRUE;
++	}
++	if (a > ((OPJ_SIZE_T)-1) / b) {
++		return OPJ_FALSE;
++	}
++	*r = a * b;
++	return OPJ_TRUE;
++}
++
+ static OPJ_BOOL bmp_read_rle8_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride, OPJ_UINT32 width, OPJ_UINT32 height)
+ {
+ 	OPJ_UINT32 x, y;
+@@ -622,6 +657,8 @@ opj_image_t* bmptoimage(const char *filename, opj_cparameters_t *parameters)
+ 	OPJ_BOOL l_result = OPJ_FALSE;
+ 	OPJ_UINT8* pData = NULL;
+ 	OPJ_UINT32 stride;
++	OPJ_SIZE_T l_stride, l_size;
++	OPJ_UINT32 effectiveBitCount;
+ 	
+ 	pLUT[0] = lut_R; pLUT[1] = lut_G; pLUT[2] = lut_B;
+ 	
+@@ -640,6 +677,12 @@ opj_image_t* bmptoimage(const char *filename, opj_cparameters_t *parameters)
+ 		fclose(IN);
+ 		return NULL;
+ 	}
++	/* Basic sanity checks to avoid underflows/overflows later */
++	if (Info_h.biWidth == 0U || Info_h.biHeight == 0U) {
++		fprintf(stderr, "Invalid BMP dimensions\n");
++		fclose(IN);
++		return NULL;
++	}
+ 	
+ 	/* Load palette */
+ 	if (Info_h.biBitCount <= 8U)
+@@ -675,11 +718,49 @@ opj_image_t* bmptoimage(const char *filename, opj_cparameters_t *parameters)
+ 		}
+ 	}
+ 	
+-	stride = ((Info_h.biWidth * Info_h.biBitCount + 31U) / 32U) * 4U; /* rows are aligned on 32bits */
+-	if (Info_h.biBitCount == 4 && Info_h.biCompression == 2) { /* RLE 4 gets decoded as 8 bits data for now... */
+-		stride = ((Info_h.biWidth * 8U + 31U) / 32U) * 4U;
++	effectiveBitCount = Info_h.biBitCount;
++	if (Info_h.biBitCount == 4U && Info_h.biCompression == 2U) { /* RLE 4 gets decoded as 8 bits data for now... */
++		effectiveBitCount = 8U;
++	}
++	/* Compute row stride with overflow-safe arithmetic. Rows are aligned on 32 bits. */
++	if (effectiveBitCount == 0U || effectiveBitCount > 32U) {
++		fprintf(stderr, "Unsupported BMP bit depth\n");
++		fclose(IN);
++		return NULL;
++	}
++	if (!bmp_safe_mul_size_t((OPJ_SIZE_T)Info_h.biWidth, (OPJ_SIZE_T)effectiveBitCount, &l_stride)) {
++		fprintf(stderr, "Invalid BMP dimensions (overflow)\n");
++		fclose(IN);
++		return NULL;
++	}
++	/* l_stride currently holds width * bitsPerPixel */
++	l_stride = ((l_stride + 31U) / 32U) * 4U;
++	if (l_stride > 0xFFFFFFFFU) {
++		fprintf(stderr, "Invalid BMP stride\n");
++		fclose(IN);
++		return NULL;
++	}
++	stride = (OPJ_UINT32)l_stride;
++	if (!bmp_safe_mul_size_t(l_stride, (OPJ_SIZE_T)Info_h.biHeight, &l_size)) {
++		fprintf(stderr, "Invalid BMP dimensions (overflow)\n");
++		fclose(IN);
++		return NULL;
++	}
++	if (l_size > (OPJ_SIZE_T)UINT32_MAX) {
++		fprintf(stderr, "Invalid BMP dimensions (too large)\n");
++		fclose(IN);
++		return NULL;
++	}
++	/* For 24bpp raw BMP, ensure per-row indexing 3*x+2 stays within the stride */
++	if (Info_h.biBitCount == 24U && Info_h.biCompression == 0U) {
++		OPJ_SIZE_T required_per_row;
++		if (!bmp_safe_mul_size_t((OPJ_SIZE_T)Info_h.biWidth, 3U, &required_per_row) || required_per_row > l_stride) {
++			fprintf(stderr, "Invalid BMP row size\n");
++			fclose(IN);
++			return NULL;
++		}
+ 	}
+-	pData = (OPJ_UINT8 *) calloc(1, stride * Info_h.biHeight * sizeof(OPJ_UINT8));
++	pData = (OPJ_UINT8 *)calloc(1, (size_t)l_size);
+ 	if (pData == NULL) {
+ 		fclose(IN);
+ 		return NULL;

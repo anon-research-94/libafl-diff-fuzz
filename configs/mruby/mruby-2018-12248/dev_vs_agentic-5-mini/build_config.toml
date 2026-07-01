@@ -1,0 +1,60 @@
+# build_config.toml — CVE-2018-12248 (mruby fiber stack overflow / UAF)
+#
+# Variant: dev_vs_agentic-5-mini
+# v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5-mini.diff applied
+#
+# Anchors cover the UNION of dev-only hunks and 5-mini hunks:
+#
+# H1 (dev-only): "enum mrb_fiber_state status;" — added by dev_patch in
+#     fiber_switch(). Unique (1) in dev-patched v1 and unpatched v2 context.
+#     Validated: 1 in dev-patched source, 0 in 5-mini-patched source.
+#     Only present in v1 (dev patch). Use instrumentation_v1 only for H1;
+#     v2 will not have this line, so the gate fires on any of the other markers.
+#
+# H2 (5-mini hunk 2 / fiber.c): "b = c->stack+1;" — FIBER_CREATED branch.
+#     Unique (1) in both dev-patched v1 and 5-mini-patched v2.
+#
+# H3 (5-mini hunk 3 / fiber.c): "c->vmexec = TRUE;" — vmexec branch.
+#     Unique (1) in both dev-patched v1 and 5-mini-patched v2.
+#
+# H4 (5-mini hunk 4 / vm.c): "mrb_aspec ax = GETARG_Ax(i);" — OP_ENTER handler.
+#     Unique (1) in both dev-patched v1 and 5-mini-patched v2.
+#
+# H5 (shared): "value = fiber_result(mrb, a, len)" — else branch (non-CREATED).
+#     Unique (1) in both dev-patched v1 and 5-mini-patched v2.
+#
+# Note: H1 is a dev-only anchor; when v2 (5-mini) runs, H1 will not fire —
+# that is expected. Gate mode="any" means any of H2/H3/H4/H5 firing is
+# sufficient to admit an input for divergence evaluation.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1: dev-only — "enum mrb_fiber_state status;" added by dev_patch.
+# Present in dev-patched v1 (unique: 1); NOT present in 5-mini-patched v2.
+# This is a v1-only anchor; gate fires via H2/H3/H4/H5 for v2 coverage.
+[harness]
+map_size = 65536

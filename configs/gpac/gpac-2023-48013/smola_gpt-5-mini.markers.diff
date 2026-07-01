@@ -1,0 +1,29 @@
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+index b093e8a..2666b06 100644
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -1843,7 +1844,8 @@
+ 
+ 	if (pck->data_length + nb_bytes_to_add > pck->alloc_size) {
+ 		pck->alloc_size = pck->data_length + nb_bytes_to_add;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		pck->data = gf_realloc(pck->data, pck->alloc_size);
+ #ifdef GPAC_MEMORY_TRACKING
+ 		pck->pid->filter->session->nb_realloc_pck++;
+ #endif
+diff --git a/src/isomedia/media.c b/src/isomedia/media.c
+index 2a2d614..0336e0e 100644
+--- a/src/isomedia/media.c
++++ b/src/isomedia/media.c
+@@ -616,10 +616,11 @@
+ 		/*and finally get the data, include padding if needed*/
+ 		if ((*samp)->alloc_size) {
+ 			if ((*samp)->alloc_size < data_size + mdia->mediaTrack->padding_bytes) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				(*samp)->data = (char *) gf_realloc((*samp)->data, sizeof(char) * ( data_size + mdia->mediaTrack->padding_bytes) );
+ 				if (! (*samp)->data) return GF_OUT_OF_MEM;
+ 
+ 				(*samp)->alloc_size = data_size + mdia->mediaTrack->padding_bytes;
+ 			}
+ 		} else {
+ 			if (ext_realloc) {

@@ -1,0 +1,129 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..916ea55 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8421,43 +8421,86 @@ static OPJ_BOOL opj_j2k_add_tlmarker(OPJ_UINT32 tileno,
+                                      opj_codestream_index_t *cstr_index, OPJ_UINT32 type, OPJ_OFF_T pos,
+                                      OPJ_UINT32 len)
+ {
+-    assert(cstr_index != 00);
+-    assert(cstr_index->tile_index != 00);
++    /* Defensive checks: this function is reached while parsing potentially
++     * untrusted codestreams/options. In release builds, asserts are compiled
++     * out, so we must ensure indices are in range before accessing arrays.
++     */
++    if (cstr_index == NULL || cstr_index->tile_index == NULL) {
++        return OPJ_FALSE;
++    }
++    if (tileno >= cstr_index->nb_of_tiles) {
++        return OPJ_FALSE;
++    }
++
++    opj_tile_index_t* l_tile_index = &cstr_index->tile_index[tileno];
++    OPJ_UINT32 l_needed_marknum;
++    if (l_tile_index->marknum == UINT32_MAX) {
++        return OPJ_FALSE;
++    }
++    l_needed_marknum = l_tile_index->marknum + 1;
+ 
+     /* expand the list? */
+-    if ((cstr_index->tile_index[tileno].marknum + 1) >
+-            cstr_index->tile_index[tileno].maxmarknum) {
++    if (l_needed_marknum > l_tile_index->maxmarknum) {
+         opj_marker_info_t *new_marker;
+-        cstr_index->tile_index[tileno].maxmarknum = (OPJ_UINT32)(100 +
+-                (OPJ_FLOAT32) cstr_index->tile_index[tileno].maxmarknum);
++        l_tile_index->maxmarknum = (OPJ_UINT32)(100 +
++                (OPJ_FLOAT32) l_tile_index->maxmarknum);
+         new_marker = (opj_marker_info_t *) opj_realloc(
+-                         cstr_index->tile_index[tileno].marker,
+-                         cstr_index->tile_index[tileno].maxmarknum * sizeof(opj_marker_info_t));
++                         l_tile_index->marker,
++                         l_tile_index->maxmarknum * sizeof(opj_marker_info_t));
+         if (! new_marker) {
+-            opj_free(cstr_index->tile_index[tileno].marker);
+-            cstr_index->tile_index[tileno].marker = NULL;
+-            cstr_index->tile_index[tileno].maxmarknum = 0;
+-            cstr_index->tile_index[tileno].marknum = 0;
++            opj_free(l_tile_index->marker);
++            l_tile_index->marker = NULL;
++            l_tile_index->maxmarknum = 0;
++            l_tile_index->marknum = 0;
+             /* opj_event_msg(p_manager, EVT_ERROR, "Not enough memory to add tl marker\n"); */
+             return OPJ_FALSE;
+         }
+-        cstr_index->tile_index[tileno].marker = new_marker;
++        l_tile_index->marker = new_marker;
+     }
+ 
+     /* add the marker */
+-    cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].type
++    l_tile_index->marker[l_tile_index->marknum].type
+         = (OPJ_UINT16)type;
+-    cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].pos
++    l_tile_index->marker[l_tile_index->marknum].pos
+         = (OPJ_INT32)pos;
+-    cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].len
++    l_tile_index->marker[l_tile_index->marknum].len
+         = (OPJ_INT32)len;
+-    cstr_index->tile_index[tileno].marknum++;
++    l_tile_index->marknum++;
+ 
+     if (type == J2K_MS_SOT) {
+-        OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+-
+-        if (cstr_index->tile_index[tileno].tp_index) {
+-            cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
++        OPJ_UINT32 l_current_tile_part = l_tile_index->current_tpsno;
++
++        if (l_tile_index->tp_index) {
++            /* Avoid out-of-bounds write if the tile-part number (TPsot)
++             * is inconsistent with allocated tp_index[] size.
++             *
++             * TPsot is encoded on 1 byte, so it is naturally bounded (<= 255).
++             * When it exceeds the currently allocated tp_index[] array, grow it
++             * so that decoding can proceed safely.
++             */
++            if (l_current_tile_part >= l_tile_index->current_nb_tps) {
++                const OPJ_UINT32 l_old_nb = l_tile_index->current_nb_tps;
++                const OPJ_UINT32 l_new_nb = l_current_tile_part + 1;
++                opj_tp_index_t *new_tp_index;
++
++                new_tp_index = (opj_tp_index_t*)opj_realloc(
++                    l_tile_index->tp_index,
++                    (OPJ_SIZE_T)l_new_nb * sizeof(opj_tp_index_t));
++                if (!new_tp_index) {
++                    /* Cannot safely record tile-part position without growing
++                     * tp_index[]: abort to avoid later out-of-bounds writes.
++                     */
++                    return OPJ_FALSE;
++                }
++                /* Zero initialize the new part */
++                if (l_new_nb > l_old_nb) {
++                    memset(new_tp_index + l_old_nb, 0,
++                           (OPJ_SIZE_T)(l_new_nb - l_old_nb) * sizeof(opj_tp_index_t));
++                }
++                l_tile_index->tp_index = new_tp_index;
++                l_tile_index->current_nb_tps = l_new_nb;
++            }
++            l_tile_index->tp_index[l_current_tile_part].start_pos = pos;
+         }
+ 
+     }
+@@ -9780,8 +9823,14 @@ OPJ_BOOL opj_j2k_read_tile_header(opj_j2k_t * p_j2k,
+ 
+             /* Check marker size (does not include marker ID but includes marker size) */
+             if (l_marker_size < 2) {
+-                opj_event_msg(p_manager, EVT_ERROR, "Inconsistent marker size\n");
+-                return OPJ_FALSE;
++                /* When decoding in non-strict mode (for example when decoding
++                 * partial codestreams), consider this as an early end of
++                 * codestream rather than a hard failure.
++                 */
++                opj_event_msg(p_manager, p_j2k->m_cp.strict ? EVT_ERROR : EVT_WARNING,
++                              "Inconsistent marker size\n");
++                p_j2k->m_specific_param.m_decoder.m_state = J2K_STATE_NEOC;
++                return p_j2k->m_cp.strict ? OPJ_FALSE : OPJ_TRUE;
+             }
+ 
+             /* cf. https://code.google.com/p/openjpeg/issues/detail?id=226 */

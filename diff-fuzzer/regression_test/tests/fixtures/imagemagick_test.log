@@ -1,0 +1,6 @@
+PASS: tests/validate-colorspace
+FAIL: tests/validate-formats-disk
+PASS: tests/cli-colorspace
+# TOTAL: 3
+# PASS:  2
+# FAIL:  1

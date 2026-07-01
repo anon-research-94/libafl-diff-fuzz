@@ -1,0 +1,40 @@
+diff --git a/coders/uil.c b/coders/uil.c
+index beda560..609d833 100644
+--- a/coders/uil.c
++++ b/coders/uil.c
+@@ -246,11 +246,12 @@
+               break;
+             for (x=0; x < (ssize_t) image->columns; x++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-              matte_image[i]=(unsigned char) (GetPixelAlpha(image,p) ==
++              size_t index=(size_t) y*(size_t) image->columns+(size_t) x;
++              matte_image[index]=(unsigned char) (GetPixelAlpha(image,p) ==
+                 (Quantum) TransparentAlpha ? 1 : 0);
+-              if (matte_image[i] != 0)
++              if (matte_image[index] != 0)
+                 transparent=MagickTrue;
+-              i++;
+               p+=GetPixelChannels(image);
+             }
+           }
+@@ -263,6 +263,8 @@
+             *q;
+ 
+           colors++;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++          i=0;
+           for (y=0; y < (ssize_t) image->rows; y++)
+           {
+             q=GetAuthenticPixels(image,0,y,image->columns,1,exception);
+@@ -270,7 +271,9 @@
+               break;
+             for (x=0; x < (ssize_t) image->columns; x++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-              if (matte_image[i] != 0)
++              size_t index=(size_t) y*(size_t) image->columns+(size_t) x;
++              if (matte_image[index] != 0)
+                 SetPixelIndex(image,(Quantum) image->colors,q);
+               q+=GetPixelChannels(image);
+             }

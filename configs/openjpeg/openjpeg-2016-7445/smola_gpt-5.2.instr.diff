@@ -1,0 +1,34 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index c130b3b..2591d6a 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1328,6 +1328,12 @@
+ 
+ static char *skip_white(char *s)
+ {
++    /* Defensive programming: callers may pass NULL on parse errors.
++       Older versions could dereference NULL here and crash. */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (s == NULL) {
++        return NULL;
++    }
+     while(*s)
+     {
+         if(*s == '\n' || *s == '\r') return NULL;
+diff --git a/src/bin/jpwl/convert.c b/src/bin/jpwl/convert.c
+index bf7b564..a4529d7 100644
+--- a/src/bin/jpwl/convert.c
++++ b/src/bin/jpwl/convert.c
+@@ -1484,6 +1484,12 @@
+ 
+ static char *skip_white(char *s)
+ {
++    /* Defensive programming: callers may pass NULL on parse errors.
++       Older versions could dereference NULL here and crash. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (s == NULL) {
++        return NULL;
++    }
+     while(*s)
+    {
+     if(*s == '\n' || *s == '\r') return NULL;

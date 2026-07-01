@@ -1,0 +1,28 @@
+diff --git a/src/vm.c b/src/vm.c
+index 09f524a..d57e825 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1910,12 +1910,14 @@
+         }
+         else if (argc == 14) {
+           /* pack arguments and kdict */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+           regs[1] = mrb_ary_new_from_values(mrb, argc+1, &regs[1]);
+           argc = ci->n = 15;
+         }
+         else {/* argc == 15 */
+           /* push kdict to packed arguments */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           mrb_ary_push(mrb, regs[1], regs[2]);
+         }
+         ci->nk = 0;
+       }
+@@ -1924,7 +1929,8 @@
+       }
+ 
+       /* arguments is passed with Array */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       if (argc == 15) {
+         struct RArray *ary = mrb_ary_ptr(regs[1]);
+         argv = ARY_PTR(ary);
+         argc = (int)ARY_LEN(ary);

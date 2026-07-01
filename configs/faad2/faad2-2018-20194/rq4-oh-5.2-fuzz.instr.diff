@@ -1,0 +1,84 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..d80f30c 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -485,6 +485,21 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -949,6 +963,21 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1193,6 +1221,21 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /*
++             * Defensive bounds: f_table_lim is derived from bitstream-controlled
++             * parameters and can become inconsistent for malformed streams.
++             * All local scratch buffers and adj->* arrays are sized MAX_M.
++             */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++            {
++                uint8_t Mmax = sbr->M;
++                if (Mmax > MAX_M) Mmax = MAX_M;
++                if (ml1 > Mmax) ml1 = Mmax;
++                if (ml2 > Mmax) ml2 = Mmax;
++                if (ml2 <= ml1) continue;
++            }
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1311,7 +1353,12 @@
+                     Q_M_lim[m] = Q_M;
+                     G_lim[m] = G;
+                 } else {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-                    Q_M_lim[m] = Q_M * G_max / G;
++                    /* Avoid propagating NaNs on malformed streams. */
++                    if ((G == G) && (G != 0))
++                        Q_M_lim[m] = Q_M * G_max / G;
++                    else
++                        Q_M_lim[m] = Q_M;
+                     G_lim[m] = G_max;
+                 }
+ 

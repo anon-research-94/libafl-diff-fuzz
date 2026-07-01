@@ -1,0 +1,21 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..7b5526c 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8424,6 +8424,7 @@
+     assert(cstr_index != 00);
+     assert(cstr_index->tile_index != 00);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     /* expand the list? */
+     if ((cstr_index->tile_index[tileno].marknum + 1) >
+             cstr_index->tile_index[tileno].maxmarknum) {
+@@ -8457,7 +8464,8 @@
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
+         if (cstr_index->tile_index[tileno].tp_index) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
+         }
+ 
+     }

@@ -1,0 +1,126 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 5f9cb02..7517654 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -2975,7 +2975,7 @@
+ 
+ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+ {
+-#define ThrowDCMException(exception,message) \
++#define ThrowDCMException(severity,message) \
+ { \
+   if (data != (unsigned char *) NULL) \
+     data=(unsigned char *) RelinquishMagickMemory(data); \
+@@ -2987,9 +2987,16 @@
+     greenmap=(int *) RelinquishMagickMemory(greenmap); \
+   if (redmap != (int *) NULL) \
+     redmap=(int *) RelinquishMagickMemory(redmap); \
++  if (info.scale != (Quantum *) NULL) \
++    info.scale=(Quantum *) RelinquishMagickMemory(info.scale); \
+   if (stream_info != (DCMStreamInfo *) NULL) \
+-    stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
+-  ThrowReaderException((exception),(message)); \
++    { \
++      if (stream_info->offsets != (ssize_t *) NULL) \
++        stream_info->offsets=(ssize_t *) \
++          RelinquishMagickMemory(stream_info->offsets); \
++      stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
++    } \
++  ThrowReaderException((severity),(message)); \
+ }
+ 
+   char
+@@ -3076,6 +3083,9 @@
+   redmap=(int *) NULL;
+   greenmap=(int *) NULL;
+   bluemap=(int *) NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  info.scale=(Quantum *) NULL;
++  stream_info=(DCMStreamInfo *) NULL;
+   stream_info=(DCMStreamInfo *) AcquireMagickMemory(sizeof(*stream_info));
+   if (stream_info == (DCMStreamInfo *) NULL)
+     ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
+@@ -3572,6 +3581,9 @@
+           {
+             unsigned short
+               index;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            int
++              *map;
+ 
+             /*
+               Populate redmap.
+@@ -3580,10 +3591,14 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-            redmap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*redmap));
+-            if (redmap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++            if (redmap != (int *) NULL)
++              redmap=(int *) RelinquishMagickMemory(redmap);
++            redmap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {
+@@ -3600,6 +3613,9 @@
+           {
+             unsigned short
+               index;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++            int
++              *map;
+ 
+             /*
+               Populate greenmap.
+@@ -3608,10 +3623,14 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-            greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*greenmap));
+-            if (greenmap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++            if (greenmap != (int *) NULL)
++              greenmap=(int *) RelinquishMagickMemory(greenmap);
++            greenmap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {
+@@ -3628,6 +3645,9 @@
+           {
+             unsigned short
+               index;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++            int
++              *map;
+ 
+             /*
+               Populate bluemap.
+@@ -3636,10 +3655,14 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-            bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*bluemap));
+-            if (bluemap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++            if (bluemap != (int *) NULL)
++              bluemap=(int *) RelinquishMagickMemory(bluemap);
++            bluemap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {

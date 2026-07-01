@@ -1,0 +1,119 @@
+diff --git a/src/bin/common/color.c b/src/bin/common/color.c
+index 27f15f1..5c9aa42 100644
+--- a/src/bin/common/color.c
++++ b/src/bin/common/color.c
+@@ -122,6 +128,7 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -174,6 +187,7 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -262,6 +282,7 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -303,7 +330,8 @@
+             ++r;
+             ++g;
+             ++b;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -311,23 +338,27 @@
+         }
+ 
+         for (j = 0; j < (loopmaxw & ~(size_t)1U); j += 2U) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+             sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+             ++nb;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+             sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -336,13 +363,15 @@
+             ++cr;
+         }
+         if (j < loopmaxw) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+             sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -359,14 +386,16 @@
+         size_t j;
+ 
+         for (j = 0U; j < (maxw & ~(size_t)1U); j += 2U) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+ 
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+ 
+             ++y;
+             ++r;
+@@ -376,7 +403,8 @@
+             ++cr;
+         }
+         if (j < maxw) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+             sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
+         }
+     }
+ 
+diff --git a/src/bin/jp2/opj_decompress.c b/src/bin/jp2/opj_decompress.c
+index 2634907..4ed97d9 100644
+--- a/src/bin/jp2/opj_decompress.c
++++ b/src/bin/jp2/opj_decompress.c
+@@ -1797,6 +1797,7 @@
+         fprintf(stdout, "decode time: %d ms\n",
+                 (int)((tCumulative * 1000.0) / (OPJ_FLOAT64)numDecompressedImages));
+     }
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     return failed ? EXIT_FAILURE : EXIT_SUCCESS;
+ }
+ /*end main()*/

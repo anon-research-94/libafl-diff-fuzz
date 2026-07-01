@@ -1,0 +1,17 @@
+diff --git a/src/class.c b/src/class.c
+index 37fc4e6..68a0ff0 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -2361,7 +2361,11 @@
+   MRB_CLASS_ORIGIN(c);
+   h = c->mt;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  if (h && mt_del(mrb, h, mid)) return;
++  if (h && mt_del(mrb, h, mid)) {
++    mrb_mc_clear_by_class(mrb, c);
++    return;
++  }
+   mrb_name_error(mrb, mid, "method '%n' not defined in %C", mid, c);
+ }
+ 

@@ -1,0 +1,12 @@
+diff --git a/src/njs_lexer.c b/src/njs_lexer.c
+index 7c1a827..d84a8d8 100644
+--- a/src/njs_lexer.c
++++ b/src/njs_lexer.c
+@@ -845,6 +845,7 @@
+         p--;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     lexer->start = (u_char *) p;
+     token->text.length = p - token->text.start;
+ 

@@ -1,0 +1,116 @@
+diff --git a/src/jv.c b/src/jv.c
+index 6ca1e1d..a7c06b1 100644
+--- a/src/jv.c
++++ b/src/jv.c
+@@ -635,7 +635,8 @@
+   }
+ 
+   if (plit->literal_data == NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     int len = jvp_dec_number_ptr(n)->digits + 14;
+     plit->literal_data = jv_mem_alloc(len);
+ 
+     // Preserve the actual precision as we have parsed it
+diff --git a/src/jv_parse.c b/src/jv_parse.c
+index 9755b8a..778e08e 100644
+--- a/src/jv_parse.c
++++ b/src/jv_parse.c
+@@ -555,12 +556,14 @@
+ } chclass;
+ 
+ static chclass classify(char c) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   switch (c) {
+   case ' ':
+   case '\t':
+   case '\r':
+   case '\n':
+     return WHITESPACE;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   case '"':
+     return QUOTE;
+   case '[':
+@@ -611,20 +611,22 @@
+ }
+ 
+ static int seq_check_truncation(struct jv_parser* p) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   return (!p->last_ch_was_ws && (p->stackpos > 0 || p->tokenpos > 0 || jv_get_kind(p->next) == JV_KIND_NUMBER));
+ }
+ 
+ static int stream_seq_check_truncation(struct jv_parser* p) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   jv_kind k = jv_get_kind(p->next);
+   return (p->stacklen > 0 || k == JV_KIND_NUMBER || k == JV_KIND_TRUE || k == JV_KIND_FALSE || k == JV_KIND_NULL);
+ }
+ 
+ static int parse_is_top_num(struct jv_parser* p) {
+   return (p->stackpos == 0 && jv_get_kind(p->next) == JV_KIND_NUMBER);
+ }
+ 
+ static int stream_is_top_num(struct jv_parser* p) {
+   return (p->stacklen == 0 && jv_get_kind(p->next) == JV_KIND_NUMBER);
+ }
+ 
+ #define check_done(p, o) \
+@@ -647,11 +635,13 @@
+   }
+   if ((p->flags & JV_PARSE_SEQ)
+       && ch == '\036' /* ASCII RS; see draft-ietf-json-sequence-07 */) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     if (check_truncation(p)) {
+       if (check_literal(p) == 0 && is_top_num(p))
+         return "Potentially truncated top-level numeric value";
+       return "Truncated value";
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     }
+     TRY(check_literal(p));
+     if (p->st == JV_PARSER_NORMAL && check_done(p, out))
+       return OK;
+@@ -674,7 +659,10 @@
+     }
+     switch (cls) {
+     case LITERAL:
++{
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+       tokenadd(p, ch);
++}
+       break;
+     case WHITESPACE:
+       break;
+@@ -682,6 +709,7 @@
+       p->st = JV_PARSER_STRING;
+       break;
+     case STRUCTURE:
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+       TRY(token(p, ch));
+       break;
+     case INVALID:
+@@ -851,10 +881,11 @@
+       value = p->next;
+     }
+     p->next = jv_invalid();
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     if ((p->flags & JV_PARSE_SEQ) && !p->last_ch_was_ws && jv_get_kind(value) == JV_KIND_NUMBER) {
+       jv_free(value);
+       return make_error(p, "Potentially truncated top-level numeric value at EOF at line %d, column %d", p->line, p->column);
+     }
+     return value;
+   }
+ }
+diff --git a/src/main.c b/src/main.c
+index 43586c4..3b8fe30 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -747,9 +747,11 @@
+       // Parse error
+       jv msg = jv_invalid_get_msg(value);
+       if (!(options & SEQ)) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+         ret = JQ_ERROR_UNKNOWN;
+         fprintf(stderr, "jq: parse error: %s\n", jv_string_value(msg));
+         jv_free(msg);
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+         break;
+       }
+       // --seq -> errors are not fatal

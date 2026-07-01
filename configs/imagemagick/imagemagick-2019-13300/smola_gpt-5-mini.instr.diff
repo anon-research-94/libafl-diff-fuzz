@@ -1,0 +1,100 @@
+diff --git a/MagickCore/statistic.c b/MagickCore/statistic.c
+index a649880..4a82662 100644
+--- a/MagickCore/statistic.c
++++ b/MagickCore/statistic.c
+@@ -161,6 +161,19 @@
+   size_t
+     number_threads;
+ 
++  /* determine number of images and maximum columns across the list */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  size_t nimgs = GetImageListLength(image);
++  size_t max_columns = 0;
++  {
++    const Image *p = image;
++    for ( ; p != (const Image *) NULL; p = GetNextImageInList(p))
++      if ((size_t) p->columns > max_columns)
++        max_columns = (size_t) p->columns;
++  }
++  /* allocate length conservatively: columns + number of images + safety margin */
++  size_t length = (size_t) image->columns + nimgs + 8;
++
+   number_threads=(size_t) GetMagickResourceLimit(ThreadResource);
+   pixels=(PixelChannels **) AcquireQuantumMemory(number_threads,
+     sizeof(*pixels));
+@@ -172,11 +184,12 @@
+     register ssize_t
+       j;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    pixels[i]=(PixelChannels *) AcquireQuantumMemory(image->columns,
++    pixels[i]=(PixelChannels *) AcquireQuantumMemory(length,
+       sizeof(**pixels));
+     if (pixels[i] == (PixelChannels *) NULL)
+       return(DestroyPixelThreadSet(pixels));
+-    for (j=0; j < (ssize_t) image->columns; j++)
++    for (j=0; j < (ssize_t) length; j++)
+     {
+       register ssize_t
+         k;
+@@ -188,6 +200,7 @@
+   return(pixels);
+ }
+ 
++
+ static inline double EvaluateMax(const double x,const double y)
+ {
+   if (x > y)
+@@ -541,7 +554,15 @@
+             status=MagickFalse;
+             continue;
+           }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        evaluate_pixel=evaluate_pixels[id];
++        /* allocate per-row buffer sized to number of images for median */
++        evaluate_pixel=(PixelChannels *) NULL;
++        evaluate_pixel=(PixelChannels *) AcquireQuantumMemory(number_images, sizeof(*evaluate_pixel));
++        if (evaluate_pixel == (PixelChannels *) NULL)
++          {
++            status=MagickFalse;
++            continue;
++          }
+         for (x=0; x < (ssize_t) image->columns; x++)
+         {
+           register ssize_t
+@@ -592,6 +612,9 @@
+         }
+         if (SyncCacheViewAuthenticPixels(evaluate_view,exception) == MagickFalse)
+           status=MagickFalse;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++        if (evaluate_pixel != (PixelChannels *) NULL)
++          evaluate_pixel=(PixelChannels *) RelinquishMagickMemory(evaluate_pixel);
+         if (images->progress_monitor != (MagickProgressMonitor) NULL)
+           {
+             MagickBooleanType
+@@ -648,7 +670,14 @@
+             status=MagickFalse;
+             continue;
+           }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-        evaluate_pixel=evaluate_pixels[id];
++        /* allocate per-row buffer sized to image columns for non-median ops */
++        evaluate_pixel=(PixelChannels *) AcquireQuantumMemory(image->columns, sizeof(*evaluate_pixel));
++        if (evaluate_pixel == (PixelChannels *) NULL)
++          {
++            status=MagickFalse;
++            continue;
++          }
+         for (j=0; j < (ssize_t) image->columns; j++)
+           for (i=0; i < MaxPixelChannels; i++)
+             evaluate_pixel[j].channel[i]=0.0;
+@@ -745,6 +773,9 @@
+         }
+         if (SyncCacheViewAuthenticPixels(evaluate_view,exception) == MagickFalse)
+           status=MagickFalse;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++        if (evaluate_pixel != (PixelChannels *) NULL)
++          evaluate_pixel=(PixelChannels *) RelinquishMagickMemory(evaluate_pixel);
+         if (images->progress_monitor != (MagickProgressMonitor) NULL)
+           {
+             MagickBooleanType

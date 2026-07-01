@@ -1,0 +1,88 @@
+diff --git a/src/easyaccess.cpp b/src/easyaccess.cpp
+index 1eed30c..aad84e7 100644
+--- a/src/easyaccess.cpp
++++ b/src/easyaccess.cpp
+@@ -39,7 +39,7 @@ namespace {
+       @param count Number of elements in the array
+      */
+     ExifData::const_iterator findMetadatum(const ExifData& ed,
+-                                           const char* keys[],
++                                           const char* const keys[],
+                                            int count)
+     {
+         for (int i = 0; i < count; ++i) {
+@@ -125,59 +125,31 @@ namespace Exiv2 {
+             "Exif.Photo.SensitivityType"
+         };
+ 
+-        // Find the first ISO value which is not "0"
+-        const int cnt = EXV_COUNTOF(keys);
+-        ExifData::const_iterator md = ed.end();
++        ExifData::const_iterator md = findMetadatum(ed, keys, EXV_COUNTOF(keys));
++
++        // There is either a possible ISO "overflow" or no legacy ISO tag at all.
++        // Check for SensitivityType tag and the referenced ISO value (see EXIF 2.3 Annex G).
++        bool ok = false;
+         long iso_val = -1;
+-        for (int idx = 0; idx < cnt; ) {
+-            md = findMetadatum(ed, keys + idx, cnt - idx);
+-            if (md == ed.end()) break;
++        if (md != ed.end()) {
+             std::ostringstream os;
+             md->write(os, &ed);
+-            bool ok = false;
+             iso_val = parseLong(os.str(), ok);
+-            if (ok && iso_val > 0) break;
+-            while (strcmp(keys[idx++], md->key().c_str()) != 0 && idx < cnt) {}
+-            md = ed.end();
+         }
+ 
+-        // there is either a possible ISO "overflow" or no legacy
+-        // ISO tag at all. Check for SensitivityType tag and the referenced
+-        // ISO value (see EXIF 2.3 Annex G)
+-        long iso_tmp_val = -1;
+-        while (iso_tmp_val == -1 && (iso_val == 65535 || md == ed.end())) {
++        if (md == ed.end() || (ok && iso_val == 65535)) {
+             ExifData::const_iterator md_st = findMetadatum(ed, sensitivityType, 1);
+-            // no SensitivityType? exit with existing data
+-            if (md_st == ed.end())
+-                break;
+-            // otherwise pick up actual value and grab value accordingly
+-            std::ostringstream os;
+-            md_st->write(os, &ed);
+-            bool ok = false;
+-            long st_val = parseLong(os.str(), ok);
+-            // SensivityType out of range or cannot be parsed properly
+-            if (!ok || st_val < 1 || st_val > 7)
+-                break;
+-            // pick up list of ISO tags, and check for at least one of
+-            // them available.
+-            const SensKeyNameList *sensKeys = &sensitivityKey[st_val - 1];
+-            md_st = ed.end();
+-            for (int idx = 0; idx < sensKeys->count; md_st = ed.end()) {
+-                md_st = findMetadatum(ed, const_cast<const char**>(sensKeys->keys), sensKeys->count);
+-                if (md_st == ed.end())
+-                    break;
+-                std::ostringstream os_iso;
+-                md_st->write(os_iso, &ed);
++            if (md_st != ed.end()) {
++                std::ostringstream os;
++                md_st->write(os, &ed);
+                 ok = false;
+-                iso_tmp_val = parseLong(os_iso.str(), ok);
+-                // something wrong with the value
+-                if (ok || iso_tmp_val > 0) {
+-                    md = md_st;
+-                    break;
++                const long st_val = parseLong(os.str(), ok);
++                if (ok && st_val >= 1 && st_val <= 7) {
++                    const SensKeyNameList* sensKeys = &sensitivityKey[st_val - 1];
++                    ExifData::const_iterator md_iso = findMetadatum(ed, sensKeys->keys, sensKeys->count);
++                    if (md_iso != ed.end()) md = md_iso;
+                 }
+-                while (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) != 0 && idx < cnt) {}
+             }
+-            break;
+         }
+ 
+         return md;

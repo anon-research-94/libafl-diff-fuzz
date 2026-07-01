@@ -1,0 +1,20 @@
+diff --git a/src/njs_value.c b/src/njs_value.c
+index ff885fe..9a0a251 100644
+--- a/src/njs_value.c
++++ b/src/njs_value.c
+@@ -201,6 +201,7 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         if (kind == NJS_ENUM_KEYS && (type & NJS_ENUM_STRING)) {
+             slots = njs_object_slots(value);
+             if (slots != NULL && slots->keys != NULL) {
+@@ -238,6 +247,7 @@
+     njs_exotic_slots_t  *slots;
+ 
+     if (njs_is_object(value)) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         slots = njs_object_slots(value);
+         if (slots == NULL || slots->keys == NULL) {
+             return njs_object_own_enumerate(vm, njs_object(value), kind, type,

@@ -1,0 +1,52 @@
+{
+  "output_dir": "runs",
+  "default_timeout_sec": 600,
+  "openhands": {
+    "model": "openai/gpt-5.2",
+    "max_iterations": 50,
+    "sdk_config": {
+      "api_key_env": "LLM_API_KEY",
+      "cli_mode": true,
+      "llm_kwargs": {
+        "reasoning_effort": "medium"
+      }
+    }
+  },
+  "instances": [
+    {
+      "id": "CVE-XXXX-YYYY__AgenticRepair-5.2",
+      "source": "AgenticRepair-5.2",
+      "repo_path": "/absolute/path/to/vulnerable/project/repo",
+      "original_patch_path": "/absolute/path/to/existing_agent_patch.patch",
+      "description_path": "/absolute/path/to/vulnerability_description.txt",
+      "sanitizer_report_path": "/absolute/path/to/sanitizer_report.txt",
+      "poc_input_path": "/absolute/path/to/poc_input",
+      "diff_fuzz_run_dir": "/absolute/path/to/fuzz-data/fuzz-results/project/project-cve/vuln_vs_agentic-5.2/CAMPAIGN_LABEL",
+      "variant_config_dir": "/absolute/path/to/configs/project/project-cve/vuln_vs_agentic-5.2",
+      "max_inputs_in_prompt": 10,
+      "commands": {
+        "build": {
+          "cmd": "secb build",
+          "timeout_sec": 600
+        },
+        "poc": {
+          "cmd": "secb repro",
+          "timeout_sec": 120
+        },
+        "known_divergence_replay": {
+          "cmd": "bash scripts/replay_known_divergences.sh",
+          "timeout_sec": 300
+        },
+        "fresh_fuzz": {
+          "cmd": "bash /absolute/path/to/repo/rq4_2/scripts/fresh_fuzz_repaired.sh project 2019-9037 vuln_vs_agentic-5.2 \"$RQ42_REPAIRED_FULL_PATCH\" 600",
+          "timeout_sec": 1800
+        },
+        "regression": {
+          "cmd": "bash scripts/run_regression_tests.sh",
+          "timeout_sec": 900,
+          "required": false
+        }
+      }
+    }
+  ]
+}

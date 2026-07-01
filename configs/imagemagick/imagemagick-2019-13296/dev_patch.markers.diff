@@ -1,0 +1,15 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index f53cf6d..2edf8d4 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3868,7 +3868,10 @@
+           reconstruct_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+           if (reconstruct_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             break;
++}
+           metric=UndefinedErrorMetric;
+           option=GetImageOption(_image_info,"metric");
+           if (option != (const char *) NULL)

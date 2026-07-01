@@ -1,0 +1,30 @@
+diff --git a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+index 1822a58..6789ca2 100644
+--- a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
++++ b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+@@ -369,7 +369,8 @@
+       if (!mrb_undef_p(v)) {
+         mrb_print_error(mrb);
+       }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       n = EXIT_FAILURE;
+     }
+     else if (args.check_syntax) {
+       puts("Syntax OK");
+diff --git a/src/vm.c b/src/vm.c
+index 77edbb3..5032dfb 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1745,10 +1745,12 @@
+         goto L_RAISE;
+       }
+       if (target_class->flags & MRB_FL_CLASS_IS_PREPENDED) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         target_class = mrb_vm_ci_target_class(ci);
+       }
+       else if (target_class->tt == MRB_TT_MODULE) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         target_class = mrb_vm_ci_target_class(ci);
+         if (target_class->tt != MRB_TT_ICLASS) {
+           goto super_typeerror;
+         }

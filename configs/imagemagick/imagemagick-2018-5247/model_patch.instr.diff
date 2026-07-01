@@ -1,0 +1,18 @@
+diff --git a/coders/rla.c b/coders/rla.c
+index 548fec3..b833087 100644
+--- a/coders/rla.c
++++ b/coders/rla.c
+@@ -286,8 +286,12 @@
+   for (y=0; y < (ssize_t) image->rows; y++)
+   {
+     offset=SeekBlob(image,scanlines[image->rows-y-1],SEEK_SET);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    if (offset < 0)
++    if (offset < 0) {
++      scanlines=(MagickOffsetType *) RelinquishMagickMemory(scanlines);
+       ThrowReaderException(CorruptImageError,"ImproperImageHeader");
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    }
+     for (channel=0; channel < (int) rla_info.number_channels; channel++)
+     {
+       length=ReadBlobMSBSignedShort(image);

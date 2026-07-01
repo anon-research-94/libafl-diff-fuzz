@@ -1,0 +1,16 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index 2841b58..d7745e7 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -1824,10 +1825,11 @@
+     int j;
+     size_t bytesread = 0, nfunctions = 1;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     for ( j = 0; j < matvar->rank; j++ )
+         nfunctions *= matvar->dims[j];
+ 
+     matvar->data = malloc(nfunctions*sizeof(matvar_t *));
+     if ( matvar->data != NULL ) {
+         size_t i;
+         matvar_t **functions = (matvar_t**)matvar->data;;

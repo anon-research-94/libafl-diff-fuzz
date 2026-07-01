@@ -1,0 +1,16 @@
+# Regression-test registry — libarchive   (autotools, automake make check)
+# `make check` runs libarchive_test/bsdtar_test/bsdcpio_test/bsdunzip_test (each one
+# automake test program with many internal cases). Extractor: automake TAP.
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 make check"]
+
+[build.native]
+# configure is not pre-generated in the image -> generate it via build/autogen.sh first.
+commands = ["sh build/autogen.sh", "./configure --disable-shared", "make -j8"]
+
+[build.fuzzer]
+commands = [
+    "sh build/autogen.sh",
+    "CC=/src/aflplusplus/afl-clang-fast CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ./configure --disable-shared",
+    "make -j8",
+]

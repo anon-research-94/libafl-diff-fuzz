@@ -1,0 +1,263 @@
+diff --git a/src/inflate.c b/src/inflate.c
+index 5fd205a..5268d7d 100644
+--- a/src/inflate.c
++++ b/src/inflate.c
+@@ -349,12 +349,18 @@
+ {
+     mat_uint8_t comp_buf[32];
+     mat_int32_t tag[2];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    int    err, rank, i;
++    int    err;
++    size_t dim_bytes, padded_dim_bytes, pad_bytes;
+     size_t bytesread = 0, readresult = 1;
+ 
+     if ( buf == NULL )
+         return 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if ( dims != NULL )
++        *dims = NULL;
++
+     if ( !matvar->internal->z->avail_in ) {
+         matvar->internal->z->avail_in = 1;
+         matvar->internal->z->next_in = comp_buf;
+@@ -365,7 +369,8 @@
+     err = inflate(matvar->internal->z,Z_NO_FLUSH);
+     if ( err != Z_OK ) {
+         Mat_Critical("InflateRankDims: inflate returned %s",zError(err == Z_NEED_DICT ? Z_DATA_ERROR : err));
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        return bytesread;
++        goto fail;
+     }
+     while ( matvar->internal->z->avail_out && !matvar->internal->z->avail_in && 1 == readresult ) {
+         matvar->internal->z->avail_in = 1;
+@@ -375,25 +379,60 @@
+         err = inflate(matvar->internal->z,Z_NO_FLUSH);
+         if ( err != Z_OK ) {
+             Mat_Critical("InflateRankDims: inflate returned %s",zError(err == Z_NEED_DICT ? Z_DATA_ERROR : err));
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-            return bytesread;
++            goto fail;
+         }
+     }
++
+     tag[0] = *(int *)buf;
+     tag[1] = *((int *)buf+1);
+     if ( mat->byteswap ) {
+         Mat_int32Swap(tag);
+         Mat_int32Swap(tag+1);
+     }
++
+     if ( (tag[0] & 0x0000ffff) != MAT_T_INT32 ) {
+         Mat_Critical("InflateRankDims: Reading dimensions expected type MAT_T_INT32");
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++        goto fail;
++    }
++
++    dim_bytes = ((mat_uint32_t)tag[0] & 0xffff0000U) >> 16;
++    if ( dim_bytes != 0 ) {
++        mat_int32_t out_tag0 = MAT_T_INT32;
++        mat_int32_t out_tag1 = (mat_int32_t)dim_bytes;
++        mat_int32_t out_dim0 = tag[1];
++
++        if ( dim_bytes > sizeof(mat_uint32_t) ) {
++            Mat_Critical("InflateRankDims: Invalid small dimensions byte count %zu", dim_bytes);
++            goto fail;
++        }
++
++        if ( mat->byteswap ) {
++            Mat_int32Swap(&out_tag0);
++            Mat_int32Swap(&out_tag1);
++            Mat_int32Swap(&out_dim0);
++        }
++        ((mat_int32_t *)buf)[0] = out_tag0;
++        ((mat_int32_t *)buf)[1] = out_tag1;
++        ((mat_int32_t *)buf)[2] = out_dim0;
+         return bytesread;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-    rank = tag[1];
+-    if ( rank % 8 != 0 )
+-        i = 8-(rank %8);
+-    else
+-        i = 0;
+-    rank+=i;
++
++    if ( tag[1] < 0 ) {
++        Mat_Critical("InflateRankDims: Invalid dimensions byte count %d", tag[1]);
++        goto fail;
++    }
++
++    dim_bytes = (size_t)tag[1];
++    if ( dim_bytes % sizeof(mat_uint32_t) != 0 ) {
++        Mat_Critical("InflateRankDims: Invalid dimensions byte count %zu", dim_bytes);
++        goto fail;
++    }
++
++    pad_bytes = (dim_bytes % 8) ? (8 - (dim_bytes % 8)) : 0;
++    padded_dim_bytes = dim_bytes + pad_bytes;
+ 
+     if ( !matvar->internal->z->avail_in ) {
+         matvar->internal->z->avail_in = 1;
+@@ -401,24 +437,33 @@
+         bytesread += fread(comp_buf,1,1,(FILE*)mat->fp);
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-    matvar->internal->z->avail_out = rank;
+-    if ( sizeof(mat_uint32_t)*(rank + 2) <= nbytes ) {
++    matvar->internal->z->avail_out = padded_dim_bytes;
++    if ( 8 + padded_dim_bytes <= nbytes ) {
+         matvar->internal->z->next_out = (Bytef*)((mat_int32_t *)buf+2);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-    } else {
+-        /* Cannot use too small buf, but can allocate output buffer dims */
+-        *dims = (mat_uint32_t*)calloc(rank, sizeof(mat_uint32_t));
++    } else if ( dims != NULL ) {
++        size_t ndims_words = padded_dim_bytes / sizeof(mat_uint32_t);
++        *dims = (mat_uint32_t*)calloc(ndims_words, sizeof(mat_uint32_t));
+         if ( NULL != *dims ) {
+             matvar->internal->z->next_out = (Bytef*)*dims;
+         } else {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-            *((mat_int32_t *)buf+1) = 0;
+             Mat_Critical("Error allocating memory for dims");
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-            return bytesread;
++            goto fail;
+         }
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
++    } else {
++        Mat_Critical("InflateRankDims: dims output pointer is NULL");
++        goto fail;
+     }
++
+     err = inflate(matvar->internal->z,Z_NO_FLUSH);
+     if ( err != Z_OK ) {
+         Mat_Critical("InflateRankDims: inflate returned %s",zError(err == Z_NEED_DICT ? Z_DATA_ERROR : err));
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-        return bytesread;
++        goto fail;
+     }
+     readresult = 1;
+     while ( matvar->internal->z->avail_out && !matvar->internal->z->avail_in && 1 == readresult ) {
+@@ -429,7 +468,8 @@
+         err = inflate(matvar->internal->z,Z_NO_FLUSH);
+         if ( err != Z_OK ) {
+             Mat_Critical("InflateRankDims: inflate returned %s",zError(err == Z_NEED_DICT ? Z_DATA_ERROR : err));
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-            return bytesread;
++            goto fail;
+         }
+     }
+ 
+@@ -440,6 +479,23 @@
+     }
+ 
+     return bytesread;
++
++fail:
++    if ( dims != NULL && *dims != NULL ) {
++        free(*dims);
++        *dims = NULL;
++    }
++    {
++        mat_int32_t out_tag0 = MAT_T_INT32;
++        mat_int32_t out_tag1 = 0;
++        if ( mat->byteswap ) {
++            Mat_int32Swap(&out_tag0);
++            Mat_int32Swap(&out_tag1);
++        }
++        ((mat_int32_t *)buf)[0] = out_tag0;
++        ((mat_int32_t *)buf)[1] = out_tag1;
++    }
++    return bytesread;
+ }
+ 
+ /** @brief Inflates the variable name
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..56e8c8e 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -980,9 +980,31 @@
+                 /* Rank and Dimension */
+                 if ( uncomp_buf[0] == MAT_T_INT32 ) {
+                     int j;
++                    /* uncomp_buf[1] is the number of bytes in the dimension array */
+                     cells[i]->rank = uncomp_buf[1];
+                     nbytes -= cells[i]->rank;
+                     cells[i]->rank /= 4;
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
++                    if ( cells[i]->rank % 2 != 0 )
++                        nbytes -= 4;
++
++                    /* Defensive: if InflateRankDims used the small stack buffer,
++                     * ensure we never read past it. This can happen on malformed
++                     * inputs if the dimensions payload is larger than the scratch
++                     * buffer.
++                     */
++                    if ( dims == uncomp_buf + 2 &&
++                         cells[i]->rank > (int)(sizeof(uncomp_buf)/sizeof(uncomp_buf[0]) - 2) ) {
++                        Mat_Critical("Invalid rank %d for cell: dimensions do not fit scratch buffer", cells[i]->rank);
++                        if ( do_clean )
++                            free(dims);
++                        /* Skip the remaining data for this element to keep parsing aligned */
++                        bytesread += InflateSkip(mat, matvar->internal->z, nbytes);
++                        Mat_VarFree(cells[i]);
++                        cells[i] = NULL;
++                        continue;
++                    }
++
+                     cells[i]->dims = (size_t*)malloc(cells[i]->rank*sizeof(*cells[i]->dims));
+                     if ( mat->byteswap ) {
+                         for ( j = 0; j < cells[i]->rank; j++ )
+@@ -991,8 +1012,7 @@
+                         for ( j = 0; j < cells[i]->rank; j++ )
+                             cells[i]->dims[j] = dims[j];
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-                    if ( cells[i]->rank % 2 != 0 )
+-                        nbytes -= 4;
+                 }
+                 if ( do_clean )
+                     free(dims);
+@@ -1356,9 +1375,28 @@
+                 /* Rank and dimension */
+                 if ( uncomp_buf[0] == MAT_T_INT32 ) {
+                     int j;
++                    /* uncomp_buf[1] is the number of bytes in the dimension array */
+                     fields[i]->rank = uncomp_buf[1];
+                     nbytes -= fields[i]->rank;
+                     fields[i]->rank /= 4;
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
++                    if ( fields[i]->rank % 2 != 0 )
++                        nbytes -= 4;
++
++                    /* Defensive: if InflateRankDims used the small stack buffer,
++                     * ensure we never read past it.
++                     */
++                    if ( dims == uncomp_buf + 2 &&
++                         fields[i]->rank > (int)(sizeof(uncomp_buf)/sizeof(uncomp_buf[0]) - 2) ) {
++                        Mat_Critical("Invalid rank %d for struct field: dimensions do not fit scratch buffer", fields[i]->rank);
++                        if ( do_clean )
++                            free(dims);
++                        bytesread += InflateSkip(mat, matvar->internal->z, nbytes);
++                        Mat_VarFree(fields[i]);
++                        fields[i] = NULL;
++                        continue;
++                    }
++
+                     fields[i]->dims = (size_t*)malloc(fields[i]->rank*
+                                              sizeof(*fields[i]->dims));
+                     if ( mat->byteswap ) {
+@@ -1368,8 +1405,7 @@
+                         for ( j = 0; j < fields[i]->rank; j++ )
+                             fields[i]->dims[j] = dims[j];
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+-                    if ( fields[i]->rank % 2 != 0 )
+-                        nbytes -= 4;
+                 }
+                 if ( do_clean )
+                     free(dims);

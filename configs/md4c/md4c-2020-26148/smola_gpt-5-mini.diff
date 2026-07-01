@@ -1,0 +1,67 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..8b6e035 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -30,6 +30,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include <stddef.h>
++
+ 
+ /*****************************
+  ***  Miscellaneous Stuff  ***
+@@ -4834,10 +4836,24 @@ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+ 
+     if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
+         void* new_block_bytes;
++        /* Keep copy of old buffer pointer and size before resizing so
++         * that we can safely validate and adjust ctx->current_block based on
++         * the previous buffer. */
++        void* old_block_bytes = ctx->block_bytes;
++        unsigned old_alloc_block_bytes = ctx->alloc_block_bytes;
++
++        /* Grow allocation until it fits the new request. This prevents
++         * situations where a single grow would still be too small for a
++         * very large n_bytes, which could otherwise lead to buffer
++         * overflows. */
++        unsigned required = (unsigned)(ctx->n_block_bytes + n_bytes);
++        if(old_alloc_block_bytes == 0)
++            old_alloc_block_bytes = 0; /* keep old value for pointer adjustment */
++        if(ctx->alloc_block_bytes == 0)
++            ctx->alloc_block_bytes = 512;
++        while(ctx->alloc_block_bytes < required)
++            ctx->alloc_block_bytes = ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2;
+ 
+-        ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+-                ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+-                : 512);
+         new_block_bytes = realloc(ctx->block_bytes, ctx->alloc_block_bytes);
+         if(new_block_bytes == NULL) {
+             MD_LOG("realloc() failed.");
+@@ -4845,9 +4861,22 @@ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+         }
+ 
+         /* Fix the ->current_block after the reallocation. */
+-        if(ctx->current_block != NULL) {
+-            OFF off_current_block = (char*) ctx->current_block - (char*) ctx->block_bytes;
+-            ctx->current_block = (MD_BLOCK*) ((char*) new_block_bytes + off_current_block);
++        /* Sanity-check the pointers before computing the offset. Ensure that
++         * ctx->current_block points inside the old block_bytes buffer. If not,
++         * don't attempt to adjust it (set to NULL to avoid using stale pointer).
++         * This prevents undefined pointer arithmetic and MSan warnings. */
++        if(ctx->current_block != NULL && old_block_bytes != NULL) {
++            char* old_buf = (char*) old_block_bytes;
++            char* cur = (char*) ctx->current_block;
++            if(cur >= old_buf && cur < old_buf + (ptrdiff_t)old_alloc_block_bytes) {
++                OFF off_current_block = cur - old_buf;
++                ctx->current_block = (MD_BLOCK*) ((char*) new_block_bytes + off_current_block);
++            } else {
++                /* Fallback: don't try to preserve current_block if it's outside
++                 * the previous buffer. This is safer than performing invalid
++                 * pointer arithmetic. */
++                ctx->current_block = NULL;
++            }
+         }
+ 
+         ctx->block_bytes = new_block_bytes;

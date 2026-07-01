@@ -1,0 +1,43 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..9869f56 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1493,16 +1493,20 @@
+             return;
+         }
+         p += 4;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         uint32_t isize= 0; // size of Exif.Sony1.PreviewImage
+         uint32_t size = typeSize * count;
+         uint32_t offset = getLong(p, byteOrder());
+         byte* pData = p;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (   size > 4
+             && (   baseOffset() + offset >= size_
+                 || static_cast<int32_t>(baseOffset()) + offset <= 0)) {
+                 // #1143
+                 if ( object->tag() == 0x2001 && std::string(groupName(object->group())) == "Sony1" ) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+                 	isize=size;
+                 } else {
+ #ifndef SUPPRESS_WARNINGS
+             EXV_ERROR << "Offset of directory " << groupName(object->group())
+@@ -1510,15 +1520,17 @@
+                       << std::setfill('0') << std::hex << object->tag()
+                       << " is out of bounds: "
+                       << "Offset = 0x" << std::setw(8)
+                       << std::setfill('0') << std::hex << offset
+                       << "; truncating the entry\n";
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 				}
+                 size = 0;
+         }
+         if (size > 4) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+             pData = const_cast<byte*>(pData_) + baseOffset() + offset;
+             if (size > static_cast<uint32_t>(pLast_ - pData)) {
+ #ifndef SUPPRESS_WARNINGS
+                 EXV_ERROR << "Upper boundary of data for "
+                           << "directory " << groupName(object->group())

@@ -1,0 +1,34 @@
+diff --git a/libfaad/sbr_fbt.c b/libfaad/sbr_fbt.c
+index 5919c7b..ee77058 100644
+--- a/libfaad/sbr_fbt.c
++++ b/libfaad/sbr_fbt.c
+@@ -526,6 +526,7 @@
+     }
+ 
+     sbr->M = sbr->f_table_res[HI_RES][sbr->N_high] - sbr->f_table_res[HI_RES][0];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     sbr->kx = sbr->f_table_res[HI_RES][0];
+     if (sbr->kx > 32)
+         return 1;
+diff --git a/libfaad/sbr_syntax.c b/libfaad/sbr_syntax.c
+index 6c9b97c..12ca70a 100644
+--- a/libfaad/sbr_syntax.c
++++ b/libfaad/sbr_syntax.c
+@@ -196,7 +196,8 @@
+             /* if an error occured with the new header values revert to the old ones */
+             if (rt > 0)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                 calc_sbr_tables(sbr, saved_start_freq, saved_stop_freq,
+                     saved_samplerate_mode, saved_freq_scale,
+                     saved_alter_scale, saved_xover_band);
+             }
+@@ -215,7 +215,8 @@
+             if ((result > 0) &&
+                 (sbr->Reset || (sbr->bs_header_flag && sbr->just_seeked)))
+             {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                 calc_sbr_tables(sbr, saved_start_freq, saved_stop_freq,
+                     saved_samplerate_mode, saved_freq_scale,
+                     saved_alter_scale, saved_xover_band);          
+             }

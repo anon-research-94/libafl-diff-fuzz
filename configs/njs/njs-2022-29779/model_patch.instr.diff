@@ -1,0 +1,17 @@
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..f9b78a7 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -1284,6 +1284,12 @@
+                 if (njs_slow_path(ret == NJS_ERROR)) {
+                     return ret;
+                 }
++
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            } else {
++                if (deleted->object.fast_array) {
++                    njs_set_invalid(&deleted->start[i]);
++                }
+             }
+         }
+ 

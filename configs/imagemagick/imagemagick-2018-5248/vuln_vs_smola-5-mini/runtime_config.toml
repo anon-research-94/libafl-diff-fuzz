@@ -1,0 +1,47 @@
+# imagemagick-2018-5248 vuln_vs_smola-5-mini: v1 vs v2 = vuln / smola-5-mini
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# PoC is an EMPTY .sixel (content irrelevant — the over-read triggers on the empty buffer).
+# file_extension=sixel selects the SIXEL decoder. montage writes to /dev/null -> comparison=none.
+# detect_leaks=0: this is a heap over-read, not a leak. v1 SIGABRTs (ASAN); v2 reads cleanly.
+
+[target]
+v1_bin  = "/work/v1/bin/magick"
+v2_bin  = "/work/v2/bin/magick"
+v1_args = ["montage", "{input}", "/dev/null"]
+v2_args = ["montage", "{input}", "/dev/null"]
+asan_options     = "detect_leaks=0:abort_on_error=1:symbolize=0"
+stderr_buf_bytes = 262144
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 3
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-smola-5-mini"
+file_extension = "sixel"
+
+[fuzzer]
+map_size    = 131072
+max_seconds = 3600

@@ -1,0 +1,89 @@
+diff --git a/src/string.c b/src/string.c
+index 0273f74..553d3bf 100644
+--- a/src/string.c
++++ b/src/string.c
+@@ -1210,41 +1211,46 @@
+ static mrb_value
+ str_escape(mrb_state *mrb, mrb_value str, mrb_bool inspect)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   const char *p, *pend;
+   char buf[4];  /* `\x??` or UTF-8 character */
+   mrb_value result = mrb_str_new_lit(mrb, "\"");
+ #ifdef MRB_UTF8_STRING
+   uint32_t ascii_flag = MRB_STR_ASCII;
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+   p = RSTRING_PTR(str); pend = RSTRING_END(str);
+   for (;p < pend; p++) {
+     unsigned char c, cc;
+ #ifdef MRB_UTF8_STRING
+     if (inspect) {
+       mrb_int clen = mrb_utf8len(p, pend);
+       if (clen > 1) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         mrb_int i;
+ 
+         for (i=0; i<clen; i++) {
+           buf[i] = p[i];
+         }
+         mrb_str_cat(mrb, result, buf, clen);
+         p += clen-1;
+         ascii_flag = 0;
+         continue;
+       }
+     }
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     c = *p;
+     if (c == '"'|| c == '\\' || (c == '#' && IS_EVSTR(p+1, pend))) {
+       buf[0] = '\\'; buf[1] = c;
+       mrb_str_cat(mrb, result, buf, 2);
+       continue;
+     }
+     if (ISPRINT(c)) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       buf[0] = c;
+       mrb_str_cat(mrb, result, buf, 1);
+       continue;
+     }
+     switch (c) {
+@@ -1259,31 +1290,37 @@
+       default: cc = 0; break;
+     }
+     if (cc) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       buf[0] = '\\';
+       buf[1] = (char)cc;
+       mrb_str_cat(mrb, result, buf, 2);
+       continue;
+     }
+     else {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+       buf[0] = '\\';
+       buf[1] = 'x';
+       buf[3] = mrb_digitmap[c % 16]; c /= 16;
+       buf[2] = mrb_digitmap[c % 16];
+       mrb_str_cat(mrb, result, buf, 4);
+       continue;
+     }
+   }
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+   mrb_str_cat_lit(mrb, result, "\"");
+ #ifdef MRB_UTF8_STRING
+   if (inspect) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     mrb_str_ptr(str)->flags |= ascii_flag;
+     mrb_str_ptr(result)->flags |= ascii_flag;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+   }
+   else {
+     RSTR_SET_ASCII_FLAG(mrb_str_ptr(result));
+   }
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+   return result;
+ }
+ 

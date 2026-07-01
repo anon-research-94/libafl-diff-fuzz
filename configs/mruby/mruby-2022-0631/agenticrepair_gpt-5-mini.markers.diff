@@ -1,0 +1,46 @@
+diff --git a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+index 1822a58..0887e06 100644
+--- a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
++++ b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+@@ -369,7 +369,8 @@
+       if (!mrb_undef_p(v)) {
+         mrb_print_error(mrb);
+       }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       n = EXIT_FAILURE;
+     }
+     else if (args.check_syntax) {
+       puts("Syntax OK");
+diff --git a/src/vm.c b/src/vm.c
+index 9cb5084..9e317c8 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -678,6 +678,7 @@
+   mrb_callinfo *ci = mrb->c->ci;
+   int n = ci->n;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   if (ci->cci > CINFO_NONE) {
+   funcall:;
+     const mrb_value *argv;
+@@ -689,9 +694,11 @@
+   regs = mrb->c->ci->stack+1;
+ 
+   if (n == 0) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     mrb_argnum_error(mrb, 0, 1, -1);
+   }
+   else if (n == 15) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     name = mrb_obj_to_sym(mrb, RARRAY_PTR(regs[0])[0]);
+   }
+   else {
+@@ -708,7 +718,8 @@
+   ci->u.target_class = c;
+   /* remove first symbol from arguments */
+   if (n == 15) {     /* variable length arguments */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     regs[0] = mrb_ary_subseq(mrb, regs[0], 1, RARRAY_LEN(regs[0]) - 1);
+   }
+   else { /* n > 0 */
+     for (int i=0; i<n; i++) {

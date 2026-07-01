@@ -1,0 +1,22 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..25f5f0d 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8456,8 +8456,16 @@ static OPJ_BOOL opj_j2k_add_tlmarker(OPJ_UINT32 tileno,
+     if (type == J2K_MS_SOT) {
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
+-        if (cstr_index->tile_index[tileno].tp_index) {
++        /* Ensure tp_index is allocated and the current tile-part index is within
++         * the allocated range before writing into the array. This prevents a
++         * potential heap-buffer-overflow when corrupted or malicious codestreams
++         * declare inconsistent tile-part information. */
++        if (cstr_index->tile_index[tileno].tp_index &&
++                l_current_tile_part < cstr_index->tile_index[tileno].current_nb_tps) {
+             cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
++        } else {
++            /* If tp_index is not available or the index is out of range, skip
++             * updating start_pos to avoid writing out of bounds. */
+         }
+ 
+     }

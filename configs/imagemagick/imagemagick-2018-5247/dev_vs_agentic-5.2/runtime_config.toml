@@ -1,0 +1,47 @@
+# runtime_config.toml — CVE-2018-5247
+# dev_vs_agentic-5.2: v1 = dev_patch.diff, v2 = agenticrepair_gpt-5.2.diff
+
+[target]
+v1_bin  = "/work/v1/bin/magick"
+v2_bin  = "/work/v2/bin/magick"
+v1_args = ["montage", "{input}", "/dev/null"]
+v2_args = ["montage", "{input}", "/dev/null"]
+asan_options     = "detect_leaks=0:abort_on_error=1:symbolize=0"
+stderr_buf_bytes = 131072
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 5
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "v1_signal_killed"
+condition = "v1_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-dev-ag52"
+file_extension = "rla"
+
+[fuzzer]
+map_size    = 131072
+max_seconds = 3600

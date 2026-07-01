@@ -1,0 +1,20 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..3a9c170 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,7 @@
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -1532,6 +1577,7 @@
+ 
+     uint8_t h_SL;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+     if (sbr->Reset == 1)
+     {

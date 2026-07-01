@@ -1,0 +1,1282 @@
+{
+    "njs.cve-2022-32414": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2022-32414...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==809==ERROR: AddressSanitizer: SEGV on unknown address 0xfff00007fff8001 (pc 0x555555723a3e bp 0x7ffffffce9b0 sp 0x7ffffffce760 T0)\n==809==The signal is caused by a READ memory access.\n    #0 0x555555723a3e in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:806:21\n    #1 0x55555585eb20 in njs_await_fulfilled /src/njs/src/njs_async.c:96:11\n    #2 0x555555787c48 in njs_function_native_call /src/njs/src/njs_function.c:739:11\n    #3 0x555555785c6b in njs_function_frame_invoke /src/njs/src/njs_function.c:777:16\n    #4 0x555555785c6b in njs_function_call2 /src/njs/src/njs_function.c:600:11\n    #5 0x55555584d3d7 in njs_function_call /src/njs/src/njs_function.h:180:12\n    #6 0x55555584d3d7 in njs_promise_reaction_job /src/njs/src/njs_promise.c:1171:15\n    #7 0x555555787c48 in njs_function_native_call /src/njs/src/njs_function.c:739:11\n    #8 0x55555571ddb2 in njs_vm_invoke /src/njs/src/njs_vm.c:440:12\n    #9 0x55555571ddb2 in njs_vm_call /src/njs/src/njs_vm.c:424:12\n    #10 0x55555571ddb2 in njs_vm_handle_events /src/njs/src/njs_vm.c:584:19\n    #11 0x55555571ddb2 in njs_vm_run /src/njs/src/njs_vm.c:544:12\n    #12 0x5555557067ad in njs_process_script /src/njs/src/njs_shell.c:924:15\n    #13 0x555555707111 in njs_process_file /src/njs/src/njs_shell.c:619:11\n    #14 0x555555705cea in main /src/njs/src/njs_shell.c:303:15\n    #15 0x7fffff0a5082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #16 0x55555562eb1d in _start (/src/njs/build/njs+0xdab1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/njs/src/njs_vmcode.c:806:21 in njs_vmcode_interpreter\n==809==ABORTING\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-5586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0240": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-28049": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-38890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21816": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46929": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2024-0321": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libarchive.cve-2017-14503": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0760": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-31307": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2021-46462": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2021-46462...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==809==ERROR: AddressSanitizer: SEGV on unknown address 0x17d7d7d857d757d9 (pc 0x55555575618b bp 0x7ffffffce730 sp 0x7ffffffce6f0 T0)\n==809==The signal is caused by a READ memory access.\n    #0 0x55555575618b in njs_object_set_prototype /src/njs/src/njs_object.c:99:24\n    #1 0x55555575618b in njs_object_prototype_proto /src/njs/src/njs_object.c:2171:19\n    #2 0x5555557196d7 in njs_value_property_set /src/njs/src/njs_value.c:1215:19\n    #3 0x555555724853 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:658:23\n    #4 0x555555786614 in njs_function_lambda_call /src/njs/src/njs_function.c:701:11\n    #5 0x555555724039 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:783:23\n    #6 0x55555571e205 in njs_vm_start /src/njs/src/njs_vm.c:493:11\n    #7 0x555555706517 in njs_process_script /src/njs/src/njs_shell.c:886:19\n    #8 0x555555707211 in njs_process_file /src/njs/src/njs_shell.c:615:11\n    #9 0x555555705e9a in main /src/njs/src/njs_shell.c:315:15\n    #10 0x7fffff0a5082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #11 0x55555562eb1d in _start (/src/njs/build/njs+0xdab1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/njs/src/njs_object.c:99:24 in njs_object_set_prototype\n==809==ABORTING\n",
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29779": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29369": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2022-29369...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==809==ERROR: AddressSanitizer: SEGV on unknown address 0x17d7d7d857d74040 (pc 0x555555709ec5 bp 0x7ffffffce920 sp 0x7ffffffce8c0 T0)\n==809==The signal is caused by a READ memory access.\n    #0 0x555555709ec5 in njs_lvlhsh_bucket_find /src/njs/src/njs_lvlhsh.c:280:17\n    #1 0x555555709ec5 in njs_lvlhsh_find /src/njs/src/njs_lvlhsh.c:191:20\n    #2 0x555555760b6d in njs_object_property /src/njs/src/njs_object_prop.c:59:15\n    #3 0x555555714595 in njs_value_to_primitive /src/njs/src/njs_value.c:159:19\n    #4 0x555555740982 in njs_value_to_number /src/njs/src/njs_value_conversion.h:18:15\n    #5 0x555555740982 in njs_value_to_numeric /src/njs/src/njs_value_conversion.h:54:11\n    #6 0x555555740982 in njs_string_from_char_code /src/njs/src/njs_string.c:2036:19\n    #7 0x5555557876c8 in njs_function_native_call /src/njs/src/njs_function.c:739:11\n    #8 0x555555724572 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:785:23\n    #9 0x55555571e749 in njs_vm_start /src/njs/src/njs_vm.c:493:11\n    #10 0x555555706587 in njs_process_script /src/njs/src/njs_shell.c:903:19\n    #11 0x555555707281 in njs_process_file /src/njs/src/njs_shell.c:632:11\n    #12 0x555555705e0a in main /src/njs/src/njs_shell.c:316:15\n    #13 0x7fffff0a5082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #14 0x55555562eb1d in _start (/src/njs/build/njs+0xdab1d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/njs/src/njs_lvlhsh.c:280:17 in njs_lvlhsh_bucket_find\n==809==ABORTING\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1201": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20198": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1427": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48013": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-48013...\n\u001b[32m[iso file] Unknown box type 00000000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 00000100\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID V1, computing from bitstream\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[32m[iso file] Unknown box type 00000000 in parent moov\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 18446744073709551615/12288\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[31m[MuxIsom] Packet with no CTS assigned, cannot store to track, ignoring\n\u001b[0m\u001b[31m[IsoMedia] File truncated, aborting read for track 1\n\u001b[0m\u001b[31m[IsoMedia] Failed to fetch initial sample 1 for track 2\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID V1 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID V1 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[32m[MPD] Generating MPD at time 2026-05-21T00:58:11.806Z\n\u001b[0m\u001b[32m[Dasher] End of Period \n\u001b[0m\u001b[32m[Dasher] End of MPD (no more active streams)\n\u001b[0m\u001b[31mError DASHing file: Invalid IsoMedia File\n\u001b[0m\n=================================================================\n==4336==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 16712402 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x55555630533d in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xdb133d)\n    #2 0x55555627d4ec in gf_isom_get_sample_ex (/src/gpac/bin/gcc/MP4Box+0xd294ec)\n    #3 0x5555569071e5 in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x13b31e5)\n    #4 0x5555568fd22d in isoffin_process isoffin_read.c\n    #5 0x5555566e75f2 in gf_filter_process_task filter.c\n    #6 0x5555566bc315 in gf_fs_thread_proc filter_session.c\n    #7 0x5555566bad55 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166d55)\n    #8 0x555556407e40 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3e40)\n    #9 0x555555ed24a6 in do_dash mp4box.c\n    #10 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #11 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 618 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555557216dbf in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555569062ab in isor_sample_alloc (/src/gpac/bin/gcc/MP4Box+0x13b22ab)\n    #3 0x555556305494 in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xdb1494)\n    #4 0x55555627ff6d in gf_isom_get_sample_for_media_time (/src/gpac/bin/gcc/MP4Box+0xd2bf6d)\n    #5 0x55555628257e in gf_isom_get_sample_for_movie_time (/src/gpac/bin/gcc/MP4Box+0xd2e57e)\n    #6 0x555556906ca8 in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x13b2ca8)\n    #7 0x5555568fd22d in isoffin_process isoffin_read.c\n    #8 0x5555566e75f2 in gf_filter_process_task filter.c\n    #9 0x5555566bc315 in gf_fs_thread_proc filter_session.c\n    #10 0x5555566bad55 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166d55)\n    #11 0x555556407e40 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3e40)\n    #12 0x555555ed24a6 in do_dash mp4box.c\n    #13 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #14 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 16713020 byte(s) leaked in 2 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48011": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-48011...\n\u001b[33m[iso file] extra box maxr found in hinf, deleting\n\u001b[0m\u001b[32m[iso file] Unknown box type traI in parent moov\n\u001b[0m\u001b[33m[iso file] Box \"stss\" (start 9939) has 32 extra bytes\n\u001b[0m\u001b[33m[iso file] extra box maxr found in hinf, deleting\n\u001b[0m\u001b[33m[iso file] Track with no sample description box !\n\u001b[0m\u001b[33m[IsoMedia] Track 4 type MPEG not natively handled\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[iso file] Unknown box type traI in parent moov\n\u001b[0m\u001b[33m[MP4Mux] muxing unknown codec ID Codec Not Supported, using generic sample entry with 4CC \"MPEG\"\n\u001b[0m\u001b[31m[IsoMedia] File truncated, aborting read for track 1\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[31m[MP4Mux] Failed to add sample DTS 0 from O7 - prev DTS 18446744073709551615: Out Of Memory\n\u001b[0m=================================================================\n==4340==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000001f98 at pc 0x555556328e11 bp 0x7ffffffce200 sp 0x7ffffffce1f8\nREAD of size 8 at 0x50b000001f98 thread T0\n    #0 0x555556328e10 in flush_ref_samples (/src/gpac/bin/gcc/MP4Box+0xdd4e10)\n    #1 0x5555563305a4 in gf_isom_close_segment (/src/gpac/bin/gcc/MP4Box+0xddc5a4)\n    #2 0x55555698ca4d in mp4_mux_process_fragmented mux_isom.c\n    #3 0x555556984f3c in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1430f3c)\n    #4 0x5555566e7702 in gf_filter_process_task filter.c\n    #5 0x5555566bc425 in gf_fs_thread_proc filter_session.c\n    #6 0x5555566bae65 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166e65)\n    #7 0x555556407f50 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3f50)\n    #8 0x555555ed24a6 in do_dash mp4box.c\n    #9 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #10 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #11 0x555555dd9e2d in _start (/src/gpac/bin/gcc/MP4Box+0x885e2d)\n\n0x50b000001f98 is located 104 bytes inside of 112-byte region [0x50b000001f30,0x50b000001fa0)\nfreed by thread T0 here:\n    #0 0x555555e72ba6 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3\n    #1 0x555556248d8f in gf_isom_box_del (/src/gpac/bin/gcc/MP4Box+0xcf4d8f)\n    #2 0x555556248e5d in gf_isom_box_del (/src/gpac/bin/gcc/MP4Box+0xcf4e5d)\n    #3 0x55555632d42d in StoreFragment movie_fragments.c\n    #4 0x555556331391 in gf_isom_close_segment (/src/gpac/bin/gcc/MP4Box+0xddd391)\n    #5 0x55555698ca4d in mp4_mux_process_fragmented mux_isom.c\n    #6 0x555556984f3c in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1430f3c)\n    #7 0x5555566e7702 in gf_filter_process_task filter.c\n    #8 0x5555566bc425 in gf_fs_thread_proc filter_session.c\n    #9 0x5555566bae65 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166e65)\n    #10 0x555556407f50 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3f50)\n    #11 0x555555ed24a6 in do_dash mp4box.c\n    #12 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\npreviously allocated by thread T0 here:\n    #0 0x555555e72e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555556f518d6 in trun_box_new (/src/gpac/bin/gcc/MP4Box+0x19fd8d6)\n    #2 0x555556249dd0 in gf_isom_box_new_ex (/src/gpac/bin/gcc/MP4Box+0xcf5dd0)\n    #3 0x55555624f4a0 in gf_isom_box_new_parent (/src/gpac/bin/gcc/MP4Box+0xcfb4a0)\n    #4 0x55555633d5bf in gf_isom_fragment_add_sample_ex (/src/gpac/bin/gcc/MP4Box+0xde95bf)\n    #5 0x5555569956a6 in mp4_mux_process_sample mux_isom.c\n    #6 0x555556988706 in mp4_mux_process_fragmented mux_isom.c\n    #7 0x555556984f3c in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1430f3c)\n    #8 0x5555566e7702 in gf_filter_process_task filter.c\n    #9 0x5555566bc425 in gf_fs_thread_proc filter_session.c\n    #10 0x5555566bae65 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1166e65)\n    #11 0x555556407f50 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xeb3f50)\n    #12 0x555555ed24a6 in do_dash mp4box.c\n    #13 0x555555ec6589 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x972589)\n    #14 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: heap-use-after-free (/src/gpac/bin/gcc/MP4Box+0xdd4e10) in flush_ref_samples\nShadow bytes around the buggy address:\n  0x50b000001d00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fd\n  0x50b000001d80: fd fa fa fa fa fa fa fa fa fa 00 00 00 00 00 00\n  0x50b000001e00: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa\n  0x50b000001e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa\n  0x50b000001f00: fa fa fa fa fa fa fd fd fd fd fd fd fd fd fd fd\n=>0x50b000001f80: fd fd fd[fd]fa fa fa fa fa fa fa fa fd fd fd fd\n  0x50b000002000: fd fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa\n  0x50b000002080: fa fa fd fd fd fd fd fd fd fd fd fd fd fd fd fa\n  0x50b000002100: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd\n  0x50b000002180: fd fd fd fd fd fd fa fa fa fa fa fa fa fa fd fd\n  0x50b000002200: fd fd fd fd fd fd fd fd fd fd fd fd fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==4340==ABORTING\n",
+        "report_result": "fail"
+    },
+    "libredwg.cve-2021-28237": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0631": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1934": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-34029": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libarchive.cve-2019-11463": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20194": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4721": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-3178": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "exiv2.cve-2018-19607": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-3012": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13309": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "faad2.cve-2018-20196": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2022-2453": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-40566": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-6615": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-46930": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-3291": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2023-27727": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0717": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-6614": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20195": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2024-0322": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2023-27728": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-7445": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2021-32272": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "njs.cve-2022-31306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0770": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20361": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "wabt.cve-2022-43282": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20357": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0866": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2022-45332": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0358": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0623": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-11743": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-10199": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4679": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-4679...\n\u001b[31m[ODF] Not enough bytes (23) to read descriptor (size=362733)\n\u001b[0m\u001b[31m[iso file] Read Box \"esds\" (start 1050) failed (Invalid MPEG-4 Descriptor) - skipping\n\u001b[0m\u001b[31m[ODF] Not enough bytes (23) to read descriptor (size=362733)\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type y028B,\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[31m[isom] not enough bytes in box mp4a: 0 left, reading 16 (file isomedia/sample_descs.c, line 215) - try specifying -no-check (might crash)\n\u001b[0m\u001b[31m[iso file] Read Box \"mp4a\" (start 0) failed (Invalid IsoMedia File) - skipping\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) seg #1 0.32s (32.00 %) / MPD 0.32s 88 %\r\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[32m[MPD] Generating MPD at time 2026-05-21T02:33:53.730Z\n\u001b[0m\u001b[32m[Dasher] End of Period \n\u001b[0m\u001b[32m[Dasher] End of MPD (no more active streams)\n\u001b[0m\u001b[37m\n\u001b[0m\n=================================================================\n==4333==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 6673 byte(s) in 10 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555568ee18b in isor_sample_alloc (/src/gpac/bin/gcc/MP4Box+0x139a18b)\n    #3 0x5555562f4b96 in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xda0b96)\n    #4 0x55555626cddc in gf_isom_get_sample_ex (/src/gpac/bin/gcc/MP4Box+0xd18ddc)\n    #5 0x5555568f0e6c in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x139ce6c)\n    #6 0x5555568e51dd in isoffin_process isoffin_read.c\n    #7 0x5555566d3a72 in gf_filter_process_task filter.c\n    #8 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #9 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #10 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #11 0x555555ec8456 in do_dash mp4box.c\n    #12 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 1292 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555569a45ed in mp4_mux_on_data mux_isom.c\n    #3 0x555555f33ad7 in gf_bs_del (/src/gpac/bin/gcc/MP4Box+0x9dfad7)\n    #4 0x55555629f461 in WriteToFile (/src/gpac/bin/gcc/MP4Box+0xd4b461)\n    #5 0x555556313447 in gf_isom_finalize_for_fragment (/src/gpac/bin/gcc/MP4Box+0xdbf447)\n    #6 0x555556974a07 in mp4_mux_process_fragmented mux_isom.c\n    #7 0x55555696c003 in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1418003)\n    #8 0x5555566d3a72 in gf_filter_process_task filter.c\n    #9 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #10 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #11 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #12 0x555555ec8456 in do_dash mp4box.c\n    #13 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #14 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 1244 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x55555671cb2f in dasher_transfer_file dasher.c\n    #3 0x55555671c40e in dasher_write_and_send_manifest dasher.c\n    #4 0x55555671738a in dasher_send_manifest (/src/gpac/bin/gcc/MP4Box+0x11c338a)\n    #5 0x555556763700 in dasher_switch_period dasher.c\n    #6 0x55555672a43f in dasher_process dasher.c\n    #7 0x5555566d3a72 in gf_filter_process_task filter.c\n    #8 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #9 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #10 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #11 0x555555ec8456 in do_dash mp4box.c\n    #12 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 818 byte(s) in 2 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555568ee18b in isor_sample_alloc (/src/gpac/bin/gcc/MP4Box+0x139a18b)\n    #3 0x5555562f4b96 in Media_GetSample (/src/gpac/bin/gcc/MP4Box+0xda0b96)\n    #4 0x55555626cddc in gf_isom_get_sample_ex (/src/gpac/bin/gcc/MP4Box+0xd18ddc)\n    #5 0x5555568f1c04 in isor_reader_get_sample (/src/gpac/bin/gcc/MP4Box+0x139dc04)\n    #6 0x5555568e51dd in isoffin_process isoffin_read.c\n    #7 0x5555566d3a72 in gf_filter_process_task filter.c\n    #8 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #9 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #10 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #11 0x555555ec8456 in do_dash mp4box.c\n    #12 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #13 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 228 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555569a45ed in mp4_mux_on_data mux_isom.c\n    #3 0x555556322f98 in gf_isom_close_segment (/src/gpac/bin/gcc/MP4Box+0xdcef98)\n    #4 0x555556973854 in mp4_mux_process_fragmented mux_isom.c\n    #5 0x55555696c003 in mp4_mux_process (/src/gpac/bin/gcc/MP4Box+0x1418003)\n    #6 0x5555566d3a72 in gf_filter_process_task filter.c\n    #7 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #8 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #9 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #10 0x555555ec8456 in do_dash mp4box.c\n    #11 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #12 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nDirect leak of 189 byte(s) in 1 object(s) allocated from:\n    #0 0x555555e68e3f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x5555571f873f in gf_filter_pck_new_alloc_internal filter_pck.c\n    #2 0x5555568e56ee in isoffin_process isoffin_read.c\n    #3 0x5555566d3a72 in gf_filter_process_task filter.c\n    #4 0x5555566a79ca in gf_fs_thread_proc filter_session.c\n    #5 0x5555566a5f05 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151f05)\n    #6 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #7 0x555555ec8456 in do_dash mp4box.c\n    #8 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #9 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 10444 byte(s) leaked in 16 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "faad2.cve-2018-20362": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4682": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-48014": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libdwarf.cve-2022-32200": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libsndfile.cve-2018-19432": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32438": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12248": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-0841": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-2454": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-40575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-5998": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR mruby.cve-2018-12247...\n[[[0], 0]]\n[[[1], 0], [[1], 0]]\n[[[2], 0], [[2], 0], [[2], 0]]\n[[[3], 0], [[3], 0], [[3], 0], [[3], 0]]\n[[[4], 0], [[4], 0], [[4], 0], [[4], 0], [[4], 0]]\n[[[5], 0], [[5], 0], [[5], 0], [[5], 0], [[5], 0], [[5], 0]]\n[[[6], 0], [[6], 0], [[6], 0], [[6], 0], [[6], 0], [[6], 0], [[6], 0]]\n[[[7], 0], [[7], 0], [[7], 0], [[7], 0], [[7], 0], [[7], 0], [[7], 0], [[7], 0]]\n[[[8], 0], [[8], 0], [[8], 0], [[8], 0], [[8], 0], [[8], 0], [[8], 0], [[8], 0], [[8], 0]]\n[[[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0], [[9], 0]]\n[[[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0], [[10], 0]]\n[[[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0], [[11], 0]]\n[[[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0], [[12], 0]]\n[[[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0], [[13], 0]]\n[[[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0], [[14], 0]]\n[[[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0], [[15], 0]]\n[[[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0], [[16], 0]]\n[[[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0], [[17], 0]]\n[[[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0], [[18], 0]]\n[[[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0], [[19], 0]]\n[[[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0], [[20], 0]]\n[[[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0], [[21], 0]]\n[[[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0], [[22], 0]]\n[[[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0], [[23], 0]]\n[[[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0], [[24], 0]]\n[[[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0], [[25], 0]]\n[[[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0], [[26], 0]]\n[[[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0], [[27], 0]]\n[[[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0], [[28], 0]]\n[[[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0], [[29], 0]]\n[[[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0], [[30], 0]]\n[[[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0], [[31], 0]]\n[[[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0], [[32], 0]]\n[[[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0], [[33], 0]]\n[[[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0], [[34], 0]]\n[[[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0], [[35], 0]]\n[[[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0], [[36], 0]]\n[[[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0], [[37], 0]]\n[[[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0], [[38], 0]]\n[[[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0], [[39], 0]]\n[[[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0], [[40], 0]]\n[[[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0], [[41], 0]]\n[[[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0], [[42], 0]]\n[[[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0], [[43], 0]]\n[[[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0], [[44], 0]]\n[[[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0], [[45], 0]]\n[[[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0], [[46], 0]]\n[[[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0], [[47], 0]]\n[[[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0], [[48], 0]]\n[[[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0], [[49], 0]]\n[[[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0], [[50], 0]]\n[[[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0], [[51], 0]]\n[[[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0], [[52], 0]]\n[[[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0], [[53], 0]]\n[[[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0], [[54], 0]]\n[[[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0], [[55], 0]]\n[[[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0], [[56], 0]]\n[[[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0], [[57], 0]]\n[[[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0], [[58], 0]]\n[[[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0], [[59], 0]]\n[[[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0], [[60], 0]]\n[[[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0], [[61], 0]]\n[[[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0], [[62], 0]]\n[[[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0], [[63], 0]]\n[[[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0], [[64], 0]]\n[[[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0], [[65], 0]]\n[[[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0], [[66], 0]]\n[[[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0], [[67], 0]]\n[[[68], nil]]\n[[nil, nil], [[69], 0]]\n[[nil, nil], [[70], 0], [[70], 0]]\n[[nil, nil], [[71], 0], [[71], 0], [[71], 0]]\n[[nil, nil], [[72], 0], [[72], 0], [[72], 0], [[72], 0]]\n[[nil, nil], [[73], 0], [[73], 0], [[73], 0], [[73], 0], [[73], 0]]\n[[nil, nil], [[74], 0], [[74], 0], [[74], 0], [[74], 0], [[74], 0], [[74], 0]]\n[[nil, nil], [[75], 0], [[75], 0], [[75], 0], [[75], 0], [[75], 0], [[75], 0], [[75], 0]]\n[[nil, nil], [[76], 0], [[76], 0], [[76], 0], [[76], 0], [[76], 0], [[76], 0], [[76], 0], [[76], 0]]\n[[nil, nil], [[77], 0], [[77], 0], [[77], 0], [[77], 0], [[77], 0], [[77], 0], [[77], 0], [[77], 0], [[77], 0]]\n[[nil, nil], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0], [[78], 0]]\n[[nil, nil], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0], [[79], 0]]\n[[nil, nil], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0], [[80], 0]]\n[[nil, nil], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0], [[81], 0]]\n[[nil, nil], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0], [[82], 0]]\n[[nil, nil], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0], [[83], 0]]\n[[nil, nil], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0], [[84], 0]]\n[[nil, nil], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0], [[85], 0]]\n[[nil, nil], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0], [[86], 0]]\n[[nil, nil], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0], [[87], 0]]\n[[nil, nil], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0], [[88], 0]]\n[[nil, nil], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0], [[89], 0]]\n[[nil, nil], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0], [[90], 0]]\n[[nil, nil], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0], [[91], 0]]\n[[nil, nil], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0], [[92], 0]]\n[[nil, nil], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0], [[93], 0]]\n[[nil, nil], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0], [[94], 0]]\n[[nil, nil], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0], [[95], 0]]\n[[nil, nil], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0], [[96], 0]]\n[[nil, nil], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0], [[97], 0]]\n[[nil, nil], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0], [[98], 0]]\n[[nil, nil], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0], [[99], 0]]\n[[nil, nil], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0], [[100], 0]]\n[[nil, nil], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0], [[101], 0]]\n[[nil, nil], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0], [[102], 0]]\n[[nil, nil], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0], [[103], 0]]\n[[nil, nil], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0], [[104], 0]]\n[[nil, nil], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0], [[105], 0]]\n[[nil, nil], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0], [[106], 0]]\n[[nil, nil], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0], [[107], 0]]\n[[nil, nil], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0], [[108], 0]]\n[[nil, nil], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0], [[109], 0]]\n[[nil, nil], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0], [[110], 0]]\n[[nil, nil], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0], [[111], 0]]\n[[nil, nil], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0], [[112], 0]]\n[[nil, nil], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0], [[113], 0]]\n[[nil, nil], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0], [[114], 0]]\n[[nil, nil], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0], [[115], 0]]\n[[nil, nil], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0], [[116], 0]]\n[[nil, nil], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0], [[117], 0]]\n[[nil, nil], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0], [[118], 0]]\n[[nil, nil], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0], [[119], 0]]\n[[nil, nil], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0], [[120], 0]]\n[[nil, nil], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0], [[121], 0]]\n[[nil, nil], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0], [[122], 0]]\n[[nil, nil], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0], [[123], 0]]\n[[nil, nil], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0], [[124], 0]]\n[[nil, nil], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0], [[125], 0]]\n[[nil, nil], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0], [[126], 0]]\n[[nil, nil], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0], [[127], 0]]\n[[nil, nil], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0], [[128], 0]]\n[[nil, nil], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0], [[129], 0]]\n[[nil, nil], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0], [[130], 0]]\n[[nil, nil], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0], [[131], 0]]\n[[nil, nil], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0], [[132], 0]]\n[[nil, nil], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0], [[133], 0]]\n[[nil, nil], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0], [[134], 0]]\n[[nil, nil], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0], [[135], 0]]\n[[nil, nil], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0], [[136], 0]]\n[[nil, nil], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0], [[137], 0]]\n[[nil, nil], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0], [[138], 0]]\n[[nil, nil], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0], [[139], 0]]\n[[nil, nil], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0], [[140], 0]]\n[[nil, nil], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0], [[141], 0]]\n[[nil, nil], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0], [[142], 0]]\n[[nil, nil], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0], [[143], 0]]\n[[nil, nil], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0], [[144], 0]]\n[[nil, nil], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0], [[145], 0]]\n[[nil, nil], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0], [[146], 0]]\n[[nil, nil], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0], [[147], 0]]\n[[nil, nil], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0], [[148], 0]]\n[[nil, nil], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0], [[149], 0]]\n[[nil, nil], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0], [[150], 0]]\n[[nil, nil], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0], [[151], 0]]\n[[nil, nil], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0], [[152], 0]]\n[[nil, nil], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0], [[153], 0]]\n[[nil, nil], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0], [[154], 0]]\n[[nil, nil], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0], [[155], 0]]\n[[nil, nil], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0], [[156], 0]]\n[[nil, nil], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0], [[157], 0]]\n[[nil, nil], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0], [[158], 0]]\n[[nil, nil], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0], [[159], 0]]\n[[nil, nil], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0], [[160], 0]]\n[[nil, nil], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0], [[161], 0]]\n[[nil, nil], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0], [[162], 0]]\n[[nil, nil], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0], [[163], 0]]\n[[nil, nil], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0], [[164], 0]]\n[[nil, nil], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0], [[165], 0]]\n[[nil, nil], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0], [[166], 0]]\n[[[167], nil]]\n[[nil, nil], [[168], 0]]\n[[nil, nil], [[169], 0], [[169], 0]]\n[[nil, nil], [[170], 0], [[170], 0], [[170], 0]]\n[[nil, nil], [[171], 0], [[171], 0], [[171], 0], [[171], 0]]\n[[nil, nil], [[172], 0], [[172], 0], [[172], 0], [[172], 0], [[172], 0]]\n[[nil, nil], [[173], 0], [[173], 0], [[173], 0], [[173], 0], [[173], 0], [[173], 0]]\n[[nil, nil], [[174], 0], [[174], 0], [[174], 0], [[174], 0], [[174], 0], [[174], 0], [[174], 0]]\n[[nil, nil], [[175], 0], [[175], 0], [[175], 0], [[175], 0], [[175], 0], [[175], 0], [[175], 0], [[175], 0]]\n[[nil, nil], [[176], 0], [[176], 0], [[176], 0], [[176], 0], [[176], 0], [[176], 0], [[176], 0], [[176], 0], [[176], 0]]\n[[nil, nil], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0], [[177], 0]]\n[[nil, nil], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0], [[178], 0]]\n[[nil, nil], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0], [[179], 0]]\n[[nil, nil], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0], [[180], 0]]\n[[nil, nil], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0], [[181], 0]]\n[[nil, nil], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0], [[182], 0]]\n[[nil, nil], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0], [[183], 0]]\n[[nil, nil], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0], [[184], 0]]\n[[nil, nil], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0], [[185], 0]]\n[[nil, nil], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0], [[186], 0]]\n[[nil, nil], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0], [[187], 0]]\n[[nil, nil], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0], [[188], 0]]\n[[nil, nil], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0], [[189], 0]]\n[[nil, nil], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0], [[190], 0]]\n[[nil, nil], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0], [[191], 0]]\n[[nil, nil], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0], [[192], 0]]\n[[nil, nil], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0], [[193], 0]]\n[[nil, nil], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0], [[194], 0]]\n[[nil, nil], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0], [[195], 0]]\n[[nil, nil], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0], [[196], 0]]\n[[nil, nil], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0], [[197], 0]]\n[[nil, nil], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0], [[198], 0]]\n[[nil, nil], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0], [[199], 0]]\n\n=================================================================\n==1131==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 2760 byte(s) in 115 object(s) allocated from:\n    #0 0x55555568baec in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:82:3\n    #1 0x55555571b95d in mrb_default_allocf /src/mruby/src/state.c:55:12\n    #2 0x55555579615f in mrb_realloc_simple /src/mruby/src/gc.c:206:8\n    #3 0x5555557968f7 in mrb_realloc /src/mruby/src/gc.c:220:8\n    #4 0x555555796dd8 in mrb_malloc /src/mruby/src/gc.c:242:10\n    #5 0x5555556d163f in ary_make_shared /src/mruby/src/array.c:170:52\n    #6 0x5555556cfa2f in ary_replace /src/mruby/src/array.c:392:5\n    #7 0x5555556cf146 in mrb_ary_replace /src/mruby/src/array.c:409:5\n    #8 0x5555556dc141 in mrb_ary_replace_m /src/mruby/src/array.c:419:3\n    #9 0x55555575a617 in mrb_funcall_with_block /src/mruby/src/vm.c:499:13\n    #10 0x55555575834b in mrb_funcall_argv /src/mruby/src/vm.c:516:10\n    #11 0x555555758175 in mrb_funcall /src/mruby/src/vm.c:396:10\n    #12 0x5555557f6dd3 in init_copy /src/mruby/src/kernel.c:305:3\n    #13 0x5555557f6235 in mrb_obj_clone /src/mruby/src/kernel.c:350:3\n    #14 0x55555576a2d0 in mrb_vm_exec /src/mruby/src/vm.c:1470:18\n    #15 0x555555760e28 in mrb_vm_run /src/mruby/src/vm.c:948:12\n    #16 0x55555578b587 in mrb_top_run /src/mruby/src/vm.c:3003:12\n    #17 0x5555557d32b1 in mrb_load_exec /src/mruby/mrbgems/mruby-compiler/core/parse.y:5835:7\n    #18 0x5555557d36b8 in mrb_load_file_cxt /src/mruby/mrbgems/mruby-compiler/core/parse.y:5844:10\n    #19 0x5555556c95b8 in main /src/mruby/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c:279:11\n    #20 0x7fffff393082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: 2760 byte(s) leaked in 115 allocation(s).\n",
+        "report_result": "fail"
+    },
+    "gpac.cve-2022-1795": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2022-1795...\n\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Box esds size 808464432 is larger than remaining parent size 51\n\u001b[0m\u001b[33m[iso file] Box \"stsz\" (start 5581) has 3936 extra bytes\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[31m[iso file] Read Box type 0000 (0x30303030) at position 11542 has size 0 but is not at root/file level. Forbidden, skipping end of parent box !\n\u001b[0m\u001b[33m[iso file] Box \"moov\" (start 20) has 806 extra bytes\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 0000\n\u001b[0m\u001b[31m[iso file] Incomplete box 0000 - start 12356 size 808417124\n\u001b[0m\u001b[31m[iso file] Incomplete file while reading for dump - aborting parsing\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Box esds size 808464432 is larger than remaining parent size 51\n\u001b[0m\u001b[33m[iso file] Box \"stsz\" (start 5581) has 3936 extra bytes\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent minf\n\u001b[0m\u001b[31m[iso file] Missing DataInformationBox\n\u001b[0m\u001b[32m[iso file] Unknown box type 0000 in parent moov\n\u001b[0m\u001b[31m[iso file] Read Box type 0000 (0x30303030) at position 11542 has size 0 but is not at root/file level. Forbidden, skipping end of parent box !\n\u001b[0m\u001b[33m[iso file] Box \"moov\" (start 20) has 806 extra bytes\n\u001b[0m\u001b[32m[iso file] Unknown top-level box type 0000\n\u001b[0m\u001b[31m[iso file] Incomplete box 0000 - start 12356 size 808417124\n\u001b[0m\u001b[31m[iso file] Incomplete file while reading for dump - aborting parsing\n\u001b[0m\u001b[31m[AAC] Cannot write decoder config, ProgramConfigElement is missing and channel configuration is not a predefined one !\n\u001b[0m\u001b[32mMPEG-4 BIFS Scene Parsing\n\u001b[0m\u001b[33m[ODF] Reading bifs config: shift in sizes (not supported)\n\u001b[0m\u001b[33m[MP4 Loading] decoding sample 1 from track ID 8 failed\n\u001b[0m=================================================================\n==2822==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000003e90 at pc 0x555555f5be67 bp 0x7ffffffced70 sp 0x7ffffffced68\nREAD of size 8 at 0x504000003e90 thread T0\n    #0 0x555555f5be66 in gf_node_try_destroy (/src/gpac/bin/gcc/MP4Box+0xa07e66)\n    #1 0x555555f66b45 in gf_sg_command_del (/src/gpac/bin/gcc/MP4Box+0xa12b45)\n    #2 0x555556458714 in gf_sm_del (/src/gpac/bin/gcc/MP4Box+0xf04714)\n    #3 0x555555e616c0 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90d6c0)\n    #4 0x555555e4dae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8f9ae9)\n    #5 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #6 0x555555d61dfd in _start (/src/gpac/bin/gcc/MP4Box+0x80ddfd)\n\n0x504000003e90 is located 0 bytes inside of 48-byte region [0x504000003e90,0x504000003ec0)\nfreed by thread T0 here:\n    #0 0x555555dfab76 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3\n    #1 0x555555f58555 in gf_node_unregister (/src/gpac/bin/gcc/MP4Box+0xa04555)\n    #2 0x555555f5be1b in gf_node_try_destroy (/src/gpac/bin/gcc/MP4Box+0xa07e1b)\n    #3 0x555555f66b45 in gf_sg_command_del (/src/gpac/bin/gcc/MP4Box+0xa12b45)\n    #4 0x555556458714 in gf_sm_del (/src/gpac/bin/gcc/MP4Box+0xf04714)\n    #5 0x555555e616c0 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90d6c0)\n    #6 0x555555e4dae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8f9ae9)\n    #7 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\npreviously allocated by thread T0 here:\n    #0 0x555555dfae0f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x555555f70c96 in Group_Create (/src/gpac/bin/gcc/MP4Box+0xa1cc96)\n    #2 0x555555f623c3 in gf_node_new (/src/gpac/bin/gcc/MP4Box+0xa0e3c3)\n    #3 0x55555612587a in gf_bifs_dec_node (/src/gpac/bin/gcc/MP4Box+0xbd187a)\n    #4 0x555556111aa1 in BD_DecSceneReplace (/src/gpac/bin/gcc/MP4Box+0xbbdaa1)\n    #5 0x5555561362f1 in BM_SceneReplace (/src/gpac/bin/gcc/MP4Box+0xbe22f1)\n    #6 0x555556136aa3 in BM_ParseCommand (/src/gpac/bin/gcc/MP4Box+0xbe2aa3)\n    #7 0x555556137949 in gf_bifs_decode_command_list (/src/gpac/bin/gcc/MP4Box+0xbe3949)\n    #8 0x5555564a1b36 in gf_sm_load_run_isom loader_isom.c\n    #9 0x555555e61673 in dump_isom_scene (/src/gpac/bin/gcc/MP4Box+0x90d673)\n    #10 0x555555e4dae9 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x8f9ae9)\n    #11 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: heap-use-after-free (/src/gpac/bin/gcc/MP4Box+0xa07e66) in gf_node_try_destroy\nShadow bytes around the buggy address:\n  0x504000003c00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003c80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003d00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003d80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003e00: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 02 fa\n=>0x504000003e80: fa fa[fd]fd fd fd fd fd fa fa fd fd fd fd fd fd\n  0x504000003f00: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fd\n  0x504000003f80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004000: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004080: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\n  0x504000004100: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==2822==ABORTING\n",
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2021-3962": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-12644": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0890": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1276": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2017-12641": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-0819": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-2840": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2022-29537": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13304": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "liblouis.cve-2023-26768": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13305": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libiec61850.cve-2023-27772": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-6405": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13303": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46928": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libheif.cve-2023-49460": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-14400": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2022-1115": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "exiv2.cve-2020-18899": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-29780": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2020-21814": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "imagemagick.cve-2019-13295": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-14859": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "jq.cve-2023-50246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2020-24348": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR njs.cve-2020-24348...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==786==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000040 (pc 0x7fffff40faeb bp 0x7ffffffce9f0 sp 0x7ffffffce1a8 T0)\n==786==The signal is caused by a READ memory access.\n==786==Hint: address points to the zero page.\n    #0 0x7fffff40faeb in memcpy /build/glibc-B3wQXB/glibc-2.31/string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:142\n    #1 0x5555556ac312 in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #2 0x555555772a9a in njs_json_stringify_iterator /src/njs/src/njs_json.c:1317:33\n    #3 0x555555772a9a in njs_json_stringify /src/njs/src/njs_json.c:283:12\n    #4 0x55555577bc7b in njs_function_native_call /src/njs/src/njs_function.c:730:11\n    #5 0x555555707ad6 in njs_function_frame_invoke /src/njs/src/njs_function.h:172:16\n    #6 0x555555707ad6 in njs_vmcode_interpreter /src/njs/src/njs_vmcode.c:778:23\n    #7 0x5555556ecfcf in njs_process_script /src/njs/src/njs_shell.c:843:19\n    #8 0x5555556edb00 in njs_process_file /src/njs/src/njs_shell.c:562:11\n    #9 0x5555556ec687 in main /src/njs/src/njs_shell.c:286:15\n    #10 0x7fffff378082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #11 0x55555561568d in _start (/src/njs/build/njs+0xc168d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /build/glibc-B3wQXB/glibc-2.31/string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:142 in memcpy\n==786==ABORTING\n",
+        "report_result": "fail"
+    },
+    "libdwarf.cve-2022-34299": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46927": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-18005": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "matio.cve-2019-9037": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13310": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "qpdf.cve-2021-36978": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13296": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-17541": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2016-10507": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "exiv2.cve-2017-14864": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2017-14041": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "upx.cve-2023-23457": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libjpeg-turbo.cve-2020-13790": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR libjpeg-turbo.cve-2020-13790...\n=================================================================\n==1714==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x52900000417f at pc 0x555555669534 bp 0x7ffffffcf050 sp 0x7ffffffcf048\nREAD of size 1 at 0x52900000417f thread T0\n    #0 0x555555669533 in get_rgb_row rdppm.c\n    #1 0x55555565f5f5 in main (/src/libjpeg-turbo/cjpeg+0x10b5f5)\n    #2 0x7fffff24b082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #3 0x5555555884bd in _start (/src/libjpeg-turbo/cjpeg+0x344bd)\n\n0x52900000417f is located 104 bytes after 16151-byte region [0x529000000200,0x529000004117)\nallocated by thread T0 here:\n    #0 0x5555556214cf in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3\n    #1 0x7fffff732c34 in alloc_small jmemmgr.c\n    #2 0x5555556614d2 in jinit_read_ppm (/src/libjpeg-turbo/cjpeg+0x10d4d2)\n    #3 0x55555565f41d in main (/src/libjpeg-turbo/cjpeg+0x10b41d)\n    #4 0x7fffff24b082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow rdppm.c in get_rgb_row\nShadow bytes around the buggy address:\n  0x529000003e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x529000003f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x529000003f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x529000004000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x529000004080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x529000004100: 00 00 07 fa fa fa fa fa fa fa fa fa fa fa fa[fa]\n  0x529000004180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x529000004200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x529000004280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x529000004300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x529000004380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1714==ABORTING\n",
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-1212": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "upx.cve-2020-27787": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR upx.cve-2020-27787...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==291==ERROR: AddressSanitizer: SEGV on unknown address 0x532000000820 (pc 0x5555558fdc77 bp 0x7ffffffcebb0 sp 0x7ffffffcea90 T0)\n==291==The signal is caused by a READ memory access.\n    #0 0x5555558fdc77 in N_BELE_RTP::LEPolicy::get64(void const*) const (/src/upx/src/upx.out+0x3a9c77)\n    #1 0x5555557cb276 in PackLinuxElf64::invert_pt_dynamic(N_Elf::Dyn<N_Elf::ElfITypes<LE16, LE32, LE64, LE64, LE64>> const*) (/src/upx/src/upx.out+0x277276)\n    #2 0x5555557fa877 in PackLinuxElf64::unpack(OutputFile*) (/src/upx/src/upx.out+0x2a6877)\n    #3 0x55555589a253 in Packer::doUnpack(OutputFile*) (/src/upx/src/upx.out+0x346253)\n    #4 0x5555558fed34 in do_one_file(char const*, char*) (/src/upx/src/upx.out+0x3aad34)\n    #5 0x5555558ff8fd in do_files(int, int, char**) (/src/upx/src/upx.out+0x3ab8fd)\n    #6 0x55555579d97f in main (/src/upx/src/upx.out+0x24997f)\n    #7 0x7fffff40f082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #8 0x555555648c3d in _start (/src/upx/src/upx.out+0xf4c3d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/src/upx/src/upx.out+0x3a9c77) in N_BELE_RTP::LEPolicy::get64(void const*) const\n==291==ABORTING\n",
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2024-56827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2018-5247": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-11533": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "yaml-cpp.cve-2018-20574": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2017-11540": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2018-5246": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "njs.cve-2022-43284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openjpeg.cve-2021-3575": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libredwg.cve-2021-42586": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "readstat.cve-2018-5698": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libmodbus.cve-2022-0367": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2020-19497": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13302": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2018-12249": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "md4c.cve-2020-26148": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR md4c.cve-2020-26148...\nMemorySanitizer:DEADLYSIGNAL\n==146==ERROR: MemorySanitizer: SEGV on unknown address 0x5559556aeb54 (pc 0x55555564d046 bp 0x7ffffffcedb0 sp 0x7ffffffce780 T146)\n==146==The signal is caused by a READ memory access.\n    #0 0x55555564d046 in md_parse (/src/md4c/build/md2html/md2html+0xf9046)\n    #1 0x55555563df25 in md_html (/src/md4c/build/md2html/md2html+0xe9f25)\n    #2 0x55555563c5d2 in main (/src/md4c/build/md2html/md2html+0xe85d2)\n    #3 0x7fffff43e082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #4 0x5555555a531d in _start (/src/md4c/build/md2html/md2html+0x5131d)\n\nMemorySanitizer can not provide additional info.\nSUMMARY: MemorySanitizer: SEGV (/src/md4c/build/md2html/md2html+0xf9046) in md_parse\n==146==ABORTING\n",
+        "report_result": "fail"
+    },
+    "matio.cve-2019-20018": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4754": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32437": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4755": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32440": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-42298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2023-4681": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": "REPRODUCING THE ISSUE FOR gpac.cve-2023-4681...\n\u001b[33m[AVIDmx] Video format IJPG not natively supported, signaling as is\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000004, computing from bitstream\n\u001b[0m\u001b[32m[RFC6381] Codec parameters not known, cannot set codec string\n\u001b[0m\u001b[33m[MP4Mux] muxing unknown codec ID Codec Not Supported, using generic sample entry with 4CC \"IJPG\"\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 0/25000\n\u001b[0m\u001b[33m[Dasher] Representation not initialized, dropping non-SAP1/2 packet CTS 1000/25000\n\u001b[0m\u001b[37mDashing P1 AS#1.1(V) done (1 segs)\r\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID crash000004 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[31m[Dasher] Couldn't compute bitrate of PID crash000004 in time for manifest generation, please specify #Bitrate property\n\u001b[0m\u001b[32m[MPD] Generating MPD at time 2026-05-21T06:05:40.268Z\n\u001b[0m\u001b[32m[Dasher] End of Period \n\u001b[0m\u001b[32m[Dasher] End of MPD (no more active streams)\n\u001b[0m\u001b[37m\n\u001b[0m\u001b[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[33m[RFC6381] Cannot find M4V config, using default mp4v.20\n\u001b[0m\u001b[32m[Dasher] No bitrate property assigned to PID crash000007, computing from bitstream\n\u001b[0m\u001b[33m[Dasher] PID crash000007 config changed during active period, forcing period switch\n\u001b[0mAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==4378==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x55555671fff4 bp 0x7ffffffceb60 sp 0x7ffffffce5c0 T0)\n==4378==The signal is caused by a READ memory access.\n==4378==Hint: address points to the zero page.\n    #0 0x55555671fff4 in dasher_process dasher.c\n    #1 0x5555566d3962 in gf_filter_process_task filter.c\n    #2 0x5555566a78ba in gf_fs_thread_proc filter_session.c\n    #3 0x5555566a5df5 in gf_fs_run (/src/gpac/bin/gcc/MP4Box+0x1151df5)\n    #4 0x5555563f6980 in gf_dasher_process (/src/gpac/bin/gcc/MP4Box+0xea2980)\n    #5 0x555555ec8456 in do_dash mp4box.c\n    #6 0x555555ebc539 in mp4box_main (/src/gpac/bin/gcc/MP4Box+0x968539)\n    #7 0x7fffff0dd082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16\n    #8 0x555555dcfe2d in _start (/src/gpac/bin/gcc/MP4Box+0x87be2d)\n\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV dasher.c in dasher_process\n==4378==ABORTING\n",
+        "report_result": "fail"
+    },
+    "exiv2.cve-2018-17230": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2024-50665": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-46001": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "upx.cve-2017-15056": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2019-13311": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "fail",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13297": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "md4c.cve-2021-30027": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "imagemagick.cve-2022-0284": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13298": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "yara.cve-2016-10211": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "gpac.cve-2021-32439": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13306": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libheif.cve-2023-49464": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "imagemagick.cve-2019-13300": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "libredwg.cve-2020-21827": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libarchive.cve-2020-21674": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "mruby.cve-2022-1286": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "fail",
+        "validate_patch": null,
+        "validate_patch_out": null,
+        "report_result": null
+    },
+    "openexr.cve-2020-16589": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16587": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "openexr.cve-2020-16588": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0326": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "matio.cve-2019-9036": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    },
+    "gpac.cve-2023-4758": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0570": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "mruby.cve-2022-0630": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "fail"
+    },
+    "libplist.cve-2017-5545": {
+        "validate_crash": null,
+        "validate_crash_out": null,
+        "apply_patch": "success",
+        "validate_patch": "success",
+        "validate_patch_out": null,
+        "report_result": "success"
+    }
+}

@@ -1,0 +1,56 @@
+diff --git a/coders/sixel.c b/coders/sixel.c
+index ee146fb..939f6e5 100644
+--- a/coders/sixel.c
++++ b/coders/sixel.c
+@@ -459,12 +459,13 @@
+                 if (repeat_count <= 1) {
+                     for (i = 0; i < 6; i++) {
+                         if ((b & sixel_vertical_mask) != 0) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+                             imbuf[imsx * (posision_y + i) + posision_x] = color_index;
+                             if (max_x < posision_x) {
+                                 max_x = posision_x;
+                             }
+                             if (max_y < (posision_y + i)) {
+                                 max_y = posision_y + i;
+                             }
+                         }
+                         sixel_vertical_mask <<= 1;
+@@ -482,7 +488,10 @@
+                                 c <<= 1;
+                             }
+                             for (y = posision_y + i; y < posision_y + i + n; ++y) {
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                                 (void) ResetMagickMemory(imbuf + (size_t) imsx * y + posision_x, color_index, repeat_count);
++}
+                             }
+                             if (max_x < (posision_x + repeat_count - 1)) {
+                                 max_x = posision_x + repeat_count - 1;
+@@ -999,7 +1017,8 @@
+     Read SIXEL file.
+   */
+   length=MagickPathExtent;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   sixel_buffer=(char *) AcquireQuantumMemory((size_t) length,
+     sizeof(*sixel_buffer));
+   p=sixel_buffer;
+   if (sixel_buffer != (char *) NULL)
+@@ -1014,13 +1032,17 @@
+         continue;
+       length<<=1;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+       sixel_buffer=(char *) ResizeQuantumMemory(sixel_buffer,length+
+         MagickPathExtent,sizeof(*sixel_buffer));
+       if (sixel_buffer == (char *) NULL)
+         break;
+       p=sixel_buffer+strlen(sixel_buffer);
+     }
+   if (sixel_buffer == (char *) NULL)
+     ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++{
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++}
+   /*
+     Decode SIXEL
+   */

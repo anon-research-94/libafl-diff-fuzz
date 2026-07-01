@@ -1,0 +1,51 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..2bcc52b 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -793,7 +793,8 @@
+ 	 * We need this allocation here since it is possible that
+ 	 * as->s is still NULL.
+ 	 */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (archive_string_ensure(as, as->length + len + 1) == NULL)
+ 		return (-1);
+ 
+ 	p = as->s + as->length;
+@@ -803,8 +803,9 @@
+ 			as->length = p - as->s;
+ 			as->s[as->length] = '\0';
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			if (archive_string_ensure(as,
+ 			    as->length + len * 2 + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;
+@@ -2643,7 +2642,8 @@
+ 
+ 	(void)sc; /* UNUSED */
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if (archive_string_ensure(as, as->length + len + 1) == NULL)
+ 		return (-1);
+ 
+ 	s = (const char *)_p;
+@@ -3433,7 +3432,8 @@
+ 	 * We need this allocation here since it is possible that
+ 	 * as->s is still NULL.
+ 	 */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	if (archive_string_ensure(as, as->length + len + 1) == NULL)
+ 		return (-1);
+ 
+ 	s = (const char *)_p;
+@@ -3445,8 +3444,9 @@
+ 		if (p >= end) {
+ 			as->length = p - as->s;
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 			if (archive_string_ensure(as,
+ 			    as->length + len * 2 + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;

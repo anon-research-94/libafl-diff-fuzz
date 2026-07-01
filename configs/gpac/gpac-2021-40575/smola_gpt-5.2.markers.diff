@@ -1,0 +1,56 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 328db28..4bacc44 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -546,7 +546,8 @@
+ 	byte_offset = gf_filter_pck_get_byte_offset(pck);
+ 
+ 	start = data;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	remain = pck_size;
+ 
+ 	//input pid sets some timescale - we flushed pending data , update cts
+ 	if (!ctx->resume_from && ctx->timescale) {
+@@ -601,15 +608,18 @@
+ 
+ 		//resume from data copied internally
+ 		if (ctx->hdr_store_size) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			assert(ctx->resume_from <= ctx->hdr_store_size);
+ 			start = data = ctx->hdr_store + ctx->resume_from;
+ 			remain = pck_size = ctx->hdr_store_size - ctx->resume_from;
+ 		} else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			assert(remain >= (s32) ctx->resume_from);
+ 			start += ctx->resume_from;
+ 			remain -= ctx->resume_from;
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		ctx->resume_from = 0;
+ 	}
+ 
+ 	if (!ctx->bs) {
+@@ -639,9 +660,10 @@
+ 		Bool copy_last_bytes = GF_FALSE;
+ 
+ 		//not enough bytes to parse start code
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		if (remain<5) {
+ 			memcpy(ctx->hdr_store, start, remain);
+ 			ctx->bytes_in_header = remain;
+ 			break;
+ 		}
+ 		current = -1;
+@@ -649,10 +674,12 @@
+ 		//we have some potential bytes of a start code in the store, copy some more bytes and check if valid start code.
+ 		//if not, dispatch these bytes as continuation of the data
+ 		if (ctx->bytes_in_header) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 
+ 			memcpy(ctx->hdr_store + ctx->bytes_in_header, start, 8 - ctx->bytes_in_header);
+ 			current = mpgviddmx_next_start_code(ctx->hdr_store, 8);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 			//no start code in stored buffer
+ 			if ((current<0) || (current >= (s32) ctx->bytes_in_header) )  {
+ 				if (ctx->opid) {

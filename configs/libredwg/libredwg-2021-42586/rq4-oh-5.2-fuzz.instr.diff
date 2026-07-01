@@ -1,0 +1,77 @@
+diff --git a/src/decode_r2007.c b/src/decode_r2007.c
+index 3b5af4c..daeef17 100644
+--- a/src/decode_r2007.c
++++ b/src/decode_r2007.c
+@@ -528,7 +528,15 @@
+       length = 0;
+ 
+       if (src >= src_end)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-        return 0;
++        {
++          if (dst == dst_end)
++            return 0;
++          LOG_ERROR ("Decompression error: unexpected end of input");
++          return DWG_ERR_INTERNALERROR;
++        }
++}
+ 
+       opcode = *src++;
+ 
+@@ -568,6 +573,13 @@
+         }
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  if (dst != dst_end)
++    {
++      LOG_ERROR ("Decompression error: premature end of input");
++      return DWG_ERR_INTERNALERROR;
++    }
++
+   return 0;
+ }
+ 
+@@ -803,6 +814,23 @@
+           return DWG_ERR_VALUEOUTOFBOUNDS;
+         }
+ 
++      /* Ensure the (offset, uncomp_size) window fits into the backing
++         allocation (max_decomp_size). The per-page decompressor only knows
++         about its dst_size, but dst is a pointer into the section buffer.
++         A crafted DWG can otherwise make us write past the end of 'decomp'. */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++      if ((uint64_t)section_page->uncomp_size > max_decomp_size
++          || (uint64_t)section_page->offset
++                 > (max_decomp_size - (uint64_t)section_page->uncomp_size))
++        {
++          free (decomp);
++          LOG_ERROR ("Invalid section page window: offset=%" PRIu64
++                     " uncomp_size=%u max=%" PRIu64,
++                     (uint64_t)section_page->offset, section_page->uncomp_size,
++                     max_decomp_size)
++          return DWG_ERR_VALUEOUTOFBOUNDS;
++        }
++
+       dat->byte = page->offset;
+       // only if compressed. TODO: Isn't there a compressed flag as with 2004+?
+       // theoretically the sizes could still be the same.
+@@ -820,6 +847,17 @@
+         }
+       else
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++          if ((uint64_t)dat->byte + (uint64_t)section_page->uncomp_size
++              > (uint64_t)dat->size)
++            {
++              free (decomp);
++              LOG_ERROR ("Invalid page read: byte=%lu + size=%u > %lu",
++                         (unsigned long)dat->byte,
++                         section_page->uncomp_size,
++                         (unsigned long)dat->size)
++              return DWG_ERR_VALUEOUTOFBOUNDS;
++            }
+           memcpy (&decomp[section_page->offset], &dat->chain[dat->byte],
+                   section_page->uncomp_size);
+         }

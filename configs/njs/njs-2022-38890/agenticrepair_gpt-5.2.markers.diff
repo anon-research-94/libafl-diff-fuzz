@@ -1,0 +1,69 @@
+diff --git a/src/njs_string.c b/src/njs_string.c
+index 83cede5..e312433 100644
+--- a/src/njs_string.c
++++ b/src/njs_string.c
+@@ -2528,20 +2528,22 @@
+ const u_char *
+ njs_string_offset(const u_char *start, const u_char *end, size_t index)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     uint32_t    *map;
+     njs_uint_t  skip;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     if (index >= NJS_STRING_MAP_STRIDE) {
+         map = njs_string_map_start(end);
+ 
+         if (map[0] == 0) {
+             njs_string_offset_map_init(start, end - start);
+         }
+ 
+         start += map[index / NJS_STRING_MAP_STRIDE - 1];
+     }
+ 
+     for (skip = index % NJS_STRING_MAP_STRIDE; skip != 0; skip--) {
+         start = njs_utf8_next(start, end);
+     }
+ 
+@@ -2556,37 +2557,41 @@
+ uint32_t
+ njs_string_index(njs_string_prop_t *string, uint32_t offset)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     uint32_t      *map, last, index;
+     const u_char  *p, *start, *end;
+ 
+     if (string->size == string->length) {
+         return offset;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     last = 0;
+     index = 0;
+ 
+     if (string->length > NJS_STRING_MAP_STRIDE) {
+ 
+         end = string->start + string->size;
+         map = njs_string_map_start(end);
+ 
+         if (map[0] == 0) {
+             njs_string_offset_map_init(string->start, string->size);
+         }
+ 
+         while (index + NJS_STRING_MAP_STRIDE < string->length
+                && *map <= offset)
+         {
+             last = *map++;
+             index += NJS_STRING_MAP_STRIDE;
+         }
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     p = string->start + last;
+     start = string->start + offset;
+     end = string->start + string->size;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     while (p < start) {
+         index++;
+         p = njs_utf8_next(p, end);

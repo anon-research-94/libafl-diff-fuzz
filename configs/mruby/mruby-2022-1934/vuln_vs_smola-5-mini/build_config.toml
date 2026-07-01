@@ -1,0 +1,36 @@
+# build_config.toml — CVE-2022-1934 (mruby hash_new_from_values UAF)
+# vuln_vs_secbench: v1 = unpatched, v2 = model_patch
+#
+# model_patch renames hash_new_from_values → hash_new_from_regs and changes
+# its signature to take an index instead of a regs+offset pointer (so that
+# reg-base reloads after GC don't invalidate the callee's pointer).  A
+# single anchor on the unchanged first-body line fires on every invocation.
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/smola_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# Unchanged first body line of the (renamed) helper — fires on every call.
+[harness]
+map_size    = 131072

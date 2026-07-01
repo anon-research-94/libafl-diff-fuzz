@@ -1,0 +1,12 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 08d497f..673e025 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -4121,6 +4125,7 @@
+         AcquireNextImage(image_info,image,exception);
+         if (GetNextImageInList(image) == (Image *) NULL)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             image=DestroyImageList(image);
+             return((Image *) NULL);
+           }

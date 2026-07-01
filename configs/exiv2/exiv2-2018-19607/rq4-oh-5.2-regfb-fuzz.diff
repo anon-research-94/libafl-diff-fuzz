@@ -1,0 +1,102 @@
+diff --git a/src/easyaccess.cpp b/src/easyaccess.cpp
+index 1eed30c..09328b9 100644
+--- a/src/easyaccess.cpp
++++ b/src/easyaccess.cpp
+@@ -39,7 +39,7 @@ namespace {
+       @param count Number of elements in the array
+      */
+     ExifData::const_iterator findMetadatum(const ExifData& ed,
+-                                           const char* keys[],
++                                           const char* const keys[],
+                                            int count)
+     {
+         for (int i = 0; i < count; ++i) {
+@@ -132,11 +132,15 @@ namespace Exiv2 {
+         for (int idx = 0; idx < cnt; ) {
+             md = findMetadatum(ed, keys + idx, cnt - idx);
+             if (md == ed.end()) break;
+-            std::ostringstream os;
+-            md->write(os, &ed);
+-            bool ok = false;
+-            iso_val = parseLong(os.str(), ok);
+-            if (ok && iso_val > 0) break;
++
++            // Keep legacy behavior: prefer the first tag whose value isn't "0".
++            // Avoid parsing/formatting round-trips (which can change output selection
++            // for multi-value tags), and keep crash-safety by never dereferencing ed.end().
++            if (md->toString() != "0") {
++                iso_val = md->toLong(0);
++                break;
++            }
++
+             while (strcmp(keys[idx++], md->key().c_str()) != 0 && idx < cnt) {}
+             md = ed.end();
+         }
+@@ -144,38 +148,46 @@ namespace Exiv2 {
+         // there is either a possible ISO "overflow" or no legacy
+         // ISO tag at all. Check for SensitivityType tag and the referenced
+         // ISO value (see EXIF 2.3 Annex G)
+-        long iso_tmp_val = -1;
+-        while (iso_tmp_val == -1 && (iso_val == 65535 || md == ed.end())) {
++        while (iso_val == 65535 || md == ed.end()) {
+             ExifData::const_iterator md_st = findMetadatum(ed, sensitivityType, 1);
+             // no SensitivityType? exit with existing data
+             if (md_st == ed.end())
+                 break;
+-            // otherwise pick up actual value and grab value accordingly
+-            std::ostringstream os;
+-            md_st->write(os, &ed);
+-            bool ok = false;
+-            long st_val = parseLong(os.str(), ok);
+-            // SensivityType out of range or cannot be parsed properly
+-            if (!ok || st_val < 1 || st_val > 7)
++
++            const long st_val = md_st->toLong(0);
++            // SensivityType out of range or not available
++            if (st_val < 1 || st_val > 7)
+                 break;
++
+             // pick up list of ISO tags, and check for at least one of
+             // them available.
+-            const SensKeyNameList *sensKeys = &sensitivityKey[st_val - 1];
++            const SensKeyNameList* sensKeys = &sensitivityKey[st_val - 1];
+             md_st = ed.end();
+-            for (int idx = 0; idx < sensKeys->count; md_st = ed.end()) {
+-                md_st = findMetadatum(ed, const_cast<const char**>(sensKeys->keys), sensKeys->count);
+-                if (md_st == ed.end())
+-                    break;
+-                std::ostringstream os_iso;
+-                md_st->write(os_iso, &ed);
+-                ok = false;
+-                iso_tmp_val = parseLong(os_iso.str(), ok);
+-                // something wrong with the value
+-                if (ok || iso_tmp_val > 0) {
++            for (int idx = 0; idx < sensKeys->count; ) {
++                // Search remaining ISO-related tags referenced by SensitivityType.
++                md_st = findMetadatum(ed, sensKeys->keys + idx, sensKeys->count - idx);
++                if (md_st == ed.end()) break;
++
++                if (md_st->toString() != "0") {
+                     md = md_st;
+                     break;
+                 }
+-                while (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) != 0 && idx < cnt) {}
++
++                // Advance idx past the key we just processed (bounded by sensKeys->count).
++                while (idx < sensKeys->count) {
++                    const char* k = sensKeys->keys[idx];
++                    if (k == nullptr) {
++                        ++idx;
++                        continue;
++                    }
++                    if (strcmp(k, md_st->key().c_str()) == 0) {
++                        ++idx;
++                        break;
++                    }
++                    ++idx;
++                }
++
++                md_st = ed.end();
+             }
+             break;
+         }

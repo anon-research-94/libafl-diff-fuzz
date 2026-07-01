@@ -1,0 +1,127 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..bf7a7e1 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -252,16 +252,12 @@
+ 
+     #define MD_UNREACHABLE()        MD_ASSERT(1 == 0)
+ #else
+-    #ifdef __GNUC__
+-        #define MD_ASSERT(cond)     do { if(!(cond)) __builtin_unreachable(); } while(0)
+-        #define MD_UNREACHABLE()    do { __builtin_unreachable(); } while(0)
+-    #elif defined _MSC_VER  &&  _MSC_VER > 120
+-        #define MD_ASSERT(cond)     do { __assume(cond); } while(0)
+-        #define MD_UNREACHABLE()    do { __assume(0); } while(0)
+-    #else
+-        #define MD_ASSERT(cond)     do {} while(0)
+-        #define MD_UNREACHABLE()    do {} while(0)
+-    #endif
++    /* In non-debug builds, do not use compiler hints like __builtin_unreachable()
++     * or __assume() on conditions influenced by untrusted input. Those can
++     * introduce undefined behavior by letting the compiler optimize away
++     * bounds checks. */
++    #define MD_ASSERT(cond)         do { if(!(cond)) { /*noop*/ } } while(0)
++    #define MD_UNREACHABLE()        do { /*noop*/ } while(0)
+ #endif
+ 
+ 
+@@ -344,10 +340,11 @@
+ static int
+ md_text_with_null_replacement(MD_CTX* ctx, MD_TEXTTYPE type, const CHAR* str, SZ size)
+ {
+-    OFF off = 0;
+     int ret = 0;
+ 
+-    while(1) {
++    while(size > 0) {
++        OFF off = 0;
++
+         while(off < size  &&  str[off] != _T('\0'))
+             off++;
+ 
+@@ -358,17 +355,22 @@
+ 
+             str += off;
+             size -= off;
+-            off = 0;
+         }
+ 
+-        if(off >= size)
++        if(size == 0)
+             return 0;
+ 
++        /* Replace the NUL byte with MD_TEXT_NULLCHAR and skip it. */
++        MD_ASSERT(str[0] == _T('\0'));
+         ret = ctx->parser.text(MD_TEXT_NULLCHAR, _T(""), 1, ctx->userdata);
+         if(ret != 0)
+             return ret;
+-        off++;
++
++        str++;
++        size--;
+     }
++
++    return 0;
+ }
+ 
+ 
+@@ -4831,14 +4833,37 @@
+ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+ {
+     void* ptr;
++    size_t needed;
++    size_t new_alloc;
++
++    /* Be robust against integer overflow or invalid sizes. */
++    if(n_bytes <= 0)
++        return NULL;
+ 
+-    if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
++    needed = (size_t) ctx->n_block_bytes + (size_t) n_bytes;
++
++    /* Check for overflow when converting back to int. */
++    if(needed > (size_t) INT_MAX)
++        return NULL;
++
++    if((size_t) ctx->alloc_block_bytes < needed) {
+         void* new_block_bytes;
+ 
+-        ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+-                ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+-                : 512);
+-        new_block_bytes = realloc(ctx->block_bytes, ctx->alloc_block_bytes);
++        new_alloc = (ctx->alloc_block_bytes > 0 ? (size_t) ctx->alloc_block_bytes : 512u);
++        while(new_alloc < needed) {
++            size_t inc = new_alloc / 2;
++            if(inc < 16)
++                inc = 16;
++            if(new_alloc > (size_t) INT_MAX - inc) {
++                new_alloc = needed;
++                break;
++            }
++            new_alloc += inc;
++        }
++        if(new_alloc > (size_t) INT_MAX)
++            return NULL;
++
++        new_block_bytes = realloc(ctx->block_bytes, new_alloc);
+         if(new_block_bytes == NULL) {
+             MD_LOG("realloc() failed.");
+             return NULL;
+@@ -4851,10 +4876,16 @@
+         }
+ 
+         ctx->block_bytes = new_block_bytes;
++        ctx->alloc_block_bytes = (int) new_alloc;
+     }
+ 
+     ptr = (char*)ctx->block_bytes + ctx->n_block_bytes;
+     ctx->n_block_bytes += n_bytes;
++
++    /* Avoid returning uninitialized bytes (helps MSan and prevents UB via
++     * padding reads in some code paths). */
++    memset(ptr, 0, (size_t) n_bytes);
++
+     return ptr;
+ }
+ 

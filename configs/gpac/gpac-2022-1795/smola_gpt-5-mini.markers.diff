@@ -1,0 +1,65 @@
+diff --git a/src/scenegraph/base_scenegraph.c b/src/scenegraph/base_scenegraph.c
+index 305e7ed..65b6688 100644
+--- a/src/scenegraph/base_scenegraph.c
++++ b/src/scenegraph/base_scenegraph.c
+@@ -662,11 +662,13 @@
+ 
+ GF_Err gf_node_try_destroy(GF_SceneGraph *sg, GF_Node *pNode, GF_Node *parentNode)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (!sg) return GF_BAD_PARAM;
+ 	/*if node has been destroyed, don't even look at it*/
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	if (gf_list_find(sg->exported_nodes, pNode)>=0) return GF_OK;
+ 	if (!pNode || !pNode->sgprivate->num_instances) return GF_OK;
+ 	return gf_node_unregister(pNode, parentNode);
+ }
+ 
+ GF_EXPORT
+diff --git a/src/scenegraph/commands.c b/src/scenegraph/commands.c
+index 505719d..bfe4de7 100644
+--- a/src/scenegraph/commands.c
++++ b/src/scenegraph/commands.c
+@@ -61,7 +61,8 @@
+ 
+ 			switch (inf->fieldType) {
+ 			case GF_SG_VRML_SFNODE:
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 				if (inf->new_node) gf_node_try_destroy(com->in_scene, inf->new_node, NULL);
+ 				break;
+ 			case GF_SG_VRML_MFNODE:
+ 				if (inf->field_ptr) {
+@@ -70,6 +74,7 @@
+ 					while (child) {
+ 						GF_ChildNodeItem *cur = child;
+ 						gf_node_try_destroy(com->in_scene, child->node, NULL);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 						child = child->next;
+ 						gf_free(cur);
+ 					}
+@@ -88,14 +94,17 @@
+ 			GF_CommandField *inf = (GF_CommandField *)gf_list_get(com->command_fields, 0);
+ 			gf_list_rem(com->command_fields, 0);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 			if (inf->new_node)
+ 				gf_node_try_destroy(com->in_scene, inf->new_node, NULL);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 			else if (inf->node_list) {
+ 				GF_ChildNodeItem *child;
+ 				child = inf->node_list;
+ 				while (child) {
+ 					GF_ChildNodeItem *cur = child;
+ 					gf_node_try_destroy(com->in_scene, child->node, NULL);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 					child = child->next;
+ 					gf_free(cur);
+ 				}
+@@ -118,6 +129,7 @@
+ 
+ 	if (com->node) {
+ 		gf_node_try_destroy(com->in_scene, com->node, NULL);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 	}
+ 
+ 	if (com->del_proto_list) gf_free(com->del_proto_list);

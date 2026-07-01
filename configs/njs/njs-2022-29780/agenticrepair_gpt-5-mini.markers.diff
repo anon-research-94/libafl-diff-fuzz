@@ -1,0 +1,188 @@
+diff --git a/nginx/ngx_js_fetch.c b/nginx/ngx_js_fetch.c
+index ba36f87..c88f590 100644
+--- a/nginx/ngx_js_fetch.c
++++ b/nginx/ngx_js_fetch.c
+@@ -2234,10 +2234,12 @@
+ 
+     length = 0;
+     headers = http->headers.elts;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+     for (i = 0; i < http->headers.nelts; i++) {
+         h = &headers[i];
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         start = njs_vm_array_start(vm, keys);
+ 
+         for (k = 0; k < length; k++) {
+             njs_value_string_get(njs_argument(start, k), &hdr);
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..71bb7a3 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -2700,12 +2700,14 @@
+         array = njs_array(this);
+         start = array->start;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         for (i = 0; i < len; i++) {
+             start[i] = slots[i].value;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         for (i = len; und-- > 0; i++) {
+             start[i] = njs_value_undefined;
+         }
+ 
+     } else {
+diff --git a/src/njs_disassembler.c b/src/njs_disassembler.c
+index d4c7484..1fccd05 100644
+--- a/src/njs_disassembler.c
++++ b/src/njs_disassembler.c
+@@ -170,7 +173,8 @@
+ 
+     while (n != 0) {
+         njs_printf("%V:%V\n", &code->file, &code->name);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         njs_disassemble(code->start, code->end, -1, code->lines);
+         code++;
+         n--;
+     }
+@@ -179,10 +182,11 @@
+ }
+ 
+ 
+ void
+ njs_disassemble(u_char *start, u_char *end, njs_int_t count, njs_arr_t *lines)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     u_char                       *p;
+     uint32_t                     line;
+     njs_str_t                    *name;
+     njs_uint_t                   n;
+@@ -212,6 +215,7 @@
+     njs_vmcode_try_trampoline_t  *try_tramp;
+     njs_vmcode_function_frame_t  *function;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     /*
+      * On some 32-bit platform uintptr_t is int and compilers warn
+      * about %l format modifier.  size_t has the size as pointer so
+@@ -220,9 +226,11 @@
+ 
+     p = start;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     while (((p < end) && (count == -1)) || (count-- > 0)) {
+         operation = *(njs_vmcode_operation_t *) p;
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+         line = njs_lookup_line(lines, p - start);
+ 
+         if (operation == NJS_VMCODE_ARRAY) {
+             array = (njs_vmcode_array_t *) p;
+diff --git a/src/njs_error.c b/src/njs_error.c
+index 96952ed..518836b 100644
+--- a/src/njs_error.c
++++ b/src/njs_error.c
+@@ -1286,6 +1286,7 @@
+     njs_native_frame_t *native_frame)
+ {
+     njs_int_t              ret;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     njs_vm_code_t          *code;
+     njs_function_t         *function;
+     njs_backtrace_entry_t  *be;
+@@ -1315,16 +1316,17 @@
+         return NJS_OK;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+     code = njs_lookup_code(vm, native_frame->pc);
+ 
+     if (code != NULL) {
+         be->name = code->name;
+         be->line = njs_lookup_line(code->lines, native_frame->pc - code->start);
+         if (!vm->options.quiet) {
+             be->file = code->file;
+         }
+ 
+         return NJS_OK;
+     }
+ 
+     be->name = njs_entry_unknown;
+diff --git a/src/njs_generator.c b/src/njs_generator.c
+index 6d775f6..4d803e7 100644
+--- a/src/njs_generator.c
++++ b/src/njs_generator.c
+@@ -835,9 +817,10 @@
+     n = 0;
+     map = NULL;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+     if (lines != NULL) {
+         n = lines->items;
+         map = (njs_vm_line_num_t *) lines->start;
+     }
+ 
+     while (n != 0) {
+diff --git a/src/njs_module.c b/src/njs_module.c
+index 78206b3..16e29a5 100644
+--- a/src/njs_module.c
++++ b/src/njs_module.c
+@@ -118,7 +118,8 @@
+     length = info->name.length;
+ 
+     if (dir != NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+         length += dir->length;
+ 
+         if (length == 0) {
+             return NJS_DECLINED;
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index 6b10200..ec47865 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -700,7 +683,8 @@
+                 ret = njs_object_prop_define(vm, value1, &name, function,
+                                              accessor->type);
+                 if (njs_slow_path(ret != NJS_OK)) {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+                     goto error;
+                 }
+ 
+                 ret = sizeof(njs_vmcode_prop_accessor_t);
+@@ -779,12 +757,15 @@
+                 }
+ 
+                 if (njs_slow_path(!njs_is_function(&dst))) {
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+                     ret = njs_value_to_key(vm, &dst, value2);
+                     if (njs_slow_path(ret != NJS_OK)) {
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+                         goto error;
+                     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+                     njs_key_string_get(vm, &dst, &string);
+                     njs_type_error(vm,
+                                "(intermediate value)[\"%V\"] is not a function",
+                                &string);
+@@ -950,8 +918,9 @@
+                 if (njs_is_valid(value1)) {
+                     value1 = njs_mp_alloc(vm->mem_pool, sizeof(njs_value_t));
+                     if (njs_slow_path(value1 == NULL)) {
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+                         njs_memory_error(vm);
+                         goto error;
+                     }
+ 
+                     njs_scope_value_set(vm, var->dst, value1);
+@@ -968,8 +935,9 @@
+ 
+                 value1 = njs_mp_alloc(vm->mem_pool, sizeof(njs_value_t));
+                 if (njs_slow_path(value1 == NULL)) {
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+                     njs_memory_error(vm);
+                     goto error;
+                 }
+ 
+                 *value1 = *value2;

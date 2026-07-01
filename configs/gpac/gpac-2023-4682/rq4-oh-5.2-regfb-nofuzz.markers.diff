@@ -1,0 +1,12 @@
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..1cb5ba8 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -508,6 +508,7 @@
+ 		u32 key;
+ 		u64 file_offset, cts;
+ 		u8 *pck_data;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		s32 size = AVI_frame_size(ctx->avi, ctx->cur_frame);
+ 		if (!size) {
+ 			AVI_read_frame(ctx->avi, NULL, &key);

@@ -1,0 +1,12 @@
+diff --git a/src/media_tools/avilib.c b/src/media_tools/avilib.c
+index 7cdca7d..bb9a9b2 100644
+--- a/src/media_tools/avilib.c
++++ b/src/media_tools/avilib.c
+@@ -1974,6 +1974,7 @@
+ 		else
+ 			gf_fseek(AVI->fdes,n,SEEK_CUR);
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 	if(!hdrl_data      ) ERR_EXIT(AVI_ERR_NO_HDRL)
+ 		if(!AVI->movi_start) ERR_EXIT(AVI_ERR_NO_MOVI)

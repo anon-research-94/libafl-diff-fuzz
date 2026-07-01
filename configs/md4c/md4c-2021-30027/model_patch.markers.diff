@@ -1,0 +1,69 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 9e720be..2858592 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -5869,7 +5869,8 @@
+ 
+         /* Check whether we are Setext underline. */
+         if(line->indent < ctx->code_indent_offset  &&  pivot_line->type == MD_LINE_TEXT
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             &&  (CH(off) == _T('=') || CH(off) == _T('-'))
+             &&  (n_parents == ctx->n_containers))
+         {
+             unsigned level;
+@@ -5882,7 +5882,8 @@
+         }
+ 
+         /* Check for thematic break line. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         if(line->indent < ctx->code_indent_offset  &&  ISANYOF(off, _T("-_*"))  &&  off >= hr_killer) {
+             if(md_is_hr_line(ctx, off, &off, &hr_killer)) {
+                 line->type = MD_LINE_HR;
+                 break;
+@@ -5946,7 +5949,8 @@
+             {
+                 /* Noop. List mark followed by a blank line cannot interrupt a paragraph. */
+             } else if(pivot_line->type == MD_LINE_TEXT  &&  n_parents == ctx->n_containers  &&
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                         (container.ch == _T('.') || container.ch == _T(')'))  &&  container.start != 1)
+             {
+                 /* Noop. Ordered list cannot interrupt a paragraph unless the start index is 1. */
+             } else {
+@@ -5987,7 +5990,8 @@
+         }
+ 
+         /* Check for ATX header. */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if(line->indent < ctx->code_indent_offset  &&  CH(off) == _T('#')) {
+             unsigned level;
+ 
+             if(md_is_atxheader_line(ctx, off, &line->beg, &off, &level)) {
+@@ -5998,7 +6003,8 @@
+         }
+ 
+         /* Check whether we are starting code fence. */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         if(CH(off) == _T('`') || CH(off) == _T('~')) {
+             if(md_is_opening_code_fence(ctx, off, &off)) {
+                 line->type = MD_LINE_FENCEDCODE;
+                 line->data = 1;
+@@ -6007,7 +6012,8 @@
+         }
+ 
+         /* Check for start of raw HTML block. */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         if(CH(off) == _T('<')  &&  !(ctx->parser.flags & MD_FLAG_NOHTMLBLOCKS))
+         {
+             ctx->html_block_type = md_is_html_block_start_condition(ctx, off);
+ 
+@@ -6028,9 +6034,10 @@
+         }
+ 
+         /* Check for table underline. */
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+         if((ctx->parser.flags & MD_FLAG_TABLES)  &&  pivot_line->type == MD_LINE_TEXT  &&
+            (CH(off) == _T('|') || CH(off) == _T('-') || CH(off) == _T(':'))  &&
+            n_parents == ctx->n_containers)
+         {
+             unsigned col_count;
+ 

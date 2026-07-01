@@ -1,0 +1,34 @@
+# build_config.toml — CVE-2021-3962 (foundation)
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff
+#
+# agentic-5.2 patch has 4 meaningful hunks across coders/jpeg.c:
+#   H1: ReadICCProfile — moves error_manager->profile=NULL earlier + changes error/return semantics
+#   H2: ReadIPTCProfile — changes CorruptImageError→Warning + return(FALSE)→return(TRUE)
+#   H3: ReadProfile — same CorruptImageError→Warning + return change
+#   H4: ReadJPEGImage — adds zero-dimension fallback + downgrades exception severity
+#
+# Anchors (all unique in unpatched and agentic-patched source):
+#   H1: "length-=14"                          (ReadICCProfile, stable line before profile alloc)
+#   H2: "The IPTC profile is actually an 8bim" (ReadIPTCProfile, comment after the if-block)
+#   H3: "if (marker == 1)"                    (ReadProfile, stable line after the error block)
+#   H4: "error_manager.profile=DestroyStringInfo" (ReadJPEGImage setjmp recovery block)
+
+[source]
+src_dir    = "/src/imagemagick"
+patch_file = "/testcase/smola_gpt-5.2.diff"
+
+patch_file_v1 = "/testcase/dev_patch.diff"
+[output]
+v1_bin = "/work/v1/bin/magick"
+v2_bin = "/work/v2/bin/magick"
+
+[build_system]
+type = "autoconf"
+configure_env = { CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -fsanitize=address -fsanitize-address-use-after-scope -O1" }
+configure_args = ["--disable-openmp", "--without-threads", "--disable-shared", "--disable-docs"]
+clean_before    = false
+clean_before_v2 = false
+binary          = "utilities/magick"
+
+[harness]
+map_size = 131072

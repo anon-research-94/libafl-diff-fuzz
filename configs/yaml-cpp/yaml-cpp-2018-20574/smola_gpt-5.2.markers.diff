@@ -1,0 +1,45 @@
+diff --git a/include/yaml-cpp/exceptions.h b/include/yaml-cpp/exceptions.h
+index 9c96859..78740f8 100644
+--- a/include/yaml-cpp/exceptions.h
++++ b/include/yaml-cpp/exceptions.h
+@@ -40,6 +40,6 @@
+ const char* const END_OF_MAP_FLOW = "end of map flow not found";
+ const char* const END_OF_SEQ = "end of sequence not found";
+ const char* const END_OF_SEQ_FLOW = "end of sequence flow not found";
+ const char* const MULTIPLE_TAGS =
+     "cannot assign multiple tags to the same node";
+ const char* const MULTIPLE_ANCHORS =
+diff --git a/src/singledocparser.cpp b/src/singledocparser.cpp
+index a27c1c3..4158ea9 100644
+--- a/src/singledocparser.cpp
++++ b/src/singledocparser.cpp
+@@ -14,11 +14,11 @@
+ #include "yaml-cpp/null.h"
+ 
+ namespace YAML {
+ SingleDocParser::SingleDocParser(Scanner& scanner, const Directives& directives)
+     : m_scanner(scanner),
+       m_directives(directives),
+       m_pCollectionStack(new CollectionStack),
+       m_curAnchor(0) {}
+ 
+ SingleDocParser::~SingleDocParser() {}
+ 
+@@ -55,6 +66,6 @@
+   // save location
+   Mark mark = m_scanner.peek().mark;
+ 
+   // special case: a value node by itself must be a map, with no header
+   if (m_scanner.peek().type == Token::VALUE) {
+     eventHandler.OnMapStart(mark, "?", NullAnchor, EmitterStyle::Default);
+diff --git a/src/singledocparser.h b/src/singledocparser.h
+index 2b92067..7afba85 100644
+--- a/src/singledocparser.h
++++ b/src/singledocparser.h
+@@ -59,6 +59,6 @@
+   Anchors m_anchors;
+ 
+   anchor_t m_curAnchor;
+ };
+ }
+ 

@@ -1,0 +1,68 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..86c57d1 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -60,6 +60,15 @@
+ {
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
++    /* Defensive bounds checks: values are derived from the bitstream. */
++    /* Prevent out-of-bounds access to sbr_hfadj_info[MAX_L_E][MAX_M] and QMF bands. */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (sbr->L_E[ch] > MAX_L_E)
++        return 1;
++    if (sbr->M > MAX_M)
++        return 1;
++    if ((uint16_t)sbr->kx + (uint16_t)sbr->M > 64)
++        return 1;
+ 
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+@@ -485,6 +493,15 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Safety: limiter-band bounds come from bitstream-derived tables. */
++            /* Clamp to MAX_M to avoid out-of-bounds writes into per-subband arrays. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -949,6 +965,15 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Safety: limiter-band bounds come from bitstream-derived tables. */
++            /* Clamp to MAX_M to avoid out-of-bounds writes into per-subband arrays. */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+@@ -1193,6 +1217,15 @@
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
++            /* Safety: limiter-band bounds come from bitstream-derived tables. */
++            /* Clamp to MAX_M to avoid out-of-bounds writes into per-subband arrays. */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++
++
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)

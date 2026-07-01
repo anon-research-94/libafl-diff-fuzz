@@ -1,0 +1,27 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index 2841b58..8916ef8 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -1824,17 +1824,22 @@
+     int j;
+     size_t bytesread = 0, nfunctions = 1;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     for ( j = 0; j < matvar->rank; j++ )
+         nfunctions *= matvar->dims[j];
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+     matvar->data = malloc(nfunctions*sizeof(matvar_t *));
+     if ( matvar->data != NULL ) {
+         size_t i;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         matvar_t **functions = (matvar_t**)matvar->data;;
+         matvar->data_size = sizeof(matvar_t *);
+         matvar->nbytes    = nfunctions*matvar->data_size;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         for ( i = 0; i < nfunctions; i++ )
+             functions[i] = Mat_VarReadNextInfo(mat);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     } else {
+         bytesread = 0;
+         matvar->data_size = 0;

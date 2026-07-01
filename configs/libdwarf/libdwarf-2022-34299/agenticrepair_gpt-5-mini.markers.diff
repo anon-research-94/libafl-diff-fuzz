@@ -1,0 +1,53 @@
+diff --git a/src/lib/libdwarf/dwarf_form.c b/src/lib/libdwarf/dwarf_form.c
+index 8e8e230..e8cb621 100644
+--- a/src/lib/libdwarf/dwarf_form.c
++++ b/src/lib/libdwarf/dwarf_form.c
+@@ -607,7 +607,10 @@
+     int res = 0;
+ 
+     targ_is_info = attr->ar_cu_context->cc_is_info;
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     memcpy(sig8,attr->ar_debug_ptr,sizeof(*sig8));
++}
+     res = dwarf_find_die_given_sig8(attr->ar_dbg,
+         sig8,&targdie,&targ_is_info,error);
+     if (res != DW_DLV_OK) {
+@@ -696,22 +701,26 @@
+     switch (attr->ar_attribute_form) {
+ 
+     case DW_FORM_ref1:
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         offset = *(Dwarf_Small *) attr->ar_debug_ptr;
+         goto fixoffset;
+ 
+     case DW_FORM_ref2:
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         READ_UNALIGNED_CK(dbg, offset, Dwarf_Unsigned,
+             attr->ar_debug_ptr, DWARF_HALF_SIZE,
+             error,section_end);
+         goto fixoffset;
+ 
+     case DW_FORM_ref4:
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         READ_UNALIGNED_CK(dbg, offset, Dwarf_Unsigned,
+             attr->ar_debug_ptr, DWARF_32BIT_SIZE,
+             error,section_end);
+         goto fixoffset;
+ 
+     case DW_FORM_ref8:
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         READ_UNALIGNED_CK(dbg, offset, Dwarf_Unsigned,
+             attr->ar_debug_ptr, DWARF_64BIT_SIZE,
+             error,section_end);
+@@ -837,7 +858,10 @@
+         Dwarf_Bool t_is_info = TRUE;
+         Dwarf_Unsigned t_offset = 0;
+ 
++{
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         memcpy(&sig8,attr->ar_debug_ptr,sizeof(Dwarf_Sig8));
++}
+         res = find_sig8_target_as_global_offset(attr,
+             &sig8,&t_is_info,&t_offset,error);
+         if (res == DW_DLV_ERROR) {

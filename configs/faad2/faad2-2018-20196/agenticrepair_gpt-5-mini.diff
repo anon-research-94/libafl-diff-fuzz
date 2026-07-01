@@ -1,0 +1,230 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..2c9a76e 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -598,12 +598,12 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                  */
+                 if (S_index_mapped == 0)
+                 {
+-                    S_M[m] = LOG2_MIN_INF; /* -inf */
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = LOG2_MIN_INF; /* -inf */
+                 } else {
+-                    S_M[m] = E_orig - Q_orig_plus1;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = E_orig - Q_orig_plus1;
+ 
+                     /* accumulate sinusoid part of the total energy */
+-                    den += pow2_int(S_M[m]);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += pow2_int(S_M[m - sbr->kx]);
+                 }
+ 
+ 
+@@ -628,8 +628,8 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
+-                    Q_M_lim[m] = Q_M;
+-                    G_lim[m] = G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G;
+ 
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
+@@ -637,13 +637,13 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                     }
+                 } else {
+                     /* G > G_max */
+-                    Q_M_lim[m] = Q_M + G_max - G;
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M + G_max - G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+ 
+                     /* accumulate limited Q_M */
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
+-                        den += pow2_int(Q_M_lim[m]);
++                        if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += pow2_int(Q_M_lim[m - sbr->kx]);
+                     }
+                 }
+ 
+@@ -670,18 +670,18 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = pow2_fix((G_lim[m] + G_boost) >> 1);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = pow2_fix((G_lim[m] + G_boost) >> 1);
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
+-                adj->G_lim_boost[l][m] = pow2_fix(G_lim[m] + G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = pow2_fix(G_lim[m] + G_boost);
+ #endif
+-                adj->Q_M_lim_boost[l][m] = pow2_fix((Q_M_lim[m] + G_boost) >> 1);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = pow2_fix((Q_M_lim[m] + G_boost) >> 1);
+ 
+-                if (S_M[m] != LOG2_MIN_INF)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != LOG2_MIN_INF))
+                 {
+-                    adj->S_M_boost[l][m] = pow2_int((S_M[m] + G_boost) >> 1);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) { adj->S_M_boost[l][m - sbr->kx] = pow2_int((S_M[m - sbr->kx] + G_boost) >> 1); }
+                 } else {
+                     adj->S_M_boost[l][m] = 0;
+                 }
+@@ -953,6 +953,9 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 if ((m + sbr->kx) < sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+                     current_res_band_size++;
+@@ -980,6 +983,9 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+             for (m = ml1; m < ml2; m++)
+             {
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 real_t G;
+                 real_t E_curr, E_orig;
+                 real_t Q_orig, Q_orig_plus1;
+@@ -1057,9 +1063,9 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                  */
+                 if (S_index_mapped == 0)
+                 {
+-                    S_M[m] = LOG2_MIN_INF; /* -inf */
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = LOG2_MIN_INF; /* -inf */
+                 } else {
+-                    S_M[m] = E_orig - Q_orig_plus1;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) S_M[m - sbr->kx] = E_orig - Q_orig_plus1;
+ 
+                     /* accumulate sinusoid part of the total energy */
+                     den += pow2(S_M[m]);
+@@ -1087,8 +1093,8 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
+-                    Q_M_lim[m] = QUANTISE2REAL(Q_M);
+-                    G_lim[m] = QUANTISE2REAL(G);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = QUANTISE2REAL(Q_M);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = QUANTISE2REAL(G);
+ 
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     {
+@@ -1096,8 +1102,8 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                     }
+                 } else {
+                     /* G > G_max */
+-                    Q_M_lim[m] = QUANTISE2REAL(Q_M) + G_max - QUANTISE2REAL(G);
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = QUANTISE2REAL(Q_M) + G_max - QUANTISE2REAL(G);
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+ 
+                     /* accumulate limited Q_M */
+                     if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+@@ -1127,22 +1133,25 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+ 
+             for (m = ml1; m < ml2; m++)
+             {
++                int idx = (int)m - (int)sbr->kx;
++                if (idx < 0 || idx >= (int)sbr->M)
++                    continue;
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = QUANTISE2REAL(pow2((G_lim[m] + G_boost) / 2.0));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2((G_lim[m] + G_boost) / 2.0));
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
+-                adj->G_lim_boost[l][m] = QUANTISE2REAL(pow2(G_lim[m] + G_boost));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2(G_lim[m] + G_boost));
+ #endif
+-                adj->Q_M_lim_boost[l][m] = QUANTISE2REAL(pow2((Q_M_lim[m] + 10 + G_boost) / 2.0));
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = QUANTISE2REAL(pow2((Q_M_lim[m] + 10 + G_boost) / 2.0));
+ 
+-                if (S_M[m] != LOG2_MIN_INF)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != LOG2_MIN_INF))
+                 {
+-                    adj->S_M_boost[l][m] = QUANTISE2REAL(pow2((S_M[m] + 10 + G_boost) / 2.0));
++                    adj->S_M_boost[l][idx] = QUANTISE2REAL(pow2((S_M[m] + 10 + G_boost) / 2.0));
+                 } else {
+-                    adj->S_M_boost[l][m] = 0;
++                    adj->S_M_boost[l][idx] = 0;
+                 }
+             }
+         }
+@@ -1308,16 +1317,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                 /* and apply the limiter */
+                 if (G_max > G)
+                 {
+-                    Q_M_lim[m] = Q_M;
+-                    G_lim[m] = G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G;
+                 } else {
+-                    Q_M_lim[m] = Q_M * G_max / G;
+-                    G_lim[m] = G_max;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) Q_M_lim[m - sbr->kx] = Q_M * G_max / G;
++                    if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) G_lim[m - sbr->kx] = G_max;
+                 }
+ 
+ 
+                 /* accumulate the total energy */
+-                den += sbr->E_curr[ch][m][l] * G_lim[m];
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) den += sbr->E_curr[ch][m][l] * G_lim[m - sbr->kx]; else den += sbr->E_curr[ch][m][l] * 0;
+                 if ((S_index_mapped == 0) && (l != sbr->l_A[ch]))
+                     den += Q_M_lim[m];
+             }
+@@ -1330,16 +1339,16 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+-                adj->G_lim_boost[l][m] = sqrt(G_lim[m] * G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = sqrt(G_lim[m] * G_boost);
+ #else
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
+-                adj->G_lim_boost[l][m] = G_lim[m] * G_boost;
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = G_lim[m] * G_boost;
+ #endif
+-                adj->Q_M_lim_boost[l][m] = sqrt(Q_M_lim[m] * G_boost);
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->Q_M_lim_boost[l][m - sbr->kx] = sqrt(Q_M_lim[m] * G_boost);
+ 
+-                if (S_M[m] != 0)
++                if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M) && (S_M[m - sbr->kx] != 0))
+                 {
+                     adj->S_M_boost[l][m] = sqrt(S_M[m] * G_boost);
+                 } else {
+@@ -1502,9 +1511,9 @@ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg,
+                  m < sbr->f_table_lim[sbr->bs_limiter_bands][k+1]; m++)
+             {
+ #ifdef FIXED_POINT
+-                 adj->G_lim_boost[l][m] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
++                 if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
+ #else
+-                 adj->G_lim_boost[l][m] = sqrt(adj->G_lim_boost[l][m]);
++                 if ((m >= sbr->kx) && ((m - sbr->kx) < sbr->M)) adj->G_lim_boost[l][m - sbr->kx] = sqrt(adj->G_lim_boost[l][m]);
+ #endif
+             }
+         }
+diff --git a/libfaad/sbr_hfadj.h b/libfaad/sbr_hfadj.h
+index 03ef71a..f91cf5b 100644
+--- a/libfaad/sbr_hfadj.h
++++ b/libfaad/sbr_hfadj.h
+@@ -37,9 +37,9 @@ extern "C" {
+ 
+ typedef struct
+ {
+-    real_t G_lim_boost[MAX_L_E][MAX_M];
+-    real_t Q_M_lim_boost[MAX_L_E][MAX_M];
+-    real_t S_M_boost[MAX_L_E][MAX_M];
++    real_t G_lim_boost[MAX_L_E][64];
++    real_t Q_M_lim_boost[MAX_L_E][64];
++    real_t S_M_boost[MAX_L_E][64];
+ } sbr_hfadj_info;
+ 
+ 

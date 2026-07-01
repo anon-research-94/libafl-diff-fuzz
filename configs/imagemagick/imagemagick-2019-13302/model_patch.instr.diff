@@ -1,0 +1,37 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+index 24b3824..47c3ccd 100644
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -164,6 +164,10 @@
+   MagickOffsetType
+     progress;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  size_t
++    number_channels;
++
+   ssize_t
+     y;
+ 
+@@ -216,6 +219,11 @@
+     }
+   Cr_image=complex_images;
+   Ci_image=complex_images->next;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  number_channels=MagickMin(MagickMin(MagickMin(
++    Ar_image->number_channels,Ai_image->number_channels),MagickMin(
++    Br_image->number_channels,Bi_image->number_channels)),MagickMin(
++    Cr_image->number_channels,Ci_image->number_channels));
+   Ar_view=AcquireVirtualCacheView(Ar_image,exception);
+   Ai_view=AcquireVirtualCacheView(Ai_image,exception);
+   Br_view=AcquireVirtualCacheView(Br_image,exception);
+@@ -263,7 +270,8 @@
+       register ssize_t
+         i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-      for (i=0; i < (ssize_t) GetPixelChannels(Cr_image); i++)
++      for (i=0; i < (ssize_t) number_channels; i++)
+       {
+         switch (op)
+         {

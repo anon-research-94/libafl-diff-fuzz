@@ -1,0 +1,12 @@
+diff --git a/src/lib/libdwarf/dwarf_util.c b/src/lib/libdwarf/dwarf_util.c
+index ee2103c..775e4c8 100644
+--- a/src/lib/libdwarf/dwarf_util.c
++++ b/src/lib/libdwarf/dwarf_util.c
+@@ -921,6 +921,7 @@
+     Dwarf_Small *p = strptr;
+     Dwarf_Small *end = areaendptr;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (p < start) {
+         _dwarf_error(dbg,error,suggested_error);
+         return DW_DLV_ERROR;

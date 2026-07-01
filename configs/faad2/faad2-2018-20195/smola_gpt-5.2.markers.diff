@@ -1,0 +1,56 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..805d592 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -167,6 +167,7 @@
+                   uint8_t object_type, uint16_t frame_len)
+ {
+     int16_t i;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
+     const real_t *window_long = NULL;
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..0940b6d 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -93,6 +93,7 @@
+     real_t COR[2];
+     real_t VAR[2];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     r[0] = inv_quant_pred(state->r[0]);
+     r[1] = inv_quant_pred(state->r[1]);
+     COR[0] = inv_quant_pred(state->COR[0]);
+@@ -187,6 +197,7 @@
+ 
+ static void reset_pred_state(pred_state *state)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     state->r[0]   = 0;
+     state->r[1]   = 0;
+     state->COR[0] = 0;
+@@ -200,6 +213,7 @@
+     uint8_t sfb, g, b;
+     uint16_t i, offs, offs2;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     /* prediction only for long blocks */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+         return;
+@@ -227,6 +243,7 @@
+ {
+     uint16_t i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     for (i = 0; i < frame_len; i++)
+         reset_pred_state(&state[i]);
+ }
+@@ -238,6 +257,7 @@
+     uint8_t sfb;
+     uint16_t bin;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+     {
+         reset_all_predictors(state, frame_len);

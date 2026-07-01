@@ -1,0 +1,170 @@
+diff --git a/libfaad/sbr_dec.h b/libfaad/sbr_dec.h
+index 40c1d53..00d46d5 100644
+--- a/libfaad/sbr_dec.h
++++ b/libfaad/sbr_dec.h
+@@ -47,7 +47,7 @@
+ #define MAX_NTSR    32 /* max number_time_slots * rate, ok for DRM and not DRM mode */
+ 
+ /* MAX_M: maximum value for M */
+-#define MAX_M       49
++#define MAX_M       64
+ /* MAX_L_E: maximum value for L_E */
+ #define MAX_L_E      5
+ 
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..6a0c6bb 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -447,10 +447,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M+1];
++    ALIGN real_t G_lim[MAX_M+1];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M+1];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -487,7 +487,7 @@
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 if ((m + sbr->kx) < sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+@@ -518,7 +518,8 @@
+             G_max = min(G_max, limGain[3]);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 real_t G;
+                 real_t E_curr, E_orig;
+@@ -666,7 +666,8 @@
+             G_boost = min(G_boost, REAL_CONST(1.328771237) /* log2(1.584893192 ^ 2) */);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+@@ -911,10 +911,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M+1];
++    ALIGN real_t G_lim[MAX_M+1];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M+1];
+ 
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+@@ -951,7 +951,7 @@
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 if ((m + sbr->kx) < sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+@@ -978,7 +978,8 @@
+             G_max = min(G_max, QUANTISE2REAL(limGain[3]));
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 real_t G;
+                 real_t E_curr, E_orig;
+@@ -1125,7 +1125,8 @@
+             G_boost = min(G_boost, QUANTISE2REAL(1.328771237) /* log2(1.584893192 ^ 2) */);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+@@ -1159,10 +1159,12 @@
+     uint8_t current_t_noise_band = 0;
+     uint8_t S_mapped;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-    ALIGN real_t Q_M_lim[MAX_M];
+-    ALIGN real_t G_lim[MAX_M];
++    ALIGN real_t Q_M_lim[MAX_M+1];
++    ALIGN real_t G_lim[MAX_M+1];
+     ALIGN real_t G_boost;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-    ALIGN real_t S_M[MAX_M];
++    ALIGN real_t S_M[MAX_M+1];
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+     {
+@@ -1195,7 +1195,7 @@
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 if ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
+                 {
+@@ -1214,7 +1214,8 @@
+             G_max = min(G_max, 1e10);
+ 
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 real_t Q_M, G;
+                 real_t Q_div, Q_div2;
+@@ -1326,7 +1326,8 @@
+             G_boost = (acc1 + EPS) / (den + EPS);
+             G_boost = min(G_boost, 2.51188643 /* 1.584893192 ^ 2 */);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-            for (m = ml1; m < ml2; m++)
++            for (m = ml1; m < ml2 && m < sbr->M; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
+ #ifndef SBR_LOW_POWER
+diff --git a/libfaad/sbr_hfadj.h b/libfaad/sbr_hfadj.h
+index 03ef71a..9e3f6e3 100644
+--- a/libfaad/sbr_hfadj.h
++++ b/libfaad/sbr_hfadj.h
+@@ -37,9 +37,10 @@
+ 
+ typedef struct
+ {
+-    real_t G_lim_boost[MAX_L_E][MAX_M];
+-    real_t Q_M_lim_boost[MAX_L_E][MAX_M];
+-    real_t S_M_boost[MAX_L_E][MAX_M];
++    /* Arrays indexed by subband "m". Allocate one extra element to avoid out-of-bounds accesses. */
++    real_t G_lim_boost[MAX_L_E][MAX_M+1];
++    real_t Q_M_lim_boost[MAX_L_E][MAX_M+1];
++    real_t S_M_boost[MAX_L_E][MAX_M+1];
+ } sbr_hfadj_info;
+ 
+ 

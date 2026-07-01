@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_adts.c b/src/filters/reframe_adts.c
+index 80c98e5..c440c6b 100644
+--- a/src/filters/reframe_adts.c
++++ b/src/filters/reframe_adts.c
+@@ -809,6 +809,7 @@
+ 		if ((nb_blocks_per_frame==2) && !ctx->hdr.no_crc)
+ 			size -= 2;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (ctx->in_seek) {
+ 			u64 nb_samples_at_seek = (u64) (ctx->start_range * GF_M4ASampleRates[ctx->sr_idx]);
+ 			if (ctx->cts + ctx->dts_inc >= nb_samples_at_seek) {

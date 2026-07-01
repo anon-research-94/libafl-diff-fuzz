@@ -1,0 +1,27 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..a1c18dc 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -184,12 +184,14 @@
+     int64_t count = faad_get_ts();
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     /* select windows of current frame and previous frame (Sine or KBD) */
+ #ifdef LD_DEC
+     if (object_type == LD)
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];
+@@ -200,6 +217,7 @@
+     }
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ #if 0
+     for (i = 0; i < 1024; i++)
+     {

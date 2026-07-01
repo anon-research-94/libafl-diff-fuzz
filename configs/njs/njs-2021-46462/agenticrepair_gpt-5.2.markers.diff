@@ -1,0 +1,57 @@
+diff --git a/src/njs_object.c b/src/njs_object.c
+index ad03bc3..45e9146 100644
+--- a/src/njs_object.c
++++ b/src/njs_object.c
+@@ -2111,9 +2111,10 @@
+ njs_object_set_prototype(njs_vm_t *vm, njs_object_t *object,
+     const njs_value_t *value)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     const njs_object_t *proto;
+ 
+     proto = njs_object(value);
+ 
+     if (njs_slow_path(object->__proto__ == proto)) {
+         return NJS_OK;
+@@ -2128,16 +2141,19 @@
+         return NJS_OK;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     do {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if (proto == object) {
+             return NJS_ERROR;
+         }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         proto = proto->__proto__;
+ 
+     } while (proto != NULL);
+ 
+     object->__proto__ = njs_object(value);
+ 
+     return NJS_OK;
+ }
+diff --git a/src/njs_shell.c b/src/njs_shell.c
+index 8fb3cf1..fbae4da 100644
+--- a/src/njs_shell.c
++++ b/src/njs_shell.c
+@@ -894,7 +894,8 @@
+     njs_output(opts, vm, ret);
+ 
+     if (!opts->interactive && ret == NJS_ERROR) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         return NJS_ERROR;
+     }
+ 
+     for ( ;; ) {
+@@ -923,7 +927,8 @@
+             njs_output(opts, vm, ret);
+ 
+             if (!opts->interactive) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                 return NJS_ERROR;
+             }
+         }
+     }

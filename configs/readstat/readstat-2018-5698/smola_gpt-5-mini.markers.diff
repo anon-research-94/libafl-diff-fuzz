@@ -1,0 +1,51 @@
+diff --git a/src/spss/readstat_por.c b/src/spss/readstat_por.c
+index e922358..0aa2f9d 100644
+--- a/src/spss/readstat_por.c
++++ b/src/spss/readstat_por.c
+@@ -144,28 +146,33 @@
+         const char *input, size_t input_len,
+         char *output, size_t output_len,
+         uint8_t *lookup, size_t lookup_len) {
+     int offset = 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     wchar_t codepoint = 0;
+     while (1) {
+         int char_len = 0;
+         if (offset + 1 > output_len)
+             return offset;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         unsigned char val = *input;
+ 
+         if (val >= 0x20 && val < 0x7F) {
+             if (!lookup[val])
+                 return -1;
+             output[offset++] = lookup[val];
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             input++;
+         } else {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             int conversions = sscanf(input, "%lc%n", &codepoint, &char_len);
+ 
+             if (conversions == 0 || codepoint >= lookup_len || lookup[codepoint] == 0) {
+                 return -1;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             output[offset++] = lookup[codepoint];
+             input += char_len;
+         }
+     }
+     return offset;
+diff --git a/src/stata/readstat_dta_parse_timestamp.c b/src/stata/readstat_dta_parse_timestamp.c
+index 9593743..c472da7 100644
+--- a/src/stata/readstat_dta_parse_timestamp.c
++++ b/src/stata/readstat_dta_parse_timestamp.c
+@@ -317,7 +317,8 @@
+ 
+     if (cs < 40|| p != pe) {
+         if (ctx->error_handler) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+             snprintf(ctx->error_buf, sizeof(ctx->error_buf), "Invalid timestamp string (length=%d): %*s", (int)len, (int)-len, data);
+             ctx->error_handler(ctx->error_buf, ctx->user_ctx);
+         }
+         retval = READSTAT_ERROR_BAD_TIMESTAMP;

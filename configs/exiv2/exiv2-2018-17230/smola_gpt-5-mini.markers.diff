@@ -1,0 +1,44 @@
+diff --git a/src/types.cpp b/src/types.cpp
+index df50970..ee3af2d 100644
+--- a/src/types.cpp
++++ b/src/types.cpp
+@@ -132,13 +132,16 @@
+         rhs.release();
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     DataBuf::DataBuf(const byte* pData, long size)
+         : pData_(0), size_(0)
+     {
+         if (size > 0) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             pData_ = new byte[size];
+             std::memcpy(pData_, pData, size);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             size_ = size;
+         }
+     }
+ 
+@@ -151,20 +164,22 @@
+ 
+     void DataBuf::alloc(long size)
+     {
+         if (size > size_) {
+             delete[] pData_;
+             pData_ = 0;
+             size_ = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             pData_ = new byte[size];
+             size_ = size;
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+     std::pair<byte*, long> DataBuf::release()
+     {
+         std::pair<byte*, long> p = std::make_pair(pData_, size_);
+         pData_ = 0;
+         size_ = 0;
+         return p;
+     }
+ 

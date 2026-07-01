@@ -1,0 +1,62 @@
+diff --git a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+index 1822a58..d058f6f 100644
+--- a/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
++++ b/mrbgems/mruby-bin-mruby/tools/mruby/mruby.c
+@@ -369,7 +369,8 @@
+       if (!mrb_undef_p(v)) {
+         mrb_print_error(mrb);
+       }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       n = EXIT_FAILURE;
+     }
+     else if (args.check_syntax) {
+       puts("Syntax OK");
+diff --git a/src/array.c b/src/array.c
+index 07ceefb..3099de3 100644
+--- a/src/array.c
++++ b/src/array.c
+@@ -499,20 +499,25 @@
+ MRB_API void
+ mrb_ary_push(mrb_state *mrb, mrb_value ary, mrb_value elem)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   struct RArray *a = mrb_ary_ptr(ary);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   mrb_int len = ARY_LEN(a);
+ 
+   ary_modify(mrb, a);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   if (len == ARY_CAPA(a))
+     ary_expand_capa(mrb, a, len + 1);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   ARY_PTR(a)[len] = elem;
+   ARY_SET_LEN(a, len+1);
+   mrb_field_write_barrier_value(mrb, (struct RBasic*)a, elem);
+ }
+ 
+ static mrb_value
+ mrb_ary_push_m(mrb_state *mrb, mrb_value self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   mrb_int argc;
+   const mrb_value *argv;
+   mrb_int len, len2;
+@@ -527,15 +544,18 @@
+   if (ARY_CAPA(a) < len2) {
+     ary_expand_capa(mrb, a, len2);
+   }
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+   array_copy(ARY_PTR(a)+len, argv, argc);
+   ARY_SET_LEN(a, len2);
+   while (argc--) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     mrb_field_write_barrier_value(mrb, (struct RBasic*)a, *argv);
+     argv++;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+   return self;
+ }
+ 
+ MRB_API mrb_value
+ mrb_ary_pop(mrb_state *mrb, mrb_value ary)
+ {

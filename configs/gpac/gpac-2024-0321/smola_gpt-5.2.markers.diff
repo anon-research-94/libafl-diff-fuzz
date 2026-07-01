@@ -1,0 +1,35 @@
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+index 6373398..0af7558 100644
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -310,6 +310,7 @@
+ 	char *sOK;
+ 	char szLineConv[2048];
+ 	unsigned short *sptr;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 	memset(szLine, 0, sizeof(char)*lineSize);
+ 	sOK = gf_fgets(szLine, lineSize, txt_in);
+@@ -378,7 +386,8 @@
+ 			j = GF_ARRAY_LENGTH(szLineConv) -1 ;
+ 		}
+ 		szLineConv[j] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		strcpy(szLine, szLineConv);
+ 		return sOK;
+ 	}
+ 
+@@ -399,10 +407,13 @@
+ 		}
+ 	}
+ 	sptr = (u16 *)szLine;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	i = gf_utf8_wcstombs(szLineConv, 2048, (const unsigned short **) &sptr);
+ 	if (i == GF_UTF8_FAIL) i = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	szLineConv[i] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	strcpy(szLine, szLineConv);
+ 	/*this is ugly indeed: since input is UTF16-LE, there are many chances the gf_fgets never reads the \0 after a \n*/
+ 	if (unicode_type==3) gf_fgetc(txt_in);
+ 	return sOK;

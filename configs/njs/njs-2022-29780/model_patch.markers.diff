@@ -1,0 +1,13 @@
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..0b8c7b9 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -2696,7 +2696,8 @@
+         goto exception;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (njs_fast_path(fast_path)) {
+         array = njs_array(this);
+         start = array->start;
+ 

@@ -1,0 +1,120 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..976cf09 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -324,6 +324,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+@@ -352,6 +353,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
+@@ -383,6 +385,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
+@@ -408,7 +411,8 @@
+ {
+   ppm_source_ptr source = (ppm_source_ptr)sinfo;
+   register JSAMPROW ptr;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   register U_CHAR *bufferptr;
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
+   unsigned int maxval = source->maxval;
+@@ -422,16 +425,17 @@
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   if (maxval == MAXJSAMPLE) {
+     if (aindex >= 0)
+       RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(*bufferptr++,)
+   } else {
+     if (aindex >= 0)
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
+   }
+   return 1;
+ }
+@@ -451,6 +485,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
+@@ -485,6 +520,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+   return 1;
+ }
+ 
+@@ -502,6 +538,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+@@ -529,6 +566,7 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+@@ -659,11 +697,12 @@
+     if (maxval > 255) {
+       source->pub.get_pixel_rows = get_word_rgb_row;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     } else if (maxval == MAXJSAMPLE && sizeof(JSAMPLE) == sizeof(U_CHAR) &&
+                (cinfo->in_color_space == JCS_EXT_RGB
+ #if RGB_RED == 0 && RGB_GREEN == 1 && RGB_BLUE == 2 && RGB_PIXELSIZE == 3
+                 || cinfo->in_color_space == JCS_RGB
+ #endif
+                )) {
+       source->pub.get_pixel_rows = get_raw_row;
+       use_raw_buffer = TRUE;
+       need_rescale = FALSE;
+@@ -687,17 +725,19 @@
+ 
+   /* Allocate space for I/O buffer: 1 or 3 bytes or words/pixel. */
+   if (need_iobuffer) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+     if (c == '6')
+       source->buffer_width = (size_t)w * 3 *
+         ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
+     else
+       source->buffer_width = (size_t)w *
+         ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
+     source->iobuffer = (U_CHAR *)
+       (*cinfo->mem->alloc_small) ((j_common_ptr)cinfo, JPOOL_IMAGE,
+                                   source->buffer_width);
+   }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+   /* Create compressor input buffer. */
+   if (use_raw_buffer) {
+     /* For unscaled raw-input case, we can just map it onto the I/O buffer. */

@@ -1,0 +1,34 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 5f9cb02..2e339fc 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3580,6 +3580,9 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            if (redmap != (int *) NULL)
++              redmap=(int *) RelinquishMagickMemory(redmap);
+             redmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*redmap));
+             if (redmap == (int *) NULL)
+@@ -3608,6 +3610,9 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            if (greenmap != (int *) NULL)
++              greenmap=(int *) RelinquishMagickMemory(greenmap);
+             greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*greenmap));
+             if (greenmap == (int *) NULL)
+@@ -3636,6 +3640,9 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++            if (bluemap != (int *) NULL)
++              bluemap=(int *) RelinquishMagickMemory(bluemap);
+             bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*bluemap));
+             if (bluemap == (int *) NULL)

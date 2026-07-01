@@ -1,0 +1,48 @@
+diff --git a/src/lib/libdwarf/dwarf_global.c b/src/lib/libdwarf/dwarf_global.c
+index 03ee0cd..6cfe883 100644
+--- a/src/lib/libdwarf/dwarf_global.c
++++ b/src/lib/libdwarf/dwarf_global.c
+@@ -301,6 +327,7 @@
+ 
+     Dwarf_Unsigned global_count = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     /*  Used to chain the Dwarf_Global_s structs for
+         creating contiguous list of pointers to the structs. */
+     Dwarf_Chain head_chain = 0;
+@@ -384,6 +414,7 @@
+             }
+             return mres;
+         }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         pubnames_context->pu_alloc_type = context_DLA_code;
+         pubnames_context->pu_length_size = local_length_size;
+         pubnames_context->pu_length = length;
+@@ -393,8 +458,9 @@
+         pubnames_ptr_past_end_cu = pubnames_like_ptr + length;
+         pubnames_context->pu_pub_entries_end_ptr =
+             pubnames_ptr_past_end_cu;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         if ((pubnames_like_ptr + (DWARF_HALF_SIZE) ) >
+             /* A minimum size needed */
+             section_end_ptr) {
+             pubnames_error_length(dbg,error,
+@@ -554,6 +618,7 @@
+         while (die_offset_in_cu) {
+             int res = 0;
+             unsigned char *glname = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+             /*  non-zero die_offset_in_cu already read, so
+                 pubnames_like_ptr points to a string.  */
+@@ -570,8 +635,9 @@
+                 return res;
+             }
+             glname = (unsigned char *)pubnames_like_ptr;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             pubnames_like_ptr = pubnames_like_ptr +
+                 strlen((char *) pubnames_like_ptr) + 1;
+             /*  Already read offset and verified string, glname
+                 now points to the string. */
+             res = _dwarf_make_global_add_to_chain(dbg,

@@ -1,0 +1,102 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index c130b3b..c0d4cda 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1328,10 +1328,15 @@
+ 
+ static char *skip_white(char *s)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (s == NULL) {
++        return NULL;
++    }
+     while(*s)
+     {
+         if(*s == '\n' || *s == '\r') return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-        if(isspace(*s)) { ++s; continue; }
++        if(isspace((unsigned char)*s)) { ++s; continue; }
+         return s;
+     }
+     return NULL;
+@@ -1350,7 +1353,8 @@
+ 
+     while(*s)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        if( !isdigit(*s)) break;
++        if( !isdigit((unsigned char)*s)) break;
+         ++s;
+     }
+     c = *s; *s = 0; *out_n = atoi(start); *s = c;
+@@ -1368,10 +1371,12 @@
+ 
+     while(*s)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-        if(isalpha(*s) || *s == '_') { ++s; continue; }
++        if(isalpha((unsigned char)*s) || *s == '_') { ++s; continue; }
+         break;
+     }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-    c = *s; *s = 0; strncpy(out_idf, start, 255); *s = c;
++    c = *s; *s = 0; strncpy(out_idf, start, 255); out_idf[255] = 0; *s = c;
+     return s;
+ }
+ 
+@@ -1404,9 +1407,12 @@
+     {
+         char *s;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-        if(*line == '#') continue;
+-
+         s = line;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++        if (*s == '#')
++            continue;
++
+ 
+         if(format == 7)
+         {
+@@ -1481,8 +1485,12 @@
+         if( !have_wh)
+         {
+             s = skip_int(s, &ph->width);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++            if (s == NULL || *s == 0) return;
+ 
+             s = skip_int(s, &ph->height);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++            if (s == NULL || *s == 0) return;
+ 
+             have_wh = 1;
+ 
+@@ -1490,13 +1496,14 @@
+ 					
+             if(format == 2 || format == 3 || format == 5 || format == 6)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-                if (skip_int(s, &ph->maxval) != NULL) {
++                char *s_max = skip_int(s, &ph->maxval);
++                if (s_max != NULL) {
+                     if(ph->maxval > 65535) {
+                         return;
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-                    else {
+-                        break;
+-                    }
++                    break;
+                 }
+             }
+             continue;
+@@ -1505,6 +1510,8 @@
+         {
+             /* P2, P3, P5, P6: */
+             s = skip_int(s, &ph->maxval);
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
++            if (s == NULL || *s == 0) return;
+ 
+             if(ph->maxval > 65535) return;
+         }

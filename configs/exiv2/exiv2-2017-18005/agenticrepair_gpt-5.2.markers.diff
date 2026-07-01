@@ -1,0 +1,41 @@
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..dfc7cdc 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -238,28 +238,36 @@
+ 
+     std::string DataValue::toString(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         std::ostringstream os;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         os << static_cast<int>(value_[n]);
+         ok_ = !os.fail();
+         return os.str();
+     }
+ 
+     long DataValue::toLong(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         return value_[n];
+     }
+ 
+     float DataValue::toFloat(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+         return value_[n];
+     }
+ 
+     Rational DataValue::toRational(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+         ok_ = true;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         return Rational(value_[n], 1);
+     }
+ 
+     StringValueBase::StringValueBase(TypeId typeId)

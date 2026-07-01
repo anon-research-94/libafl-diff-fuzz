@@ -1,0 +1,12 @@
+diff --git a/src/class.c b/src/class.c
+index ec9c648..dd838f1 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -355,6 +355,7 @@
+ static void
+ prepare_singleton_class(mrb_state *mrb, struct RBasic *o)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   struct RClass *sc, *c;
+ 
+   if (o->c->tt == MRB_TT_SCLASS) return;

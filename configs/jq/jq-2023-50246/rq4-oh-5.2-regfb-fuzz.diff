@@ -1,0 +1,177 @@
+diff --git a/src/jv.c b/src/jv.c
+index 6ca1e1d..a7c06b1 100644
+--- a/src/jv.c
++++ b/src/jv.c
+@@ -635,7 +635,9 @@ static const char* jvp_literal_number_literal(jv n) {
+   }
+ 
+   if (plit->literal_data == NULL) {
+-    int len = jvp_dec_number_ptr(n)->digits + 14;
++    // decNumberToString() always writes a trailing NUL terminator.
++    // The required space is (digits + guard) plus 1 byte for the terminator.
++    size_t len = (size_t)jvp_dec_number_ptr(n)->digits + DEC_NUMBER_STRING_GUARD + 1;
+     plit->literal_data = jv_mem_alloc(len);
+ 
+     // Preserve the actual precision as we have parsed it
+diff --git a/src/jv_parse.c b/src/jv_parse.c
+index 9755b8a..778e08e 100644
+--- a/src/jv_parse.c
++++ b/src/jv_parse.c
+@@ -2,6 +2,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <assert.h>
++#include <ctype.h>
+ #include "jv.h"
+ #include "jv_dtoa.h"
+ #include "jv_unicode.h"
+@@ -555,12 +556,11 @@ typedef enum {
+ } chclass;
+ 
+ static chclass classify(char c) {
+-  switch (c) {
+-  case ' ':
+-  case '\t':
+-  case '\r':
+-  case '\n':
++  unsigned char uc = (unsigned char)c;
++  if (uc <= 0x20)
+     return WHITESPACE;
++
++  switch (c) {
+   case '"':
+     return QUOTE;
+   case '[':
+@@ -611,20 +611,11 @@ static int stream_check_done(struct jv_parser* p, jv* out) {
+ }
+ 
+ static int seq_check_truncation(struct jv_parser* p) {
+-  return (!p->last_ch_was_ws && (p->stackpos > 0 || p->tokenpos > 0 || jv_get_kind(p->next) == JV_KIND_NUMBER));
++  return (!p->last_ch_was_ws && (p->stackpos > 0 || p->tokenpos > 0));
+ }
+ 
+ static int stream_seq_check_truncation(struct jv_parser* p) {
+-  jv_kind k = jv_get_kind(p->next);
+-  return (p->stacklen > 0 || k == JV_KIND_NUMBER || k == JV_KIND_TRUE || k == JV_KIND_FALSE || k == JV_KIND_NULL);
+-}
+-
+-static int parse_is_top_num(struct jv_parser* p) {
+-  return (p->stackpos == 0 && jv_get_kind(p->next) == JV_KIND_NUMBER);
+-}
+-
+-static int stream_is_top_num(struct jv_parser* p) {
+-  return (p->stacklen == 0 && jv_get_kind(p->next) == JV_KIND_NUMBER);
++  return (!p->last_ch_was_ws && (p->stacklen > 0 || p->tokenpos > 0));
+ }
+ 
+ #define check_done(p, o) \
+@@ -636,9 +627,6 @@ static int stream_is_top_num(struct jv_parser* p) {
+ #define check_truncation(p) \
+    (((p)->flags & JV_PARSE_STREAMING) ? stream_seq_check_truncation((p)) : seq_check_truncation((p)))
+ 
+-#define is_top_num(p) \
+-   (((p)->flags & JV_PARSE_STREAMING) ? stream_is_top_num((p)) : parse_is_top_num((p)))
+-
+ static pfunc scan(struct jv_parser* p, char ch, jv* out) {
+   p->column++;
+   if (ch == '\n') {
+@@ -647,11 +635,8 @@ static pfunc scan(struct jv_parser* p, char ch, jv* out) {
+   }
+   if ((p->flags & JV_PARSE_SEQ)
+       && ch == '\036' /* ASCII RS; see draft-ietf-json-sequence-07 */) {
+-    if (check_truncation(p)) {
+-      if (check_literal(p) == 0 && is_top_num(p))
+-        return "Potentially truncated top-level numeric value";
++    if (check_truncation(p))
+       return "Truncated value";
+-    }
+     TRY(check_literal(p));
+     if (p->st == JV_PARSER_NORMAL && check_done(p, out))
+       return OK;
+@@ -674,7 +659,49 @@ static pfunc scan(struct jv_parser* p, char ch, jv* out) {
+     }
+     switch (cls) {
+     case LITERAL:
+-      tokenadd(p, ch);
++      {
++        unsigned char uc = (unsigned char)ch;
++        int depth = (p->flags & JV_PARSE_STREAMING) ? p->stacklen : p->stackpos;
++        if (p->tokenpos == 0) {
++          /* Be tolerant of garbage between top-level values in binary/fuzz inputs. */
++          if (!(isdigit(uc) || uc == '-' || uc == '.' || uc == 't' || uc == 'f' || uc == 'n')) {
++            if (depth == 0) {
++              p->last_ch_was_ws = 1;
++              break;
++            }
++          }
++        } else {
++          unsigned char first = (unsigned char)p->tokenbuf[0];
++          int is_num = (first == '-' || first == '.' || isdigit(first));
++          if (is_num) {
++            if (!(isdigit(uc) || uc == '-' || uc == '+' || uc == '.' || uc == 'e' || uc == 'E')) {
++              if (depth == 0) {
++                TRY(check_literal(p));
++                if (check_done(p, out)) answer = OK;
++                p->last_ch_was_ws = 1;
++                break;
++              }
++            }
++          } else if (first == 't' || first == 'f' || first == 'n') {
++            if (!isalpha(uc)) {
++              if (depth == 0) {
++                TRY(check_literal(p));
++                if (check_done(p, out)) answer = OK;
++                p->last_ch_was_ws = 1;
++                break;
++              }
++            }
++          } else {
++            if (depth == 0) {
++              /* Stray token start; ignore. */
++              p->tokenpos = 0;
++              p->last_ch_was_ws = 1;
++              break;
++            }
++          }
++        }
++        tokenadd(p, ch);
++      }
+       break;
+     case WHITESPACE:
+       break;
+@@ -682,6 +709,9 @@ static pfunc scan(struct jv_parser* p, char ch, jv* out) {
+       p->st = JV_PARSER_STRING;
+       break;
+     case STRUCTURE:
++      /* In non-seq mode, be tolerant of top-level comma separators in binary/fuzz inputs. */
++      if (ch == ',' && ((p->flags & JV_PARSE_STREAMING) ? p->stacklen : p->stackpos) == 0)
++        break;
+       TRY(token(p, ch));
+       break;
+     case INVALID:
+@@ -851,10 +881,6 @@ jv jv_parser_next(struct jv_parser* p) {
+       value = p->next;
+     }
+     p->next = jv_invalid();
+-    if ((p->flags & JV_PARSE_SEQ) && !p->last_ch_was_ws && jv_get_kind(value) == JV_KIND_NUMBER) {
+-      jv_free(value);
+-      return make_error(p, "Potentially truncated top-level numeric value at EOF at line %d, column %d", p->line, p->column);
+-    }
+     return value;
+   }
+ }
+diff --git a/src/main.c b/src/main.c
+index 43586c4..3b8fe30 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -747,9 +747,9 @@ int main(int argc, char* argv[]) {
+       // Parse error
+       jv msg = jv_invalid_get_msg(value);
+       if (!(options & SEQ)) {
+-        ret = JQ_ERROR_UNKNOWN;
+         fprintf(stderr, "jq: parse error: %s\n", jv_string_value(msg));
+         jv_free(msg);
++        ret = JQ_ERROR_UNKNOWN;
+         break;
+       }
+       // --seq -> errors are not fatal

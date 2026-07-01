@@ -1,0 +1,64 @@
+diff --git a/src/decode.c b/src/decode.c
+index 96b48ef..b40bfa7 100644
+--- a/src/decode.c
++++ b/src/decode.c
+@@ -2319,11 +2319,13 @@
+   sec_dat->from_version = dat->from_version;
+   sec_dat->chain = decomp;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   for (i = 0; i < info->num_sections; ++i)
+     {
+       if (!info->sections[i])
+         {
+           LOG_WARN ("Skip empty section %u %s", i, info->name);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           continue;
+         }
+       address = info->sections[i]->address;
+@@ -2332,8 +2333,11 @@
+ 
+       //? if encrypted properties: security_type & 2 ??
+       sec_mask = 0x4164536b ^ address;
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       for (j = 0; j < 8; ++j)
+         es.long_data[j] ^= sec_mask;
++}
+ 
+       LOG_INFO ("=== Section %s (%u) @%u ===\n", info->name, i, address)
+       if (es.fields.tag != 0x4163043b)
+@@ -2369,10 +2373,11 @@
+       // check if compressed at all
+       if (info->compressed == 2
+           && bytes_left > 0
+           && (i * info->max_decomp_size) <= max_decomp_size)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           error = decompress_R2004_section (
+               dat, &decomp[i * info->max_decomp_size], // offset
+               info->max_decomp_size, es.fields.data_size);
+           if (error > DWG_ERR_CRITICAL)
+             {
+@@ -2386,11 +2390,12 @@
+       else
+         {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+           if (info->compressed == 2
+               || info->size > max_decomp_size
+               || bytes_left < 0
+             /*|| ((unsigned long)(address + es.fields.address + 32
+                                    + info->size)
+                                    > dat->size) */
+               )
+             {
+               LOG_ERROR ("Some section size out of bounds")
+@@ -2399,7 +2401,8 @@
+               return type < SECTION_REVHISTORY ? DWG_ERR_INVALIDDWG
+                                                : DWG_ERR_VALUEOUTOFBOUNDS;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+           memcpy (&decomp[i * info->size],
+                   &dat->chain[address + es.fields.address + 32],
+                   MIN (bytes_left, info->size));
+           bytes_left -= info->size;

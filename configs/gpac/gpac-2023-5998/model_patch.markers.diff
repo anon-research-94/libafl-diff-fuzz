@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 8e092f9..ecf2519 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -1081,6 +1081,7 @@
+ 		//needs adjustement
+ 		if (bytes_from_store) {
+ 			size += bytes_from_store + hdr_offset;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		}
+ 
+ 		if ((e == GF_EOS) && !ctx->input_is_au_end) {

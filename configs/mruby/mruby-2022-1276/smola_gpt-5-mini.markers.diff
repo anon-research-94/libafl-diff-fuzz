@@ -1,0 +1,12 @@
+diff --git a/src/class.c b/src/class.c
+index 37fc4e6..da0a1ce 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -1005,6 +1005,7 @@
+ 
+   argv_on_stack = argc < 15;
+   if (!argv_on_stack) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     struct RArray *a = mrb_ary_ptr(*argv);
+     argv = ARY_PTR(a);
+     argc = ARY_LEN(a);

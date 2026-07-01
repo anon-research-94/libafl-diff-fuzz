@@ -1,0 +1,11 @@
+diff --git a/programs/dwgread.c b/programs/dwgread.c
+index 945f1f1..fd296f4 100644
+--- a/programs/dwgread.c
++++ b/programs/dwgread.c
+@@ -350,5 +350,6 @@
+         fprintf (stderr, "SUCCESS\n");
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   return error >= DWG_ERR_CRITICAL ? 1 : 0;
+ }

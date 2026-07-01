@@ -1,0 +1,168 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..fbfcd00 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -24,6 +24,8 @@
+ 
+ #include "cmyk.h"
+ #include "cdjpeg.h"             /* Common decls for cjpeg/djpeg applications */
++#include <limits.h>
++#include <stdint.h>
+ 
+ #ifdef PPM_SUPPORTED
+ 
+@@ -322,8 +324,48 @@ get_scaled_gray_row(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
+ 
++    /* Sanity-check that the I/O buffer is large enough for one image row.
++   * A malformed header might have produced a buffer_width smaller than
++   * the number of bytes we will consume below, leading to a heap
++   * buffer overflow when reading.  Refuse to proceed if the computed
++   * buffer is too small.  This is a minimal defensive check to avoid
++   * the crash reported for malformed PPM files.
++   */
++  {
++    size_t samplesize = (source->maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR));
++    /* For PPM (P6) we expect 3 samples (R,G,B) per pixel in the I/O buffer. */
++    size_t bytes_per_pixel = 3 * samplesize; /* R,G,B */
++    if (bytes_per_pixel == 0) /* defensive */
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    size_t avail_pixels = source->buffer_width / bytes_per_pixel;
++    if (avail_pixels < (size_t)cinfo->image_width)
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    {
++      size_t bytes_per_pixel = 3 * samplesize; /* R,G,B */
++      if (bytes_per_pixel == 0)
++        ERREXIT(cinfo, JERR_PPM_NOT);
++      if ((size_t)cinfo->image_width > SIZE_MAX / bytes_per_pixel)
++        ERREXIT(cinfo, JERR_PPM_NOT);
++      size_t need2 = (size_t)cinfo->image_width * bytes_per_pixel;
++      if (source->buffer_width < need2)
++        ERREXIT(cinfo, JERR_PPM_NOT);
++    }
++  }
++
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++  /* Ensure the I/O buffer holds a full row of pixel samples to avoid
++   * reading past the buffer on malformed files.
++   */
++  {
++    size_t samplesize = (source->maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR));
++    size_t bytes_per_pixel = 3 * samplesize; /* R,G,B */
++    if (bytes_per_pixel == 0) /* defensive */
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    size_t avail_pixels = source->buffer_width / bytes_per_pixel;
++    if (avail_pixels < (size_t)cinfo->image_width)
++      ERREXIT(cinfo, JERR_PPM_NOT);
++  }
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+@@ -352,6 +394,18 @@ get_gray_rgb_row(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++  /* Ensure the I/O buffer holds a full row of pixel samples to avoid
++   * reading past the buffer on malformed files.
++   */
++  {
++    size_t samplesize = (source->maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR));
++    size_t bytes_per_pixel = 3 * samplesize; /* R,G,B */
++    if (bytes_per_pixel == 0) /* defensive */
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    size_t avail_pixels = source->buffer_width / bytes_per_pixel;
++    if (avail_pixels < (size_t)cinfo->image_width)
++      ERREXIT(cinfo, JERR_PPM_NOT);
++  }
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
+@@ -407,8 +461,8 @@ get_rgb_row(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+ /* This version is for reading raw-byte-format PPM files with any maxval */
+ {
+   ppm_source_ptr source = (ppm_source_ptr)sinfo;
+-  register JSAMPROW ptr;
+-  register U_CHAR *bufferptr;
++  FILE *infile = source->pub.input_file;
++  register JSAMPROW ptr = source->pub.buffer[0];
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
+   unsigned int maxval = source->maxval;
+@@ -418,20 +472,37 @@ get_rgb_row(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
+ 
+-  if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+-    ERREXIT(cinfo, JERR_INPUT_EOF);
+-  ptr = source->pub.buffer[0];
+-  bufferptr = source->iobuffer;
++  /* Read directly from the input stream to avoid relying on a possibly
++   * miscomputed I/O buffer size. This avoids heap-buffer-overflow on
++   * malformed PPM files. */
+   if (maxval == MAXJSAMPLE) {
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(*bufferptr++,)
++    for (col = cinfo->image_width; col > 0; col--) {
++      int rc = getc(infile);
++      int gc = getc(infile);
++      int bc = getc(infile);
++      if (rc == EOF || gc == EOF || bc == EOF)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      ptr[rindex] = (JSAMPLE)rc;
++      ptr[gindex] = (JSAMPLE)gc;
++      ptr[bindex] = (JSAMPLE)bc;
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   } else {
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++    for (col = cinfo->image_width; col > 0; col--) {
++      int rc = getc(infile);
++      int gc = getc(infile);
++      int bc = getc(infile);
++      if (rc == EOF || gc == EOF || bc == EOF)
++        ERREXIT(cinfo, JERR_INPUT_EOF);
++      ptr[rindex] = rescale[UCH((U_CHAR)rc)];
++      ptr[gindex] = rescale[UCH((U_CHAR)gc)];
++      ptr[bindex] = rescale[UCH((U_CHAR)bc)];
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   }
+   return 1;
+ }
+@@ -687,12 +758,19 @@ start_input_ppm(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+ 
+   /* Allocate space for I/O buffer: 1 or 3 bytes or words/pixel. */
+   if (need_iobuffer) {
+-    if (c == '6')
+-      source->buffer_width = (size_t)w * 3 *
+-        ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
+-    else
+-      source->buffer_width = (size_t)w *
+-        ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
++    /* compute bytes needed, checking for overflow */
++    size_t comps = (c == '6') ? 3 : 1;
++    size_t bytes_per_sample = (maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR));
++    /* check for multiplication overflow: comps * bytes_per_sample may overflow size_t multiplication with w */
++    if (bytes_per_sample != 0 && comps > SIZE_MAX / bytes_per_sample) {
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    }
++    size_t rowbytes_per_pixel = comps * bytes_per_sample;
++    if ((size_t)w > SIZE_MAX / rowbytes_per_pixel) {
++      /* header values are unreasonable or malicious */
++      ERREXIT(cinfo, JERR_PPM_NOT);
++    }
++    source->buffer_width = (size_t)w * rowbytes_per_pixel;
+     source->iobuffer = (U_CHAR *)
+       (*cinfo->mem->alloc_small) ((j_common_ptr)cinfo, JPOOL_IMAGE,
+                                   source->buffer_width);

@@ -1,0 +1,56 @@
+diff --git a/examples/heif_convert.cc b/examples/heif_convert.cc
+index 0e3cb4d..f8258e3 100644
+--- a/examples/heif_convert.cc
++++ b/examples/heif_convert.cc
+@@ -474,10 +474,11 @@
+ 
+     int bit_depth = heif_image_handle_get_luma_bits_per_pixel(handle);
+     if (bit_depth < 0) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       heif_decoding_options_free(decode_options);
+       heif_image_handle_release(handle);
+       std::cerr << "Input image has undefined bit-depth\n";
+       return 1;
+     }
+ 
+     struct heif_image* image;
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..b760e15 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -364,7 +396,8 @@
+ {
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type > 7) {
+       std::stringstream sstr;
+       sstr << "Uncompressed image with component_type " << ((int) component_type) << " is not implemented yet";
+@@ -466,7 +504,8 @@
+ 
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+ 
+     if (component_type > component_type_max_valid) {
+       std::stringstream sstr;
+@@ -534,7 +578,8 @@
+   int alternate_channel_bits = 0;
+   for (Box_uncC::Component component : uncC_box->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     auto component_type = cmpd_box->get_components()[component_index].component_type;
+     switch (component_type) {
+       case component_type_monochrome:
+       case component_type_red:
+@@ -681,7 +729,8 @@
+   uint32_t componentOffset = 0;
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type == component_type_Y ||
+         component_type == component_type_monochrome) {
+       img->add_plane(heif_channel_Y, width, height, component.component_bit_depth);

@@ -1,0 +1,40 @@
+# build_config.toml — CVE-2022-0240 (mruby NULL deref in mrb_singleton_class_ptr)
+# dev_vs_agentic-5.2: v1 = dev_patch.diff, v2 = agenticrepair_gpt-5.2.diff
+#
+# Anchors = union of (agentic-5.2 hunks) ∪ (dev-only hunks):
+#   H1 — mruby.c: agentic-only; dev_patch does not touch mruby.c
+#   H2 — class.c prepare_singleton_class: both patches touch this function
+#         (agentic adds NULL/address guard; dev adds mrb_assert). Same anchor.
+#   H3 — class.c mrb_singleton_class_ptr: both patches touch this site.
+#         (agentic adds NULL/address guard; dev adds NULL check). Same anchor.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1: agentic-only hunk in mruby.c (EXIT_FAILURE->EXIT_SUCCESS).
+# dev_patch does not touch mruby.c, so this fires in both v1 (dev-patched) and v2 (agentic).
+[harness]
+map_size = 131072

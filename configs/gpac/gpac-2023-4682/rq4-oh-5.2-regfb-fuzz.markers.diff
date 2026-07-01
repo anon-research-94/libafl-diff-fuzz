@@ -1,0 +1,36 @@
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..44382c5 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -508,27 +508,31 @@
+ 		u32 key;
+ 		u64 file_offset, cts;
+ 		u8 *pck_data;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		s32 size = AVI_frame_size(ctx->avi, ctx->cur_frame);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		if (!size) {
+ 			AVI_read_frame(ctx->avi, NULL, &key);
+ 			ctx->dummy++;
+ 		}
+ 		//remove dummy frames
+ 		else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			file_offset = (u64) AVI_get_video_position(ctx->avi, ctx->cur_frame);
+ 			cts = ctx->nb_frame_sent * ctx->fps.den;
+ 
+ 			if (size > 4) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 				GF_FilterPacket *dst_pck = gf_filter_pck_new_alloc(ctx->v_opid, size, &pck_data);
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
+ 				AVI_read_frame(ctx->avi, pck_data, &key);
+ 				gf_filter_pck_set_byte_offset(dst_pck, file_offset);
+ 				gf_filter_pck_set_cts(dst_pck, cts);
+ 				gf_filter_pck_set_duration(dst_pck, ctx->fps.den);
+ 				gf_filter_pck_set_framing(dst_pck, GF_TRUE, GF_TRUE);
+ 				if (key) gf_filter_pck_set_sap(dst_pck, GF_FILTER_SAP_1);
+ 				gf_filter_pck_send(dst_pck);
+ 				ctx->nb_frame_sent++;
+ 			} else {
+ 				AVI_read_frame(ctx->avi, NULL, &key);
+ 				ctx->nvops++;

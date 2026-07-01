@@ -1,0 +1,31 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 5f9cb02..9f6a169 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3580,7 +3580,8 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             redmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*redmap));
+             if (redmap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
+@@ -3608,7 +3610,8 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*greenmap));
+             if (greenmap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
+@@ -3636,7 +3640,8 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*bluemap));
+             if (bluemap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");

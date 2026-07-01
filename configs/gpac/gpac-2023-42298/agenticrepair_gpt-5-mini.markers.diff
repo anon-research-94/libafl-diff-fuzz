@@ -1,0 +1,22 @@
+diff --git a/src/bifs/unquantize.c b/src/bifs/unquantize.c
+index 008a830..e35e91e 100644
+--- a/src/bifs/unquantize.c
++++ b/src/bifs/unquantize.c
+@@ -285,6 +285,7 @@
+ 	Fixed tang[4], delta;
+ 	s32 dir;
+ 	if (NbBits>32) return GF_NON_COMPLIANT_BITSTREAM;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (NbComp != 2 && NbComp != 3) return GF_BAD_PARAM;
+ 
+ 	//only 2 or 3 comp in the quantized version
+@@ -387,8 +389,9 @@
+ 	/*get NbBits for QP14 (QC_COORD_INDEX)*/
+ 	if (QType == QC_COORD_INDEX) {
+ 		NbBits = gf_bifs_dec_qp14_get_bits(codec);
+ 		/*QP14 is always on, not having NbBits set means the coord field is set after the index field, hence not decodable*/
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 		if (!NbBits) return GF_NON_COMPLIANT_BITSTREAM;
+ 	}
+ 
+ 	BMin.x = BMin.y = BMin.z = b_min;

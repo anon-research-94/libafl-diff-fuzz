@@ -1,0 +1,103 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..82b0d71 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -4831,14 +4831,35 @@
+ md_push_block_bytes(MD_CTX* ctx, int n_bytes)
+ {
+     void* ptr;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    int required_bytes;
+ 
+-    if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
++    /* Defensive checks (should not happen with valid inputs). */
++    if(n_bytes <= 0)
++        return NULL;
++    if(ctx->n_block_bytes > INT_MAX - n_bytes)
++        return NULL;
++    required_bytes = ctx->n_block_bytes + n_bytes;
++
++    /* Ensure we have enough space. Grow in a loop so the allocation is always
++     * sufficient even if caller ever requests larger chunks. */
++    while(required_bytes > ctx->alloc_block_bytes) {
+         void* new_block_bytes;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++        int new_alloc;
++
++        if(ctx->alloc_block_bytes > 0) {
++            if(ctx->alloc_block_bytes > INT_MAX - (ctx->alloc_block_bytes / 2))
++                return NULL;
++            new_alloc = ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2;
++        } else {
++            new_alloc = 512;
++        }
+ 
+-        ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+-                ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+-                : 512);
+-        new_block_bytes = realloc(ctx->block_bytes, ctx->alloc_block_bytes);
++        if(new_alloc < required_bytes)
++            new_alloc = required_bytes;
++
++        new_block_bytes = realloc(ctx->block_bytes, (size_t) new_alloc);
+         if(new_block_bytes == NULL) {
+             MD_LOG("realloc() failed.");
+             return NULL;
+@@ -4851,9 +4870,18 @@
+         }
+ 
+         ctx->block_bytes = new_block_bytes;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++        ctx->alloc_block_bytes = new_alloc;
+     }
+ 
+     ptr = (char*)ctx->block_bytes + ctx->n_block_bytes;
++
++    /* The returned memory is used for structures with bitfields. Writing to a
++     * bitfield can compile into a read-modify-write, which would read
++     * uninitialized backing bytes. Ensure the new arena chunk is cleared. */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++    memset(ptr, 0, (size_t) n_bytes);
++
+     ctx->n_block_bytes += n_bytes;
+     return ptr;
+ }
+@@ -5496,6 +5522,14 @@
+     int i;
+     int ret = 0;
+ 
++    /* Defensive hardening: malformed input (or earlier logic bugs) must not be
++     * able to drive us into out-of-bounds access of ctx->containers. */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++    if(n_children < 0)
++        return 0;
++    if(n_children > ctx->n_containers)
++        n_children = ctx->n_containers;
++
+     for(i = ctx->n_containers - n_children; i < ctx->n_containers; i++) {
+         MD_CONTAINER* c = &ctx->containers[i];
+         int is_ordered_list = FALSE;
+@@ -5528,7 +5561,10 @@
+                 break;
+ 
+             default:
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-                MD_UNREACHABLE();
++                /* Defensive recovery: drop malformed container without emitting
++                 * any blocks. */
++                MD_LOG("Invalid container marker.");
+                 break;
+         }
+     }
+@@ -5569,7 +5604,10 @@
+                 break;
+ 
+             default:
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-                MD_UNREACHABLE();
++                /* Defensive recovery: drop malformed container without emitting
++                 * any blocks. */
++                MD_LOG("Invalid container marker.");
+                 break;
+         }
+ 

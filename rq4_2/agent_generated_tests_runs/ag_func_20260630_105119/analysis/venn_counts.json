@@ -1,0 +1,22 @@
+{
+  "agent_evaluable_total": 163,
+  "agent_generated_only": 0,
+  "agent_generated_total": 0,
+  "all_three": 0,
+  "fuzz_and_agent_generated_only": 0,
+  "fuzz_and_regression_only": 16,
+  "fuzz_only": 112,
+  "fuzz_only_not_in_existing_or_agent": 112,
+  "fuzz_total": 128,
+  "missing_generated_tests": 114,
+  "n_patch_evaluations": 402,
+  "none": 268,
+  "patch_failed": 0,
+  "patched_build_failed": 15,
+  "patched_timeout": 0,
+  "patched_unknown": 0,
+  "regression_and_agent_generated_only": 0,
+  "regression_only": 6,
+  "regression_total": 22,
+  "vuln_baseline_failed": 110
+}

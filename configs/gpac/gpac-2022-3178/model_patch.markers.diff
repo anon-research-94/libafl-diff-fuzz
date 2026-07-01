@@ -1,0 +1,18 @@
+diff --git a/src/isomedia/box_code_base.c b/src/isomedia/box_code_base.c
+index 3cf6b3b..b7ee3e3 100644
+--- a/src/isomedia/box_code_base.c
++++ b/src/isomedia/box_code_base.c
+@@ -12886,11 +12886,13 @@
+ 			prop_type = gf_bs_read_u16(bs);
+ 			prop_size -= 6;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			ISOM_DECREASE_SIZE_NO_ERR(ptr, prop_size)
+ 			//add 2 extra bytes for UTF16 case string dump
+ 			data2 = gf_malloc(sizeof(char) * (prop_size+2));
+ 			gf_bs_read_data(bs, data2, prop_size);
+ 			data2[prop_size] = 0;
+ 			data2[prop_size+1] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			tag_size-=prop_size;
+ 		} else {
+ 			prop_size = 0;

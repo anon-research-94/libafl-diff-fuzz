@@ -1,0 +1,25 @@
+diff --git a/src/gc.c b/src/gc.c
+index a6ff0c5..189465e 100644
+--- a/src/gc.c
++++ b/src/gc.c
+@@ -533,7 +533,8 @@
+ mrb_obj_alloc(mrb_state *mrb, enum mrb_vtype ttype, struct RClass *cls)
+ {
+   struct RBasic *p;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   static const RVALUE RVALUE_zero = { { { NULL, NULL, MRB_TT_FALSE } } };
+   mrb_gc *gc = &mrb->gc;
+ 
+   if (cls) {
+diff --git a/src/variable.c b/src/variable.c
+index 53b760d..1b31064 100644
+--- a/src/variable.c
++++ b/src/variable.c
+@@ -229,6 +229,7 @@
+ static void
+ iv_free(mrb_state *mrb, iv_tbl *t)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   mrb_free(mrb, t->ptr);
+   mrb_free(mrb, t);
+ }

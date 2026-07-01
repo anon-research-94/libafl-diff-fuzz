@@ -1,0 +1,52 @@
+# imagemagick-2018-6405 vuln_vs_agentic-5-mini: v1 vs v2 = vuln / agentic-5-mini
+# vuln_vs_dev: v1 = unpatched, v2 = dev_patch
+#
+# LEAK CVE -> the divergence is exit_codes_differ (cond3), NOT a signal: v1 leaks, v2 does not.
+# asan_options uses detect_leaks=1 + exitcode=42 and OMITS abort_on_error on purpose:
+# ImageMagick installs a SIGABRT handler (MagickCore/magick.c), so abort_on_error makes LSAN's
+# abort get caught + downgraded to exit 1 (== v2's convert-error exit, masking the leak). With
+# exitcode=42, LSAN does internal__exit(42), bypassing IM's handler: v1 leaks -> 42, v2 -> 1.
+# Output written to a per-version workdir (comparison=none); the leak's exit code is the signal.
+
+[target]
+v1_bin  = "/work/v1/bin/magick"
+v2_bin  = "/work/v2/bin/magick"
+v1_args = ["convert", "{input}", "out.png"]
+v2_args = ["convert", "{input}", "out.png"]
+v1_workdir = "/tmp/dfw_v1_{pid}"
+v2_workdir = "/tmp/dfw_v2_{pid}"
+asan_options     = "detect_leaks=1:exitcode=42:symbolize=0"
+stderr_buf_bytes = 262144
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+
+[gate]
+marker_count = 3
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-agentic-5-mini"
+file_extension = "dcm"
+
+[fuzzer]
+map_size    = 131072
+max_seconds = 3600

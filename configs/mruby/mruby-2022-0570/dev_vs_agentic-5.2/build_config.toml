@@ -1,0 +1,48 @@
+# build_config.toml — CVE-2022-0570 (mruby empty-array dispatch crash in mrb_f_send)
+# dev_vs_agentic-5.2: v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5.2.diff applied
+#
+# dev_patch adds a goto-argnum_error guard inside the first n==15 branch of
+# mrb_f_send (src/vm.c ~line 695): "if (RARRAY_LEN(regs[0]) == 0) goto argnum_error;"
+#
+# agenticrepair_gpt-5.2 replaces n==15 with n==CALL_MAXARGS in both branches,
+# adding mrb_array_p / length guards (src/vm.c), plus unrelated changes in
+# src/array.c and mruby.c.
+#
+# Per Rule 24, dev_vs_agentic-5.2 instruments the union of both patches' edit sites:
+#   H1 (dev-only): first branch — anchored at "name = mrb_obj_to_sym(mrb, RARRAY_PTR(regs[0])[0]);"
+#     which is stable in both dev-patched (v1) and agentic-patched (v2) source (grep -c == 1).
+#   H2 (agentic, shared): second branch — anchored at "/* remove first symbol from arguments */"
+#     stable in both source states (grep -c == 1).
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1 (dev-only): first n==15 branch where dev_patch adds the goto guard.
+# "name = mrb_obj_to_sym(mrb, RARRAY_PTR(regs[0])[0]);" is the line executed
+# immediately after the dev patch's guard check; stable in both v1 (dev-patched)
+# and v2 (agentic-patched) source with grep -c == 1 in both states.
+[harness]
+map_size = 131072

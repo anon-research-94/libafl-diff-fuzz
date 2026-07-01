@@ -1,0 +1,12 @@
+diff --git a/src/dynapi.c b/src/dynapi.c
+index 082d178..6d6b033 100644
+--- a/src/dynapi.c
++++ b/src/dynapi.c
+@@ -7784,6 +7782,7 @@
+         }
+       if (fp)
+         memcpy (fp, f, sizeof (Dwg_DYNAPI_field));
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       memcpy (out, &((char *)_obj)[f->offset], f->size);
+       return true;
+     }

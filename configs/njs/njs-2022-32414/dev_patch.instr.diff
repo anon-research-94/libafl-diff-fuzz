@@ -1,0 +1,70 @@
+diff --git a/src/njs_promise.c b/src/njs_promise.c
+index 52ae5b5..ea162d5 100644
+--- a/src/njs_promise.c
++++ b/src/njs_promise.c
+@@ -1369,6 +1369,11 @@
+     njs_promise_all_context_t    *context;
+     njs_promise_iterator_args_t  *pargs;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (!njs_is_valid(value)) {
++        value = njs_value_arg(&njs_value_undefined);
++    }
++
+     pargs = (njs_promise_iterator_args_t *) args;
+ 
+     capability = pargs->capability;
+@@ -1459,6 +1463,11 @@
+     njs_promise_all_context_t    *context;
+     njs_promise_iterator_args_t  *pargs;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (!njs_is_valid(value)) {
++        value = njs_value_arg(&njs_value_undefined);
++    }
++
+     pargs = (njs_promise_iterator_args_t *) args;
+ 
+     capability = pargs->capability;
+@@ -1598,6 +1606,11 @@
+     njs_promise_all_context_t    *context;
+     njs_promise_iterator_args_t  *pargs;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    if (!njs_is_valid(value)) {
++        value = njs_value_arg(&njs_value_undefined);
++    }
++
+     pargs = (njs_promise_iterator_args_t *) args;
+ 
+     capability = pargs->capability;
+@@ -1745,6 +1757,11 @@
+     njs_promise_capability_t     *capability;
+     njs_promise_iterator_args_t  *pargs;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++    if (!njs_is_valid(value)) {
++        value = njs_value_arg(&njs_value_undefined);
++    }
++
+     pargs = (njs_promise_iterator_args_t *) args;
+ 
+     ret = njs_function_call(vm, pargs->function, pargs->constructor, value,
+diff --git a/src/test/njs_unit_test.c b/src/test/njs_unit_test.c
+index ef5b3ca..2bc4818 100644
+--- a/src/test/njs_unit_test.c
++++ b/src/test/njs_unit_test.c
+@@ -21132,6 +21132,13 @@
+               "}))"
+               ".then(v => $r.retval(v))"),
+       njs_str("a:async:pr:async2:pr:r,b:async:pr:async2:pr:r,c:async:pr:async2:pr:r") },
++
++    { njs_str("async function f () {"
++              "    var p = await Promise.race({length:1});"
++              "    for (const v in 'test') { }"
++              "};"
++              "f().then(v => $r.retval('done'))"),
++      njs_str("done") },
+ };
+ 
+ 

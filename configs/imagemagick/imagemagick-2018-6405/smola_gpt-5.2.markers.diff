@@ -1,0 +1,28 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 5f9cb02..6ea6fcb 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3580,6 +3581,7 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             redmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*redmap));
+             if (redmap == (int *) NULL)
+@@ -3608,6 +3613,7 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*greenmap));
+             if (greenmap == (int *) NULL)
+@@ -3636,6 +3645,7 @@
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+             bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*bluemap));
+             if (bluemap == (int *) NULL)

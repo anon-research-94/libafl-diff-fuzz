@@ -1,0 +1,14 @@
+diff --git a/src/mat.c b/src/mat.c
+index a0bc257..6fa9f31 100644
+--- a/src/mat.c
++++ b/src/mat.c
+@@ -1822,7 +1822,8 @@
+         printf(" (logical)");
+     printf("\n");
+     if ( matvar->data_type ) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-        const char *data_type_desc[23] = {"Unknown","8-bit, signed integer",
++        const char *data_type_desc[25] = {"Unknown","8-bit, signed integer",
+            "8-bit, unsigned integer","16-bit, signed integer",
+            "16-bit, unsigned integer","32-bit, signed integer",
+            "32-bit, unsigned integer","IEEE 754 single-precision","RESERVED",

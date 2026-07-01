@@ -1,0 +1,59 @@
+# njs-2022-29780 dev_vs_agentic-5-mini: v1 vs v2 = dev / agentic-5-mini
+#
+# Variant: dev_vs_agentic-5.2
+#   v1 = dev_patch.diff applied | v2 = agenticrepair_gpt-5.2.diff applied
+#
+# dev_patch: limits Function.prototype.apply args to 1024 (njs_function.c)
+# agentic-5.2: null/type guard in njs_object_set_prototype, shell.c error change,
+#              njs_is_object macro tightening (does NOT add length guard)
+
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/njs"
+v2_bin  = "/work/v2/bin/njs"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 5000
+
+[output]
+comparison     = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 2
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "v1_signal_killed"
+condition = "v1_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-dev-secb"
+file_extension = "js"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

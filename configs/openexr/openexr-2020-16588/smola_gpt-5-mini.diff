@@ -1,0 +1,208 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,12 @@ Attribute::~Attribute () {}
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@ typeMap ()
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@ typeMap ()
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@ Attribute::knownType (const char typeName[])
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@ Attribute::newAttribute (const char typeName[])
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/exrmakepreview/makePreview.cpp b/OpenEXR/exrmakepreview/makePreview.cpp
+index ae0e99d..8eac1d4 100644
+--- a/OpenEXR/exrmakepreview/makePreview.cpp
++++ b/OpenEXR/exrmakepreview/makePreview.cpp
+@@ -98,45 +98,69 @@ generatePreview (const char inFileName[],
+ 		 int &previewHeight,
+ 		 Array2D <PreviewRgba> &previewPixels)
+ {
+-    //
+-    // Read the input file
+-    //
++	//
++	// Read the input file
++	//
+ 
+-    RgbaInputFile in (inFileName);
++	RgbaInputFile in (inFileName);
+ 
+-    Box2i dw = in.dataWindow();
+-    float a = in.pixelAspectRatio();
+-    int w = dw.max.x - dw.min.x + 1;
+-    int h = dw.max.y - dw.min.y + 1;
++	Box2i dw = in.dataWindow();
++	float a = in.pixelAspectRatio();
++	int w = dw.max.x - dw.min.x + 1;
++	int h = dw.max.y - dw.min.y + 1;
+ 
+-    Array2D <Rgba> pixels (h, w);
+-    in.setFrameBuffer (ComputeBasePointer (&pixels[0][0], dw), 1, w);
+-    in.readPixels (dw.min.y, dw.max.y);
++	Array2D <Rgba> pixels;
+ 
+-    //
+-    // Make a preview image
+-    //
++	if (w > 0 && h > 0)
++	{
++		// Allocate pixel storage and read from file
++		pixels.resizeErase (h, w);
++		in.setFrameBuffer (ComputeBasePointer (&pixels[0][0], dw), 1, w);
++		try
++		{
++			in.readPixels (dw.min.y, dw.max.y);
++		}
++		catch (...)
++		{
++			// If reading fails, leave pixels initialized to zeros to avoid crashes
++		}
++	}
++	else
++	{
++		// Invalid data window: create a minimal 1x1 image to avoid null dereferences
++		w = std::max (w, 1);
++		h = std::max (h, 1);
++		pixels.resizeErase (h, w);
++		// initialize pixel to black, alpha 1
++		pixels[0][0].r = pixels[0][0].g = pixels[0][0].b = 0;
++		pixels[0][0].a = 1;
++	}
+ 
+-    previewHeight = max (int (h / (w * a) * previewWidth + .5f), 1);
+-    previewPixels.resizeErase (previewHeight, previewWidth);
++	// Make a preview image
+ 
+-    float fx = (previewWidth  > 0)? (float (w - 1) / (previewWidth  - 1)): 1;
+-    float fy = (previewHeight > 0)? (float (h - 1) / (previewHeight - 1)): 1;
+-    float m  = Math<float>::pow (2.f, IMATH_NAMESPACE::clamp (exposure + 2.47393f, -20.f, 20.f));
++	// Ensure previewWidth is at least 1 (makePreview also enforces this)
++	int safePreviewWidth = (previewWidth > 0) ? previewWidth : 1;
+ 
+-    for (int y = 0; y < previewHeight; ++y)
+-    {
+-	for (int x = 0; x < previewWidth; ++x)
+-	{
+-	    PreviewRgba &preview = previewPixels[y][x];
+-	    const Rgba &pixel = pixels[int (y * fy + .5f)][int (x * fx + .5f)];
++	previewHeight = std::max (int (h / (w * a) * safePreviewWidth + .5f), 1);
++	previewPixels.resizeErase (previewHeight, safePreviewWidth);
++
++	float fx = (safePreviewWidth  > 1)? (float (w - 1) / (safePreviewWidth  - 1)): 0;
++	float fy = (previewHeight > 1)? (float (h - 1) / (previewHeight - 1)): 0;
++	float m  = Math<float>::pow (2.f, IMATH_NAMESPACE::clamp (exposure + 2.47393f, -20.f, 20.f));
+ 
+-	    preview.r = gamma (pixel.r, m);
+-	    preview.g = gamma (pixel.g, m);
+-	    preview.b = gamma (pixel.b, m);
+-	    preview.a = int (IMATH_NAMESPACE::clamp (pixel.a * 255.f, 0.f, 255.f) + .5f);
++	for (int y = 0; y < previewHeight; ++y)
++	{
++		for (int x = 0; x < safePreviewWidth; ++x)
++		{
++			PreviewRgba &preview = previewPixels[y][x];
++			const Rgba &pixel = pixels[int (y * fy + .5f)][int (x * fx + .5f)];
++
++			preview.r = gamma (pixel.r, m);
++			preview.g = gamma (pixel.g, m);
++			preview.b = gamma (pixel.b, m);
++			preview.a = int (IMATH_NAMESPACE::clamp (pixel.a * 255.f, 0.f, 255.f) + .5f);
++		}
+ 	}
+-    }
+ }
+ 
+ } // namespace
+@@ -144,13 +168,17 @@ generatePreview (const char inFileName[],
+ 
+ void
+ makePreview (const char inFileName[],
+-	     const char outFileName[],
+-	     int previewWidth,
+-	     float exposure,
+-	     bool verbose)
++		 const char outFileName[],
++		 int previewWidth,
++		 float exposure,
++		 bool verbose)
+ {
+-    if (verbose)
+-	cout << "generating preview image" << endl;
++	if (verbose)
++		cout << "generating preview image" << endl;
++
++	// Ensure previewWidth is at least 1 to avoid division by zero or zero-sized previews
++	if (previewWidth < 1)
++		previewWidth = 1;
+ 
+     Array2D <PreviewRgba> previewPixels;
+     int previewHeight;

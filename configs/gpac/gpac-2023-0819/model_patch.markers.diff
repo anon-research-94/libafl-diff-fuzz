@@ -1,0 +1,12 @@
+diff --git a/src/media_tools/mpegts.c b/src/media_tools/mpegts.c
+index 30fb2bb..cf06f31 100644
+--- a/src/media_tools/mpegts.c
++++ b/src/media_tools/mpegts.c
+@@ -946,6 +946,7 @@
+ 		return;
+ 	}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	/*UTC_time - see annex C of DVB-SI ETSI EN 300468*/
+ /* decodes an Modified Julian Date (MJD) into a Co-ordinated Universal Time (UTC)
+ See annex C of DVB-SI ETSI EN 300468 */

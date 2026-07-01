@@ -1,0 +1,115 @@
+diff --git a/src/bin/jp2/convertbmp.c b/src/bin/jp2/convertbmp.c
+index d264823..ba2c878 100644
+--- a/src/bin/jp2/convertbmp.c
++++ b/src/bin/jp2/convertbmp.c
+@@ -137,12 +138,14 @@
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ 	width  = image->comps[0].w;
+ 	height = image->comps[0].h;
+ 	
+ 	index = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	pSrc = pData + (height - 1U) * stride;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -181,6 +184,7 @@
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	OPJ_BOOL hasAlpha;
+ 	OPJ_UINT32 redShift,   redPrec;
+ 	OPJ_UINT32 greenShift, greenPrec;
+@@ -209,7 +213,8 @@
+ 	}
+ 	
+ 	index = 0;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	pSrc = pData + (height - 1U) * stride;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -239,6 +244,7 @@
+ 	OPJ_UINT32 width, height;
+ 	OPJ_UINT32 x, y;
+ 	const OPJ_UINT8 *pSrc = NULL;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	OPJ_BOOL hasAlpha;
+ 	OPJ_UINT32 redShift,   redPrec;
+ 	OPJ_UINT32 greenShift, greenPrec;
+@@ -267,7 +273,8 @@
+ 	}
+ 	
+ 	index = 0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	pSrc = pData + (height - 1U) * stride;
+ 	for(y = 0; y < height; y++)
+ 	{
+ 		for(x = 0; x < width; x++)
+@@ -297,7 +304,8 @@
+ 	width  = image->comps[0].w;
+ 	height = image->comps[0].h;
+ 	
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 	pSrc = pData + (height - 1U) * stride;
+ 	if (image->numcomps == 1U) {
+ 		opj_applyLUT8u_8u32s_C1R(pSrc, -(OPJ_INT32)stride, image->comps[0].data, (OPJ_INT32)width, pLUT[0], width, height);
+ 	}
+@@ -488,8 +495,9 @@
+ static OPJ_BOOL bmp_read_raw_data(FILE* IN, OPJ_UINT8* pData, OPJ_UINT32 stride, OPJ_UINT32 width, OPJ_UINT32 height)
+ {
+ 	OPJ_ARG_NOT_USED(width);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 	
+ 	if ( fread(pData, sizeof(OPJ_UINT8), stride * height, IN) != (stride * height) )
+ 	{
+ 		fprintf(stderr, "\nError: fread return a number of element different from the expected.\n");
+ 		return OPJ_FALSE;
+@@ -622,6 +648,7 @@
+ 	OPJ_BOOL l_result = OPJ_FALSE;
+ 	OPJ_UINT8* pData = NULL;
+ 	OPJ_UINT32 stride;
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 	
+ 	pLUT[0] = lut_R; pLUT[1] = lut_G; pLUT[2] = lut_B;
+ 	
+@@ -640,6 +668,7 @@
+ 		fclose(IN);
+ 		return NULL;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+ 	
+ 	/* Load palette */
+ 	if (Info_h.biBitCount <= 8U)
+@@ -675,11 +709,13 @@
+ 		}
+ 	}
+ 	
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+ 	stride = ((Info_h.biWidth * Info_h.biBitCount + 31U) / 32U) * 4U; /* rows are aligned on 32bits */
+ 	if (Info_h.biBitCount == 4 && Info_h.biCompression == 2) { /* RLE 4 gets decoded as 8 bits data for now... */
+ 		stride = ((Info_h.biWidth * 8U + 31U) / 32U) * 4U;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+ 	pData = (OPJ_UINT8 *) calloc(1, stride * Info_h.biHeight * sizeof(OPJ_UINT8));
+ 	if (pData == NULL) {
+ 		fclose(IN);
+ 		return NULL;
+diff --git a/src/bin/jp2/opj_compress.c b/src/bin/jp2/opj_compress.c
+index 5a63a9d..b0c3cab 100644
+--- a/src/bin/jp2/opj_compress.c
++++ b/src/bin/jp2/opj_compress.c
+@@ -1730,7 +1730,8 @@
+             image = bmptoimage(parameters.infile, &parameters);
+             if (!image) {
+                 fprintf(stderr, "Unable to load bmp file\n");
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+                 return 1;
+             }
+             break;
+ 

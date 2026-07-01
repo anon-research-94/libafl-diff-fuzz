@@ -1,0 +1,13 @@
+diff --git a/src/njs_chb.c b/src/njs_chb.c
+index 718cfe6..11f4a66 100644
+--- a/src/njs_chb.c
++++ b/src/njs_chb.c
+@@ -16,7 +16,7 @@ njs_chb_append0(njs_chb_t *chain, const char *msg, size_t len)
+ {
+     u_char  *p;
+ 
+-    if (len != 0 && !chain->error) {
++    if (len != 0 && msg != NULL && !chain->error) {
+         p = njs_chb_reserve(chain, len);
+         if (njs_slow_path(p == NULL)) {
+             return;

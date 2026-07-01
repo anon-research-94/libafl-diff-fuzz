@@ -1,0 +1,22 @@
+diff --git a/coders/xpm.c b/coders/xpm.c
+index 782ed73..5f73df8 100644
+--- a/coders/xpm.c
++++ b/coders/xpm.c
+@@ -773,7 +773,8 @@
+               break;
+             for (x=0; x < (ssize_t) picon->columns; x++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+               if (GetPixelAlpha(image,q) == (Quantum) TransparentAlpha)
+                 transparent=MagickTrue;
+               else
+                 SetPixelAlpha(picon,OpaqueAlpha,q);
+@@ -804,7 +804,8 @@
+           break;
+         for (x=0; x < (ssize_t) picon->columns; x++)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           if (GetPixelAlpha(image,q) == (Quantum) TransparentAlpha)
+             SetPixelIndex(picon,(Quantum) picon->colors,q);
+           q+=GetPixelChannels(picon);
+         }

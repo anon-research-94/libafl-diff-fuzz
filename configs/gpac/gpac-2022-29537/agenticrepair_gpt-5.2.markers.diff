@@ -1,0 +1,56 @@
+diff --git a/src/ietf/rtp_pck_mpeg4.c b/src/ietf/rtp_pck_mpeg4.c
+index d8bec0d..950f39c 100644
+--- a/src/ietf/rtp_pck_mpeg4.c
++++ b/src/ietf/rtp_pck_mpeg4.c
+@@ -550,7 +550,8 @@
+ 	if (builder->bytesInPacket && do_flush) {
+ 		builder->rtp_header.Marker = (do_flush==1) ? 1 : 0;
+ 		/*insert payload_hdr in case of AP*/
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (strlen(builder->hevc_payload_hdr)) {
+ 			builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
+ 			memset(builder->hevc_payload_hdr, 0, 2);
+ 		}
+@@ -559,6 +559,7 @@
+ 	}
+ 
+ 	if (!nalu) return GF_OK;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 	/*need a new RTP packet*/
+ 	if (!builder->bytesInPacket) {
+@@ -619,7 +634,8 @@
+ 
+ 		if (IsAUEnd) {
+ 			builder->rtp_header.Marker = 1;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			if (strlen(builder->hevc_payload_hdr)) {
+ 				builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
+ 				memset(builder->hevc_payload_hdr, 0, 2);
+ 			}
+@@ -705,7 +720,8 @@
+ 	if (builder->bytesInPacket && do_flush) {
+ 		builder->rtp_header.Marker = (do_flush==1) ? 1 : 0;
+ 		/*insert payload_hdr in case of AP*/
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 		if (strlen(builder->hevc_payload_hdr)) {
+ 			builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
+ 			memset(builder->hevc_payload_hdr, 0, 2);
+ 		}
+@@ -714,6 +729,7 @@
+ 	}
+ 
+ 	if (!nalu) return GF_OK;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 
+ 	/*need a new RTP packet*/
+ 	if (!builder->bytesInPacket) {
+@@ -772,7 +802,8 @@
+ 
+ 		if (IsAUEnd) {
+ 			builder->rtp_header.Marker = 1;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 			if (strlen(builder->hevc_payload_hdr)) {
+ 				builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
+ 				memset(builder->hevc_payload_hdr, 0, 2);
+ 			}

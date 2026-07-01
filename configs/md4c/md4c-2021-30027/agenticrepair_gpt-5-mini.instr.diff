@@ -1,0 +1,49 @@
+diff --git a/md2html/md2html.c b/md2html/md2html.c
+index 1758b0b..a191036 100644
+--- a/md2html/md2html.c
++++ b/md2html/md2html.c
+@@ -66,9 +66,12 @@
+ {
+     buf->size = 0;
+     buf->asize = new_asize;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    buf->data = malloc(buf->asize);
++    /* Allocate and zero-initialize buffer to avoid MSan uninitialized reads. */
++    buf->data = calloc(1, buf->asize);
+     if(buf->data == NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-        fprintf(stderr, "membuf_init: malloc() failed.\n");
++        fprintf(stderr, "membuf_init: calloc() failed.\n");
+         exit(1);
+     }
+ }
+@@ -78,16 +79,27 @@
+ {
+     if(buf->data)
+         free(buf->data);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    buf->data = NULL;
++    buf->asize = buf->size = 0;
+ }
+ 
+ static void
+ membuf_grow(struct membuffer* buf, size_t new_asize)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-    buf->data = realloc(buf->data, new_asize);
+-    if(buf->data == NULL) {
++    size_t old_asize = buf->asize;
++    char* newp = realloc(buf->data, new_asize);
++    if(newp == NULL) {
+         fprintf(stderr, "membuf_grow: realloc() failed.\n");
+         exit(1);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++    buf->data = newp;
++    /* Zero-initialize the newly allocated portion to avoid uninitialized reads. */
++    if(new_asize > old_asize) {
++        memset(buf->data + old_asize, 0, new_asize - old_asize);
++    }
+     buf->asize = new_asize;
+ }
+ 

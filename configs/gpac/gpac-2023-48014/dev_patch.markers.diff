@@ -1,0 +1,21 @@
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 8a37040..6e2915d 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -7726,13 +7726,16 @@
+ 		}
+ 
+ 		if (splitting_flag) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			for (i = 0; i < num_scalability_types; i++) {
+ 				dim_bit_offset[i] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				for (j = 0; j < i; j++)
+ 					dim_bit_offset[i] += dimension_id_len[j];
+ 			}
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			dimension_id_len[num_scalability_types - 1] = 1 + (5 - dim_bit_offset[num_scalability_types - 1]);
+ 			dim_bit_offset[num_scalability_types] = 6;
+ 		}
+ 	}
+ 

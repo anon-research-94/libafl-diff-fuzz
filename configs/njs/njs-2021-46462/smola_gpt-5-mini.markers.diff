@@ -1,0 +1,40 @@
+diff --git a/src/njs_object.c b/src/njs_object.c
+index ad03bc3..df03b2f 100644
+--- a/src/njs_object.c
++++ b/src/njs_object.c
+@@ -31,34 +57,35 @@
+     njs_object_enum_t kind, njs_object_enum_type_t type, njs_bool_t all);
+ static njs_int_t njs_object_define_properties(njs_vm_t *vm, njs_value_t *args,
+     njs_uint_t nargs, njs_index_t unused);
+ static njs_int_t njs_object_set_prototype(njs_vm_t *vm, njs_object_t *object,
+     const njs_value_t *value);
+ 
+ 
+ njs_object_t *
+ njs_object_alloc(njs_vm_t *vm)
+ {
+     njs_object_t  *object;
+ 
+     object = njs_mp_alloc(vm->mem_pool, sizeof(njs_object_t));
+ 
+     if (njs_fast_path(object != NULL)) {
+         njs_lvlhsh_init(&object->hash);
+         njs_lvlhsh_init(&object->shared_hash);
+         object->__proto__ = &vm->prototypes[NJS_OBJ_TYPE_OBJECT].object;
+         object->slots = NULL;
+         object->type = NJS_OBJECT;
+         object->shared = 0;
+         object->extensible = 1;
+         object->error_data = 0;
+         object->fast_array = 0;
+ 
+         return object;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     njs_memory_error(vm);
+ 
+     return NULL;
+ }
+ 
+ 

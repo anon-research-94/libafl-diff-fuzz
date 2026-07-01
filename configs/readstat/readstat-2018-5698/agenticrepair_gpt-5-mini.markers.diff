@@ -1,0 +1,19 @@
+diff --git a/src/stata/readstat_dta_parse_timestamp.c b/src/stata/readstat_dta_parse_timestamp.c
+index 9593743..b499586 100644
+--- a/src/stata/readstat_dta_parse_timestamp.c
++++ b/src/stata/readstat_dta_parse_timestamp.c
+@@ -317,10 +317,14 @@
+ 
+     if (cs < 40|| p != pe) {
+         if (ctx->error_handler) {
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             snprintf(ctx->error_buf, sizeof(ctx->error_buf), "Invalid timestamp string (length=%d): %*s", (int)len, (int)-len, data);
++}
+             ctx->error_handler(ctx->error_buf, ctx->user_ctx);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         retval = READSTAT_ERROR_BAD_TIMESTAMP;
+     }
+ 
+     (void)dta_timestamp_parse_en_main;

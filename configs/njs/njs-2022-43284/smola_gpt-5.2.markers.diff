@@ -1,0 +1,12 @@
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index 3039642..21b1e4e 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -1222,6 +1222,7 @@
+ 
+     retval = njs_scope_valid_value(vm, retidx);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (njs_is_undefined(retval)) {
+         *retval = *value;
+ 

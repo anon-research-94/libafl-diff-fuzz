@@ -1,0 +1,141 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..f6160f0 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,77 @@
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /*
++     * Defensive validation:
++     * The SBR bitstream can be malformed and may cause invalid dimensions
++     * (e.g. L_E > MAX_L_E or M > MAX_M). Those values are later used as loop
++     * bounds and array indices into the fixed-size stack object 'adj', which
++     * can lead to stack-buffer-overflows and subsequent crashes.
++     */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (sbr == NULL)
++        return 1;
++
++    if (ch >= 2)
++        return 1;
++
++    if (sbr->L_E[ch] > MAX_L_E)
++        return 1;
++
++    if (sbr->M > MAX_M)
++        return 1;
++
++    if (sbr->kx >= 64)
++        return 1;
++
++    if ((uint16_t)sbr->kx + (uint16_t)sbr->M > 64)
++        return 1;
++
++    if ((uint16_t)sbr->numTimeSlotsRate + (uint16_t)sbr->tHFAdj > MAX_NTSRHFG)
++        return 1;
++
++    /* Validate envelope border vector t_E[] used as time-slot loop bounds */
++    {
++        uint8_t k;
++        uint8_t prev = 0;
++
++        for (k = 0; k <= sbr->L_E[ch]; k++)
++        {
++            uint8_t v = sbr->t_E[ch][k];
++            if (v > sbr->numTimeSlotsRate)
++                return 1;
++            if (k != 0 && v < prev)
++                return 1;
++            prev = v;
++        }
++    }
++
++    if (sbr->bs_limiter_bands >= 4)
++        return 1;
++
++    if (sbr->bs_limiter_gains >= 4)
++        return 1;
++
++    /* Validate limiter table derived indices before using them as array bounds */
++    {
++        uint8_t nL = sbr->N_L[sbr->bs_limiter_bands];
++        uint8_t prev = 0;
++        uint8_t k;
++
++        if (nL == 0 || nL >= 64)
++            return 1;
++
++        for (k = 0; k <= nL; k++)
++        {
++            uint8_t v = sbr->f_table_lim[sbr->bs_limiter_bands][k];
++            if (v > sbr->M || v > MAX_M)
++                return 1;
++            if (k != 0 && v < prev)
++                return 1;
++            prev = v;
++        }
++    }
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -1532,7 +1602,6 @@
+ 
+     uint8_t h_SL;
+ 
+-
+     if (sbr->Reset == 1)
+     {
+         assembly_reset = 1;
+@@ -1657,11 +1726,13 @@
+                     i_plus1 = (fIndexSine + 1) & 3;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ #ifndef FIXED_POINT
+-                    if ((m == 0) && (phi_re[i_plus1] != 0))
++                    if ((m == 0) && (sbr->kx > 0) && (phi_re[i_plus1] != 0))
+                     {
+                         QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx - 1]) +=
+                             (rev*phi_re[i_plus1] * MUL_F(adj->S_M_boost[l][0], FRAC_CONST(0.00815)));
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-                        if (sbr->M != 0)
++                        if (sbr->M > 1)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_plus1] * MUL_F(adj->S_M_boost[l][1], FRAC_CONST(0.00815)));
+@@ -1684,18 +1753,21 @@
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_min1] * MUL_F(adj->S_M_boost[l][m - 1], FRAC_CONST(0.00815)));
+                         }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-                        if (m + sbr->kx < 64)
++                        if (m + sbr->kx + 1 < 64)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx + 1]) +=
+                                 (rev*phi_re[i_min1] * MUL_F(adj->S_M_boost[l][m], FRAC_CONST(0.00815)));
+                         }
+                     }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ #else
+-                    if ((m == 0) && (phi_re[i_plus1] != 0))
++                    if ((m == 0) && (sbr->kx > 0) && (phi_re[i_plus1] != 0))
+                     {
+                         QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx - 1]) +=
+                             (rev*phi_re[i_plus1] * MUL_F((adj->S_M_boost[l][0]<<REAL_BITS), FRAC_CONST(0.00815)));
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-                        if (sbr->M != 0)
++                        if (sbr->M > 1)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_plus1] * MUL_F((adj->S_M_boost[l][1]<<REAL_BITS), FRAC_CONST(0.00815)));
+@@ -1718,7 +1787,8 @@
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx]) -=
+                                 (rev*phi_re[i_min1] * MUL_F((adj->S_M_boost[l][m - 1]<<REAL_BITS), FRAC_CONST(0.00815)));
+                         }
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-                        if (m + sbr->kx < 64)
++                        if (m + sbr->kx + 1 < 64)
+                         {
+                             QMF_RE(Xsbr[i + sbr->tHFAdj][m+sbr->kx + 1]) +=
+                                 (rev*phi_re[i_min1] * MUL_F((adj->S_M_boost[l][m]<<REAL_BITS), FRAC_CONST(0.00815)));

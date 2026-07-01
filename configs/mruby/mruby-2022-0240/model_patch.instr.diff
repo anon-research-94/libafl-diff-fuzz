@@ -1,0 +1,13 @@
+diff --git a/src/class.c b/src/class.c
+index ec9c648..a1df224 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -1682,6 +1682,8 @@
+     break;
+   }
+   obj = mrb_basic_ptr(v);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  if (obj->c == NULL) return NULL;
+   prepare_singleton_class(mrb, obj);
+   return obj->c;
+ }

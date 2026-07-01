@@ -1,0 +1,37 @@
+# build_config.toml — CVE-2022-34029 (njs UAF/invalid-read in NJS_VMCODE_AWAIT)
+# Variant: vuln_vs_agentic-5.2
+#
+# v1 = unpatched; v2 = agenticrepair_gpt-5.2.diff applied
+#
+# The agentic patch fixes the CVE by rewriting njs_scope_value() in njs_scope.h
+# to add defensive bounds checks (prevents the invalid memory access).
+# It also changes njs_scope_index_var/type macros and adds checks in njs_scope_index().
+# njs_shell.c: opts->exit_code init changed EXIT_FAILURE -> EXIT_SUCCESS.
+#
+# Single anchor: value = njs_scope_value(vm, index) in njs_scope_valid_value() —
+# this line exists in both unpatched and agentic-patched source (unique in both).
+# It fires whenever the scope lookup executes, covering the agentic patch's core fix.
+
+[source]
+src_dir    = "/src/njs"
+patch_file = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/njs"
+v2_bin = "/work/v2/bin/njs"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "rm -rf build",
+    "./configure --cc=/src/aflplusplus/afl-clang-fast --cc-opt='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' --ld-opt='-fsanitize=address'",
+]
+make_env = {}
+clean_before    = false
+clean_before_v2 = false
+binary = "build/njs"
+
+# Single hunk anchor: inside njs_scope_valid_value() which calls njs_scope_value().
+# The call site exists in both the unpatched source and agentic-patched source (grep -c = 1 each).
+[harness]
+map_size = 65536

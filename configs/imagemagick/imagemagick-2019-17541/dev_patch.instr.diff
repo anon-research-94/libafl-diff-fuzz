@@ -1,0 +1,22 @@
+diff --git a/coders/jpeg.c b/coders/jpeg.c
+index 275be95..087bf09 100644
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -564,6 +564,8 @@
+       break;
+     *p++=(unsigned char) c;
+   }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  error_manager->profile=NULL;
+   if (i != (ssize_t) length)
+     {
+       profile=DestroyStringInfo(profile);
+@@ -572,7 +573,7 @@
+         image->filename);
+       return(FALSE);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-  error_manager->profile=NULL;
+   icc_profile=(StringInfo *) GetImageProfile(image,"icc");
+   if (icc_profile != (StringInfo *) NULL)
+     {

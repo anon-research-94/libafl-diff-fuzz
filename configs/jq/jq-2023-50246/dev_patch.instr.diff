@@ -1,0 +1,41 @@
+diff --git a/NEWS.md b/NEWS.md
+index 913be89..14a594b 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -2,7 +2,7 @@
+ 
+ ## Security
+ 
+-- CVE-2023-50246: ....
++- CVE-2023-50246: Fix heap buffer overflow in jvp\_literal\_number\_literal
+ - CVE-2023-50268: fix stack-buffer-overflow if comparing nan with payload
+ 
+ ## CLI changes
+diff --git a/src/jv.c b/src/jv.c
+index 6ca1e1d..e23d8ec 100644
+--- a/src/jv.c
++++ b/src/jv.c
+@@ -635,7 +635,8 @@
+   }
+ 
+   if (plit->literal_data == NULL) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    int len = jvp_dec_number_ptr(n)->digits + 14;
++    int len = jvp_dec_number_ptr(n)->digits + 15 /* 14 + NUL */;
+     plit->literal_data = jv_mem_alloc(len);
+ 
+     // Preserve the actual precision as we have parsed it
+diff --git a/tests/shtest b/tests/shtest
+index a426c79..14aafbf 100755
+--- a/tests/shtest
++++ b/tests/shtest
+@@ -609,4 +609,9 @@
+     exit 1
+ fi
+ 
++# CVE-2023-50246: No heap overflow for '-10E-1000000001'
++$VALGRIND $Q $JQ . <<\NUM
++-10E-1000000001
++NUM
++
+ exit 0

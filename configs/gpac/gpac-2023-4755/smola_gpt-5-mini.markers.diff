@@ -1,0 +1,13 @@
+diff --git a/src/filters/mux_isom.c b/src/filters/mux_isom.c
+index 4044ef1..4c55732 100644
+--- a/src/filters/mux_isom.c
++++ b/src/filters/mux_isom.c
+@@ -3990,7 +3990,8 @@
+ 	if (is_remove) {
+ 		TrackWriter *tkw = gf_filter_pid_get_udta(pid);
+ 		if (tkw) {
+ 			gf_list_del_item(ctx->tracks, tkw);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 			gf_free(tkw);
+ 		}
+ 		//removing last pid

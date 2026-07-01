@@ -1,0 +1,321 @@
+diff --git a/libfaad/sbr_dec.c b/libfaad/sbr_dec.c
+index 0705ddd..2d77c33 100644
+--- a/libfaad/sbr_dec.c
++++ b/libfaad/sbr_dec.c
+@@ -301,11 +301,24 @@
+ {
+     int16_t k, l;
+     uint8_t ret = 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    uint8_t ntsr;
+ 
+ #ifdef SBR_LOW_POWER
+     ALIGN real_t deg[64];
+ #endif
+ 
++    /* Defensive checks: corrupted bitstreams can lead to uninitialised/invalid state */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    if (sbr == NULL || channel_buf == NULL)
++        return 20;
++
++    if (ch > 1 || sbr->qmfa[ch] == NULL)
++        return 22;
++
++    /* Clamp to local buffer size to avoid out-of-bounds access on bitstream errors */
++    ntsr = (sbr->numTimeSlotsRate > MAX_NTSR) ? MAX_NTSR : sbr->numTimeSlotsRate;
++
+ #ifdef DRM
+     if (sbr->Is_DRM_SBR)
+     {
+@@ -317,19 +328,6 @@
+     }
+ #endif
+ 
+-
+-//#define PRE_QMF_PRINT
+-#ifdef PRE_QMF_PRINT
+-    {
+-        int i;
+-        for (i = 0; i < 1024; i++)
+-        {
+-            printf("%d\n", channel_buf[i]);
+-        }
+-    }
+-#endif
+-
+-
+     /* subband analysis */
+     if (dont_process)
+         sbr_qmf_analysis_32(sbr, sbr->qmfa[ch], channel_buf, sbr->Xsbr[ch], sbr->tHFGen, 32);
+@@ -338,34 +336,20 @@
+ 
+     if (!dont_process)
+     {
+-#if 1
+-        /* insert high frequencies here */
+         /* hf generation using patching */
+         hf_generation(sbr, sbr->Xsbr[ch], sbr->Xsbr[ch]
+ #ifdef SBR_LOW_POWER
+             ,deg
+ #endif
+             ,ch);
+-#endif
+-
+-#if 0 //def SBR_LOW_POWER
+-        for (l = sbr->t_E[ch][0]; l < sbr->t_E[ch][sbr->L_E[ch]]; l++)
+-        {
+-            for (k = 0; k < sbr->kx; k++)
+-            {
+-                QMF_RE(sbr->Xsbr[ch][sbr->tHFAdj + l][k]) = 0;
+-            }
+-        }
+-#endif
+ 
+-#if 1
+         /* hf adjustment */
+         ret = hf_adjustment(sbr, sbr->Xsbr[ch]
+ #ifdef SBR_LOW_POWER
+             ,deg
+ #endif
+             ,ch);
+-#endif
++
+         if (ret > 0)
+         {
+             dont_process = 1;
+@@ -374,13 +358,30 @@
+ 
+     if ((sbr->just_seeked != 0) || dont_process)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        for (l = 0; l < sbr->numTimeSlotsRate; l++)
++        for (l = 0; l < ntsr; l++)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++            int16_t src_l = (int16_t)sbr->tHFAdj + l;
++            if (src_l < 0 || src_l >= MAX_NTSRHFG)
++            {
++                for (k = 0; k < 64; k++)
++                {
++                    QMF_RE(X[l][k]) = 0;
++#ifndef SBR_LOW_POWER
++                    QMF_IM(X[l][k]) = 0;
++#endif
++                }
++                continue;
++            }
++
+             for (k = 0; k < 32; k++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][src_l][k]);
+ #ifndef SBR_LOW_POWER
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][src_l][k]);
+ #endif
+             }
+             for (k = 32; k < 64; k++)
+@@ -392,9 +389,14 @@
+             }
+         }
+     } else {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-        for (l = 0; l < sbr->numTimeSlotsRate; l++)
++        for (l = 0; l < ntsr; l++)
+         {
+             uint8_t kx_band, M_band, bsco_band;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++            int16_t kx_i, M_i, bsco_i;
++            int16_t k_max1, k_max2;
++            int16_t src_l;
+ 
+             if (l < sbr->t_E[ch][0])
+             {
+@@ -407,37 +407,83 @@
+                 bsco_band = sbr->bsco;
+             }
+ 
++            /* Guard against invalid band values due to bit errors */
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++            kx_i = (kx_band > 64) ? 64 : kx_band;
++            M_i = (M_band > 64) ? 64 : M_band;
++            bsco_i = (bsco_band > 64) ? 64 : bsco_band;
++
++            if (kx_i < 0) kx_i = 0;
++            if (M_i < 0) M_i = 0;
++            if (bsco_i < 0) bsco_i = 0;
++
++            if (kx_i > 64) kx_i = 64;
++            if (bsco_i > (64 - kx_i)) bsco_i = (64 - kx_i);
++            if (M_i > (64 - kx_i)) M_i = (64 - kx_i);
++
++            k_max1 = kx_i + bsco_i;
++            k_max2 = kx_i + M_i;
++            if (k_max1 > 64) k_max1 = 64;
++            if (k_max2 > 64) k_max2 = 64;
++
++            src_l = (int16_t)sbr->tHFAdj + l;
++            if (src_l < 0 || src_l >= MAX_NTSRHFG)
++            {
++                for (k = 0; k < 64; k++)
++                {
++                    QMF_RE(X[l][k]) = 0;
+ #ifndef SBR_LOW_POWER
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-            for (k = 0; k < kx_band + bsco_band; k++)
++                    QMF_IM(X[l][k]) = 0;
++#endif
++                }
++                continue;
++            }
++
++#ifndef SBR_LOW_POWER
++            for (k = 0; k < k_max1; k++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
+-                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][src_l][k]);
++                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][src_l][k]);
+             }
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-            for (k = kx_band + bsco_band; k < kx_band + M_band; k++)
++            for (k = k_max1; k < k_max2; k++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
+-                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][src_l][k]);
++                QMF_IM(X[l][k]) = QMF_IM(sbr->Xsbr[ch][src_l][k]);
+             }
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-            for (k = max(kx_band + bsco_band, kx_band + M_band); k < 64; k++)
++            for (k = max(k_max1, k_max2); k < 64; k++)
+             {
+                 QMF_RE(X[l][k]) = 0;
+                 QMF_IM(X[l][k]) = 0;
+             }
+ #else
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-            for (k = 0; k < kx_band + bsco_band; k++)
++            for (k = 0; k < k_max1; k++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+-                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][src_l][k]);
+             }
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+-            for (k = kx_band + bsco_band; k < min(kx_band + M_band, 63); k++)
++            for (k = k_max1; k < min(k_max2, 63); k++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+-                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][k]);
++                QMF_RE(X[l][k]) = QMF_RE(sbr->Xsbr[ch][src_l][k]);
+             }
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+-            for (k = max(kx_band + bsco_band, kx_band + M_band); k < 64; k++)
++            for (k = max(k_max1, k_max2); k < 64; k++)
+             {
+                 QMF_RE(X[l][k]) = 0;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+-            QMF_RE(X[l][kx_band - 1 + bsco_band]) +=
+-                QMF_RE(sbr->Xsbr[ch][l + sbr->tHFAdj][kx_band - 1 + bsco_band]);
++            if (kx_i > 0 && (kx_i - 1 + bsco_i) < 64)
++            {
++                QMF_RE(X[l][kx_i - 1 + bsco_i]) +=
++                    QMF_RE(sbr->Xsbr[ch][src_l][kx_i - 1 + bsco_i]);
++            }
+ #endif
+         }
+     }
+@@ -445,6 +479,7 @@
+     return ret;
+ }
+ 
++
+ uint8_t sbrDecodeCoupleFrame(sbr_info *sbr, real_t *left_chan, real_t *right_chan,
+                              const uint8_t just_seeked, const uint8_t downSampledSBR)
+ {
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..dc87bf2 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -61,6 +61,27 @@
+     ALIGN sbr_hfadj_info adj = {{{0}}};
+     uint8_t ret = 0;
+ 
++    /* Sanity checks: corrupted bitstreams can make SBR parameters invalid.
++     * Guard against out-of-bounds access in the HF adjustment tools. */
++if (__dfw_bitmap) __dfw_bitmap[65515] = 1; /* PATCH_20 */
++    if (sbr == NULL)
++        return 1;
++
++    if (ch > 1)
++        return 1;
++
++    /* L_E is used as first index into fixed-size [MAX_L_E][MAX_M] arrays */
++    if (sbr->L_E[ch] <= 0 || sbr->L_E[ch] > MAX_L_E)
++        return 1;
++
++    /* These are used as indices into fixed-size tables/arrays */
++    if (sbr->bs_limiter_bands > 3 || sbr->bs_limiter_gains > 3)
++        return 1;
++
++    /* N_L[...] is used with k+1 indexing into f_table_lim[][k+1] */
++    if (sbr->N_L[sbr->bs_limiter_bands] > 63)
++        return 1;
++
+     if (sbr->bs_frame_class[ch] == FIXFIX)
+     {
+         sbr->l_A[ch] = -1;
+@@ -78,6 +98,15 @@
+ 
+     ret = estimate_current_envelope(sbr, &adj, Xsbr, ch);
+     if (ret > 0)
++
++    /* estimate_current_envelope() may update SBR grid values; re-validate bounds */
++    if (sbr->L_E[ch] <= 0 || sbr->L_E[ch] > MAX_L_E)
++        return 1;
++    if (sbr->M > MAX_M)
++        return 1;
++    if (sbr->kx > 64)
++        return 1;
++
+         return 1;
+ 
+     calculate_gain(sbr, &adj, ch);
+@@ -486,6 +515,15 @@
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
+ 
++
++            /* Guard against corrupted band tables causing stack/array overflows */
++if (__dfw_bitmap) __dfw_bitmap[65514] = 1; /* PATCH_21 */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++            if (ml2 <= ml1)
++                continue;
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {
+@@ -950,6 +987,15 @@
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
+ 
+ 
++
++            /* Guard against corrupted band tables causing stack/array overflows */
++if (__dfw_bitmap) __dfw_bitmap[65513] = 1; /* PATCH_22 */
++            if (ml1 >= MAX_M)
++                continue;
++            if (ml2 > MAX_M)
++                ml2 = MAX_M;
++            if (ml2 <= ml1)
++                continue;
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+             for (m = ml1; m < ml2; m++)
+             {

@@ -1,0 +1,49 @@
+diff --git a/libarchive/archive_read_support_format_zip.c b/libarchive/archive_read_support_format_zip.c
+index 677c437..89dba2a 100644
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -846,10 +846,13 @@
+ 		zip->init_default_conversion = 1;
+ 	}
+ 
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if ((p = __archive_read_ahead(a, 30, NULL)) == NULL) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Truncated ZIP file header");
+ 		return (ARCHIVE_FATAL);
++}
+ 	}
+ 
+ 	if (memcmp(p, "PK\003\004", 4) != 0) {
+@@ -1451,6 +1457,7 @@
+ 	 * formats are nearly the same, we can use a standard "lzma alone" decoder
+ 	 * from XZ Utils. */
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	memset(&zip->zipx_lzma_stream, 0, sizeof(zip->zipx_lzma_stream));
+ 	r = lzma_alone_decoder(&zip->zipx_lzma_stream, UINT64_MAX);
+ 	if (r != LZMA_OK) {
+@@ -1501,13 +1533,14 @@
+ 	 * decoder.
+ 	 */
+ 
+ 	/* Read magic1,magic2,lzma_params from the ZIPX stream. */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if((p = __archive_read_ahead(a, 9, NULL)) == NULL) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Truncated lzma data");
+ 		return (ARCHIVE_FATAL);
+ 	}
+ 
+ 	if(p[2] != 0x05 || p[3] != 0x00) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Invalid lzma data");
+@@ -1670,6 +1695,7 @@
+ 	 * than that forces the decompressor to combine reads by copying data.
+ 	 */
+ 	compressed_buf = __archive_read_ahead(a, 1, &bytes_avail);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	if (bytes_avail < 0) {
+ 		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+ 		    "Truncated lzma file body");

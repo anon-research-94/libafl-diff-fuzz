@@ -1,0 +1,80 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..65a75d6 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -417,21 +417,66 @@
+   register int bindex = rgb_blue[cinfo->in_color_space];
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  U_CHAR *bufferend;
++  size_t row_bytes;
+ 
+-  if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
++  /* Read a scanline worth of data. */
++  if ((size_t)cinfo->image_width > (size_t)-1 / 3)
++    ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++  row_bytes = (size_t)cinfo->image_width * 3;
++  if (source->buffer_width != row_bytes)
++    ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++  if (!ReadOK(source->pub.input_file, source->iobuffer, row_bytes))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  bufferend = source->iobuffer + row_bytes;
++
++  /*
++   * Harden against malformed headers/files: validate buffer sizing and clamp
++   * out-of-range samples.  The bounds checks below prevent buffer over-reads
++   * if the computed row size is inconsistent with the allocated I/O buffer.
++   */
+   if (maxval == MAXJSAMPLE) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(*bufferptr++,)
++    for (col = cinfo->image_width; col > 0; col--) {
++      unsigned int v;
++
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      ptr[rindex] = (JSAMPLE)v;
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      ptr[gindex] = (JSAMPLE)v;
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      ptr[bindex] = (JSAMPLE)v;
++
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++    for (col = cinfo->image_width; col > 0; col--) {
++      unsigned int v;
++
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      if (v > maxval) v = maxval;
++      ptr[rindex] = rescale[v];
++
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      if (v > maxval) v = maxval;
++      ptr[gindex] = rescale[v];
++
++      v = (bufferptr < bufferend) ? UCH(*bufferptr++) : 0;
++      if (v > maxval) v = maxval;
++      ptr[bindex] = rescale[v];
++
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   }
+   return 1;
+ }

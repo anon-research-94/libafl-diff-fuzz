@@ -1,0 +1,188 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,12 @@ Attribute::~Attribute () {}
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@ typeMap ()
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@ typeMap ()
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@ Attribute::knownType (const char typeName[])
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@ Attribute::newAttribute (const char typeName[])
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/exrmakepreview/makePreview.cpp b/OpenEXR/exrmakepreview/makePreview.cpp
+index ae0e99d..d31e352 100644
+--- a/OpenEXR/exrmakepreview/makePreview.cpp
++++ b/OpenEXR/exrmakepreview/makePreview.cpp
+@@ -53,6 +53,8 @@
+ #include <math.h>
+ #include <iostream>
+ #include <algorithm>
++#include <stdexcept>
++#include <cmath>
+ 
+ #include <OpenEXRConfig.h>
+ using namespace OPENEXR_IMF_NAMESPACE;
+@@ -62,6 +64,18 @@ using namespace std;
+ 
+ namespace {
+ 
++// Keep preview generation reasonably bounded.  This is a command-line tool;
++// it should fail fast on malformed inputs rather than crash or try to
++// allocate absurd amounts of memory.
++static const int kMaxPreviewDimension = 100000;          // pixels
++static const long long kMaxImagePixels = 100000000LL;    // pixels
++
++inline int
++clampInt (int v, int lo, int hi)
++{
++    return (v < lo)? lo: ((v > hi)? hi: v);
++}
++
+ float
+ knee (float x, float f)
+ {
+@@ -106,8 +120,25 @@ generatePreview (const char inFileName[],
+ 
+     Box2i dw = in.dataWindow();
+     float a = in.pixelAspectRatio();
+-    int w = dw.max.x - dw.min.x + 1;
+-    int h = dw.max.y - dw.min.y + 1;
++    if (dw.max.x < dw.min.x || dw.max.y < dw.min.y)
++        throw std::runtime_error ("Invalid data window in input image.");
++
++    if (!std::isfinite (a) || a <= 0.0f)
++        throw std::runtime_error ("Invalid pixel aspect ratio in input image.");
++
++    // Compute dimensions in a wider type to avoid overflow.
++    const long long w64 = (long long) dw.max.x - (long long) dw.min.x + 1;
++    const long long h64 = (long long) dw.max.y - (long long) dw.min.y + 1;
++
++    if (w64 <= 0 || h64 <= 0)
++        throw std::runtime_error ("Invalid image dimensions in input image.");
++
++    if (w64 > kMaxPreviewDimension || h64 > kMaxPreviewDimension ||
++        w64 * h64 > kMaxImagePixels)
++        throw std::runtime_error ("Input image dimensions are too large.");
++
++    const int w = (int) w64;
++    const int h = (int) h64;
+ 
+     Array2D <Rgba> pixels (h, w);
+     in.setFrameBuffer (ComputeBasePointer (&pixels[0][0], dw), 1, w);
+@@ -117,11 +148,31 @@ generatePreview (const char inFileName[],
+     // Make a preview image
+     //
+ 
+-    previewHeight = max (int (h / (w * a) * previewWidth + .5f), 1);
++    if (previewWidth <= 0)
++        throw std::runtime_error ("Preview width must be greater than zero.");
++    if (previewWidth > kMaxPreviewDimension)
++        throw std::runtime_error ("Preview width is too large.");
++
++    const double denom = (double) w * (double) a;
++    const double ph = ((double) h / denom) * (double) previewWidth;
++
++    long long previewHeight64 = 1;
++
++    if (std::isfinite (ph) && ph > 0.0)
++        previewHeight64 = (long long) (ph + 0.5);
++
++    // Clamp computed height to keep allocation bounded.
++    if (previewHeight64 < 1)
++        previewHeight64 = 1;
++    if (previewHeight64 > kMaxPreviewDimension)
++        previewHeight64 = kMaxPreviewDimension;
++
++    previewHeight = (int) previewHeight64;
+     previewPixels.resizeErase (previewHeight, previewWidth);
+ 
+-    float fx = (previewWidth  > 0)? (float (w - 1) / (previewWidth  - 1)): 1;
+-    float fy = (previewHeight > 0)? (float (h - 1) / (previewHeight - 1)): 1;
++    // Guard against division by zero when previewWidth/previewHeight == 1.
++    float fx = (previewWidth  > 1)? (float (w - 1) / (previewWidth  - 1)): 0;
++    float fy = (previewHeight > 1)? (float (h - 1) / (previewHeight - 1)): 0;
+     float m  = Math<float>::pow (2.f, IMATH_NAMESPACE::clamp (exposure + 2.47393f, -20.f, 20.f));
+ 
+     for (int y = 0; y < previewHeight; ++y)
+@@ -129,7 +180,11 @@ generatePreview (const char inFileName[],
+ 	for (int x = 0; x < previewWidth; ++x)
+ 	{
+ 	    PreviewRgba &preview = previewPixels[y][x];
+-	    const Rgba &pixel = pixels[int (y * fy + .5f)][int (x * fx + .5f)];
++	    int sy = int (y * fy + .5f);
++	    int sx = int (x * fx + .5f);
++	    sy = clampInt (sy, 0, h - 1);
++	    sx = clampInt (sx, 0, w - 1);
++	    const Rgba &pixel = pixels[sy][sx];
+ 
+ 	    preview.r = gamma (pixel.r, m);
+ 	    preview.g = gamma (pixel.g, m);

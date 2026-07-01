@@ -1,0 +1,16 @@
+diff --git a/src/njs_array.c b/src/njs_array.c
+index 81a7c15..f9b78a7 100644
+--- a/src/njs_array.c
++++ b/src/njs_array.c
+@@ -1284,6 +1284,11 @@ njs_array_prototype_splice(njs_vm_t *vm, njs_value_t *args, njs_uint_t nargs,
+                 if (njs_slow_path(ret == NJS_ERROR)) {
+                     return ret;
+                 }
++
++            } else {
++                if (deleted->object.fast_array) {
++                    njs_set_invalid(&deleted->start[i]);
++                }
+             }
+         }
+ 

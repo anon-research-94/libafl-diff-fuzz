@@ -1,0 +1,4 @@
+source,label,n_cves,cves_regressed,cves_improved,total_regressions,total_improvements,faithful_pct
+agenticrepair_gpt-5.2,AR+5.2,40,7,1,38,1,82.5
+rq4-oh-5.2-regfb-nofuzz,OH no-fuzz,40,3,1,34,1,92.5
+rq4-oh-5.2-regfb-fuzz,OH +fuzz,40,4,1,34,1,90.0

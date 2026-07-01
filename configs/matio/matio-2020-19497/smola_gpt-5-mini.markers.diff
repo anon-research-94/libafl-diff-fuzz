@@ -1,0 +1,74 @@
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..cf8b227 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -632,6 +632,7 @@
+     mat_int8_t pad1 = 0;
+ 
+     switch ( data_type ) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         case MAT_T_UINT16:
+         {
+             nBytes = N*2;
+@@ -729,6 +731,7 @@
+         return 0;
+ 
+     switch ( data_type ) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         case MAT_T_UINT8:
+         case MAT_T_UINT16:
+         case MAT_T_UTF8:
+@@ -1634,10 +1638,13 @@
+     size_t bytesread = 0;
+     /* Rank and dimension */
+     if ( data_type == MAT_T_INT32 ) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         matvar->rank = nbytes / sizeof(mat_uint32_t);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         matvar->dims = (size_t*)malloc(matvar->rank*sizeof(*matvar->dims));
+         if ( NULL != matvar->dims ) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+             int i;
+             mat_uint32_t buf;
+ 
+             for ( i = 0; i < matvar->rank; i++) {
+@@ -4751,6 +4781,7 @@
+ matvar_t *
+ Mat_VarReadNextInfo5( mat_t *mat )
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     int err;
+     mat_int32_t data_type, nBytes;
+     long fpos;
+@@ -4768,12 +4801,14 @@
+     err = fread(&data_type,4,1,(FILE*)mat->fp);
+     if ( err == 0 )
+         return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     err = fread(&nBytes,4,1,(FILE*)mat->fp);
+     if ( mat->byteswap ) {
+         (void)Mat_int32Swap(&data_type);
+         (void)Mat_int32Swap(&nBytes);
+     }
+     switch ( data_type ) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         case MAT_T_COMPRESSED:
+         {
+ #if defined(HAVE_ZLIB)
+@@ -4846,14 +4883,16 @@
+                 if ( uncomp_buf[0] == MAT_T_INT32 ) {
+                     int j;
+                     nbytes = uncomp_buf[1];
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+                     matvar->rank = nbytes / 4;
+                     matvar->dims = (size_t*)malloc(matvar->rank*sizeof(*matvar->dims));
+                     if ( mat->byteswap ) {
+                         for ( j = 0; j < matvar->rank; j++ )
+                             matvar->dims[j] = Mat_uint32Swap(dims + j);
+                     } else {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+                         for ( j = 0; j < matvar->rank; j++ )
+                             matvar->dims[j] = dims[j];
+                     }
+                 }
+                 if ( do_clean )

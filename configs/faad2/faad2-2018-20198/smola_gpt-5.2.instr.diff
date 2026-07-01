@@ -1,0 +1,50 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..a1c18dc 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -184,12 +184,31 @@
+     int64_t count = faad_get_ts();
+ #endif
+ 
++    /*
++     * Select windows of current frame and previous frame (Sine or KBD).
++     *
++     * The AAC bitstream restricts window_shape values to {0,1}, but for
++     * damaged/malicious streams these fields may be out of range. The window
++     * arrays in fb_info are only populated for valid indices; out-of-range
++     * indices would yield NULL pointers (fb_info is zeroed at init), leading to
++     * NULL pointer dereferences during overlap-add/windowing.
++     */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    if (window_shape > 1)
++        window_shape = 0;
++    if (window_shape_prev > 1)
++        window_shape_prev = 0;
++
+     /* select windows of current frame and previous frame (Sine or KBD) */
+ #ifdef LD_DEC
+     if (object_type == LD)
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++        /* Short windows are not used for LD, but keep them valid for safety */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++        window_short      = fb->short_window[window_shape];
++        window_short_prev = fb->short_window[window_shape_prev];
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];
+@@ -200,6 +217,13 @@
+     }
+ #endif
+ 
++    /* Final safety net: avoid NULL dereferences if init failed or arrays are unset */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    if (window_long == NULL)       window_long = fb->long_window[0];
++    if (window_long_prev == NULL)  window_long_prev = fb->long_window[0];
++    if (window_short == NULL)      window_short = fb->short_window[0];
++    if (window_short_prev == NULL) window_short_prev = fb->short_window[0];
++
+ #if 0
+     for (i = 0; i < 1024; i++)
+     {

@@ -1,0 +1,72 @@
+diff --git a/src/proc.c b/src/proc.c
+index 100e041..160ea64 100644
+--- a/src/proc.c
++++ b/src/proc.c
+@@ -84,11 +84,13 @@
+   int n = ci->n;
+   int nk = ci->nk;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   e = MRB_OBJ_ALLOC(mrb, MRB_TT_ENV, NULL);
+   e->c = tc;
+   MRB_ENV_SET_LEN(e, nstacks);
+   bidx += (n == 15) ? 1 : n;
+   bidx += (nk == 15) ? 1 : (2*nk);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   MRB_ENV_SET_BIDX(e, bidx);
+   e->mid = ci->mid;
+   e->stack = stack;
+@@ -153,6 +163,7 @@
+   struct REnv *e;
+   int i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   p->e.env = e = mrb_env_new(mrb, mrb->c, mrb->c->ci, 0, NULL, NULL);
+   p->flags |= MRB_PROC_ENVSET;
+   mrb_field_write_barrier(mrb, (struct RBasic*)p, (struct RBasic*)e);
+@@ -439,6 +453,7 @@
+   }
+   irep->nlocals += num;
+   irep->nregs = irep->nlocals;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   MRB_ENV_SET_LEN(env, irep->nlocals);
+ }
+ 
+diff --git a/src/vm.c b/src/vm.c
+index 5f2ef77..3e72a39 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1426,6 +1449,7 @@
+     CASE(OP_SETIDX, B) {
+       c = 2;
+       mid = MRB_OPSYM(aset);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       SET_NIL_VALUE(regs[a+3]);
+       goto L_SENDB_SYM;
+     }
+@@ -1606,6 +1630,7 @@
+     L_SEND_SYM:
+     c = 1;
+     /* push nil after arguments */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     SET_NIL_VALUE(regs[a+2]);
+     goto L_SENDB_SYM;
+ 
+@@ -1843,7 +1868,8 @@
+       else {
+         struct REnv *e = uvenv(mrb, lv-1);
+         if (!e) goto L_NOSUPER;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+         if (MRB_ENV_LEN(e) <= m1+r+m2+1)
+           goto L_NOSUPER;
+         stack = e->stack + 1;
+       }
+@@ -2370,7 +2395,8 @@
+       else {
+         struct REnv *e = uvenv(mrb, lv-1);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+         if (!e || (!MRB_ENV_ONSTACK_P(e) && e->mid == 0) ||
+             MRB_ENV_LEN(e) <= m1+r+m2+1) {
+           localjump_error(mrb, LOCALJUMP_ERROR_YIELD);
+           goto L_RAISE;
+         }

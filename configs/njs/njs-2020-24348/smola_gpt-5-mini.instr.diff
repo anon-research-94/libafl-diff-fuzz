@@ -1,0 +1,14 @@
+diff --git a/src/njs_chb.c b/src/njs_chb.c
+index 718cfe6..11f4a66 100644
+--- a/src/njs_chb.c
++++ b/src/njs_chb.c
+@@ -16,7 +16,8 @@
+ {
+     u_char  *p;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    if (len != 0 && !chain->error) {
++    if (len != 0 && msg != NULL && !chain->error) {
+         p = njs_chb_reserve(chain, len);
+         if (njs_slow_path(p == NULL)) {
+             return;

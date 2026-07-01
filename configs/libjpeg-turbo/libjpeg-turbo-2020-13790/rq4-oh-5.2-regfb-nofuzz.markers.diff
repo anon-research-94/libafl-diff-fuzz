@@ -1,0 +1,29 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..f4ac5e2 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -417,21 +417,24 @@
+   register int bindex = rgb_blue[cinfo->in_color_space];
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     if (aindex >= 0)
+       RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(*bufferptr++,)
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if (aindex >= 0)
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
+   }
+   return 1;
+ }

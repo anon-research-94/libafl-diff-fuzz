@@ -1,0 +1,245 @@
+diff --git a/MagickCore/enhance.c b/MagickCore/enhance.c
+index ed32027..a29c1cb 100644
+--- a/MagickCore/enhance.c
++++ b/MagickCore/enhance.c
+@@ -36,8 +36,9 @@
+ %
+ %
+ */
+-
+ 
++
++
+ /*
+   Include declarations.
+ */
+@@ -82,8 +83,9 @@
+ #include "MagickCore/token.h"
+ #include "MagickCore/xml-tree.h"
+ #include "MagickCore/xml-tree-private.h"
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -156,8 +158,9 @@
+   }
+   return(status != 0 ? MagickTrue : MagickFalse);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -187,8 +190,9 @@
+ {
+   return(MinMaxStretchImage(image,0.0,0.0,1.0,exception));
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -250,8 +254,9 @@
+   status=FunctionImage(image,PolynomialFunction,2,coefficients,exception);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -782,8 +787,9 @@
+     status=MagickFalse;
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -961,8 +967,9 @@
+     (void) SetImageAlphaChannel(image,ActivateAlphaChannel,exception);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -1336,8 +1343,9 @@
+   cdl_map=(PixelInfo *) RelinquishMagickMemory(cdl_map);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -1508,8 +1516,9 @@
+   image_view=DestroyCacheView(image_view);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -1803,8 +1812,9 @@
+   black=(double *) RelinquishMagickMemory(black);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -1973,7 +1983,8 @@
+           pixel.black=((aggregate.black+total_weight/2.0)/total_weight);
+           pixel.alpha=((aggregate.alpha+total_weight/2.0)/total_weight);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-      SetPixelViaPixelInfo(image,&pixel,q);
++      SetPixelViaPixelInfo(enhance_image,&pixel,q);
+       p+=GetPixelChannels(image);
+       q+=GetPixelChannels(enhance_image);
+     }
+@@ -1999,8 +2009,9 @@
+     enhance_image=DestroyImage(enhance_image);
+   return(enhance_image);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -2265,8 +2276,9 @@
+   equalize_map=(double *) RelinquishMagickMemory(equalize_map);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -2430,8 +2442,9 @@
+     image->gamma*=gamma;
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -2638,8 +2651,9 @@
+     return(SetImageColorspace(image,LinearGRAYColorspace,exception));
+   return(SetImageColorspace(image,GRAYColorspace,exception));
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -2835,8 +2849,9 @@
+   image_view=DestroyCacheView(image_view);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -3001,8 +3016,9 @@
+   (void) ClampImage(image,exception);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -3151,8 +3167,9 @@
+   image_view=DestroyCacheView(image_view);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -3297,8 +3314,9 @@
+     }
+   return(status != 0 ? MagickTrue : MagickFalse);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -3865,8 +3883,9 @@
+   image_view=DestroyCacheView(image_view);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -4060,8 +4079,9 @@
+   image_view=DestroyCacheView(image_view);
+   return(status);
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+@@ -4098,8 +4118,9 @@
+   white_point=(double) image->columns*image->rows*0.9995;
+   return(ContrastStretchImage(image,black_point,white_point,exception));
+ }
+-
+ 
++
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %

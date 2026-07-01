@@ -1,0 +1,64 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+index 1414684..709310d 100644
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -344,27 +344,53 @@
+     u32in();
+     // Number of entries
+     mp4config.frame.ents = u32in();
+-    // fixme: check atom size
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+-                                  * (mp4config.frame.ents + 1));
+ 
++    /* Validate sizes: 'size' is the payload size (atom size - 8). We have consumed
++     * 12 bytes (version/flags + sample size + entry count). Each entry is 4 bytes. */
++    if (size < 12)
++        return ERR_FAIL;
++
++    size_t remaining = (size_t)size - 12U;
++    size_t ents = (size_t)mp4config.frame.ents;
++
++    /* Guard against too large ents for available payload */
++    if (ents > remaining / 4U)
++        return ERR_FAIL;
++
++    /* Prevent overflow when allocating ents+1 entries */
++    size_t elsize = sizeof(*mp4config.frame.data);
++    if (ents + 1U > SIZE_MAX / elsize)
++        return ERR_FAIL;
++
++    mp4config.frame.data = calloc(ents + 1U, elsize);
++    fprintf(stderr, "[DEBUG] stszin: size=%d remaining=%zu ents=%zu elsize=%zu alloc_count=%zu\n", size, remaining, ents, elsize, ents+1U);
+     if (!mp4config.frame.data)
+         return ERR_FAIL;
+ 
+     ofs = 0;
+     mp4config.frame.data[0] = ofs;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    for (cnt = 0; cnt < mp4config.frame.ents; cnt++)
++    for (cnt = 0; cnt < (int)mp4config.frame.ents; cnt++)
+     {
+         uint32_t fsize = u32in();
+ 
+         ofs += fsize;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        if (mp4config.frame.maxsize < fsize)
+-            mp4config.frame.maxsize = fsize;
++        if (mp4config.frame.maxsize < (int)fsize)
++            mp4config.frame.maxsize = (int)fsize;
+ 
+         mp4config.frame.data[cnt + 1] = ofs;
+ 
+         if (ofs < mp4config.frame.data[cnt])
++        {
++            free(mp4config.frame.data);
++            mp4config.frame.data = NULL;
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             return ERR_FAIL;
++}
++        }
+     }
+ 
+     return size;

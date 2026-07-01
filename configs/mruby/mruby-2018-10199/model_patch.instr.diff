@@ -1,0 +1,13 @@
+diff --git a/mrbgems/mruby-io/src/io.c b/mrbgems/mruby-io/src/io.c
+index 58bcdd1..2155446 100644
+--- a/mrbgems/mruby-io/src/io.c
++++ b/mrbgems/mruby-io/src/io.c
+@@ -561,6 +561,8 @@
+   mrb_bool failed = TRUE;
+ 
+   mrb_get_args(mrb, "o", &orig);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  fptr_orig = io_get_open_fptr(mrb, orig);
+   fptr_copy = (struct mrb_io *)DATA_PTR(copy);
+   if (fptr_copy != NULL) {
+     fptr_finalize(mrb, fptr_copy, FALSE);

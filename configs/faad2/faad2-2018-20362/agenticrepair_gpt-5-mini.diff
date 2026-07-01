@@ -1,0 +1,22 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..62ed221 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -169,6 +169,17 @@ void ifilter_bank(fb_info *fb, uint8_t window_sequence, uint8_t window_shape,
+     int16_t i;
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
++    /*
++     * Defensive fallback: some callers may pass NULL for the overlap or
++     * time_out buffers in certain error or init paths. To avoid a NULL
++     * pointer dereference substitute a static zeroed buffer so the code
++     * can safely read/write without crashing. Callers should still
++     * provide valid buffers for correct decoding.
++     */
++    static ALIGN real_t zero_overlap[2*1024] = {0};
++    if (time_out == NULL) time_out = zero_overlap;
++    if (overlap == NULL) overlap = zero_overlap;
++
+     const real_t *window_long = NULL;
+     const real_t *window_long_prev = NULL;
+     const real_t *window_short = NULL;

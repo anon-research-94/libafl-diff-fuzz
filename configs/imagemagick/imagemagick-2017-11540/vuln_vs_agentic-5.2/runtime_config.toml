@@ -1,0 +1,48 @@
+# imagemagick-2017-11540 vuln_vs_agentic-5.2: v1 vs v2 = vuln / agentic-5.2
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff
+
+[target]
+v1_bin  = "/work/v1/bin/magick"
+v2_bin  = "/work/v2/bin/magick"
+v1_args = ["convert", "{input}", "{output}"]
+v2_args = ["convert", "{input}", "{output}"]
+asan_options     = "detect_leaks=0:abort_on_error=1:symbolize=0"
+stderr_buf_bytes = 131072
+timeout_ms       = 10000
+
+[output]
+comparison     = "file"
+file_extension = "picon"
+
+[gate]
+marker_count = 3
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-agentic-5.2"
+file_extension = "bin"
+
+[fuzzer]
+map_size    = 131072
+max_seconds = 3600

@@ -1,0 +1,25 @@
+diff --git a/examples/dwg2svg2.c b/examples/dwg2svg2.c
+index 60e3888..931668d 100644
+--- a/examples/dwg2svg2.c
++++ b/examples/dwg2svg2.c
+@@ -332,6 +332,7 @@
+     }
+ 
+   _hdr = dwg_object_to_BLOCK_HEADER (hdr);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   dynget (_hdr, "BLOCK_HEADER", "name", &name);
+   // name = dwg_obj_block_header_get_name (_hdr, &error);
+   // log_if_error ("block_header_get_name");
+diff --git a/src/dynapi.c b/src/dynapi.c
+index 082d178..b588342 100644
+--- a/src/dynapi.c
++++ b/src/dynapi.c
+@@ -7784,7 +7787,8 @@
+         }
+       if (fp)
+         memcpy (fp, f, sizeof (Dwg_DYNAPI_field));
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+       memcpy (out, &((char *)_obj)[f->offset], f->size);
+       return true;
+     }
+   }

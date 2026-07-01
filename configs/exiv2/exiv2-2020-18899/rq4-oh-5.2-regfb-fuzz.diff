@@ -1,0 +1,110 @@
+diff --git a/src/jp2image.cpp b/src/jp2image.cpp
+index 07afef0..9bd0ce4 100644
+--- a/src/jp2image.cpp
++++ b/src/jp2image.cpp
+@@ -496,39 +496,85 @@ namespace Exiv2
+                     {
+                         lf(out,bLF);
+ 
+-                        while (io_->read((byte*)&subBox, sizeof(subBox)) == sizeof(subBox)
+-                               && io_->tell() < position + (long) box.length) // don't read beyond the box!
++                        const long headerSize = static_cast<long>(sizeof(subBox));
++                        const long parentEnd  = static_cast<long>(position - sizeof(box) + box.length);
++                        const size_t fileSize = io_->size();
++
++                        // Ensure there is room to read a sub-box header.
++                        while (io_->tell() >= 0 && io_->tell() + headerSize <= parentEnd
++                               && io_->read((byte*)&subBox, sizeof(subBox)) == sizeof(subBox))
+                         {
+-                            int address = io_->tell() - sizeof(subBox);
++                            const long address = io_->tell() - headerSize;
+                             subBox.length = getLong((byte*)&subBox.length, bigEndian);
+                             subBox.type   = getLong((byte*)&subBox.type, bigEndian);
+ 
+-                            // subBox.length makes no sense if it is larger than the rest of the file
+-                            if (subBox.length > io_->size() - io_->tell()) {
+-                                throw Error(kerCorruptedMetadata);
++                            // Validate sub-box length before subtracting header size.
++                            // A malformed JP2 can set subBox.length < headerSize causing an underflow
++                            // and an uncontrolled allocation in DataBuf.
++                            const size_t subBoxLength = static_cast<size_t>(subBox.length);
++                            const bool invalidLength =
++                                fileSize == static_cast<size_t>(-1) ||
++                                address < 0 ||
++                                subBoxLength < static_cast<size_t>(headerSize) ||
++                                static_cast<size_t>(address) > fileSize ||
++                                static_cast<size_t>(address) + subBoxLength > fileSize ||
++                                static_cast<long>(subBox.length) > (parentEnd - address);
++
++                            if (invalidLength) {
++                                // printStructure is a diagnostic feature: fail-safe rather than throwing.
++                                if (bPrint) {
++                                    out << "<invalid sub-box length>";
++                                    bLF = true;
++                                }
++                                lf(out, bLF);
++                                break;
+                             }
+-                            DataBuf data(subBox.length-sizeof(box));
+-                            io_->read(data.pData_,data.size_);
++
++                            const long payloadSize = static_cast<long>(subBox.length) - headerSize;
++                            DataBuf data(payloadSize);
++                            if (payloadSize > 0) {
++                                const long bufRead = io_->read(data.pData_, data.size_);
++                                if (io_->error() || bufRead != data.size_) {
++                                    if (bPrint) {
++                                        out << "<failed to read sub-box payload>";
++                                        bLF = true;
++                                    }
++                                    lf(out, bLF);
++                                    break;
++                                }
++                            }
++
+                             if ( bPrint ) {
++                                const size_t preview = data.size_ > 30 ? 30 : static_cast<size_t>(data.size_);
+                                 out << Internal::stringFormat("%8ld | %8ld |  sub:",(size_t)address,(size_t)subBox.length)
+                                     << toAscii(subBox.type)
+-                                    <<" | " << Internal::binaryToString(makeSlice(data, 0, 30));
++                                    <<" | " << Internal::binaryToString(makeSlice(data, 0, preview));
+                                 bLF = true;
+                             }
+ 
+                             if(subBox.type == kJp2BoxTypeColorHeader)
+                             {
+-                                long pad = 3 ; // don't know why there are 3 padding bytes
+-                                if ( bPrint ) {
+-                                    out << " | pad:" ;
+-                                    for ( int i = 0 ; i < 3 ; i++ ) out<< " " << (int) data.pData_[i];
+-                                }
+-                                long    iccLength = getULong(data.pData_+pad, bigEndian);
+-                                if ( bPrint ) {
+-                                    out << " | iccLength:" << iccLength ;
+-                                }
+-                                if ( bICC ) {
+-                                    out.write((const char*)data.pData_+pad,iccLength);
++                                const long pad = 3 ; // don't know why there are 3 padding bytes
++                                if (payloadSize < pad + 4) {
++                                    if ( bPrint ) {
++                                        out << " | <invalid color header>";
++                                        bLF = true;
++                                    }
++                                } else {
++                                    if ( bPrint ) {
++                                        out << " | pad:" ;
++                                        for ( int i = 0 ; i < 3 ; i++ ) out<< " " << (int) data.pData_[i];
++                                    }
++                                    const long iccLength = getULong(data.pData_+pad, bigEndian);
++                                    if ( bPrint ) {
++                                        out << " | iccLength:" << iccLength ;
++                                    }
++                                    if ( bICC ) {
++                                        const long available = payloadSize - pad;
++                                        if (iccLength > 0 && iccLength <= available) {
++                                            out.write((const char*)data.pData_+pad,iccLength);
++                                        }
++                                    }
+                                 }
+                             }
+                             lf(out,bLF);

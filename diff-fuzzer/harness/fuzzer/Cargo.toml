@@ -1,0 +1,28 @@
+[package]
+name    = "diff-fuzzer"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "fuzzer"
+path = "src/main.rs"
+
+[dependencies]
+dfw-common    = { path = "../common" }
+# "regex" is required transitively by libafl's forkserver module: its ForkserverExecutorBuilder
+# `asan_obs` field is regex-gated, so the "fork" feature does not compile without "regex".
+libafl        = { version = "0.13", default-features = false, features = ["std", "derive", "serdeany_autoreg", "fork", "regex"] }
+libafl_bolts  = { version = "0.13", default-features = false, features = ["std", "derive", "serdeany_autoreg"] }
+serde         = { version = "1", features = ["derive"] }
+toml          = "0.8"
+anyhow        = "1"
+nix           = { version = "0.27", features = ["process", "signal", "fs"] }
+# libafl 0.13.2's Forkserver::read_st_timed takes a nix-0.29 TimeSpec; alias it
+# so we can construct the matching type without bumping the project-wide nix.
+nix_libafl    = { package = "nix", version = "0.29", features = ["time"] }
+libc           = "0.2"
+walkdir       = "2"
+
+[profile.release]
+lto      = true
+opt-level = 3

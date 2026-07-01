@@ -1,0 +1,40 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index edc09e9..d07ee38 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3036,11 +3036,17 @@
+     map->green=(int *) RelinquishMagickMemory(map->green);
+   if (map->red != (int *) NULL)
+     map->red=(int *) RelinquishMagickMemory(map->red);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  if (stream_info->offsets != (ssize_t *) NULL)
+-    stream_info->offsets=(ssize_t *) RelinquishMagickMemory(
+-      stream_info->offsets);
+   if (stream_info != (DCMStreamInfo *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info);
++    {
++      if (stream_info->offsets != (ssize_t *) NULL)
++        stream_info->offsets=(ssize_t *) RelinquishMagickMemory(
++          stream_info->offsets);
++      stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info);
++    }
++}
+   if (stack != (LinkedListInfo *) NULL)
+     stack=DestroyLinkedList(stack,RelinquishDCMInfo);
+   if (data != (unsigned char *) NULL)
+@@ -3996,10 +3998,12 @@
+           (void) RelinquishUniqueFileResource(filename);
+         }
+         read_info=DestroyImageInfo(read_info);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        RelinquishDCMMemory(&info,&map,stream_info,stack,data);
+         image=DestroyImageList(image);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if ((status == MagickFalse) && (exception->severity < ErrorException))
+           ThrowDCMException(CorruptImageError,"CorruptImageError")
++        RelinquishDCMMemory(&info,&map,stream_info,stack,data);
+         return(GetFirstImageInList(images));
+       }
+     if (info.depth != (1UL*MAGICKCORE_QUANTUM_DEPTH))

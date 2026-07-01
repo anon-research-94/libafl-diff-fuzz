@@ -1,0 +1,47 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+index 24b3824..6bb207c 100644
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -224,11 +224,13 @@
+   Ci_view=AcquireAuthenticCacheView(Ci_image,exception);
+   status=MagickTrue;
+   progress=0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ #if defined(MAGICKCORE_OPENMP_SUPPORT)
+   #pragma omp parallel for schedule(static) shared(progress,status) \
+     magick_number_threads(Cr_image,complex_images,Cr_image->rows,1L)
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+   for (y=0; y < (ssize_t) Cr_image->rows; y++)
+   {
+     register const Quantum
+       *magick_restrict Ai,
+@@ -245,12 +269,13 @@
+ 
+     if (status == MagickFalse)
+       continue;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     Ar=GetCacheViewVirtualPixels(Ar_view,0,y,Cr_image->columns,1,exception);
+     Ai=GetCacheViewVirtualPixels(Ai_view,0,y,Cr_image->columns,1,exception);
+     Br=GetCacheViewVirtualPixels(Br_view,0,y,Cr_image->columns,1,exception);
+     Bi=GetCacheViewVirtualPixels(Bi_view,0,y,Cr_image->columns,1,exception);
+     Cr=QueueCacheViewAuthenticPixels(Cr_view,0,y,Cr_image->columns,1,exception);
+     Ci=QueueCacheViewAuthenticPixels(Ci_view,0,y,Ci_image->columns,1,exception);
+     if ((Ar == (const Quantum *) NULL) || (Ai == (const Quantum *) NULL) || 
+         (Br == (const Quantum *) NULL) || (Bi == (const Quantum *) NULL) ||
+         (Cr == (Quantum *) NULL) || (Ci == (Quantum *) NULL))
+@@ -258,12 +282,14 @@
+         status=MagickFalse;
+         continue;
+       }
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     for (x=0; x < (ssize_t) Cr_image->columns; x++)
+     {
+       register ssize_t
+         i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       for (i=0; i < (ssize_t) GetPixelChannels(Cr_image); i++)
+       {
+         switch (op)
+         {

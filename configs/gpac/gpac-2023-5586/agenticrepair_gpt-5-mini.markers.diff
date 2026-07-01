@@ -1,0 +1,21 @@
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+index b093e8a..2f69c71 100644
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -101,6 +101,7 @@
+ 
+ static GF_FilterPacket *gf_filter_pck_new_alloc_internal(GF_FilterPid *pid, u32 data_size, u8 **data)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	GF_FilterPacket *pck=NULL;
+ 	GF_FilterPacket *closest=NULL;
+ 	u32 count, max_reservoir_size;
+@@ -110,7 +119,8 @@
+ 		return NULL;
+ 	}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	count = gf_fq_count(pid->filter->pcks_alloc_reservoir);
+ 
+ 	if (count) {
+ 		//don't let reservoir grow too large (may happen if burst of packets are stored/consumed in the upper chain)

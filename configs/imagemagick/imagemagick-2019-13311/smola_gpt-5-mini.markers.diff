@@ -1,0 +1,45 @@
+diff --git a/MagickCore/channel.c b/MagickCore/channel.c
+index 9737388..f4c0068 100644
+--- a/MagickCore/channel.c
++++ b/MagickCore/channel.c
+@@ -517,6 +517,7 @@
+     (void) LogMagickEvent(TraceEvent,GetMagickModule(),"%s",image->filename);
+   assert(exception != (ExceptionInfo *) NULL);
+   assert(exception->signature == MagickCoreSignature);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   combine_image=CloneImage(image,0,0,MagickTrue,exception);
+   if (combine_image == (Image *) NULL)
+     return((Image *) NULL);
+diff --git a/MagickWand/mogrify.c b/MagickWand/mogrify.c
+index 150b679..1910ec9 100644
+--- a/MagickWand/mogrify.c
++++ b/MagickWand/mogrify.c
+@@ -7864,7 +7864,8 @@
+             if (*option == '+')
+               colorspace=(ColorspaceType) ParseCommandOption(
+                 MagickColorspaceOptions,MagickFalse,argv[i+1]);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             combine_image=CombineImages(*images,colorspace,exception);
+             if (combine_image == (Image *) NULL)
+               {
+                 status=MagickFalse;
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index b874574..1655ab8 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -1576,6 +1576,7 @@
+       CLIWandExceptionBreak(OptionError,"UnrecognizedOption",option);
+   }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+   /* clean up percent escape interpreted strings */
+   if ((arg1 && arg1n) && (arg1 != arg1n ))
+     arg1=DestroyString((char *) arg1);
+@@ -3845,6 +3854,7 @@
+           if (parse < 0)
+             CLIWandExceptArgBreak(OptionError,"UnrecognizedColorspace",option,
+               arg1);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+           new_images=CombineImages(_images,(ColorspaceType) parse,_exception);
+           break;
+         }

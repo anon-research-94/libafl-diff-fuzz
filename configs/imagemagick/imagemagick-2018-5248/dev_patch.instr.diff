@@ -1,0 +1,23 @@
+diff --git a/coders/sixel.c b/coders/sixel.c
+index ee146fb..c54074a 100644
+--- a/coders/sixel.c
++++ b/coders/sixel.c
+@@ -999,7 +999,8 @@
+     Read SIXEL file.
+   */
+   length=MagickPathExtent;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  sixel_buffer=(char *) AcquireQuantumMemory((size_t) length,
++  sixel_buffer=(char *) AcquireQuantumMemory((size_t) length+MagickPathExtent,
+     sizeof(*sixel_buffer));
+   p=sixel_buffer;
+   if (sixel_buffer != (char *) NULL)
+@@ -1021,6 +1021,8 @@
+     }
+   if (sixel_buffer == (char *) NULL)
+     ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++  sixel_buffer[length]='\0';
+   /*
+     Decode SIXEL
+   */

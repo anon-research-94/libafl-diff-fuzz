@@ -1,0 +1,30 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+index 4ab733d..49fbf96 100644
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -1494,6 +1495,7 @@
+         }
+         p += 4;
+         uint32_t isize= 0; // size of Exif.Sony1.PreviewImage
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         uint32_t size = typeSize * count;
+         uint32_t offset = getLong(p, byteOrder());
+         byte* pData = p;
+@@ -1517,7 +1522,8 @@
+                 size = 0;
+         }
+         if (size > 4) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+             pData = const_cast<byte*>(pData_) + baseOffset() + offset;
+             if (size > static_cast<uint32_t>(pLast_ - pData)) {
+ #ifndef SUPPRESS_WARNINGS
+                 EXV_ERROR << "Upper boundary of data for "
+@@ -1537,7 +1554,8 @@
+             }
+         }
+         Value::AutoPtr v = Value::create(typeId);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         assert(v.get());
+         if ( !isize ) {
+         	v->read(pData, size, byteOrder());
+         } else {

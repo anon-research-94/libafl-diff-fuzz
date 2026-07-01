@@ -1,0 +1,27 @@
+diff-fuzzer/harness/target
+__pycache__
+.vscode
+.claude
+.idea/
+.serena/
+
+# miscellaneous files/scripts to ignore
+diff-fuzzer/result_analysis/invis_analysis
+diff-fuzzer/result_analysis/visualizations
+diff-fuzzer/result_analysis/out
+diff-fuzzer/campaign_scripts/
+diff-fuzzer/instance_subsets/per_config
+AUDIT_REPORT.md
+logs/
+misc/
+docs/
+
+
+# local venv for RQ3.1 analysis
+.venv/
+
+# RQ4.2 agent-generated-tests runs: keep results (analysis/ + summary CSVs),
+# drop bulky per-CVE workspaces, transcripts, and build logs
+rq4_2/agent_generated_tests_runs/*/generation/
+rq4_2/agent_generated_tests_runs/*/evaluation/
+rq4_2/agent_generated_tests_runs/*/logs/

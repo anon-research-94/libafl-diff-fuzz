@@ -1,0 +1,133 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index 5f9cb02..66e80a7 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -2975,7 +2975,7 @@ static MagickBooleanType ReadDCMPixels(Image *image,DCMInfo *info,
+ 
+ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+ {
+-#define ThrowDCMException(exception,message) \
++#define ThrowDCMException(severity,message) \
+ { \
+   if (data != (unsigned char *) NULL) \
+     data=(unsigned char *) RelinquishMagickMemory(data); \
+@@ -2988,8 +2988,15 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+   if (redmap != (int *) NULL) \
+     redmap=(int *) RelinquishMagickMemory(redmap); \
+   if (stream_info != (DCMStreamInfo *) NULL) \
+-    stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
+-  ThrowReaderException((exception),(message)); \
++    { \
++      if (stream_info->offsets != (ssize_t *) NULL) \
++        stream_info->offsets=(ssize_t *) \
++          RelinquishMagickMemory(stream_info->offsets); \
++      stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info); \
++    } \
++  if (info.scale != (Quantum *) NULL) \
++    info.scale=(Quantum *) RelinquishMagickMemory(info.scale); \
++  ThrowReaderException((severity),(message)); \
+ }
+ 
+   char
+@@ -3572,6 +3579,8 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+           {
+             unsigned short
+               index;
++            int
++              *map;
+ 
+             /*
+               Populate redmap.
+@@ -3580,10 +3589,12 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
+-            redmap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*redmap));
+-            if (redmap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++            if (redmap != (int *) NULL)
++              redmap=(int *) RelinquishMagickMemory(redmap);
++            redmap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {
+@@ -3600,6 +3611,8 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+           {
+             unsigned short
+               index;
++            int
++              *map;
+ 
+             /*
+               Populate greenmap.
+@@ -3608,10 +3621,12 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
+-            greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*greenmap));
+-            if (greenmap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++            if (greenmap != (int *) NULL)
++              greenmap=(int *) RelinquishMagickMemory(greenmap);
++            greenmap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {
+@@ -3628,6 +3643,8 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+           {
+             unsigned short
+               index;
++            int
++              *map;
+ 
+             /*
+               Populate bluemap.
+@@ -3636,10 +3653,12 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+               break;
+             colors=(size_t) (length/2);
+             datum=(int) colors;
+-            bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+-              sizeof(*bluemap));
+-            if (bluemap == (int *) NULL)
++            map=(int *) AcquireQuantumMemory((size_t) colors,sizeof(*map));
++            if (map == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
++            if (bluemap != (int *) NULL)
++              bluemap=(int *) RelinquishMagickMemory(bluemap);
++            bluemap=map;
+             p=data;
+             for (i=0; i < (ssize_t) colors; i++)
+             {
+@@ -4159,13 +4178,22 @@ static Image *ReadDCMImage(const ImageInfo *image_info,ExceptionInfo *exception)
+           break;
+       }
+   }
++
++
++dcm_corrupt:
+   /*
+     Free resources.
+   */
+-  if (stream_info->offsets != (ssize_t *) NULL)
+-    stream_info->offsets=(ssize_t *)
+-      RelinquishMagickMemory(stream_info->offsets);
+-  stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info);
++  if (data != (unsigned char *) NULL)
++    data=(unsigned char *) RelinquishMagickMemory(data);
++
++  if (stream_info != (DCMStreamInfo *) NULL)
++    {
++      if (stream_info->offsets != (ssize_t *) NULL)
++        stream_info->offsets=(ssize_t *)
++          RelinquishMagickMemory(stream_info->offsets);
++      stream_info=(DCMStreamInfo *) RelinquishMagickMemory(stream_info);
++    }
+   if (info.scale != (Quantum *) NULL)
+     info.scale=(Quantum *) RelinquishMagickMemory(info.scale);
+   if (graymap != (int *) NULL)

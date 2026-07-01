@@ -1,0 +1,44 @@
+diff --git a/src/p_lx_elf.cpp b/src/p_lx_elf.cpp
+index 96f5838..7034948 100644
+--- a/src/p_lx_elf.cpp
++++ b/src/p_lx_elf.cpp
+@@ -1639,8 +1639,9 @@
+         unsigned const *const buckets = &hashtab[2];
+         unsigned const *const chains = &buckets[nbucket]; (void)chains;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         unsigned const v_sym = get_te32(&dynp0[-1+ x_sym].d_val);
+         if (!nbucket
+         || (nbucket>>31) || (file_size/sizeof(unsigned)) <= (2*nbucket)  // FIXME: weak
+         || ((v_hsh < v_sym) && (v_sym - v_hsh) < (sizeof(unsigned)*2  // headers
+                 + sizeof(*buckets)*nbucket  // buckets
+@@ -1670,8 +1670,9 @@
+         unsigned     const *const hasharr = &buckets[n_bucket]; (void)hasharr;
+       //unsigned     const *const gashend = &hasharr[n_bucket];  // minimum
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         unsigned const v_sym = get_te32(&dynp0[-1+ x_sym].d_val);
+         if (!n_bucket || !n_bitmask
+         || (-1+ n_bitmask) & n_bitmask  // not a power of 2
+         || 8*sizeof(unsigned) <= gnu_shift  // shifted result always == 0
+         || (n_bucket>>30)  // fie on fuzzers
+@@ -5139,8 +5139,9 @@
+         unsigned const *const buckets = &hashtab[2];
+         unsigned const *const chains = &buckets[nbucket]; (void)chains;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         unsigned const v_sym = get_te32(&dynp0[-1+ x_sym].d_val);
+         if (!nbucket
+         || (nbucket>>31) || (file_size/sizeof(unsigned)) <= (2*nbucket)  // FIXME: weak
+         || ((v_hsh < v_sym) && (v_sym - v_hsh) < (sizeof(unsigned)*2  // headers
+                 + sizeof(*buckets)*nbucket  // buckets
+@@ -5170,8 +5170,9 @@
+         unsigned     const *const hasharr = &buckets[n_bucket]; (void)hasharr;
+       //unsigned     const *const gashend = &hasharr[n_bucket];  // minimum
+ 
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         upx_uint64_t const v_sym = get_te64(&dynp0[-1+ x_sym].d_val);
+         if (!n_bucket || !n_bitmask
+         || (-1+ n_bitmask) & n_bitmask  // not a power of 2
+         || 8*sizeof(upx_uint64_t) <= gnu_shift  // shifted result always == 0
+         || (n_bucket>>30)  // fie on fuzzers

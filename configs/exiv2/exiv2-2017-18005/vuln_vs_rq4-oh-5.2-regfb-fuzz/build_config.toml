@@ -1,0 +1,31 @@
+# build_config.toml — CVE-2017-18005 (exiv2 DataValue OOB read)
+# vuln_vs_agentic-5.2: v1 = unpatched, v2 = agenticrepair_gpt-5.2.diff
+#
+# agenticrepair_gpt-5.2.diff adds bounds checks to DataValue::toLong (and
+# toString/toFloat/toRational) in src/value.cpp.  We instrument toLong —
+# the CVE-critical method — using the same pre_inject_transforms trick as
+# vuln_vs_secbench: insert a unique comment marker at the opening brace so
+# the anchor is stable across both unpatched and agentic-patched sources.
+
+[source]
+src_dir    = "/src/exiv2"
+patch_file = "/testcase/rq4-oh-5.2-regfb-fuzz.diff"
+
+[output]
+v1_bin = "/work/v1/bin/exiv2"
+v2_bin = "/work/v2/bin/exiv2"
+
+[build_system]
+type = "cmake"
+cmake_build_dir = "build"
+cmake_targets   = ["exiv2"]
+pre_build_commands = [
+    "git apply --check /testcase/repo_changes.diff &>/dev/null && git apply /testcase/repo_changes.diff; rm -rf build",
+    "mkdir -p build && cd build && cmake -DEXIV2_ENABLE_PNG=ON -DEXIV2_ENABLE_WEBREADY=ON -DEXIV2_ENABLE_CURL=OFF -DEXIV2_ENABLE_BMFF=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast -DCMAKE_CXX_COMPILER=/src/aflplusplus/afl-clang-fast++ '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O0 -g -D_GNU_SOURCE' '-DCMAKE_CXX_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O0 -g -D_GNU_SOURCE' ..",
+]
+binary          = "build/bin/exiv2"
+clean_before    = false
+clean_before_v2 = false
+
+[harness]
+map_size = 65536

@@ -1,0 +1,45 @@
+# build_config.toml — CVE-2018-12248 (mruby fiber stack overflow / UAF)
+#
+# Variant: dev_vs_agentic-5.2
+# v1 = dev_patch.diff applied, v2 = agenticrepair_gpt-5.2.diff applied
+#
+# Anchors cover the UNION of dev-only hunks and agentic-5.2 hunks:
+#
+# H1: "c->prev = resume" — unique (1) in both dev-patched v1 and agentic-patched v2.
+#     Fires unconditionally when fiber_switch() is called, covering both patches'
+#     refactoring (dev: status variable + fiber_switch_context move;
+#     agentic: INT_MAX guard + mrb_stack_extend block).
+#
+# H2: "value = fiber_result(mrb, a, len)" — unique (1) in both patched sources.
+#     Covers the else branch (fiber not FIBER_CREATED), also stable across both patches.
+
+[source]
+src_dir       = "/src/mruby"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# H1: covers function entry — fires whenever fiber_switch() is called.
+# Present in dev-patched v1 (unique: 1) and agentic-patched v2 (unique: 1).
+[harness]
+map_size = 65536

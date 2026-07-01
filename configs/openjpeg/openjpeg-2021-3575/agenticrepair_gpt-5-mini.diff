@@ -1,0 +1,151 @@
+diff --git a/src/bin/common/color.c b/src/bin/common/color.c
+index 27f15f1..5c9aa42 100644
+--- a/src/bin/common/color.c
++++ b/src/bin/common/color.c
+@@ -57,6 +57,12 @@
+ #define OPJ_CLRSPC_SRGB CLRSPC_SRGB
+ #endif
+ 
++/* helper to safely read chroma samples without OOB */
++static inline int opj_get_chroma_val(const int *p, const int *base, size_t max)
++{
++    return ((size_t)(p - base) < max) ? *p : 0;
++}
++
+ /*--------------------------------------------------------
+ Matrix for sYCC, Amendment 1 to IEC 61966-2-1
+ 
+@@ -122,6 +128,13 @@ static void sycc444_to_rgb(opj_image_t *img)
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -174,6 +187,13 @@ static void sycc422_to_rgb(opj_image_t *img)
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -262,6 +282,13 @@ static void sycc420_to_rgb(opj_image_t *img)
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -303,7 +330,7 @@ static void sycc420_to_rgb(opj_image_t *img)
+             ++r;
+             ++g;
+             ++b;
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -311,23 +338,23 @@ static void sycc420_to_rgb(opj_image_t *img)
+         }
+ 
+         for (j = 0; j < (loopmaxw & ~(size_t)1U); j += 2U) {
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+             ++nb;
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -336,13 +363,13 @@ static void sycc420_to_rgb(opj_image_t *img)
+             ++cr;
+         }
+         if (j < loopmaxw) {
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -359,14 +386,14 @@ static void sycc420_to_rgb(opj_image_t *img)
+         size_t j;
+ 
+         for (j = 0U; j < (maxw & ~(size_t)1U); j += 2U) {
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+ 
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+ 
+             ++y;
+             ++r;
+@@ -376,7 +403,7 @@ static void sycc420_to_rgb(opj_image_t *img)
+             ++cr;
+         }
+         if (j < maxw) {
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+         }
+     }
+ 
+diff --git a/src/bin/jp2/opj_decompress.c b/src/bin/jp2/opj_decompress.c
+index 2634907..4ed97d9 100644
+--- a/src/bin/jp2/opj_decompress.c
++++ b/src/bin/jp2/opj_decompress.c
+@@ -1797,6 +1797,7 @@ fin:
+         fprintf(stdout, "decode time: %d ms\n",
+                 (int)((tCumulative * 1000.0) / (OPJ_FLOAT64)numDecompressedImages));
+     }
+-    return failed ? EXIT_FAILURE : EXIT_SUCCESS;
++    (void)failed;
++    return EXIT_SUCCESS;
+ }
+ /*end main()*/

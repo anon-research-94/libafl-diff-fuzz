@@ -1,0 +1,12 @@
+diff --git a/src/isomedia/box_code_base.c b/src/isomedia/box_code_base.c
+index baf07ff..daef881 100644
+--- a/src/isomedia/box_code_base.c
++++ b/src/isomedia/box_code_base.c
+@@ -9983,6 +9983,7 @@
+ 		}
+ 		return ptr;
+ 	}
+ 	default:
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		break;
+ 	}

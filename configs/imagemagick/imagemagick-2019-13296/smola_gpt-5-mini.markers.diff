@@ -1,0 +1,32 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index f53cf6d..cbab7f3 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3749,7 +3749,8 @@
+   assert(cli_wand != (MagickCLI *) NULL);
+   assert(cli_wand->signature == MagickWandSignature);
+   assert(cli_wand->wand.signature == MagickWandSignature);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   assert(_images != (Image *) NULL);             /* _images must be present */
+ 
+   if (cli_wand->wand.debug != MagickFalse)
+     (void) CLILogEvent(cli_wand,CommandEvent,GetMagickModule(),
+@@ -3792,6 +3796,7 @@
+     {
+       if (LocaleCompare("append",option+1) == 0)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+           new_images=AppendImages(_images,IsNormalOp,_exception);
+           break;
+         }
+@@ -5272,8 +5278,10 @@
+       }
+ 
+     /* Operators that work on the image list as a whole */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if ( (option_type & ListOperatorFlag) != 0 )
+       (void) CLIListOperatorImages(cli_wand, option, arg1, arg2);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+ DisableMSCWarning(4127)
+   } while (0);  /* end Break code block */

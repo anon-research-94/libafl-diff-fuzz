@@ -1,0 +1,26 @@
+# build_config.toml — CVE-2018-5247 (ImageMagick RLA memory leak)
+# dev_vs_agentic-5-mini: v1 = dev_patch, v2 = agenticrepair_gpt-5-mini.diff
+#
+# Both patches modify the same `if (offset < 0)` block in coders/rla.c ReadRLAImage
+# (different fixes: dev adds proper cleanup; 5-mini turns the error into `continue`).
+# Single anchor on the unchanged SeekBlob line right before the patched block covers both.
+
+[source]
+src_dir       = "/src/imagemagick"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/agenticrepair_gpt-5-mini.diff"
+
+[output]
+v1_bin = "/work/v1/bin/magick"
+v2_bin = "/work/v2/bin/magick"
+
+[build_system]
+type = "autoconf"
+configure_env = { CC = "/src/aflplusplus/afl-clang-fast", CFLAGS = "-w -fsanitize=address -fsanitize-address-use-after-scope -O1" }
+configure_args = ["--disable-openmp", "--without-threads", "--disable-shared", "--disable-docs"]
+clean_before    = false
+clean_before_v2 = false
+binary          = "utilities/magick"
+
+[harness]
+map_size = 131072

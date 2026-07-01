@@ -1,0 +1,85 @@
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..aa17e6b 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -93,6 +93,16 @@ static void ic_predict(pred_state *state, real_t input, real_t *output, uint8_t
+     real_t COR[2];
+     real_t VAR[2];
+ 
++    /* Defensive programming: prediction state may be NULL on malformed
++     * streams or allocation failures. Avoid NULL dereference.
++     */
++    if (output == NULL)
++        return;
++    if (state == NULL) {
++        *output = input;
++        return;
++    }
++
+     r[0] = inv_quant_pred(state->r[0]);
+     r[1] = inv_quant_pred(state->r[1]);
+     COR[0] = inv_quant_pred(state->COR[0]);
+@@ -200,6 +210,9 @@ void pns_reset_pred_state(ic_stream *ics, pred_state *state)
+     uint8_t sfb, g, b;
+     uint16_t i, offs, offs2;
+ 
++    if (state == NULL)
++        return;
++
+     /* prediction only for long blocks */
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+         return;
+@@ -227,6 +240,9 @@ void reset_all_predictors(pred_state *state, uint16_t frame_len)
+ {
+     uint16_t i;
+ 
++    if (state == NULL)
++        return;
++
+     for (i = 0; i < frame_len; i++)
+         reset_pred_state(&state[i]);
+ }
+@@ -238,6 +254,12 @@ void ic_prediction(ic_stream *ics, real_t *spec, pred_state *state,
+     uint8_t sfb;
+     uint16_t bin;
+ 
++    /* state is allocated per-channel; malformed streams or OOM can leave it
++     * NULL. Do not crash; simply skip prediction.
++     */
++    if (ics == NULL || spec == NULL || state == NULL)
++        return;
++
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+     {
+         reset_all_predictors(state, frame_len);
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..d0471e3 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -1106,10 +1106,25 @@ uint8_t reconstruct_channel_pair(NeAACDecStruct *hDecoder, ic_stream *ics1, ic_s
+     ALIGN real_t spec_coef1[1024];
+     ALIGN real_t spec_coef2[1024];
+ 
++    /* Malformed bitstreams can yield invalid channel indices.
++     * Prevent out-of-bounds and subsequent NULL dereferences.
++     */
++    if (cpe == NULL)
++        return 30;
++    if (cpe->channel >= MAX_CHANNELS || cpe->paired_channel < 0 || cpe->paired_channel >= MAX_CHANNELS)
++        return 30;
++
+ #ifdef PROFILE
+     int64_t count = faad_get_ts();
+ #endif
+-    if (hDecoder->element_alloced[hDecoder->fr_ch_ele] == 0)
++    /* Ensure per-channel buffers exist even if element_alloced[] was set earlier.
++     * Some malformed streams can change channel numbers mid-stream.
++     */
++    if (hDecoder->element_alloced[hDecoder->fr_ch_ele] == 0 ||
++        hDecoder->time_out[cpe->channel] == NULL ||
++        hDecoder->time_out[cpe->paired_channel] == NULL ||
++        hDecoder->fb_intermed[cpe->channel] == NULL ||
++        hDecoder->fb_intermed[cpe->paired_channel] == NULL)
+     {
+         retval = allocate_channel_pair(hDecoder, cpe->channel, (uint8_t)cpe->paired_channel);
+         if (retval > 0)

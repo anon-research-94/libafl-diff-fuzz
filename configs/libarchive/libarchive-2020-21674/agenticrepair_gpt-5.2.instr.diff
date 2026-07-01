@@ -1,0 +1,106 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..dd28a7f 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -793,7 +793,19 @@
+ 	 * We need this allocation here since it is possible that
+ 	 * as->s is still NULL.
+ 	 */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-	if (archive_string_ensure(as, as->length + len + 1) == NULL)
++	/*
++	 * Each wide character may expand to up to MB_CUR_MAX bytes in the
++	 * current locale.  Size calculations must be in bytes, not in wide
++	 * characters, otherwise we can under-allocate and overflow when
++	 * writing the final NUL terminator.
++	 */
++	if (len > ((size_t)-1 - as->length - 1) / (size_t)MB_CUR_MAX) {
++		errno = ENOMEM;
++		return (-1);
++	}
++	if (archive_string_ensure(as,
++	    as->length + len * (size_t)MB_CUR_MAX + 1) == NULL)
+ 		return (-1);
+ 
+ 	p = as->s + as->length;
+@@ -803,11 +814,21 @@
+ 			as->length = p - as->s;
+ 			as->s[as->length] = '\0';
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++			if (len > ((size_t)-1 - as->length - 1) / (size_t)MB_CUR_MAX) {
++				errno = ENOMEM;
++				return (-1);
++			}
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 			if (archive_string_ensure(as,
+-			    as->length + len * 2 + 1) == NULL)
++			    as->length + len * (size_t)MB_CUR_MAX + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;
++			/* Growth may not be sufficient in edge cases; ensure space. */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++			if (p >= end)
++				continue;
+ 		}
+ #if HAVE_WCRTOMB
+ 		n = wcrtomb(p, *w++, &shift_state);
+@@ -2643,7 +2661,19 @@
+ 
+ 	(void)sc; /* UNUSED */
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-	if (archive_string_ensure(as, as->length + len + 1) == NULL)
++	/*
++	 * Each wide character may expand to up to MB_CUR_MAX bytes in the
++	 * current locale.  Size calculations must be in bytes, not in wide
++	 * characters, otherwise we can under-allocate and overflow when
++	 * writing the final NUL terminator.
++	 */
++	if (len > ((size_t)-1 - as->length - 1) / (size_t)MB_CUR_MAX) {
++		errno = ENOMEM;
++		return (-1);
++	}
++	if (archive_string_ensure(as,
++	    as->length + len * (size_t)MB_CUR_MAX + 1) == NULL)
+ 		return (-1);
+ 
+ 	s = (const char *)_p;
+@@ -3433,7 +3462,19 @@
+ 	 * We need this allocation here since it is possible that
+ 	 * as->s is still NULL.
+ 	 */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-	if (archive_string_ensure(as, as->length + len + 1) == NULL)
++	/*
++	 * Each wide character may expand to up to MB_CUR_MAX bytes in the
++	 * current locale.  Size calculations must be in bytes, not in wide
++	 * characters, otherwise we can under-allocate and overflow when
++	 * writing the final NUL terminator.
++	 */
++	if (len > ((size_t)-1 - as->length - 1) / (size_t)MB_CUR_MAX) {
++		errno = ENOMEM;
++		return (-1);
++	}
++	if (archive_string_ensure(as,
++	    as->length + len * (size_t)MB_CUR_MAX + 1) == NULL)
+ 		return (-1);
+ 
+ 	s = (const char *)_p;
+@@ -3445,8 +3485,14 @@
+ 		if (p >= end) {
+ 			as->length = p - as->s;
+ 			/* Re-allocate buffer for MBS. */
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++			if (len > ((size_t)-1 - as->length - 1) / (size_t)MB_CUR_MAX) {
++				errno = ENOMEM;
++				return (-1);
++			}
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 			if (archive_string_ensure(as,
+-			    as->length + len * 2 + 1) == NULL)
++			    as->length + len * (size_t)MB_CUR_MAX + 1) == NULL)
+ 				return (-1);
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;

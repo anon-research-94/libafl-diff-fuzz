@@ -1,0 +1,126 @@
+% Requires \usepackage{booktabs} in your preamble.
+% Bold values indicate p < alpha (default 0.05) after Holm correction.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Group A & Group B & $\tilde{x}_A$ & $\tilde{x}_B$ & $t$-test $p_{\text{adj}}$ & MWU $p_{\text{adj}}$ & Cliff's $\delta$ \\
+\midrule
+Developer & SEC-bench & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) +0.084 \\
+Developer & AR + GPT-5.2 & 1.0 & 1.0 & 0.091 & \textbf{0.012} & (small) -0.251 \\
+Developer & AR + GPT-5-mini & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) -0.085 \\
+Developer & smola + GPT-5.2 & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) +0.041 \\
+Developer & smola + GPT-5-mini & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) +0.020 \\
+SEC-bench & AR + GPT-5.2 & 1.0 & 1.0 & \textbf{0.012} & \textbf{$<$0.001} & (small) -0.326 \\
+SEC-bench & AR + GPT-5-mini & 1.0 & 1.0 & 0.702 & 0.095 & (small) -0.170 \\
+SEC-bench & smola + GPT-5.2 & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) -0.046 \\
+SEC-bench & smola + GPT-5-mini & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) -0.063 \\
+AR + GPT-5.2 & AR + GPT-5-mini & 1.0 & 1.0 & 1.000 & 0.290 & (small) +0.172 \\
+AR + GPT-5.2 & smola + GPT-5.2 & 1.0 & 1.0 & 0.139 & \textbf{0.001} & (small) +0.291 \\
+AR + GPT-5.2 & smola + GPT-5-mini & 1.0 & 1.0 & 0.680 & \textbf{0.006} & (small) +0.263 \\
+AR + GPT-5-mini & smola + GPT-5.2 & 1.0 & 1.0 & 1.000 & 0.524 & (negligible) +0.128 \\
+AR + GPT-5-mini & smola + GPT-5-mini & 1.0 & 1.0 & 1.000 & 0.993 & (negligible) +0.105 \\
+smola + GPT-5.2 & smola + GPT-5-mini & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) -0.018 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise statistical comparisons for # Edited Files per Patch. $\tilde{x}_A$ and $\tilde{x}_B$ are the means of Group A and B, respectively.
+$t$-test~$p_{	ext{adj}}$ is the p-value from Welch's pairwise t-test comparing the means of Group A and Group B, after Holm correction for multiple comparisons. 
+MWU~$p_{\text{adj}}$ is the p-value from the Mann-Whitney U test (independent-samples Wilcoxon test), also Holm-corrected. Bold values are statistically significant.
+Cliff's~$\delta$ is the effect size ranging from -1 to 1 and corresponding label according to commonly used thresholds.}
+\label{tab:stats_num_edited_files_per_patch}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Group A & Group B & $\tilde{x}_A$ & $\tilde{x}_B$ & $t$-test $p_{\text{adj}}$ & MWU $p_{\text{adj}}$ & Cliff's $\delta$ \\
+\midrule
+Developer & SEC-bench & 1.0 & 1.0 & 1.000 & 0.250 & (negligible) +0.147 \\
+Developer & AR + GPT-5.2 & 1.0 & 3.0 & \textbf{0.002} & \textbf{$<$0.001} & (large) -0.492 \\
+Developer & AR + GPT-5-mini & 1.0 & 2.0 & 0.145 & \textbf{0.006} & (small) -0.293 \\
+Developer & smola + GPT-5.2 & 1.0 & 2.0 & 1.000 & \textbf{0.047} & (small) -0.233 \\
+Developer & smola + GPT-5-mini & 1.0 & 2.0 & 1.000 & 0.250 & (small) -0.166 \\
+SEC-bench & AR + GPT-5.2 & 1.0 & 3.0 & \textbf{$<$0.001} & \textbf{$<$0.001} & (large) -0.600 \\
+SEC-bench & AR + GPT-5-mini & 1.0 & 2.0 & \textbf{0.024} & \textbf{$<$0.001} & (medium) -0.411 \\
+SEC-bench & smola + GPT-5.2 & 1.0 & 2.0 & 0.301 & \textbf{$<$0.001} & (medium) -0.369 \\
+SEC-bench & smola + GPT-5-mini & 1.0 & 2.0 & 0.372 & \textbf{0.002} & (small) -0.304 \\
+AR + GPT-5.2 & AR + GPT-5-mini & 3.0 & 2.0 & 1.000 & 0.127 & (small) +0.209 \\
+AR + GPT-5.2 & smola + GPT-5.2 & 3.0 & 2.0 & 0.194 & \textbf{0.005} & (small) +0.313 \\
+AR + GPT-5.2 & smola + GPT-5-mini & 3.0 & 2.0 & 0.202 & \textbf{$<$0.001} & (medium) +0.355 \\
+AR + GPT-5-mini & smola + GPT-5.2 & 2.0 & 2.0 & 1.000 & 0.603 & (negligible) +0.092 \\
+AR + GPT-5-mini & smola + GPT-5-mini & 2.0 & 2.0 & 1.000 & 0.329 & (negligible) +0.142 \\
+smola + GPT-5.2 & smola + GPT-5-mini & 2.0 & 2.0 & 1.000 & 0.603 & (negligible) +0.062 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise statistical comparisons for # Hunks per Patch. $\tilde{x}_A$ and $\tilde{x}_B$ are the means of Group A and B, respectively.
+$t$-test~$p_{	ext{adj}}$ is the p-value from Welch's pairwise t-test comparing the means of Group A and Group B, after Holm correction for multiple comparisons. 
+MWU~$p_{\text{adj}}$ is the p-value from the Mann-Whitney U test (independent-samples Wilcoxon test), also Holm-corrected. Bold values are statistically significant.
+Cliff's~$\delta$ is the effect size ranging from -1 to 1 and corresponding label according to commonly used thresholds.}
+\label{tab:stats_num_hunks_per_patch}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Group A & Group B & $\tilde{x}_A$ & $\tilde{x}_B$ & $t$-test $p_{\text{adj}}$ & MWU $p_{\text{adj}}$ & Cliff's $\delta$ \\
+\midrule
+Developer & SEC-bench & 4.0 & 4.0 & 1.000 & 0.594 & (negligible) +0.118 \\
+Developer & AR + GPT-5.2 & 4.0 & 21.0 & \textbf{$<$0.001} & \textbf{$<$0.001} & (large) -0.721 \\
+Developer & AR + GPT-5-mini & 4.0 & 9.0 & \textbf{0.019} & \textbf{$<$0.001} & (medium) -0.353 \\
+Developer & smola + GPT-5.2 & 4.0 & 9.0 & \textbf{0.017} & \textbf{$<$0.001} & (medium) -0.470 \\
+Developer & smola + GPT-5-mini & 4.0 & 8.0 & 0.079 & \textbf{0.002} & (small) -0.322 \\
+SEC-bench & AR + GPT-5.2 & 4.0 & 21.0 & \textbf{$<$0.001} & \textbf{$<$0.001} & (large) -0.776 \\
+SEC-bench & AR + GPT-5-mini & 4.0 & 9.0 & \textbf{0.002} & \textbf{$<$0.001} & (medium) -0.443 \\
+SEC-bench & smola + GPT-5.2 & 4.0 & 9.0 & \textbf{0.002} & \textbf{$<$0.001} & (large) -0.576 \\
+SEC-bench & smola + GPT-5-mini & 4.0 & 8.0 & \textbf{0.006} & \textbf{$<$0.001} & (medium) -0.426 \\
+AR + GPT-5.2 & AR + GPT-5-mini & 21.0 & 9.0 & \textbf{0.017} & \textbf{$<$0.001} & (medium) +0.387 \\
+AR + GPT-5.2 & smola + GPT-5.2 & 21.0 & 9.0 & 0.106 & \textbf{$<$0.001} & (medium) +0.390 \\
+AR + GPT-5.2 & smola + GPT-5-mini & 21.0 & 8.0 & \textbf{0.002} & \textbf{$<$0.001} & (medium) +0.449 \\
+AR + GPT-5-mini & smola + GPT-5.2 & 9.0 & 9.0 & 1.000 & 0.682 & (negligible) -0.088 \\
+AR + GPT-5-mini & smola + GPT-5-mini & 9.0 & 8.0 & 1.000 & 0.682 & (negligible) +0.042 \\
+smola + GPT-5.2 & smola + GPT-5-mini & 9.0 & 8.0 & 0.840 & 0.456 & (negligible) +0.146 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise statistical comparisons for # Lines Added per Patch. $\tilde{x}_A$ and $\tilde{x}_B$ are the means of Group A and B, respectively.
+$t$-test~$p_{	ext{adj}}$ is the p-value from Welch's pairwise t-test comparing the means of Group A and Group B, after Holm correction for multiple comparisons. 
+MWU~$p_{\text{adj}}$ is the p-value from the Mann-Whitney U test (independent-samples Wilcoxon test), also Holm-corrected. Bold values are statistically significant.
+Cliff's~$\delta$ is the effect size ranging from -1 to 1 and corresponding label according to commonly used thresholds.}
+\label{tab:stats_num_lines_added_per_patch}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Group A & Group B & $\tilde{x}_A$ & $\tilde{x}_B$ & $t$-test $p_{\text{adj}}$ & MWU $p_{\text{adj}}$ & Cliff's $\delta$ \\
+\midrule
+Developer & SEC-bench & 1.0 & 1.0 & 1.000 & 1.000 & (negligible) +0.036 \\
+Developer & AR + GPT-5.2 & 1.0 & 4.0 & 0.089 & \textbf{$<$0.001} & (medium) -0.429 \\
+Developer & AR + GPT-5-mini & 1.0 & 2.0 & 0.943 & \textbf{0.011} & (small) -0.301 \\
+Developer & smola + GPT-5.2 & 1.0 & 2.0 & 1.000 & 0.335 & (small) -0.172 \\
+Developer & smola + GPT-5-mini & 1.0 & 2.0 & 1.000 & 0.213 & (small) -0.195 \\
+SEC-bench & AR + GPT-5.2 & 1.0 & 4.0 & 0.061 & \textbf{$<$0.001} & (medium) -0.471 \\
+SEC-bench & AR + GPT-5-mini & 1.0 & 2.0 & 0.739 & \textbf{0.002} & (medium) -0.348 \\
+SEC-bench & smola + GPT-5.2 & 1.0 & 2.0 & 1.000 & 0.143 & (small) -0.213 \\
+SEC-bench & smola + GPT-5-mini & 1.0 & 2.0 & 1.000 & 0.085 & (small) -0.233 \\
+AR + GPT-5.2 & AR + GPT-5-mini & 4.0 & 2.0 & 1.000 & 0.335 & (small) +0.173 \\
+AR + GPT-5.2 & smola + GPT-5.2 & 4.0 & 2.0 & 1.000 & \textbf{0.027} & (small) +0.277 \\
+AR + GPT-5.2 & smola + GPT-5-mini & 4.0 & 2.0 & 1.000 & 0.069 & (small) +0.247 \\
+AR + GPT-5-mini & smola + GPT-5.2 & 2.0 & 2.0 & 1.000 & 0.780 & (negligible) +0.118 \\
+AR + GPT-5-mini & smola + GPT-5-mini & 2.0 & 2.0 & 1.000 & 1.000 & (negligible) +0.087 \\
+smola + GPT-5.2 & smola + GPT-5-mini & 2.0 & 2.0 & 1.000 & 1.000 & (negligible) -0.035 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise statistical comparisons for # Lines Removed per Patch. $\tilde{x}_A$ and $\tilde{x}_B$ are the means of Group A and B, respectively.
+$t$-test~$p_{	ext{adj}}$ is the p-value from Welch's pairwise t-test comparing the means of Group A and Group B, after Holm correction for multiple comparisons. 
+MWU~$p_{\text{adj}}$ is the p-value from the Mann-Whitney U test (independent-samples Wilcoxon test), also Holm-corrected. Bold values are statistically significant.
+Cliff's~$\delta$ is the effect size ranging from -1 to 1 and corresponding label according to commonly used thresholds.}
+\label{tab:stats_num_lines_removed_per_patch}
+\end{table}

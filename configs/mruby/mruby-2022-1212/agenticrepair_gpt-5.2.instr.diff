@@ -1,0 +1,104 @@
+diff --git a/src/string.c b/src/string.c
+index 0273f74..63c7026 100644
+--- a/src/string.c
++++ b/src/string.c
+@@ -1210,15 +1210,42 @@
+ static mrb_value
+ str_escape(mrb_state *mrb, mrb_value str, mrb_bool inspect)
+ {
++  /*
++   * GC safety/performance: this function used to call mrb_str_cat() for each
++   * character while iterating over a cached RSTRING_PTR(str). Those repeated
++   * allocations can trigger incremental GC, and `str` is not automatically
++   * rooted by C locals, leading to use-after-free.
++   *
++   * Fix: preallocate enough capacity for the worst-case escaped output so that
++   * mrb_str_cat() won't reallocate inside the loop (avoiding GC trigger
++   * points), and protect `str` during the initial allocation.
++   */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++  mrb_int len = RSTRING_LEN(str);
++  mrb_int capa;
++
++  if (mrb_int_mul_overflow(len, 4, &capa) ||
++      mrb_int_add_overflow(capa, 2, &capa)) {
++    mrb_raise(mrb, E_ARGUMENT_ERROR, "string size too big");
++  }
++
++  int ai = mrb_gc_arena_save(mrb);
++  mrb_gc_protect(mrb, str);
++
+   const char *p, *pend;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-  char buf[4];  /* `\x??` or UTF-8 character */
+-  mrb_value result = mrb_str_new_lit(mrb, "\"");
++  char buf[4];  /* `\\x??` or UTF-8 character */
++  mrb_value result = mrb_str_new_capa(mrb, capa);
+ #ifdef MRB_UTF8_STRING
+   uint32_t ascii_flag = MRB_STR_ASCII;
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++  mrb_str_cat_lit(mrb, result, "\"");
++
+   p = RSTRING_PTR(str); pend = RSTRING_END(str);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-  for (;p < pend; p++) {
++  for (; p < pend; p++) {
+     unsigned char c, cc;
+ #ifdef MRB_UTF8_STRING
+     if (inspect) {
+@@ -1226,24 +1249,28 @@
+       if (clen > 1) {
+         mrb_int i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-        for (i=0; i<clen; i++) {
++        for (i = 0; i < clen; i++) {
+           buf[i] = p[i];
+         }
+         mrb_str_cat(mrb, result, buf, clen);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-        p += clen-1;
++        p += clen - 1;
+         ascii_flag = 0;
+         continue;
+       }
+     }
+ #endif
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-    c = *p;
+-    if (c == '"'|| c == '\\' || (c == '#' && IS_EVSTR(p+1, pend))) {
+-      buf[0] = '\\'; buf[1] = c;
++    c = (unsigned char)*p;
++    if (c == '"' || c == '\\' || (c == '#' && IS_EVSTR(p+1, pend))) {
++      buf[0] = '\\'; buf[1] = (char)c;
+       mrb_str_cat(mrb, result, buf, 2);
+       continue;
+     }
+     if (ISPRINT(c)) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-      buf[0] = c;
++      buf[0] = (char)c;
+       mrb_str_cat(mrb, result, buf, 1);
+       continue;
+     }
+@@ -1273,6 +1296,7 @@
+       continue;
+     }
+   }
++
+   mrb_str_cat_lit(mrb, result, "\"");
+ #ifdef MRB_UTF8_STRING
+   if (inspect) {
+@@ -1284,6 +1308,10 @@
+   }
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++  mrb_gc_arena_restore(mrb, ai);
++  /* keep return value alive after arena restore */
++  mrb_gc_protect(mrb, result);
+   return result;
+ }
+ 

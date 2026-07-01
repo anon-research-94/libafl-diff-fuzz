@@ -1,0 +1,29 @@
+diff --git a/applications/mp4box/mp4box.c b/applications/mp4box/mp4box.c
+index c06d96d..b29edcd 100644
+--- a/applications/mp4box/mp4box.c
++++ b/applications/mp4box/mp4box.c
+@@ -6243,7 +6243,8 @@
+ 
+ 	if (dash_duration) {
+ 		e = do_dash();
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 		if (e) return mp4box_cleanup(1);
+ 		goto exit;
+ 	}
+ 
+diff --git a/src/isomedia/media.c b/src/isomedia/media.c
+index 2a2d614..30569f7 100644
+--- a/src/isomedia/media.c
++++ b/src/isomedia/media.c
+@@ -616,10 +616,11 @@
+ 		/*and finally get the data, include padding if needed*/
+ 		if ((*samp)->alloc_size) {
+ 			if ((*samp)->alloc_size < data_size + mdia->mediaTrack->padding_bytes) {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 				(*samp)->data = (char *) gf_realloc((*samp)->data, sizeof(char) * ( data_size + mdia->mediaTrack->padding_bytes) );
+ 				if (! (*samp)->data) return GF_OUT_OF_MEM;
+ 
+ 				(*samp)->alloc_size = data_size + mdia->mediaTrack->padding_bytes;
+ 			}
+ 		} else {
+ 			if (ext_realloc) {

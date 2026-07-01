@@ -1,0 +1,21 @@
+diff --git a/src/utils/xml_parser.c b/src/utils/xml_parser.c
+index 49df338..378b81b 100644
+--- a/src/utils/xml_parser.c
++++ b/src/utils/xml_parser.c
+@@ -48,7 +48,8 @@
+ {
+ 	char *value;
+ 	u32 size, i, j;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (!str || !strlen(str)) return NULL;
+ 	value = (char *)gf_malloc(sizeof(char) * 500);
+ 	size = 500;
+ 	i = j = 0;
+@@ -1031,6 +1031,7 @@
+ 			entityEnd = strstr(current, ";");
+ 			if (!entityEnd) return xml_sax_append_string(parser, current);
+ 			entityStart = strrchr(parser->buffer, '&');
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 			entityEnd[0] = 0;
+ 			len = (u32) strlen(entityStart) + (u32) strlen(current) + 1;

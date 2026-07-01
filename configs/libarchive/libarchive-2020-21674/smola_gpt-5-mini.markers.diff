@@ -1,0 +1,52 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..d4796d7 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -828,6 +828,7 @@
+ 		len--;
+ 	}
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	as->s[as->length] = '\0';
+ 	return (ret_val);
+ }
+@@ -2703,6 +2710,7 @@
+ 		}
+ 	} while (n > 0);
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	as->s[as->length] = '\0';
+ 	return (ret);
+ }
+@@ -2783,6 +2797,7 @@
+ 		p += w;
+ 	}
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3175,6 +3196,7 @@
+ 		}
+ 	}
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3390,6 +3418,7 @@
+ 		goto check_first_code;
+ 	}
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	as->s[as->length] = '\0';
+ 	if (ts == 2)
+ 		as->s[as->length+1] = '\0';
+@@ -3477,6 +3512,7 @@
+ 		p += n;
+ 	}
+ 	as->length = p - as->s;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	as->s[as->length] = '\0';
+ 	return (0);
+ }

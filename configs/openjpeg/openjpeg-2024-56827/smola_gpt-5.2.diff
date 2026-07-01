@@ -1,0 +1,36 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..7b5526c 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8424,6 +8424,13 @@ static OPJ_BOOL opj_j2k_add_tlmarker(OPJ_UINT32 tileno,
+     assert(cstr_index != 00);
+     assert(cstr_index->tile_index != 00);
+ 
++    /* Robustness against invalid/malicious codestreams: tileno can be
++     * corrupted and would cause out-of-bounds access on tile_index[]. */
++    if (cstr_index == NULL || cstr_index->tile_index == NULL ||
++            tileno >= cstr_index->nb_of_tiles) {
++        return OPJ_FALSE;
++    }
++
+     /* expand the list? */
+     if ((cstr_index->tile_index[tileno].marknum + 1) >
+             cstr_index->tile_index[tileno].maxmarknum) {
+@@ -8457,7 +8464,16 @@ static OPJ_BOOL opj_j2k_add_tlmarker(OPJ_UINT32 tileno,
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
+         if (cstr_index->tile_index[tileno].tp_index) {
+-            cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
++            /* current_tpsno comes from TPSot and might be outside the
++             * allocated tp_index[] range (for example if the SOT header is
++             * inconsistent with the TLM marker segments). */
++            OPJ_UINT32 l_max_tp = cstr_index->tile_index[tileno].current_nb_tps;
++            if (l_max_tp == 0) {
++                l_max_tp = cstr_index->tile_index[tileno].nb_tps;
++            }
++            if (l_current_tile_part < l_max_tp) {
++                cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
++            }
+         }
+ 
+     }

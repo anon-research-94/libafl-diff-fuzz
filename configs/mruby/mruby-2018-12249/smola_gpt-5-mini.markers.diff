@@ -1,0 +1,13 @@
+diff --git a/src/class.c b/src/class.c
+index c761f46..3d482b9 100644
+--- a/src/class.c
++++ b/src/class.c
+@@ -1765,7 +1765,8 @@
+ {
+   if (cl == 0)
+     return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   while ((cl->tt == MRB_TT_SCLASS) || (cl->tt == MRB_TT_ICLASS)) {
+     cl = cl->super;
+   }
+   return cl;

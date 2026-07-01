@@ -1,0 +1,40 @@
+# Regression-test registry — mruby   (rebuild-from-source harness)
+# `rake all test` compiles AND tests in one go, so the toolchain is selected by the
+# rake config it's given (MRUBY_CONFIG). We write that config to a FIXED path
+# (regression.rb) so the test commands are identical across build modes; only the
+# config CONTENT differs by mode (below). No separate build step.
+#
+# Spike finding: mruby's fuzz-target config (afl-asan.rb, gembox 'default') has NO
+# test setup → runs 0 tests. Both configs below add conf.enable_test/enable_bintest
+# (modeled on the container's build_config/default.rb, which `rake all test` uses).
+harness_type  = "rebuild_from_source"
+test_commands = [
+    "rake clean MRUBY_CONFIG=/src/mruby/regression.rb",
+    "rake all test MRUBY_CONFIG=/src/mruby/regression.rb",
+]
+
+# native: system toolchain (:gcc — bare conf.toolchain errors on older mruby), test-enabled.
+[build.native.config_files]
+"regression.rb" = """
+MRuby::Build.new do |conf|
+  conf.toolchain :gcc
+  conf.gembox 'default'
+  conf.enable_bintest
+  conf.enable_test
+end
+"""
+
+# fuzzer: afl-clang-fast + ASAN/UBSan toolchain (mirrors build_config's afl-asan.rb),
+# PLUS test enablement so the suite actually runs against the fuzzer-built code.
+[build.fuzzer.config_files]
+"regression.rb" = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+  conf.enable_bintest
+  conf.enable_test
+end
+"""

@@ -1,0 +1,60 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 308546f..0957413 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -521,6 +522,7 @@
+ 	s64 vosh_end = -1;
+ 	GF_Err e;
+ 	char *data;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	u8 *start;
+ 	u32 pck_size;
+ 	s32 remain;
+@@ -593,6 +595,7 @@
+ 		ctx->hdr_store_size += pck_size;
+ 		start = data = ctx->hdr_store;
+ 		remain = pck_size = ctx->hdr_store_size;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	}
+ 
+ 	if (ctx->resume_from) {
+@@ -604,6 +607,7 @@
+ 			assert(ctx->resume_from <= ctx->hdr_store_size);
+ 			start = data = ctx->hdr_store + ctx->resume_from;
+ 			remain = pck_size = ctx->hdr_store_size - ctx->resume_from;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		} else {
+ 			assert(remain >= (s32) ctx->resume_from);
+ 			start += ctx->resume_from;
+@@ -804,12 +808,15 @@
+ 				e = gf_m4v_parse_config(ctx->vparser, &ctx->dsi);
+ 				//not enough data, accumulate until we can parse the full header
+ 				if (e==GF_EOS) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 					if (vosh_start<0) vosh_start = 0;
+ 					if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 						ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - vosh_start);
+ 						ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 					}
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 					memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 					ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;
+@@ -843,12 +856,15 @@
+ 				ctx->dsi.VideoPL = PL;
+ 				//not enough data, accumulate until we can parse the full header
+ 				if (e==GF_EOS) {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+ 					if (vosh_start<0) vosh_start = 0;
+ 					if (ctx->hdr_store_alloc < ctx->hdr_store_size + pck_size - vosh_start) {
+ 						ctx->hdr_store_alloc = (u32) (ctx->hdr_store_size + pck_size - (u32) vosh_start);
+ 						ctx->hdr_store = gf_realloc(ctx->hdr_store, sizeof(char)*ctx->hdr_store_alloc);
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ 					}
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+ 					memcpy(ctx->hdr_store + ctx->hdr_store_size, data + vosh_start, (size_t) (pck_size - vosh_start) );
+ 					ctx->hdr_store_size += pck_size - (u32) vosh_start;
+ 					gf_filter_pid_drop_packet(ctx->ipid);
+ 					return GF_OK;

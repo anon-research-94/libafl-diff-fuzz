@@ -1,0 +1,12 @@
+diff --git a/src/ietf/rtp_pck_mpeg4.c b/src/ietf/rtp_pck_mpeg4.c
+index d8bec0d..98a3adc 100644
+--- a/src/ietf/rtp_pck_mpeg4.c
++++ b/src/ietf/rtp_pck_mpeg4.c
+@@ -570,6 +570,7 @@
+ 
+ 	/*at this point we're sure the NALU fits in current packet OR must be splitted*/
+ 	/*check that we should use single NALU packet mode or aggreation packets mode*/
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (builder->bytesInPacket+nalu_size+4 < builder->Path_MTU) {
+ 		Bool use_AP = (builder->flags & GP_RTP_PCK_USE_MULTI) ? GF_TRUE : GF_FALSE;
+ 		/*if this is the AU end and no NALU in packet, go for single NALU packet mode*/

@@ -1,0 +1,50 @@
+diff --git a/src/filters/reframe_adts.c b/src/filters/reframe_adts.c
+index 80c98e5..a60d4c8 100644
+--- a/src/filters/reframe_adts.c
++++ b/src/filters/reframe_adts.c
+@@ -554,7 +554,8 @@
+ {
+ 	GF_ADTSDmxCtx *ctx = gf_filter_get_udta(filter);
+ 	GF_FilterPacket *pck, *dst_pck;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	u8 *data, *output;
+ 	u8 *start;
+ 	u32 pck_size, remain, prev_pck_size;
+ 	u64 cts = GF_FILTER_NO_TS;
+@@ -603,7 +603,8 @@
+ 
+ 		if (ctx->adts_buffer_size + pck_size > ctx->adts_buffer_alloc) {
+ 			ctx->adts_buffer_alloc = ctx->adts_buffer_size + pck_size;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 			ctx->adts_buffer = gf_realloc(ctx->adts_buffer, ctx->adts_buffer_alloc);
+ 		}
+ 		memcpy(ctx->adts_buffer + ctx->adts_buffer_size, data, pck_size);
+ 		ctx->adts_buffer_size += pck_size;
+@@ -646,7 +648,8 @@
+ 
+ 				bytes_to_drop = 10;
+ 				if (ctx->id3_buffer_alloc < ctx->tag_size+10) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 					ctx->id3_buffer = gf_realloc(ctx->id3_buffer, ctx->tag_size+10);
+ 					ctx->id3_buffer_alloc = ctx->tag_size+10;
+ 				}
+ 				memcpy(ctx->id3_buffer, start, 10);
+@@ -793,6 +797,7 @@
+ 			ctx->nb_frames = 0;
+ 			goto drop_byte;
+ 		}
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+ 		adts_dmx_check_pid(filter, ctx);
+ 
+@@ -806,8 +823,10 @@
+ 		size = ctx->hdr.frame_size - ctx->hdr.hdr_size;
+ 		offset = ctx->hdr.hdr_size;
+ 		//per raw-block CRC
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 		if ((nb_blocks_per_frame==2) && !ctx->hdr.no_crc)
+ 			size -= 2;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 
+ 		if (ctx->in_seek) {
+ 			u64 nb_samples_at_seek = (u64) (ctx->start_range * GF_M4ASampleRates[ctx->sr_idx]);

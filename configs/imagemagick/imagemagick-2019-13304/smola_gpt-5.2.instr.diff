@@ -1,0 +1,32 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index afaea30..6590fb1 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1754,15 +1754,23 @@
+             break;
+           for (x=0; x < (ssize_t) image->columns; x++)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
+-              '0' : '1');
+-            *q++=' ';
+-            if ((q-pixels+1) >= (ssize_t) sizeof(pixels))
++            /*
++              Ensure there is enough space for the next pixel (2 bytes: value
++              and space).  The previous logic checked after writing these bytes
++              and could advance q one past the end of the stack buffer before
++              appending a newline.
++            */
++            if ((q-pixels+2) >= (ssize_t) sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
++              '0' : '1');
++            *q++=' ';
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';

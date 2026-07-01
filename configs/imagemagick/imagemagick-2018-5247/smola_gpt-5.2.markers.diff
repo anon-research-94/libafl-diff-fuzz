@@ -1,0 +1,45 @@
+diff --git a/coders/rla.c b/coders/rla.c
+index 548fec3..a79b835 100644
+--- a/coders/rla.c
++++ b/coders/rla.c
+@@ -187,6 +187,7 @@
+   unsigned char
+     byte;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   /*
+     Open image file.
+   */
+@@ -249,7 +261,10 @@
+   count=ReadBlob(image,32,(unsigned char *) rla_info.auxiliary);
+   count=ReadBlob(image,36,(unsigned char *) rla_info.space);
+   if ((size_t) count != 36)
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     ThrowReaderException(CorruptImageError,"UnableToReadImageData");
++}
+   rla_info.next=ReadBlobMSBSignedLong(image);
+   /*
+     Initialize image structure.
+@@ -271,7 +283,10 @@
+   scanlines=(MagickOffsetType *) AcquireQuantumMemory(image->rows,
+     sizeof(*scanlines));
+   if (scanlines == (MagickOffsetType *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
++}
+   if (*rla_info.description != '\0')
+     (void) SetImageProperty(image,"comment",rla_info.description,exception);
+   /*
+@@ -287,7 +299,10 @@
+   {
+     offset=SeekBlob(image,scanlines[image->rows-y-1],SEEK_SET);
+     if (offset < 0)
++{
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+       ThrowReaderException(CorruptImageError,"ImproperImageHeader");
++}
+     for (channel=0; channel < (int) rla_info.number_channels; channel++)
+     {
+       length=ReadBlobMSBSignedShort(image);

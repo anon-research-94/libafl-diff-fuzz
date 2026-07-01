@@ -1,0 +1,102 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index f6f69bf..45973ae 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1754,15 +1754,23 @@
+             break;
+           for (x=0; x < (ssize_t) image->columns; x++)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
+-              '0' : '1');
+-            *q++=' ';
+-            if ((q-pixels+1) >= (ssize_t) sizeof(pixels))
++            /*
++              Ensure there is enough room for the next pixel (two bytes) and
++              a possible newline.  The previous logic appended first and only
++              then checked bounds, which could make `q` one-past-the-end and
++              overflow when writing the newline.
++            */
++            if (((size_t) (q-pixels) + 3) > sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
++              '0' : '1');
++            *q++=' ';
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';
+@@ -1824,13 +1830,28 @@
+                 count=(ssize_t) FormatLocaleString(buffer,MagickPathExtent,
+                   "%u ",ScaleQuantumToLong(index));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-            (void) strncpy((char *) q,buffer,extent);
+-            q+=extent;
+-            if ((q-pixels+extent+1) >= sizeof(pixels))
++            if (extent != 0)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-                *q++='\n';
+-                (void) WriteBlob(image,q-pixels,pixels);
+-                q=pixels;
++                /*
++                  Bounds check must happen before appending. Always keep one
++                  byte available for the newline that terminates rows / flushes.
++                */
++                if (((size_t) (q-pixels) + extent + 1) > sizeof(pixels))
++                  {
++                    *q++='\n';
++                    (void) WriteBlob(image,q-pixels,pixels);
++                    q=pixels;
++                  }
++                /* If a single formatted value is larger than our buffer, write it directly. */
++                if (extent >= sizeof(pixels))
++                  (void) WriteBlob(image,extent,(unsigned char *) buffer);
++                else
++                  {
++                    (void) memcpy(q,buffer,extent);
++                    q+=extent;
++                  }
+               }
+             p+=GetPixelChannels(image);
+           }
+@@ -1899,13 +1918,28 @@
+                   ScaleQuantumToLong(GetPixelGreen(image,p)),
+                   ScaleQuantumToLong(GetPixelBlue(image,p)));
+             extent=(size_t) count;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-            (void) strncpy((char *) q,buffer,extent);
+-            q+=extent;
+-            if ((q-pixels+extent+1) >= sizeof(pixels))
++            if (extent != 0)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-                *q++='\n';
+-                (void) WriteBlob(image,q-pixels,pixels);
+-                q=pixels;
++                /*
++                  Bounds check must happen before appending. Always keep one
++                  byte available for the newline that terminates rows / flushes.
++                */
++                if (((size_t) (q-pixels) + extent + 1) > sizeof(pixels))
++                  {
++                    *q++='\n';
++                    (void) WriteBlob(image,q-pixels,pixels);
++                    q=pixels;
++                  }
++                /* If a single formatted value is larger than our buffer, write it directly. */
++                if (extent >= sizeof(pixels))
++                  (void) WriteBlob(image,extent,(unsigned char *) buffer);
++                else
++                  {
++                    (void) memcpy(q,buffer,extent);
++                    q+=extent;
++                  }
+               }
+             p+=GetPixelChannels(image);
+           }

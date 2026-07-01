@@ -1,0 +1,12 @@
+diff --git a/src/isomedia/movie_fragments.c b/src/isomedia/movie_fragments.c
+index b7f7ade..47c34b9 100644
+--- a/src/isomedia/movie_fragments.c
++++ b/src/isomedia/movie_fragments.c
+@@ -643,6 +643,7 @@ u32 UpdateRuns(GF_ISOFile *movie, GF_TrackFragmentBox *traf)
+ 		if (!first_ent) {
+ 			i--;
+ 			gf_list_rem(traf->TrackRuns, i);
++			gf_list_del_item(movie->moof->trun_list, trun);
+ 			continue;
+ 		}
+ 		trun->flags = 0;

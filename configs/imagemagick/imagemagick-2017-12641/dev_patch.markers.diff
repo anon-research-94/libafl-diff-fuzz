@@ -1,0 +1,15 @@
+diff --git a/coders/png.c b/coders/png.c
+index dc8be52..080709c 100644
+--- a/coders/png.c
++++ b/coders/png.c
+@@ -4377,7 +4377,10 @@
+         type[0],type[1],type[2],type[3],(double) length);
+ 
+     if (length > PNG_UINT_31_MAX || count == 0)
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       ThrowReaderException(CorruptImageError,"CorruptImage");
++}
+ 
+     p=NULL;
+     chunk=(unsigned char *) NULL;

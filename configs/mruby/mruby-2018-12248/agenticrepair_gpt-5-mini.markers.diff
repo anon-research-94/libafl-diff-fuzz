@@ -1,0 +1,35 @@
+diff --git a/mrbgems/mruby-fiber/src/fiber.c b/mrbgems/mruby-fiber/src/fiber.c
+index 83153a9..7a3b306 100644
+--- a/mrbgems/mruby-fiber/src/fiber.c
++++ b/mrbgems/mruby-fiber/src/fiber.c
+@@ -202,7 +202,8 @@
+     mrb_value *b, *e;
+ 
+     if (len >= c->stend - c->stack) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       mrb_raise(mrb, E_FIBER_ERROR, "too many arguments to fiber");
+     }
+     b = c->stack+1;
+     e = b + len;
+@@ -219,6 +234,9 @@
+ 
+   if (vmexec) {
+     c->vmexec = TRUE;
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++}
+     value = mrb_vm_exec(mrb, c->ci[-1].proc, c->ci->pc);
+     mrb->c = old_c;
+   }
+diff --git a/src/vm.c b/src/vm.c
+index 3ebdea3..767c96a 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1777,6 +1777,7 @@
+       /* Ax             arg setup according to flags (23=5:5:1:5:5:1:1) */
+       /* number of optional arguments times OP_JMP should follow */
+       mrb_aspec ax = GETARG_Ax(i);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       int m1 = MRB_ASPEC_REQ(ax);
+       int o  = MRB_ASPEC_OPT(ax);
+       int r  = MRB_ASPEC_REST(ax);

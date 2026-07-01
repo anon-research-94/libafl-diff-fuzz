@@ -1,0 +1,38 @@
+diff --git a/MagickCore/composite.c b/MagickCore/composite.c
+index 78d6dff..91ea1e4 100644
+--- a/MagickCore/composite.c
++++ b/MagickCore/composite.c
+@@ -662,7 +662,9 @@
+               channel);
+             if (traits == UndefinedPixelTrait)
+               continue;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            if (source_traits != UndefinedPixelTrait)
++            ssize_t source_channels=(ssize_t) GetPixelChannels(source_image);
++            if ((i < source_channels) && (source_traits != UndefinedPixelTrait))
+               SetPixelChannel(image,channel,p[i],q);
+             else if (channel == AlphaPixelChannel)
+               SetPixelChannel(image,channel,OpaqueAlpha,q);
+diff --git a/MagickCore/image.c b/MagickCore/image.c
+index 169a4b1..973842e 100644
+--- a/MagickCore/image.c
++++ b/MagickCore/image.c
+@@ -1114,6 +1114,8 @@
+         status=MagickFalse;
+         continue;
+       }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    ssize_t source_channels=(ssize_t) GetPixelChannels(source_image);
+     for (x=0; x < (ssize_t) geometry->width; x++)
+     {
+       register ssize_t
+@@ -1128,7 +1129,8 @@
+             ((traits & UpdatePixelTrait) == 0) ||
+             (source_traits == UndefinedPixelTrait))
+           continue;
+-        SetPixelChannel(image,channel,p[i],q);
++        if (i < source_channels)
++          SetPixelChannel(image,channel,p[i],q);
+       }
+       p+=GetPixelChannels(source_image);
+       q+=GetPixelChannels(image);

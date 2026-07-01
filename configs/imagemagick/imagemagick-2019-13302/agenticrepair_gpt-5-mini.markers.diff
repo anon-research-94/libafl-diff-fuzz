@@ -1,0 +1,13 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+index 24b3824..994b41a 100644
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -263,7 +263,8 @@
+       register ssize_t
+         i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       for (i=0; i < (ssize_t) GetPixelChannels(Cr_image); i++)
+       {
+         switch (op)
+         {

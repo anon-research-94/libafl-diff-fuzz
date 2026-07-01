@@ -1,0 +1,27 @@
+diff --git a/src/njs_vmcode.c b/src/njs_vmcode.c
+index ec47865..7f9d68a 100644
+--- a/src/njs_vmcode.c
++++ b/src/njs_vmcode.c
+@@ -799,6 +799,12 @@
+ 
+                 next = value2->data.u.next;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++                if (njs_slow_path(next == NULL || next->array == NULL)) {
++                    njs_internal_error(vm, "property next iterator is invalid");
++                    return NJS_ERROR;
++                }
++
+                 if (next->index < next->array->length) {
+                     *retval = next->array->start[next->index++];
+ 
+@@ -1430,7 +1435,8 @@
+         return NJS_ERROR;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    vm->retval.data.u.next = next;
++    njs_set_data(&vm->retval, next, NJS_DATA_TAG_ARRAY_ITERATOR);
+ 
+     code = (njs_vmcode_prop_foreach_t *) pc;
+ 

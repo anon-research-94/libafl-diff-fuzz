@@ -1,0 +1,146 @@
+diff --git a/src/bin/jp2/convert.c b/src/bin/jp2/convert.c
+index c130b3b..deee4f6 100644
+--- a/src/bin/jp2/convert.c
++++ b/src/bin/jp2/convert.c
+@@ -1328,11 +1328,16 @@
+ 
+ static char *skip_white(char *s)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    while(*s)
++    if (s != NULL)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-        if(*s == '\n' || *s == '\r') return NULL;
+-        if(isspace(*s)) { ++s; continue; }
+-        return s;
++        while(*s)
++        {
++            if(*s == '\n' || *s == '\r') return NULL;
++            if(isspace(*s)) { ++s; continue; }
++            return s;
++        }
+     }
+     return NULL;
+ }
+@@ -1377,7 +1380,8 @@
+ 
+ static void read_pnm_header(FILE *reader, struct pnm_header *ph)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-    int format, have_wh, end, ttype;
++    int format, end, ttype;
+     char idf[256], type[256];
+     char line[256];
+ 
+@@ -1398,11 +1401,14 @@
+         return;
+     }
+     ph->format = format;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-    ttype = end = have_wh = 0;
++    ttype = end = 0;
+ 
+     while(fgets(line, 250, reader))
+     {
+         char *s;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++        int allow_null = 0;
+ 
+         if(*line == '#') continue;
+ 
+@@ -1478,36 +1482,30 @@
+             return;
+         } /* if(format == 7) */
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-        if( !have_wh)
+-        {
++        /* Here format is in range [1,6] */
++        if (ph->width == 0) {
+             s = skip_int(s, &ph->width);
+-
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++            if ((s == NULL) || (*s == 0) || (ph->width < 1)) return;
++            allow_null = 1;
++        }
++        if (ph->height == 0) {
+             s = skip_int(s, &ph->height);
+-
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-            have_wh = 1;
+-
+-            if(format == 1 || format == 4) break;
+-					
+-            if(format == 2 || format == 3 || format == 5 || format == 6)
+-            {
+-                if (skip_int(s, &ph->maxval) != NULL) {
+-                    if(ph->maxval > 65535) {
+-                        return;
+-                    }
+-                    else {
+-                        break;
+-                    }
+-                }
++            if ((s == NULL) && allow_null) continue;
++            if ((s == NULL) || (*s == 0) || (ph->height < 1)) return;
++            if(format == 1 || format == 4) {
++                break;
+             }
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-            continue;
+-        }
+-        if(format == 2 || format == 3 || format == 5 || format == 6)
+-        {
+-            /* P2, P3, P5, P6: */
+-            s = skip_int(s, &ph->maxval);
+-
+-            if(ph->maxval > 65535) return;
++            allow_null = 1;
+         }
++        /* here, format is in P2, P3, P5, P6 */
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++        s = skip_int(s, &ph->maxval);
++        if ((s == NULL) && allow_null) continue;
++        if ((s == NULL) || (*s == 0)) return;
+         break;
+     }/* while(fgets( ) */
+     if(format == 2 || format == 3 || format > 4)
+@@ -1524,18 +1517,17 @@
+         }
+         if(ph->depth < 1 || ph->depth > 4) return;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-        if(ph->width && ph->height && ph->depth && ph->maxval && ttype)
++        if (ttype)
+             ph->ok = 1;
+     }
+     else
+     {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-        if(format != 1 && format != 4)
+-        {
+-            if(ph->width && ph->height && ph->maxval) ph->ok = 1;
+-        }
+-        else
++        ph->ok = 1;
++        if(format == 1 || format == 4)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-            if(ph->width && ph->height) ph->ok = 1;
+             ph->maxval = 255;
+         }
+     }
+diff --git a/tests/nonregression/test_suite.ctest.in b/tests/nonregression/test_suite.ctest.in
+index d393e6c..be90198 100644
+--- a/tests/nonregression/test_suite.ctest.in
++++ b/tests/nonregression/test_suite.ctest.in
+@@ -146,6 +146,8 @@
+ opj_compress -i @INPUT_NR_PATH@/flower-minisblack-13.tif -o @TEMP_PATH@/flower-minisblack-13.tif.jp2
+ opj_compress -i @INPUT_NR_PATH@/flower-minisblack-15.tif -o @TEMP_PATH@/flower-minisblack-15.tif.jp2
+ 
++# issue 843 Crash with invalid ppm file
++!opj_compress -i @INPUT_NR_PATH@/issue843.ppm -o @TEMP_PATH@/issue843.ppm.jp2
+ 
+ # DECODER TEST SUITE
+ opj_decompress -i  @INPUT_NR_PATH@/Bretagne2.j2k -o @TEMP_PATH@/Bretagne2.j2k.pgx

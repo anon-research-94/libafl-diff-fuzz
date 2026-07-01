@@ -1,0 +1,19 @@
+diff --git a/src/bifs/memory_decoder.c b/src/bifs/memory_decoder.c
+index 74d6357..f144a37 100644
+--- a/src/bifs/memory_decoder.c
++++ b/src/bifs/memory_decoder.c
+@@ -178,7 +178,13 @@
+ 	codec->scenegraph->global_qp = NULL;
+ 
+ 	if (gf_node_get_tag(node) != TAG_MPEG4_QuantizationParameter) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-		gf_node_unregister(node, NULL);
++		//if node was just created (num_instances == 0), unregister
++		//otherwise (USE node) don't do anything
++		if (!node->sgprivate->num_instances) {
++			node->sgprivate->num_instances = 1;
++			gf_node_unregister(node, NULL);
++		}
+ 		return GF_NON_COMPLIANT_BITSTREAM;
+ 	}
+ 

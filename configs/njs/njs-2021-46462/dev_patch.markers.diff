@@ -1,0 +1,33 @@
+diff --git a/src/njs_function.c b/src/njs_function.c
+index 0c23ca0..ae0fa11 100644
+--- a/src/njs_function.c
++++ b/src/njs_function.c
+@@ -1385,18 +1385,20 @@
+ 
+     if (njs_is_null_or_undefined(arr_like)) {
+         length = 0;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         goto activate;
+ 
+     } else if (njs_is_array(arr_like)) {
+         arr = arr_like->data.u.array;
+ 
+         args = arr->start;
+         length = arr->length;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         goto activate;
+ 
+     } else if (njs_slow_path(!njs_is_object(arr_like))) {
+         njs_type_error(vm, "second argument is not an array-like object");
+         return NJS_ERROR;
+     }
+@@ -1406,6 +1398,7 @@
+         return ret;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     arr = njs_array_alloc(vm, 1, length, NJS_ARRAY_SPARE);
+     if (njs_slow_path(arr == NULL)) {
+         return NJS_ERROR;

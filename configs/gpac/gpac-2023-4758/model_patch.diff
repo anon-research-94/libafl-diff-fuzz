@@ -1,0 +1,15 @@
+diff --git a/src/media_tools/avilib.c b/src/media_tools/avilib.c
+index 7cdca7d..bb9a9b2 100644
+--- a/src/media_tools/avilib.c
++++ b/src/media_tools/avilib.c
+@@ -1974,6 +1974,10 @@ int avi_parse_input_file(avi_t *AVI, int getIndex)
+ 		else
+ 			gf_fseek(AVI->fdes,n,SEEK_CUR);
+ 	}
++    if (hdrl_data) {
++        gf_free(hdrl_data);
++        hdrl_data = NULL;
++    }
+ 
+ 	if(!hdrl_data      ) ERR_EXIT(AVI_ERR_NO_HDRL)
+ 		if(!AVI->movi_start) ERR_EXIT(AVI_ERR_NO_MOVI)

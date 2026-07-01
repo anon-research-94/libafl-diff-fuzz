@@ -1,0 +1,16 @@
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 43c3200..8adfba7 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -6865,6 +6865,11 @@
+ 	GF_AVCConfigSlot *slc;
+ 	orig = NULL;
+ 
++	/* Sanity checks: ensure avcc and its sequenceParameterSets are valid to avoid
++	   dereferencing invalid pointers (seen with fuzzing inputs). */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++	if (!avcc || !avcc->sequenceParameterSets) return GF_BAD_PARAM;
++
+ 	memset(&avc, 0, sizeof(AVCState));
+ 	avc.sps_active_idx = -1;
+ 

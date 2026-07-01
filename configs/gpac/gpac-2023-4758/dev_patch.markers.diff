@@ -1,0 +1,49 @@
+diff --git a/src/media_tools/avilib.c b/src/media_tools/avilib.c
+index 7cdca7d..66e9d0c 100644
+--- a/src/media_tools/avilib.c
++++ b/src/media_tools/avilib.c
+@@ -2077,11 +2078,12 @@
+ 						alBITMAPINFOHEADER bih;
+ 
+ 						memcpy(&bih, hdrl_data + i, sizeof(alBITMAPINFOHEADER));
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 						AVI->bitmap_info_header = (alBITMAPINFOHEADER *)
+ 						                          gf_malloc(str2ulong((unsigned char *)&bih.bi_size));
+ 						if (AVI->bitmap_info_header != NULL)
+ 							memcpy(AVI->bitmap_info_header, hdrl_data + i,
+ 							       str2ulong((unsigned char *)&bih.bi_size));
+ 
+ 						AVI->width  = str2ulong(hdrl_data+i+4);
+ 						AVI->height = str2ulong(hdrl_data+i+8);
+@@ -2154,6 +2157,7 @@
+ 					{
+ 
+ 						a = (char*)hdrl_data+i;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 						AVI->video_superindex = (avisuperindex_chunk *) gf_malloc (sizeof (avisuperindex_chunk));
+ 						memset(AVI->video_superindex, 0, sizeof (avisuperindex_chunk));
+@@ -2180,6 +2185,7 @@
+ 						if (AVI->video_superindex->bIndexSubType != 0) {
+ 							GF_LOG(GF_LOG_ERROR, GF_LOG_CONTAINER, ("[avilib] Invalid Header, bIndexSubType != 0\n"));
+ 						}
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 
+ 						AVI->video_superindex->aIndex = (avisuperindex_entry*)
+ 						                                gf_malloc (AVI->video_superindex->wLongsPerEntry * AVI->video_superindex->nEntriesInUse * sizeof (u32));
+@@ -2221,6 +2228,7 @@
+ 					{
+ 
+ 						a = (char*) hdrl_data+i;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+ 						AVI->track[AVI->aptr].audio_superindex = (avisuperindex_chunk *) gf_malloc (sizeof (avisuperindex_chunk));
+ 						memcpy (AVI->track[AVI->aptr].audio_superindex->fcc, a, 4);
+@@ -2247,6 +2256,7 @@
+ 							GF_LOG(GF_LOG_ERROR, GF_LOG_CONTAINER, ("[avilib] Invalid Header, bIndexSubType != 0\n"));
+ 						}
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 						AVI->track[AVI->aptr].audio_superindex->aIndex = (avisuperindex_entry*)
+ 						        gf_malloc (AVI->track[AVI->aptr].audio_superindex->wLongsPerEntry *
+ 						                   AVI->track[AVI->aptr].audio_superindex->nEntriesInUse * sizeof (u32));

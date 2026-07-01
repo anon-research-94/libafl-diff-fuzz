@@ -1,0 +1,77 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index f53cf6d..3875ad0 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3820,6 +3820,10 @@
+              with layers compose or even compose last image over all other
+              _images.
+           */
++          /* This operator needs at least 2 images (source + clut). */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++          if (GetImageListLength(_images) < 2)
++            break;
+           new_images=RemoveFirstImageFromList(&_images);
+           clut_image=RemoveLastImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -3864,6 +3867,17 @@
+             Mathematically and visually annotate the difference between an
+             image and its reconstruction.
+           */
++          /*
++            Guard against missing operands.
++
++            This list operator requires 2 images. Historically this code
++            removed the first image and then silently bailed out if the
++            second image was missing, leaving the removed image unreachable
++            (and therefore leaked) on subsequent CLI error/exit paths.
++          */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++          if (GetImageListLength(_images) < 2)
++            break;
+           image=RemoveFirstImageFromList(&_images);
+           reconstruct_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -3925,6 +3938,10 @@
+           if (value != (const char *) NULL)
+             clip_to_self=IsStringFalse(value);  /* deprecated */
+ 
++          /* This operator needs at least 2 images (destination + source). */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++          if (GetImageListLength(_images) < 2)
++            break;
+           new_images=RemoveFirstImageFromList(&_images);
+           source_image=RemoveFirstImageFromList(&_images);
+           if (source_image == (Image *) NULL)
+@@ -4115,6 +4131,10 @@
+           Image
+             *hald_image;
+ 
++          /* This operator needs at least 2 images (source + hald). */
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++          if (GetImageListLength(_images) < 2)
++            break;
+           new_images=RemoveFirstImageFromList(&_images);
+           hald_image=RemoveLastImageFromList(&_images);
+           if (hald_image == (Image *) NULL)
+@@ -4133,6 +4152,10 @@
+             *magnitude_image,
+             *phase_image;
+ 
++          /* This operator needs at least 2 images (magnitude + phase). */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++          if (GetImageListLength(_images) < 2)
++            break;
+            magnitude_image=RemoveFirstImageFromList(&_images);
+            phase_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+@@ -4156,6 +4178,10 @@
+           if (IfNormalOp && (IsGeometry(arg1) == MagickFalse))
+             CLIWandExceptArgBreak(OptionError,"InvalidArgument",option,arg1);
+           index=0;
++          /* This operator needs at least 1 image to insert. */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++          if (GetImageListLength(_images) < 1)
++            break;
+           insert_image=RemoveLastImageFromList(&_images);
+           if (IfNormalOp)
+             index=(ssize_t) StringToLong(arg1);

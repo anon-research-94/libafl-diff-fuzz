@@ -1,0 +1,44 @@
+diff --git a/libfaad/ic_predict.c b/libfaad/ic_predict.c
+index 70027ba..a654a49 100644
+--- a/libfaad/ic_predict.c
++++ b/libfaad/ic_predict.c
+@@ -93,6 +93,11 @@ static void ic_predict(pred_state *state, real_t input, real_t *output, uint8_t
+     real_t COR[2];
+     real_t VAR[2];
+ 
++    if (state == NULL) {
++        /* No prediction state available; skip prediction to avoid NULL deref */
++        *output = input;
++        return;
++    }
+     r[0] = inv_quant_pred(state->r[0]);
+     r[1] = inv_quant_pred(state->r[1]);
+     COR[0] = inv_quant_pred(state->COR[0]);
+@@ -236,6 +241,10 @@ void ic_prediction(ic_stream *ics, real_t *spec, pred_state *state,
+                    uint16_t frame_len, uint8_t sf_index)
+ {
+     uint8_t sfb;
++    if (state == NULL)
++    {
++        return;
++    }
+     uint16_t bin;
+ 
+     if (ics->window_sequence == EIGHT_SHORT_SEQUENCE)
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..02f3512 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -1184,6 +1184,12 @@ uint8_t reconstruct_channel_pair(NeAACDecStruct *hDecoder, ic_stream *ics1, ic_s
+     if (hDecoder->object_type == MAIN)
+     {
+         /* intra channel prediction */
++        if (!hDecoder->pred_stat[cpe->channel] || !hDecoder->pred_stat[cpe->paired_channel]) {
++            retval = allocate_channel_pair(hDecoder, cpe->channel, (uint8_t)cpe->paired_channel);
++            if (retval > 0)
++                return retval;
++        }
++
+         ic_prediction(ics1, spec_coef1, hDecoder->pred_stat[cpe->channel], hDecoder->frameLength,
+             hDecoder->sf_index);
+         ic_prediction(ics2, spec_coef2, hDecoder->pred_stat[cpe->paired_channel], hDecoder->frameLength,

@@ -1,0 +1,3 @@
+[workspace]
+members  = ["fuzzer", "common"]
+resolver = "2"

@@ -1,0 +1,34 @@
+diff --git a/coders/xpm.c b/coders/xpm.c
+index 1469fe4..935e25f 100644
+--- a/coders/xpm.c
++++ b/coders/xpm.c
+@@ -719,7 +719,8 @@
+               break;
+             for (x=0; x < (ssize_t) picon->columns; x++)
+             {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-              if (GetPixelAlpha(image,q) == (Quantum) TransparentAlpha)
++              if (GetPixelAlpha(picon,q) == (Quantum) TransparentAlpha)
+                 transparent=MagickTrue;
+               else
+                 SetPixelAlpha(picon,OpaqueAlpha,q);
+@@ -746,7 +746,8 @@
+           break;
+         for (x=0; x < (ssize_t) picon->columns; x++)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-          if (GetPixelAlpha(image,q) == (Quantum) TransparentAlpha)
++          if (GetPixelAlpha(picon,q) == (Quantum) TransparentAlpha)
+             SetPixelIndex(picon,(Quantum) picon->colors,q);
+           q+=GetPixelChannels(picon);
+         }
+@@ -826,7 +826,8 @@
+       symbol[j]='\0';
+       (void) CopyMagickString(buffer,symbol,MagickPathExtent);
+       (void) WriteBlobString(image,buffer);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-      p+=GetPixelChannels(image);
++      p+=GetPixelChannels(picon);
+     }
+     (void) FormatLocaleString(buffer,MagickPathExtent,"\"%s\n",
+       y == (ssize_t) (picon->rows-1) ? "" : ",");

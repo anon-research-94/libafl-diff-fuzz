@@ -1,0 +1,46 @@
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/exiv2"
+v2_bin  = "/work/v2/bin/exiv2"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1:symbolize=0"
+stderr_buf_bytes = 131072
+timeout_ms       = 10000
+
+[output]
+comparison = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 7
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-smola-5-mini"
+file_extension = "tiff"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

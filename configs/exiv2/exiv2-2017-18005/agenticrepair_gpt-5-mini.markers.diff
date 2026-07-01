@@ -1,0 +1,34 @@
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..0384883 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -239,6 +239,7 @@
+     std::string DataValue::toString(long n) const
+     {
+         std::ostringstream os;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         os << static_cast<int>(value_[n]);
+         ok_ = !os.fail();
+         return os.str();
+@@ -246,18 +250,21 @@
+ 
+     long DataValue::toLong(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         ok_ = true;
+         return value_[n];
+     }
+ 
+     float DataValue::toFloat(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         ok_ = true;
+         return value_[n];
+     }
+ 
+     Rational DataValue::toRational(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         ok_ = true;
+         return Rational(value_[n], 1);
+     }

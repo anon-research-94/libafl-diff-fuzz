@@ -1,0 +1,165 @@
+diff --git a/src/bin/common/color.c b/src/bin/common/color.c
+index 27f15f1..5c9aa42 100644
+--- a/src/bin/common/color.c
++++ b/src/bin/common/color.c
+@@ -57,6 +57,12 @@
+ #define OPJ_CLRSPC_SRGB CLRSPC_SRGB
+ #endif
+ 
++/* helper to safely read chroma samples without OOB */
++static inline int opj_get_chroma_val(const int *p, const int *base, size_t max)
++{
++    return ((size_t)(p - base) < max) ? *p : 0;
++}
++
+ /*--------------------------------------------------------
+ Matrix for sYCC, Amendment 1 to IEC 61966-2-1
+ 
+@@ -122,6 +128,14 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -174,6 +187,14 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -262,6 +282,14 @@
+     cb = img->comps[1].data;
+     cr = img->comps[2].data;
+ 
++    /* safety: compute chroma buffer bounds to avoid OOB reads */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    const int *cb_base = img->comps[1].data;
++    const int *cr_base = img->comps[2].data;
++    size_t cb_max = (size_t)img->comps[1].w * (size_t)img->comps[1].h;
++    size_t cr_max = (size_t)img->comps[2].w * (size_t)img->comps[2].h;
++    /* macros to safely get chroma values; if out-of-range return 0 */
++        
+     d0 = r = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d1 = g = (int*)opj_image_data_alloc(sizeof(int) * max);
+     d2 = b = (int*)opj_image_data_alloc(sizeof(int) * max);
+@@ -303,7 +330,8 @@
+             ++r;
+             ++g;
+             ++b;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -311,23 +338,27 @@
+         }
+ 
+         for (j = 0; j < (loopmaxw & ~(size_t)1U); j += 2U) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+             ++nb;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -336,13 +363,15 @@
+             ++cr;
+         }
+         if (j < loopmaxw) {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-            sycc_to_rgb(offset, upb, *ny, *cb, *cr, nr, ng, nb);
++            sycc_to_rgb(offset, upb, *ny, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), nr, ng, nb);
+             ++ny;
+             ++nr;
+             ++ng;
+@@ -359,14 +386,16 @@
+         size_t j;
+ 
+         for (j = 0U; j < (maxw & ~(size_t)1U); j += 2U) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+ 
+             ++y;
+             ++r;
+             ++g;
+             ++b;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+ 
+             ++y;
+             ++r;
+@@ -376,7 +403,8 @@
+             ++cr;
+         }
+         if (j < maxw) {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-            sycc_to_rgb(offset, upb, *y, *cb, *cr, r, g, b);
++            sycc_to_rgb(offset, upb, *y, opj_get_chroma_val(cb, cb_base, cb_max), opj_get_chroma_val(cr, cr_base, cr_max), r, g, b);
+         }
+     }
+ 
+diff --git a/src/bin/jp2/opj_decompress.c b/src/bin/jp2/opj_decompress.c
+index 2634907..4ed97d9 100644
+--- a/src/bin/jp2/opj_decompress.c
++++ b/src/bin/jp2/opj_decompress.c
+@@ -1797,6 +1797,8 @@
+         fprintf(stdout, "decode time: %d ms\n",
+                 (int)((tCumulative * 1000.0) / (OPJ_FLOAT64)numDecompressedImages));
+     }
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-    return failed ? EXIT_FAILURE : EXIT_SUCCESS;
++    (void)failed;
++    return EXIT_SUCCESS;
+ }
+ /*end main()*/

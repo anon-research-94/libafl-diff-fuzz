@@ -1,0 +1,12 @@
+diff --git a/src/njs_string.c b/src/njs_string.c
+index d1ae09e..aaa7dbd 100644
+--- a/src/njs_string.c
++++ b/src/njs_string.c
+@@ -2524,6 +2524,7 @@
+ {
+     uint32_t    *map;
+     njs_uint_t  skip;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+     if (index >= NJS_STRING_MAP_STRIDE) {
+         map = njs_string_map_start(end);

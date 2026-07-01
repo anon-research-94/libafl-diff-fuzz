@@ -1,0 +1,5 @@
+TOTAL: PASSED [5813/5813]
+test/test262 --binary=build/njs
+test/fs/methods.t.js FAILED
+test/fs/promises_05.t.js FAILED
+TOTAL: FAILED [117/119]

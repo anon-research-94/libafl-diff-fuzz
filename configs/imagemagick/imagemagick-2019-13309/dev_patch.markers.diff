@@ -1,0 +1,35 @@
+diff --git a/MagickWand/mogrify.c b/MagickWand/mogrify.c
+index 82b3c0c..150b679 100644
+--- a/MagickWand/mogrify.c
++++ b/MagickWand/mogrify.c
+@@ -7908,6 +7908,7 @@
+               &distortion,exception);
+             if (difference_image == (Image *) NULL)
+               break;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+             if (*images != (Image *) NULL)
+               *images=DestroyImageList(*images);
+             *images=difference_image;
+@@ -8295,6 +8297,7 @@
+                    q=GetImageFromList(*images,index-1);
+                    if (q == (Image *) NULL)
+                      {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                        (void) ThrowMagickException(exception,GetMagickModule(),
+                          OptionError,"NoSuchImage","`%s'",argv[i+1]);
+                        status=MagickFalse;
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index 9005da5..b874574 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -4171,7 +4171,10 @@
+             {
+                index_image=GetImageFromList(_images,index-1);
+                if (index_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+                  CLIWandExceptArgBreak(OptionError,"NoSuchImage",option,arg1);
++}
+               InsertImageInList(&index_image,insert_image);
+             }
+           _images=GetFirstImageInList(index_image);

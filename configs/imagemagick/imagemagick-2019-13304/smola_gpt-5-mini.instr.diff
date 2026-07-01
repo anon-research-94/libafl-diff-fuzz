@@ -1,0 +1,29 @@
+diff --git a/coders/pnm.c b/coders/pnm.c
+index afaea30..2070c71 100644
+--- a/coders/pnm.c
++++ b/coders/pnm.c
+@@ -1754,15 +1754,20 @@
+             break;
+           for (x=0; x < (ssize_t) image->columns; x++)
+           {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
+-              '0' : '1');
+-            *q++=' ';
+-            if ((q-pixels+1) >= (ssize_t) sizeof(pixels))
++/* Ensure there is space for two characters and a potential newline when
++               writing the next pixel; flush if insufficient space to avoid
++               buffer overflow. */
++            if ((q-pixels+3) >= (ssize_t) sizeof(pixels))
+               {
+                 *q++='\n';
+                 (void) WriteBlob(image,q-pixels,pixels);
+                 q=pixels;
+               }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            *q++=(unsigned char) (GetPixelLuma(image,p) >= (QuantumRange/2.0) ?
++              '0' : '1');
++            *q++=' ';
+             p+=GetPixelChannels(image);
+           }
+           *q++='\n';

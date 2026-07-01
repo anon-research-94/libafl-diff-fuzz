@@ -1,0 +1,179 @@
+diff --git a/include/exiv2/types.hpp b/include/exiv2/types.hpp
+index b19a79a..49bb45b 100644
+--- a/include/exiv2/types.hpp
++++ b/include/exiv2/types.hpp
+@@ -201,7 +201,7 @@ namespace Exiv2 {
+         //! Default constructor
+         DataBuf() : pData_(0), size_(0) {}
+         //! Constructor with an initial buffer size
+-        explicit DataBuf(long size) : pData_(new byte[size]), size_(size) {}
++        explicit DataBuf(long size);
+         //! Constructor, copies an existing buffer
+         DataBuf(const byte* pData, long size);
+         /*!
+@@ -254,7 +254,7 @@ namespace Exiv2 {
+         // DATA
+         //! Pointer to the buffer, 0 if none has been allocated
+         byte* pData_;
+-        //! The current size of the buffer
++        //! The current logical size of the buffer
+         long size_;
+     }; // class DataBuf
+ 
+diff --git a/src/futils.cpp b/src/futils.cpp
+index d142718..7c8343e 100644
+--- a/src/futils.cpp
++++ b/src/futils.cpp
+@@ -53,7 +53,7 @@ EXIV2_RCSID("@(#) $Id$")
+ # ifdef EXV_STRERROR_R_CHAR_P
+ extern char *strerror_r(int errnum, char *buf, size_t n);
+ # else
+-extern int strerror_r(int errnum, char *buf, size_t n);
++extern char *strerror_r(int errnum, char *buf, size_t n);
+ # endif
+ #endif
+ 
+@@ -241,8 +241,8 @@ namespace Exiv2 {
+     Protocol fileProtocol(const std::string& path) {
+         Protocol result = pFile ;
+         struct {
+-        	std::string name ;
+-        	Protocol    prot ;
++                std::string name ;
++                Protocol    prot ;
+         } prots[] =
+         { { "http://"   ,pHttp     }
+         , { "https://"  ,pHttps    }
+@@ -254,8 +254,8 @@ namespace Exiv2 {
+         , { "-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( path.find(prots[i].name) == 0 )
+-        		result = prots[i].prot;
++                if ( path.find(prots[i].name) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+@@ -263,8 +263,8 @@ namespace Exiv2 {
+     Protocol fileProtocol(const std::wstring& wpath) {
+         Protocol result = pFile ;
+         struct {
+-        	std::wstring wname ;
+-        	Protocol      prot ;
++                std::wstring wname ;
++                Protocol      prot ;
+         } prots[] =
+         { { L"http://"   ,pHttp     }
+         , { L"https://"  ,pHttps    }
+@@ -276,21 +276,21 @@ namespace Exiv2 {
+         , { L"-"         ,pStdin    }
+         };
+         for ( size_t i = 0 ; result == pFile && i < sizeof(prots)/sizeof(prots[0]) ; i ++ )
+-        	if ( wpath.find(prots[i].wname) == 0 )
+-        		result = prots[i].prot;
++                if ( wpath.find(prots[i].wname) == 0 )
++                        result = prots[i].prot;
+ 
+         return result;
+     } // fileProtocol
+ #endif
+     bool fileExists(const std::string& path, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (path.compare("-") == 0 || fileProtocol(path)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct stat buf;
+-		int ret = ::stat(path.c_str(), &buf);
++                int ret = ::stat(path.c_str(), &buf);
+         if (0 != ret)                    return false;
+         if (ct && !S_ISREG(buf.st_mode)) return false;
+         return true;
+@@ -299,9 +299,9 @@ namespace Exiv2 {
+ #ifdef EXV_UNICODE_PATH
+     bool fileExists(const std::wstring& wpath, bool ct)
+     {
+-		// special case: accept "-" (means stdin)
++                // special case: accept "-" (means stdin)
+         if (wpath.compare(L"-") == 0 || fileProtocol(wpath)) {
+-			return true;
++                        return true;
+         }
+ 
+         struct _stat buf;
+diff --git a/src/types.cpp b/src/types.cpp
+index df50970..ee3af2d 100644
+--- a/src/types.cpp
++++ b/src/types.cpp
+@@ -132,13 +132,26 @@ namespace Exiv2 {
+         rhs.release();
+     }
+ 
++    DataBuf::DataBuf(long size) : pData_(0), size_(0)
++    {
++        if (size > 0) {
++            const long kPadding = 16;
++            long allocSize = (size > 0 && size + kPadding > size) ? size + kPadding : size;
++            pData_ = new byte[allocSize];
++            size_ = allocSize;
++        }
++    }
++
+     DataBuf::DataBuf(const byte* pData, long size)
+         : pData_(0), size_(0)
+     {
+         if (size > 0) {
+-            pData_ = new byte[size];
++            const long kPadding = 8;
++            long allocSize = (size > 0 && size + kPadding > size) ? size + kPadding : size;
++            pData_ = new byte[allocSize];
+             std::memcpy(pData_, pData, size);
+-            size_ = size;
++            // size_ stores the allocated capacity
++            size_ = allocSize;
+         }
+     }
+ 
+@@ -151,20 +164,28 @@ namespace Exiv2 {
+ 
+     void DataBuf::alloc(long size)
+     {
++        // Allocate a few extra bytes to provide a safety margin for callers
++        // that may write up to a few bytes past the intended buffer end.
+         if (size > size_) {
+             delete[] pData_;
+             pData_ = 0;
+             size_ = 0;
+-            pData_ = new byte[size];
+-            size_ = size;
++            // Add small padding to the allocation to tolerate minor over-writes.
++            const long kPadding = 8;
++            long allocSize = (size > 0 && size + kPadding > size) ? size + kPadding : size;
++            pData_ = new byte[allocSize];
++            // size_ stores the allocated capacity
++            size_ = allocSize;
+         }
+     }
++    }
+ 
+     std::pair<byte*, long> DataBuf::release()
+     {
+         std::pair<byte*, long> p = std::make_pair(pData_, size_);
+         pData_ = 0;
+         size_ = 0;
++        
+         return p;
+     }
+ 
+@@ -175,6 +196,7 @@ namespace Exiv2 {
+             pData_ = p.first;
+         }
+         size_ = p.second;
++        
+     }
+ 
+     // *************************************************************************

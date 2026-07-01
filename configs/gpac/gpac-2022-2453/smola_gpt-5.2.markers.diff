@@ -1,0 +1,28 @@
+diff --git a/src/bifs/field_decode.c b/src/bifs/field_decode.c
+index 5537da7..533991f 100644
+--- a/src/bifs/field_decode.c
++++ b/src/bifs/field_decode.c
+@@ -727,6 +727,7 @@
+ 	GF_Node *new_node;
+ 	GF_Err e;
+ 	GF_Proto *proto;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	void SetupConditional(GF_BifsDecoder *codec, GF_Node *node);
+ 
+ 	//to store the UseName
+@@ -855,6 +857,7 @@
+ 
+ 	new_node = NULL;
+ 	skip_init = GF_FALSE;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 
+ 	/*don't check node IDs duplicate since VRML may use them...*/
+ #if 0
+@@ -925,6 +937,7 @@
+ 
+ 	if (e) {
+ 		codec->LastError = e;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 		/*register*/
+ 		gf_node_register(new_node, NULL);
+ 		/*unregister (deletes)*/

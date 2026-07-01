@@ -1,0 +1,196 @@
+diff --git a/src/inflate.c b/src/inflate.c
+index 5fd205a..4032d85 100644
+--- a/src/inflate.c
++++ b/src/inflate.c
+@@ -401,21 +401,24 @@
+         bytesread += fread(comp_buf,1,1,(FILE*)mat->fp);
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     matvar->internal->z->avail_out = rank;
+     if ( sizeof(mat_uint32_t)*(rank + 2) <= nbytes ) {
+         matvar->internal->z->next_out = (Bytef*)((mat_int32_t *)buf+2);
+     } else {
+         /* Cannot use too small buf, but can allocate output buffer dims */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         *dims = (mat_uint32_t*)calloc(rank, sizeof(mat_uint32_t));
+         if ( NULL != *dims ) {
+             matvar->internal->z->next_out = (Bytef*)*dims;
+         } else {
+             *((mat_int32_t *)buf+1) = 0;
+             Mat_Critical("Error allocating memory for dims");
+             return bytesread;
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     err = inflate(matvar->internal->z,Z_NO_FLUSH);
+     if ( err != Z_OK ) {
+         Mat_Critical("InflateRankDims: inflate returned %s",zError(err == Z_NEED_DICT ? Z_DATA_ERROR : err));
+         return bytesread;
+diff --git a/src/mat5.c b/src/mat5.c
+index abdb351..44ba303 100644
+--- a/src/mat5.c
++++ b/src/mat5.c
+@@ -908,7 +908,8 @@
+ 
+     if ( matvar->compression == MAT_COMPRESSION_ZLIB ) {
+ #if defined(HAVE_ZLIB)
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         mat_uint32_t uncomp_buf[16] = {0,};
+         int nbytes;
+         mat_uint32_t array_flags;
+ 
+@@ -967,7 +969,8 @@
+             if ( cells[i]->class_type != MAT_C_OPAQUE ) {
+                 mat_uint32_t* dims = NULL;
+                 int do_clean = 0;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+                 bytesread += InflateRankDims(mat,matvar,uncomp_buf,sizeof(uncomp_buf),&dims);
+                 if ( NULL == dims )
+                     dims = uncomp_buf + 2;
+                 else
+@@ -980,16 +982,18 @@
+                 /* Rank and Dimension */
+                 if ( uncomp_buf[0] == MAT_T_INT32 ) {
+                     int j;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+                     cells[i]->rank = uncomp_buf[1];
+                     nbytes -= cells[i]->rank;
+                     cells[i]->rank /= 4;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+                     cells[i]->dims = (size_t*)malloc(cells[i]->rank*sizeof(*cells[i]->dims));
+                     if ( mat->byteswap ) {
+                         for ( j = 0; j < cells[i]->rank; j++ )
+                             cells[i]->dims[j] = Mat_uint32Swap(dims + j);
+                     } else {
+                         for ( j = 0; j < cells[i]->rank; j++ )
+                             cells[i]->dims[j] = dims[j];
+                     }
+                     if ( cells[i]->rank % 2 != 0 )
+                         nbytes -= 4;
+@@ -1069,6 +1083,7 @@
+             }
+             bytesread+=InflateSkip(mat,matvar->internal->z,nbytes);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+ #else
+         Mat_Critical("Not compiled with zlib support");
+ #endif
+@@ -1199,7 +1214,8 @@
+     }
+     if ( matvar->compression == MAT_COMPRESSION_ZLIB ) {
+ #if defined(HAVE_ZLIB)
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+         mat_uint32_t uncomp_buf[16] = {0,};
+         int nbytes;
+         mat_uint32_t array_flags, len;
+ 
+@@ -1343,7 +1360,8 @@
+             if ( fields[i]->class_type != MAT_C_OPAQUE ) {
+                 mat_uint32_t* dims = NULL;
+                 int do_clean = 0;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+                 bytesread += InflateRankDims(mat,matvar,uncomp_buf,sizeof(uncomp_buf),&dims);
+                 if ( NULL == dims )
+                     dims = uncomp_buf + 2;
+                 else
+@@ -1356,17 +1373,19 @@
+                 /* Rank and dimension */
+                 if ( uncomp_buf[0] == MAT_T_INT32 ) {
+                     int j;
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+                     fields[i]->rank = uncomp_buf[1];
+                     nbytes -= fields[i]->rank;
+                     fields[i]->rank /= 4;
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+                     fields[i]->dims = (size_t*)malloc(fields[i]->rank*
+                                              sizeof(*fields[i]->dims));
+                     if ( mat->byteswap ) {
+                         for ( j = 0; j < fields[i]->rank; j++ )
+                             fields[i]->dims[j] = Mat_uint32Swap(dims+j);
+                     } else {
+                         for ( j = 0; j < fields[i]->rank; j++ )
+                             fields[i]->dims[j] = dims[j];
+                     }
+                     if ( fields[i]->rank % 2 != 0 )
+                         nbytes -= 4;
+@@ -1415,6 +1444,7 @@
+             }
+             bytesread+=InflateSkip(mat,matvar->internal->z,nbytes);
+         }
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+ #else
+         Mat_Critical("Not compiled with zlib support");
+ #endif
+@@ -1974,7 +2004,8 @@
+     int nBytes, i, nzmax = 0;
+ 
+     mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     mat_uint32_t uncomp_buf[512] = {0,};
+     int buf_size = 512;
+     size_t byteswritten = 0;
+ 
+@@ -2055,7 +2087,8 @@
+ {
+     int err;
+     mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+     mat_uint32_t uncomp_buf[512] = {0,};
+     size_t byteswritten = 0, nelems = 1;
+ 
+     if ( MAT_C_EMPTY == matvar->class_type ) {
+@@ -2239,7 +2273,8 @@
+ WriteCompressedCellArrayField(mat_t *mat,matvar_t *matvar,z_streamp z)
+ {
+     mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+     mat_uint32_t uncomp_buf[512] = {0,};
+     int buf_size = 512;
+     size_t byteswritten = 0, field_buf_size;
+ 
+@@ -2365,7 +2401,8 @@
+ WriteCompressedStructField(mat_t *mat,matvar_t *matvar,z_streamp z)
+ {
+     mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+     mat_uint32_t uncomp_buf[512] = {0,};
+     int buf_size = 512;
+     size_t byteswritten = 0, field_buf_size;
+ 
+@@ -2492,7 +2530,8 @@
+     size_t nBytes, empty_matrix_max_buf_size;
+ 
+     mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65518] = 1; /* PATCH_17 */
+     mat_uint32_t uncomp_buf[512] = {0,};
+     int buf_size = 512;
+     size_t byteswritten = 0, buf_size_bytes;
+ 
+@@ -4587,7 +4627,8 @@
+ #if defined(HAVE_ZLIB)
+     } else if ( compress == MAT_COMPRESSION_ZLIB ) {
+         mat_uint32_t comp_buf[512];
++if (__dfw_bitmap) __dfw_bitmap[65517] = 1; /* PATCH_18 */
+         mat_uint32_t uncomp_buf[512] = {0,};
+         int buf_size = 512, err;
+         size_t byteswritten = 0, matrix_max_buf_size;
+         z_streamp z;
+@@ -4777,7 +4819,8 @@
+         case MAT_T_COMPRESSED:
+         {
+ #if defined(HAVE_ZLIB)
++if (__dfw_bitmap) __dfw_bitmap[65516] = 1; /* PATCH_19 */
+             mat_uint32_t uncomp_buf[16] = {0,};
+             int      nbytes;
+             long     bytesread = 0;
+ 
+@@ -4833,7 +4877,8 @@
+             if ( matvar->class_type != MAT_C_OPAQUE ) {
+                 mat_uint32_t* dims = NULL;
+                 int do_clean = 0;
++if (__dfw_bitmap) __dfw_bitmap[65515] = 1; /* PATCH_20 */
+                 bytesread += InflateRankDims(mat,matvar,uncomp_buf,sizeof(uncomp_buf),&dims);
+                 if ( NULL == dims )
+                     dims = uncomp_buf + 2;
+                 else

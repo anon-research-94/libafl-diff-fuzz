@@ -1,0 +1,63 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..f4ac5e2 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -417,21 +417,50 @@ get_rgb_row(j_compress_ptr cinfo, cjpeg_source_ptr sinfo)
+   register int bindex = rgb_blue[cinfo->in_color_space];
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
++  size_t row_bytes;
++
++  row_bytes = (size_t)cinfo->image_width * 3;
++  if (row_bytes / 3 != (size_t)cinfo->image_width ||
++      row_bytes != source->buffer_width)
++    ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
++
+   if (maxval == MAXJSAMPLE) {
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(*bufferptr++,)
++    for (col = cinfo->image_width; col > 0; col--) {
++      ptr[rindex] = *bufferptr++;
++      ptr[gindex] = *bufferptr++;
++      ptr[bindex] = *bufferptr++;
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   } else {
+-    if (aindex >= 0)
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++    for (col = cinfo->image_width; col > 0; col--) {
++      unsigned int v;
++
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[rindex] = rescale[v];
++
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[gindex] = rescale[v];
++
++      v = UCH(*bufferptr++);
++      if (v > maxval)
++        ERREXIT(cinfo, JERR_PPM_OUTOFRANGE);
++      ptr[bindex] = rescale[v];
++
++      if (aindex >= 0)
++        ptr[aindex] = 0xFF;
++      ptr += ps;
++    }
+   }
+   return 1;
+ }

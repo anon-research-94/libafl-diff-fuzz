@@ -1,0 +1,13 @@
+diff --git a/liblouis/logging.c b/liblouis/logging.c
+index 9f470b4..7498deb 100644
+--- a/liblouis/logging.c
++++ b/liblouis/logging.c
+@@ -126,7 +126,8 @@
+ 		fclose(logFile);
+ 		logFile = NULL;
+ 	}
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	if (fileName == NULL || fileName[0] == 0) return;
+ 	if (initialLogFileName[0] == 0) strcpy(initialLogFileName, fileName);
+ 	logFile = fopen(fileName, "a");
+ 	if (logFile == NULL && initialLogFileName[0] != 0)

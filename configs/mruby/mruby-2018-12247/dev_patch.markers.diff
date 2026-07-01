@@ -1,0 +1,13 @@
+diff --git a/src/kernel.c b/src/kernel.c
+index f378004..bbe6e8b 100644
+--- a/src/kernel.c
++++ b/src/kernel.c
+@@ -348,7 +348,8 @@
+   mrb_field_write_barrier(mrb, (struct RBasic*)p, (struct RBasic*)p->c);
+   clone = mrb_obj_value(p);
+   init_copy(mrb, clone, self);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   p->flags = mrb_obj_ptr(self)->flags;
+ 
+   return clone;
+ }

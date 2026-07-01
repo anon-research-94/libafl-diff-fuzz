@@ -1,0 +1,21 @@
+# Regression-test registry — wabt   (cmake build + python test runner)
+# test/run-tests.py drives the built tools over the bundled test/*.txt cases. Needs the
+# wasm-c-api (build) and testsuite (spec tests) submodules, empty in the image. Built
+# with BUILD_TESTS=OFF (gtest unit tests, not the .txt suite). ~238 tests fail on a
+# doubled-stderr quirk of the built tools (common-mode). Extractor: wabt (+/- lines).
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 python3 test/run-tests.py --bindir build"]
+
+[build.native]
+commands = [
+    "git submodule update --init third_party/wasm-c-api third_party/testsuite",
+    "cmake -S . -B build -DBUILD_TESTS=OFF",
+    "cmake --build build -j8",
+]
+
+[build.fuzzer]
+commands = [
+    "git submodule update --init third_party/wasm-c-api third_party/testsuite",
+    "cmake -S . -B build -DBUILD_TESTS=OFF -DCMAKE_C_COMPILER=/src/aflplusplus/afl-clang-fast -DCMAKE_CXX_COMPILER=/src/aflplusplus/afl-clang-fast++ '-DCMAKE_C_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1' '-DCMAKE_CXX_FLAGS=-w -fsanitize=address -fsanitize-address-use-after-scope -O1'",
+    "cmake --build build -j8",
+]

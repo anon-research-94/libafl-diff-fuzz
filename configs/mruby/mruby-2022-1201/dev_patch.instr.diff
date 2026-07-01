@@ -1,0 +1,14 @@
+diff --git a/src/vm.c b/src/vm.c
+index 77edbb3..3bb9510 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1749,7 +1749,8 @@
+       }
+       else if (target_class->tt == MRB_TT_MODULE) {
+         target_class = mrb_vm_ci_target_class(ci);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-        if (target_class->tt != MRB_TT_ICLASS) {
++        if (!target_class || target_class->tt != MRB_TT_ICLASS) {
+           goto super_typeerror;
+         }
+       }

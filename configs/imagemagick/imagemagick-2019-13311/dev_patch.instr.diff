@@ -1,0 +1,182 @@
+diff --git a/MagickWand/mogrify.c b/MagickWand/mogrify.c
+index 150b679..9f7eb6b 100644
+--- a/MagickWand/mogrify.c
++++ b/MagickWand/mogrify.c
+@@ -7824,6 +7824,10 @@
+             clut_image=RemoveFirstImageFromList(images);
+             if (clut_image == (Image *) NULL)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++                (void) ThrowMagickException(exception,GetMagickModule(),
++                  OptionError,"ImageSequenceRequired","`%s'",option);
++                image=DestroyImage(image);
+                 status=MagickFalse;
+                 break;
+               }
+@@ -7896,6 +7899,10 @@
+             reconstruct_image=RemoveFirstImageFromList(images);
+             if (reconstruct_image == (Image *) NULL)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++                (void) ThrowMagickException(exception,GetMagickModule(),
++                  OptionError,"ImageSequenceRequired","`%s'",option);
++                image=DestroyImage(image);
+                 status=MagickFalse;
+                 break;
+               }
+@@ -7976,7 +7982,16 @@
+             new_images=RemoveFirstImageFromList(images);
+             source_image=RemoveFirstImageFromList(images);
+             if (source_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-              break; /* FUTURE - produce Exception, rather than silent fail */
++              {
++                (void) ThrowMagickException(exception,GetMagickModule(),
++                  OptionError,"ImageSequenceRequired","`%s'",option);
++                new_images=DestroyImage(new_images);
++                status=MagickFalse;
++                break;
++              }
++}
+ 
+             /* FUTURE: this should not be here! - should be part of -geometry */
+             if (source_image->geometry != (char *) NULL)
+@@ -8228,6 +8240,10 @@
+             hald_image=RemoveFirstImageFromList(images);
+             if (hald_image == (Image *) NULL)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++                (void) ThrowMagickException(exception,GetMagickModule(),
++                  OptionError,"ImageSequenceRequired","`%s'",option);
++                image=DestroyImage(image);
+                 status=MagickFalse;
+                 break;
+               }
+@@ -8257,11 +8272,18 @@
+             phase_image=RemoveFirstImageFromList(images);
+             if (phase_image == (Image *) NULL)
+               {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++                (void) ThrowMagickException(exception,GetMagickModule(),
++                  OptionError,"ImageSequenceRequired","`%s'",option);
++                magnitude_image=DestroyImage(magnitude_image);
+                 status=MagickFalse;
+                 break;
+               }
+             fourier_image=InverseFourierTransformImage(magnitude_image,
+               phase_image,*option == '-' ? MagickTrue : MagickFalse,exception);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++            magnitude_image=DestroyImage(magnitude_image);
++            phase_image=DestroyImage(phase_image);
+             if (fourier_image == (Image *) NULL)
+               break;
+             if (*images != (Image *) NULL)
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+index b874574..57a29ac 100644
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3821,10 +3821,20 @@
+              _images.
+           */
+           new_images=RemoveFirstImageFromList(&_images);
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+-          clut_image=RemoveLastImageFromList(&_images);
++          clut_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+           if (clut_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-            break;
++            {
++              (void) ThrowMagickException(_exception,GetMagickModule(),
++                OptionError,"ImageSequenceRequired","`%s'",option);
++              new_images=DestroyImage(new_images);
++              status=MagickFalse;
++              break;
++            }
++}
+           (void) ClutImage(new_images,clut_image,new_images->interpolate,
+             _exception);
+           clut_image=DestroyImage(clut_image);
+@@ -3868,8 +3874,12 @@
+           reconstruct_image=RemoveFirstImageFromList(&_images);
+           /* FUTURE - produce Exception, rather than silent fail */
+           if (reconstruct_image == (Image *) NULL)
+-            { 
++            {
++              (void) ThrowMagickException(_exception,GetMagickModule(),
++                OptionError,"ImageSequenceRequired","`%s'",option);
+               image=DestroyImage(image);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++              status=MagickFalse;
+               break;
+             }
+           metric=UndefinedErrorMetric;
+@@ -3931,7 +3940,16 @@
+           new_images=RemoveFirstImageFromList(&_images);
+           source_image=RemoveFirstImageFromList(&_images);
+           if (source_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+-            break; /* FUTURE - produce Exception, rather than silent fail */
++            {
++              (void) ThrowMagickException(_exception,GetMagickModule(),
++                OptionError,"ImageSequenceRequired","`%s'",option);
++              new_images=DestroyImage(new_images);
++              status=MagickFalse;
++              break;
++            }
++}
+ 
+           /* FUTURE - this should not be here! - should be part of -geometry */
+           if (source_image->geometry != (char *) NULL)
+@@ -4121,7 +4136,16 @@
+           new_images=RemoveFirstImageFromList(&_images);
+           hald_image=RemoveLastImageFromList(&_images);
+           if (hald_image == (Image *) NULL)
++{
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-            break;
++            {
++              (void) ThrowMagickException(_exception,GetMagickModule(),
++                OptionError,"ImageSequenceRequired","`%s'",option);
++              new_images=DestroyImage(new_images);
++              status=MagickFalse;
++              break;
++            }
++}
+           (void) HaldClutImage(new_images,hald_image,_exception);
+           hald_image=DestroyImage(hald_image);
+           break;
+@@ -4136,15 +4157,21 @@
+             *magnitude_image,
+             *phase_image;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-           magnitude_image=RemoveFirstImageFromList(&_images);
+-           phase_image=RemoveFirstImageFromList(&_images);
+-          /* FUTURE - produce Exception, rather than silent fail */
+-           if (phase_image == (Image *) NULL)
+-             break;
+-           new_images=InverseFourierTransformImage(magnitude_image,phase_image,
+-             IsNormalOp,_exception);
+-           magnitude_image=DestroyImage(magnitude_image);
+-           phase_image=DestroyImage(phase_image);
++          magnitude_image=RemoveFirstImageFromList(&_images);
++          phase_image=RemoveFirstImageFromList(&_images);
++          if (phase_image == (Image *) NULL)
++            {
++              (void) ThrowMagickException(_exception,GetMagickModule(),
++                OptionError,"ImageSequenceRequired","`%s'",option);
++              magnitude_image=DestroyImage(magnitude_image);
++              status=MagickFalse;
++              break;
++            }
++          new_images=InverseFourierTransformImage(magnitude_image,phase_image,
++            IsNormalOp,_exception);
++          magnitude_image=DestroyImage(magnitude_image);
++          phase_image=DestroyImage(phase_image);
+           break;
+         }
+       if (LocaleCompare("insert",option+1) == 0)

@@ -1,0 +1,140 @@
+diff --git a/src/iec61850/client/client_control.c b/src/iec61850/client/client_control.c
+index caa0714..86d0bb7 100644
+--- a/src/iec61850/client/client_control.c
++++ b/src/iec61850/client/client_control.c
+@@ -106,6 +106,7 @@
+ static void
+ resetLastApplError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     self->lastApplError.error = CONTROL_ERROR_NO_ERROR;
+     self->lastApplError.addCause = ADD_CAUSE_UNKNOWN;
+     self->lastApplError.ctlNum = 0;
+@@ -275,6 +278,7 @@
+ ControlObjectClient_setCommandTerminationHandler(ControlObjectClient self, CommandTerminationHandler handler,
+         void* handlerParameter)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     self->commandTerminaionHandlerParameter = handlerParameter;
+     self->commandTerminationHandler = handler;
+ }
+@@ -325,6 +331,7 @@
+ void
+ ControlObjectClient_setOrigin(ControlObjectClient self, const char* orIdent, int orCat)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     if (self->orIdent != NULL)
+         GLOBAL_FREEMEM(self->orIdent);
+ 
+@@ -383,6 +395,7 @@
+ static MmsValue*
+ prepareOperParameters(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+     resetLastApplError(self);
+ 
+     MmsValue* operParameters;
+@@ -397,6 +412,7 @@
+ 
+     operParameters = MmsValue_createEmptyStructure(operElementCount);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     /* support simplified usage of APC controls - user doesn't need to create the structure */
+     if (self->analogValue != NULL) {
+         if (MmsValue_getType(ctlVal) != MMS_STRUCTURE) {
+@@ -415,6 +433,7 @@
+     }
+ 
+     MmsValue* origin = createOriginValue(self);
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     MmsValue_setElement(operParameters, index++, origin);
+ 
+     if (!((self->ctlModel == CONTROL_MODEL_SBO_NORMAL) ||
+@@ -479,6 +502,7 @@
+ bool
+ ControlObjectClient_operate(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     bool success = false;
+ 
+     if (ctlVal == NULL) {
+@@ -490,6 +516,7 @@
+ 
+     MmsValue* operParameters = prepareOperParameters(self, ctlVal, operTime);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     char domainId[65];
+     char itemId[65];
+ 
+@@ -636,6 +665,7 @@
+ static MmsValue*
+ prepareSBOwParameters(ControlObjectClient self, MmsValue* ctlVal)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     int selValElementCount = 5;
+ 
+     if (self->hasTimeActivatedMode)
+@@ -646,6 +678,7 @@
+ 
+     MmsValue* selValParameters = MmsValue_createEmptyStructure(selValElementCount);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+     /* support simplified usage of APC controls - user doesn't need to create the structure */
+     if (self->analogValue != NULL) {
+         if (MmsValue_getType(ctlVal) != MMS_STRUCTURE) {
+@@ -664,6 +699,7 @@
+     }
+ 
+     MmsValue* origin = createOriginValue(self);
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+     MmsValue_setElement(selValParameters, index++, origin);
+ 
+     self->ctlNum++;
+@@ -706,6 +746,7 @@
+ bool
+ ControlObjectClient_selectWithValue(ControlObjectClient self, MmsValue* ctlVal)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+     bool retVal = true;
+ 
+     resetLastApplError(self);
+@@ -734,6 +777,7 @@
+ 
+     MmsValue* selValParameters = prepareSBOwParameters(self, ctlVal);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+     MmsDataAccessError writeResult = MmsConnection_writeVariable(IedConnection_getMmsConnection(self->connection),
+             &mmsError, domainId, itemId, selValParameters);
+ 
+@@ -820,6 +868,7 @@
+ ControlObjectClient_selectWithValueAsync(ControlObjectClient self, IedClientError* err, MmsValue* ctlVal,
+         ControlObjectClient_ControlActionHandler handler, void* parameter)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 
+@@ -837,6 +893,7 @@
+ 
+     MmsValue* selValParameters = prepareSBOwParameters(self, ctlVal);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+     resetLastApplError(self);
+ 
+     char domainId[65];
+@@ -883,6 +945,7 @@
+ bool
+ ControlObjectClient_select(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
+     resetLastApplError(self);
+ 
+     char domainId[65];
+@@ -1012,6 +1077,7 @@
+ uint32_t
+ ControlObjectClient_selectAsync(ControlObjectClient self, IedClientError* err, ControlObjectClient_ControlActionHandler handler, void* parameter)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+     *err = IED_ERROR_OK;
+     uint32_t invokeId = 0;
+ 

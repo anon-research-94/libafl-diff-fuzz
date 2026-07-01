@@ -1,0 +1,27 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 6324446..8b6e035 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -4834,10 +4836,11 @@
+ 
+     if(ctx->n_block_bytes + n_bytes > ctx->alloc_block_bytes) {
+         void* new_block_bytes;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+         ctx->alloc_block_bytes = (ctx->alloc_block_bytes > 0
+                 ? ctx->alloc_block_bytes + ctx->alloc_block_bytes / 2
+                 : 512);
+         new_block_bytes = realloc(ctx->block_bytes, ctx->alloc_block_bytes);
+         if(new_block_bytes == NULL) {
+             MD_LOG("realloc() failed.");
+@@ -4845,9 +4861,10 @@
+         }
+ 
+         /* Fix the ->current_block after the reallocation. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         if(ctx->current_block != NULL) {
+             OFF off_current_block = (char*) ctx->current_block - (char*) ctx->block_bytes;
+             ctx->current_block = (MD_BLOCK*) ((char*) new_block_bytes + off_current_block);
+         }
+ 
+         ctx->block_bytes = new_block_bytes;

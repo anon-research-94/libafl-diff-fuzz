@@ -1,0 +1,184 @@
+diff --git a/programs/escape.c b/programs/escape.c
+index 8a90741..dfcf8c6 100644
+--- a/programs/escape.c
++++ b/programs/escape.c
+@@ -26,92 +26,119 @@
+ char * ATTRIBUTE_MALLOC
+ htmlescape (const char *restrict src, const int cp)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-  int len;
+-  char *dest, *d;
+-  unsigned char *s;
+   if (!src)
+     return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-  len = strlen (src) + 10;
+-  d = malloc (len);
+-  s = (unsigned char *)src;
+-  dest = d;
+-  while (*s++)
++
++  /* Allocate enough space for worst-case expansion.
++     Each byte may expand to a numeric entity like "&#xFF;" (up to 6 bytes),
++     so reserve 8 bytes per input byte to be safe, plus NUL. This avoids
++     repeated reallocations and prevents heap-buffer-overflows caused by
++     strcat usage in the previous implementation. */
++  size_t slen = strlen (src);
++  size_t len = slen * 8 + 1;
++  char *dest = malloc (len);
++  char *d;
++  const unsigned char *s;
++
++  if (!dest)
++    return NULL;
++
++  d = dest;
++  s = (const unsigned char *) src;
++
++  while (*s)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-      const int off = d - dest;
+-      if (off >= len - 8)
++      unsigned char c = *s++;
++      switch (c)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-          len += 10;
+-          dest = realloc (dest, len);
+-          d = dest + off;
+-        }
+-      switch (*s)
+-        {
+-        case '"': strcat (d, "&quot;"); d += 6; break;
+-        case '\'': strcat (d, "&#39;"); d += 5; break;
+-        case '`': strcat (d, "&#96;"); d += 5; break;
+-        case '&': strcat (d, "&amp;"); d += 5; break;
+-        case '<': strcat (d, "&lt;"); d += 4; break;
+-        case '>': strcat (d, "&gt;"); d += 4; break;
+-        case '{': strcat (d, "&#123;"); d += 6; break;
+-        case '}': strcat (d, "&#125;"); d += 6; break;
++        case '"': memcpy (d, "&quot;", 6); d += 6; break;
++        case '\'': memcpy (d, "&#39;", 5); d += 5; break;
++        case '`': memcpy (d, "&#96;", 5); d += 5; break;
++        case '&': memcpy (d, "&amp;", 5); d += 5; break;
++        case '<': memcpy (d, "&lt;", 4); d += 4; break;
++        case '>': memcpy (d, "&gt;", 4); d += 4; break;
++        case '{': memcpy (d, "&#123;", 6); d += 6; break;
++        case '}': memcpy (d, "&#125;", 6); d += 6; break;
+         default:
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-          if (*s >= 127) // maybe encodings, no utf8 (see htmlwescape)
++          if (c >= 127) /* maybe encodings, no utf8 (see htmlwescape) */
+             {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+-              sprintf (d, "&#x%X;", *s); // 4 + 4
+-              d += strlen (d);
++              int n = sprintf (d, "&#x%X;", c);
++              if (n > 0) d += n;
+             }
+-          else if (*s >= 20)
+-            *d++ = *s;
++          else if (c >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++            *d++ = c;
++}
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+-  *d = 0;
++  *d = '\0';
+   return dest;
+ }
+ 
+ char * ATTRIBUTE_MALLOC
+ htmlwescape (BITCODE_TU wstr)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-  int len = 0;
+-  char *dest, *d;
++  if (!wstr)
++    return NULL;
++
++  /* Count length of wide string first */
++  size_t slen = 0;
+   BITCODE_TU tmp = wstr;
+   BITCODE_RS c;
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++  while ((c = *tmp++))
++    slen++;
+ 
+-  if (!wstr)
++  size_t len = slen * 8 + 1;
++  char *dest = malloc (len);
++  char *d;
++
++  if (!dest)
+     return NULL;
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+-  while ((c = *tmp++))
+-    len++;
+-  len += 16;
+-  d = dest = malloc (len);
+ 
+-  while (*wstr++)
++  d = dest;
++
++  while (*wstr)
+     {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
+-      const int off = d - dest;
+-      if (off >= len - 8)
+-        {
+-          len += 16;
+-          dest = realloc (dest, len);
+-          d = dest + off;
+-        }
+-      switch (*wstr)
++      unsigned int wc = (unsigned int) *wstr++;
++      switch (wc)
+         {
++if (__dfw_bitmap) __dfw_bitmap[65523] = 1; /* PATCH_12 */
+-        case 34: strcat (d, "&quot;"); d += 6; break;
+-        case 39: strcat (d, "&#39;"); d += 5; break;
+-        case 38: strcat (d, "&amp;"); d += 5; break;
+-        case 60: strcat (d, "&lt;"); d += 4; break;
+-        case 62: strcat (d, "&gt;"); d += 4; break;
+-        case 96: strcat (d, "&#96;"); d += 5; break;
+-        case 123: strcat (d, "&#123;"); d += 6; break;
+-        case 125: strcat (d, "&#125;"); d += 6; break;
++        case 34: memcpy (d, "&quot;", 6); d += 6; break;
++        case 39: memcpy (d, "&#39;", 5); d += 5; break;
++        case 38: memcpy (d, "&amp;", 5); d += 5; break;
++        case 60: memcpy (d, "&lt;", 4); d += 4; break;
++        case 62: memcpy (d, "&gt;", 4); d += 4; break;
++        case 96: memcpy (d, "&#96;", 5); d += 5; break;
++        case 123: memcpy (d, "&#123;", 6); d += 6; break;
++        case 125: memcpy (d, "&#125;", 6); d += 6; break;
+         default:
++if (__dfw_bitmap) __dfw_bitmap[65522] = 1; /* PATCH_13 */
+-          if (*wstr >= 127) // utf8 encodings
++          if (wc >= 127) /* utf8 encodings */
+             {
++if (__dfw_bitmap) __dfw_bitmap[65521] = 1; /* PATCH_14 */
+-              sprintf (d, "&#x%X;", *wstr);
+-              d += strlen (d);
++              int n = sprintf (d, "&#x%X;", wc);
++              if (n > 0) d += n;
+             }
+-          else if (*wstr >= 20)
+-            *d++ = *wstr;
++          else if (wc >= 20)
++{
++if (__dfw_bitmap) __dfw_bitmap[65520] = 1; /* PATCH_15 */
++            *d++ = (char) wc;
++}
+         }
+     }
++if (__dfw_bitmap) __dfw_bitmap[65519] = 1; /* PATCH_16 */
+-  *d = 0;
++  *d = '\0';
+   return dest;
+ }

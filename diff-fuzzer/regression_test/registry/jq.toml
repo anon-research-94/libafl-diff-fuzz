@@ -1,0 +1,22 @@
+# Regression-test registry — jq   (autotools, automake make check)
+# oniguruma is a git submodule (empty in the image) needed by --with-oniguruma=builtin,
+# so each build inits it first. configure is not pre-generated -> autoreconf -fi.
+# Extractor: automake TAP. (tests/shtest may fail common-mode.)
+harness_type  = "prebuilt"
+test_commands = ["ASAN_OPTIONS=detect_leaks=0 make check"]
+
+[build.native]
+commands = [
+    "git submodule update --init modules/oniguruma",
+    "autoreconf -fi",
+    "./configure --with-oniguruma=builtin --disable-maintainer-mode",
+    "make -j8",
+]
+
+[build.fuzzer]
+commands = [
+    "git submodule update --init modules/oniguruma",
+    "autoreconf -fi",
+    "CC=/src/aflplusplus/afl-clang-fast CFLAGS='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' ./configure --with-oniguruma=builtin --disable-maintainer-mode",
+    "make -j8",
+]

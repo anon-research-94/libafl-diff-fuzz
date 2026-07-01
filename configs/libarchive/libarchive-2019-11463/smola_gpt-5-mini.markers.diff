@@ -1,0 +1,15 @@
+diff --git a/libarchive/archive_read_support_format_zip.c b/libarchive/archive_read_support_format_zip.c
+index 677c437..4e176bf 100644
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -2751,9 +2751,10 @@
+ 		inflateEnd(&zip->stream);
+ #endif
+ 
+ #if HAVA_LZMA_H && HAVE_LIBLZMA
+     if (zip->zipx_lzma_valid) {
+ 		lzma_end(&zip->zipx_lzma_stream);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	}
+ #endif
+ 

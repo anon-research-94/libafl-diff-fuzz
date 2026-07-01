@@ -1,0 +1,50 @@
+diff --git a/src/scenegraph/base_scenegraph.c b/src/scenegraph/base_scenegraph.c
+index 305e7ed..dbb6d9c 100644
+--- a/src/scenegraph/base_scenegraph.c
++++ b/src/scenegraph/base_scenegraph.c
+@@ -54,6 +54,7 @@
+ 	if (!tmp) return NULL;
+ 
+ 	tmp->exported_nodes = gf_list_new();
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+ #ifndef GPAC_DISABLE_VRML
+ 	tmp->protos = gf_list_new();
+@@ -195,6 +196,7 @@
+ 	gf_list_del(sg->routes_to_destroy);
+ #endif
+ 	gf_list_del(sg->exported_nodes);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ 	gf_free(sg);
+ }
+ 
+@@ -663,9 +665,10 @@
+ GF_Err gf_node_try_destroy(GF_SceneGraph *sg, GF_Node *pNode, GF_Node *parentNode)
+ {
+ 	if (!sg) return GF_BAD_PARAM;
+ 	/*if node has been destroyed, don't even look at it*/
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+ 	if (gf_list_find(sg->exported_nodes, pNode)>=0) return GF_OK;
+ 	if (!pNode || !pNode->sgprivate->num_instances) return GF_OK;
+ 	return gf_node_unregister(pNode, parentNode);
+ }
+ 
+@@ -755,6 +761,7 @@
+ 
+ 	}
+ 	/*delete the node*/
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 	if (pNode->sgprivate->scenegraph && (pNode->sgprivate->scenegraph->RootNode==pNode)) {
+ 		pSG = pNode->sgprivate->scenegraph;
+ 		gf_node_del(pNode);
+@@ -768,8 +779,10 @@
+ GF_EXPORT
+ GF_Err gf_node_register(GF_Node *node, GF_Node *parentNode)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+ 	if (!node) return GF_OK;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+ 	node->sgprivate->num_instances ++;
+ 	/*parent may be NULL (top node and proto)*/
+ 	if (parentNode) {

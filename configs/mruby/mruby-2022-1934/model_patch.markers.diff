@@ -1,0 +1,24 @@
+diff --git a/src/vm.c b/src/vm.c
+index b04c9d7..2d51923 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -1159,18 +1159,19 @@
+   return target;
+ }
+ 
+ static mrb_value
+ hash_new_from_values(mrb_state *mrb, mrb_int argc, mrb_value *regs)
+ {
+   mrb_value hash = mrb_hash_new_capa(mrb, argc);
+   while (argc--) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     mrb_hash_set(mrb, hash, regs[0], regs[1]);
+     regs += 2;
+   }
+   return hash;
+ }
+ 
+ #define ARGUMENT_NORMALIZE(arg_base, arg_info, insn) do { \
+   int n = *(arg_info)&0xf; \
+   int nk = (*(arg_info)>>4)&0xf; \
+   mrb_int bidx = (arg_base) + mrb_bidx(*(arg_info)); \

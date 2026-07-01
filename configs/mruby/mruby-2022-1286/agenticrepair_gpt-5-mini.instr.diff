@@ -1,0 +1,69 @@
+diff --git a/src/vm.c b/src/vm.c
+index 5f2ef77..d975dcd 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -284,10 +284,14 @@
+     if (!MRB_ENV_ONSTACK_P(e)) return;
+     if (e->cxt != mrb->c) return;
+     if (e == mrb_vm_ci_env(mrb->c->cibase)) return; /* for mirb */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    p = (mrb_value *)mrb_malloc(mrb, sizeof(mrb_value)*len);
++    p = (mrb_value *)mrb_malloc(mrb, sizeof(mrb_value) * (len + 1));
+     if (len > 0) {
+       stack_copy(p, e->stack, len);
+     }
++    /* ensure extra slot to prevent off-by-one reads */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++    SET_NIL_VALUE(p[len]);
+     e->stack = p;
+     MRB_ENV_CLOSE(e);
+     mrb_write_barrier(mrb, (struct RBasic *)e);
+@@ -1249,6 +1251,12 @@
+     }
+ 
+     CASE(OP_LOADL, BB) {
++      /* guard against malformed irep pool index */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++      if (!pool || b >= irep->plen) {
++        regs[a] = mrb_nil_value();
++        NEXT;
++      }
+       switch (pool[b].tt) {   /* number */
+       case IREP_TT_INT32:
+         regs[a] = mrb_int_value(mrb, (mrb_int)pool[b].u.i32);
+@@ -1843,7 +1850,8 @@
+       else {
+         struct REnv *e = uvenv(mrb, lv-1);
+         if (!e) goto L_NOSUPER;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-        if (MRB_ENV_LEN(e) <= m1+r+m2+1)
++        if (MRB_ENV_LEN(e) <= m1+r+m2+2)
+           goto L_NOSUPER;
+         stack = e->stack + 1;
+       }
+@@ -2733,6 +2740,12 @@
+     }
+ 
+     CASE(OP_SYMBOL, BB) {
++      /* guard against malformed irep pool index */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++      if (!pool || b >= irep->plen) {
++        regs[a] = mrb_nil_value();
++        NEXT;
++      }
+       size_t len;
+       mrb_sym sym;
+ 
+@@ -2749,6 +2761,12 @@
+     }
+ 
+     CASE(OP_STRING, BB) {
++      /* guard against malformed irep pool index */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++      if (!pool || b >= irep->plen) {
++        regs[a] = mrb_str_new_capa(mrb, 0);
++        NEXT;
++      }
+       mrb_int len;
+ 
+       mrb_assert((pool[b].tt&IREP_TT_NFLAG)==0);

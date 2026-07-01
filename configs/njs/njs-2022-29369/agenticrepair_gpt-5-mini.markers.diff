@@ -1,0 +1,42 @@
+diff --git a/src/njs_lvlhsh.c b/src/njs_lvlhsh.c
+index 8443a08..72613c4 100644
+--- a/src/njs_lvlhsh.c
++++ b/src/njs_lvlhsh.c
+@@ -222,9 +253,13 @@
+     uint32_t    *bucket, *e;
+     njs_uint_t  n;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     do {
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         bucket = njs_lvlhsh_bucket(lhq->proto, bkt);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         n = njs_lvlhsh_bucket_entries(lhq->proto, bkt);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         e = bucket;
+ 
+         do {
+@@ -235,7 +330,8 @@
+ 
+                     value = njs_lvlhsh_entry_value(e);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+                     if (lhq->proto->test(lhq, value) == NJS_OK) {
+                         lhq->value = value;
+ 
+                         return NJS_OK;
+@@ -248,13 +343,14 @@
+         } while (n != 0);
+ 
+         bkt = *njs_lvlhsh_next_bucket(lhq->proto, bucket);
+ 
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     } while (bkt != NULL);
+ 
+     return NJS_DECLINED;
+ }
+ 
+ 
+ njs_int_t
+ njs_lvlhsh_insert(njs_lvlhsh_t *lh, njs_lvlhsh_query_t *lhq)
+ {

@@ -1,0 +1,53 @@
+# runtime_config.toml — CVE-2022-34029 (njs invalid-read in NJS_VMCODE_AWAIT)
+# Variant: vuln_vs_agentic-5.2
+#
+# v1 = unpatched; v2 = agenticrepair_gpt-5.2.diff applied
+# The agentic patch adds bounds checks in njs_scope_value() to prevent
+# the invalid memory access on a malformed scope index.
+
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/njs"
+v2_bin  = "/work/v2/bin/njs"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 5000
+
+[output]
+comparison     = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 1
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-ag52"
+file_extension = "js"
+
+[fuzzer]
+map_size    = 65536
+max_seconds = 3600

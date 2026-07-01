@@ -1,0 +1,12 @@
+diff --git a/src/lib/libdwarf/dwarf_global.c b/src/lib/libdwarf/dwarf_global.c
+index 03ee0cd..3537193 100644
+--- a/src/lib/libdwarf/dwarf_global.c
++++ b/src/lib/libdwarf/dwarf_global.c
+@@ -390,6 +390,7 @@
+         pubnames_context->pu_extension_size = local_extension_size;
+         pubnames_context->pu_dbg = dbg;
+         pubnames_context->pu_pub_offset = pubnames_section_offset;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+         pubnames_ptr_past_end_cu = pubnames_like_ptr + length;
+         pubnames_context->pu_pub_entries_end_ptr =
+             pubnames_ptr_past_end_cu;

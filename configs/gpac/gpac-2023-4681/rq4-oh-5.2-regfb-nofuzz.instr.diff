@@ -1,0 +1,140 @@
+diff --git a/src/filters/dasher.c b/src/filters/dasher.c
+index 2619d22..80e9dba 100644
+--- a/src/filters/dasher.c
++++ b/src/filters/dasher.c
+@@ -8381,12 +8381,28 @@
+ 		return GF_EOS;
+ 	if (ctx->setup_failure) return ctx->setup_failure;
+ 
++	/* Defensive: current period may be NULL during reconfigure/period switch/abort
++	 * sequences (e.g. when forcing period switch due to config changes). In that case
++	 * just wait for setup to complete rather than dereferencing NULL pointers.
++	 */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++	if (!ctx->current_period || !ctx->current_period->streams) {
++		return gf_filter_end_of_session(filter) ? GF_SERVICE_ERROR : GF_OK;
++	}
++
+ 	count = gf_list_count(ctx->current_period->streams);
+ 	if (!ctx->min_cts_period.den) {
+ 		u64 min_ts=0, min_timescale = 0;
+ 		u32 num_ready=0, num_blocked=0;
+ 		for (i=0; i<count; i++) {
+ 			GF_DashStream *ds = gf_list_get(ctx->current_period->streams, i);
++			/* Defensive: streams may be listed before their input PID is attached.
++			 * Avoid calling PID APIs with NULL. Treat as blocked/not ready. */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++			if (!ds || !ds->ipid) {
++				num_blocked++;
++				continue;
++			}
+ 			GF_FilterPacket *pck = gf_filter_pid_get_packet(ds->ipid);
+ 			if (!pck) continue;
+ 			u64 ts = gf_filter_pck_get_cts(pck);
+@@ -8413,7 +8427,9 @@
+ 	for (i=0; i<count; i++) {
+ 		GF_DashStream *base_ds;
+ 		GF_DashStream *ds = gf_list_get(ctx->current_period->streams, i);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-		assert(ds);
++		/* Defensive: list may contain NULL entries in some error/reconfigure paths */
++		if (!ds) continue;
+ 		if (ds->done) continue;
+ 		base_ds = ds->muxed_base ? ds->muxed_base : ds;
+ 		//subdur mode abort, don't process
+@@ -9457,6 +9472,8 @@
+ 	nb_init = 0;
+ 	for (i=0; i<count; i++) {
+ 		GF_DashStream *ds = gf_list_get(ctx->current_period->streams, i);
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
++		if (!ds) continue;
+ 		//if (ds->muxed_base) ds = ds->muxed_base;
+ 		if (ds->done || ds->subdur_done) nb_init++;
+ 		else if (ds->seg_done && ctx->force_period_switch) nb_init++;
+diff --git a/src/media_tools/avilib.c b/src/media_tools/avilib.c
+index 27cd811..dda03dd 100644
+--- a/src/media_tools/avilib.c
++++ b/src/media_tools/avilib.c
+@@ -541,6 +541,13 @@
+ 
+ static int avi_add_index_entry(avi_t *AVI, unsigned char *tag, int flags, u64 pos, u64 len)
+ {
++	/* Defensive: AVI->idx can be NULL if idx1 parsing failed but max_idx was
++	 * left non-zero. Avoid NULL dereference and re-init the index storage. */
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
++	if (!AVI->idx) {
++		AVI->n_idx = 0;
++		AVI->max_idx = 0;
++	}
+ 	if(AVI->n_idx>=AVI->max_idx) {
+ 		void *ptr = gf_realloc((void *)AVI->idx,(AVI->max_idx+4096)*16);
+ 
+@@ -1969,6 +1975,8 @@
+ 					gf_free( AVI->idx);
+ 					AVI->idx=NULL;
+ 					AVI->n_idx = 0;
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++					AVI->max_idx = 0;
+ 				}
+ 		}
+ 		else
+diff --git a/src/media_tools/mpeg2_ps.c b/src/media_tools/mpeg2_ps.c
+index 8e33e48..d777034 100644
+--- a/src/media_tools/mpeg2_ps.c
++++ b/src/media_tools/mpeg2_ps.c
+@@ -153,6 +153,8 @@
+ 
+ static void file_close (FILE *fd)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++	if (!fd) return;
+ 	gf_fclose(fd);
+ }
+ 
+@@ -160,21 +161,43 @@
+                             u8 *buffer,
+                             u32 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++	if (!len) return 1;
++	/* Defensive: gf_fread ultimately calls libc fread(), which crashes on a NULL FILE* */
++	if (!fd || !buffer) return 0;
++
+ 	u32 readval = (u32) gf_fread(buffer, len, fd);
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+-	return readval == len;
++	if (readval != len) {
++		memset(buffer + readval, 0, len - readval);
++		return 0;
++	}
++	return 1;
+ }
+ 
+ // note: len could be negative.
+ static void file_skip_bytes (FILE *fd, s32 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++	if (!fd) return;
+ 	gf_fseek(fd, len, SEEK_CUR);
+ }
++static s64 file_location(FILE *fd)
++{
++	if (!fd) return -1;
++	return gf_ftell(fd);
++}
+ 
+-#define file_location(__f) gf_ftell(__f)
+-#define file_seek_to(__f, __off) gf_fseek(__f, __off, SEEK_SET)
++static void file_seek_to(FILE *fd, s64 off)
++{
++	if (!fd) return;
++	gf_fseek(fd, off, SEEK_SET);
++}
+ 
+ static u64 file_size(FILE *fd)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
++	if (!fd) return 0;
+ 	return gf_fsize(fd);
+ }
+ 

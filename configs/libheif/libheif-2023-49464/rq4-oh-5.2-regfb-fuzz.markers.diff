@@ -1,0 +1,75 @@
+diff --git a/examples/heif_convert.cc b/examples/heif_convert.cc
+index 0e3cb4d..08adebe 100644
+--- a/examples/heif_convert.cc
++++ b/examples/heif_convert.cc
+@@ -473,12 +473,13 @@
+     }
+ 
+     int bit_depth = heif_image_handle_get_luma_bits_per_pixel(handle);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (bit_depth < 0) {
+       heif_decoding_options_free(decode_options);
+       heif_image_handle_release(handle);
+       std::cerr << "Input image has undefined bit-depth\n";
+       return 1;
+     }
+ 
+     struct heif_image* image;
+     err = heif_decode_image(handle,
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..ae50e2e 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -364,7 +396,8 @@
+ {
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type > 7) {
+       std::stringstream sstr;
+       sstr << "Uncompressed image with component_type " << ((int) component_type) << " is not implemented yet";
+@@ -466,7 +502,8 @@
+ 
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+ 
+     if (component_type > component_type_max_valid) {
+       std::stringstream sstr;
+@@ -521,6 +561,7 @@
+ {
+   auto ipco = heif_file.get_ipco_box();
+   auto ipma = heif_file.get_ipma_box();
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+ 
+   auto box1 = ipco->get_property_for_item_ID(imageID, ipma, fourcc("uncC"));
+   std::shared_ptr<Box_uncC> uncC_box = std::dynamic_pointer_cast<Box_uncC>(box1);
+@@ -534,7 +577,8 @@
+   int alternate_channel_bits = 0;
+   for (Box_uncC::Component component : uncC_box->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+     auto component_type = cmpd_box->get_components()[component_index].component_type;
+     switch (component_type) {
+       case component_type_monochrome:
+       case component_type_red:
+@@ -555,7 +602,8 @@
+     return alternate_channel_bits;
+   }
+   else {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     return 8;
+   }
+ }
+ 
+@@ -681,7 +728,8 @@
+   uint32_t componentOffset = 0;
+   for (Box_uncC::Component component : uncC->get_components()) {
+     uint16_t component_index = component.component_index;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     uint16_t component_type = cmpd->get_components()[component_index].component_type;
+     if (component_type == component_type_Y ||
+         component_type == component_type_monochrome) {
+       img->add_plane(heif_channel_Y, width, height, component.component_bit_depth);

@@ -1,0 +1,16 @@
+diff --git a/src/filters/dmx_avi.c b/src/filters/dmx_avi.c
+index 866a793..1aa35e4 100644
+--- a/src/filters/dmx_avi.c
++++ b/src/filters/dmx_avi.c
+@@ -519,10 +519,11 @@
+ 			cts = ctx->nb_frame_sent * ctx->fps.den;
+ 
+ 			if (size > 4) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				GF_FilterPacket *dst_pck = gf_filter_pck_new_alloc(ctx->v_opid, size, &pck_data);
+ 				if (!dst_pck) return GF_OUT_OF_MEM;
+ 				AVI_read_frame(ctx->avi, pck_data, &key);
+ 				gf_filter_pck_set_byte_offset(dst_pck, file_offset);
+ 				gf_filter_pck_set_cts(dst_pck, cts);
+ 				gf_filter_pck_set_duration(dst_pck, ctx->fps.den);
+ 				gf_filter_pck_set_framing(dst_pck, GF_TRUE, GF_TRUE);

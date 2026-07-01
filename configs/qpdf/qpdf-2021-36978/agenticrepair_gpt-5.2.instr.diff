@@ -1,0 +1,44 @@
+diff --git a/libqpdf/Pl_ASCII85Decoder.cc b/libqpdf/Pl_ASCII85Decoder.cc
+index b8df3e8..44b404a 100644
+--- a/libqpdf/Pl_ASCII85Decoder.cc
++++ b/libqpdf/Pl_ASCII85Decoder.cc
+@@ -102,6 +102,13 @@
+ 	QTC::TC("libtests", "Pl_ASCII85Decoder no-op flush");
+ 	return;
+     }
++
++    // Exception safety: getNext()->write() may throw (e.g., downstream failure).
++    // Ensure our internal state is restored even on error to avoid stale `pos`
++    // causing out-of-bounds writes on re-entry.
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++    size_t bytes_to_write = this->pos - 1;
++
+     unsigned long lval = 0;
+     for (int i = 0; i < 5; ++i)
+     {
+@@ -119,10 +125,24 @@
+ 
+     QTC::TC("libtests", "Pl_ASCII85Decoder partial flush",
+ 	    (this->pos == 5) ? 0 : 1);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    getNext()->write(outbuf, this->pos - 1);
+ 
++    // Reset state before calling downstream so the object remains consistent
++    // even if the downstream write throws.
+     this->pos = 0;
+     memset(this->inbuf, 117, 5);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++    try
++    {
++        getNext()->write(outbuf, bytes_to_write);
++    }
++    catch (...)
++    {
++        // Prevent any further processing if the pipeline is re-entered during
++        // error cleanup.
++        this->eod = 2;
++        throw;
++    }
+ }
+ 
+ void

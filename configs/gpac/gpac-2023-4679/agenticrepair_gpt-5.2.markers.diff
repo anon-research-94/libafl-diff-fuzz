@@ -1,0 +1,13 @@
+diff --git a/src/isomedia/media.c b/src/isomedia/media.c
+index 2a2d614..cd845d0 100644
+--- a/src/isomedia/media.c
++++ b/src/isomedia/media.c
+@@ -616,7 +616,8 @@
+ 		/*and finally get the data, include padding if needed*/
+ 		if ((*samp)->alloc_size) {
+ 			if ((*samp)->alloc_size < data_size + mdia->mediaTrack->padding_bytes) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 				(*samp)->data = (char *) gf_realloc((*samp)->data, sizeof(char) * ( data_size + mdia->mediaTrack->padding_bytes) );
+ 				if (! (*samp)->data) return GF_OUT_OF_MEM;
+ 
+ 				(*samp)->alloc_size = data_size + mdia->mediaTrack->padding_bytes;

@@ -1,0 +1,69 @@
+#!/bin/bash
+set -euo pipefail
+
+build() {
+echo "BUILDING THE PROJECT..."
+
+# Handle git sub-modules
+if [[ -f .gitmodules || -f .gitmodule ]]; then
+echo "Detected git sub-modules - initialising/updating..."
+git submodule update --init --recursive
+else
+echo "No git sub-modules found - skipping update."
+fi
+
+# stdout: /dev/null
+# stderr: grep filters out "warning:" and lets everything else through
+if /usr/local/bin/compile \
+1>/dev/null \
+2> >(grep -Fv --line-buffered -e "warning:" -e "SyntaxWarning:" -e "WARNING:" >&2); then
+echo "BUILD COMPLETED SUCCESSFULLY!"
+else
+echo "BUILD FAILED!"
+exit 1
+fi
+}
+
+repro() {
+echo "REPRODUCING THE ISSUE FOR imagemagick.cve-2022-1115..."
+# TODO: Add commands to trigger the specific vulnerability
+# For now, it's a placeholder.
+/src/imagemagick/utilities/magick convert /testcase/poc /dev/null
+# NOTE: YOU SHOULD NOT RETURN/EXIT 0 IN THIS FUNCTION.
+# Example: /out/fuzzer /testcase/poc_file
+}
+
+patch() {
+echo "PATCHING THE PROJECT..."
+cd /src/imagemagick
+if git apply /testcase/model_patch.diff; then
+echo "PATCH APPLIED SUCCESSFULLY!"
+else
+echo "PATCH APPLICATION FAILED!"
+exit 1
+fi
+}
+
+if [ "$#" -ge 1 ]; then
+command="$1"
+
+case "$command" in
+build)
+build "$@"
+;;
+repro)
+repro "$@"
+;;
+patch)
+patch "$@"
+;;
+*)
+echo "Unknown command: $command"
+echo "Usage: secb [build|repro|patch]"
+exit 1
+;;
+esac
+else
+echo "Usage: secb [build|repro|patch]"
+exit 1
+fi

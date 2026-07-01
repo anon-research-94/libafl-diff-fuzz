@@ -1,0 +1,50 @@
+diff --git a/src/vm.c b/src/vm.c
+index 5f2ef77..d975dcd 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -284,10 +284,12 @@
+     if (!MRB_ENV_ONSTACK_P(e)) return;
+     if (e->cxt != mrb->c) return;
+     if (e == mrb_vm_ci_env(mrb->c->cibase)) return; /* for mirb */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     p = (mrb_value *)mrb_malloc(mrb, sizeof(mrb_value)*len);
+     if (len > 0) {
+       stack_copy(p, e->stack, len);
+     }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     e->stack = p;
+     MRB_ENV_CLOSE(e);
+     mrb_write_barrier(mrb, (struct RBasic *)e);
+@@ -1249,6 +1251,7 @@
+     }
+ 
+     CASE(OP_LOADL, BB) {
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       switch (pool[b].tt) {   /* number */
+       case IREP_TT_INT32:
+         regs[a] = mrb_int_value(mrb, (mrb_int)pool[b].u.i32);
+@@ -1843,7 +1850,8 @@
+       else {
+         struct REnv *e = uvenv(mrb, lv-1);
+         if (!e) goto L_NOSUPER;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+         if (MRB_ENV_LEN(e) <= m1+r+m2+1)
+           goto L_NOSUPER;
+         stack = e->stack + 1;
+       }
+@@ -2733,6 +2740,7 @@
+     }
+ 
+     CASE(OP_SYMBOL, BB) {
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+       size_t len;
+       mrb_sym sym;
+ 
+@@ -2749,6 +2761,7 @@
+     }
+ 
+     CASE(OP_STRING, BB) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+       mrb_int len;
+ 
+       mrb_assert((pool[b].tt&IREP_TT_NFLAG)==0);

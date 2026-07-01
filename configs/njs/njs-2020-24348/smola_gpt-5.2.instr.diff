@@ -1,0 +1,32 @@
+diff --git a/src/njs_json.c b/src/njs_json.c
+index 07767f9..2faed90 100644
+--- a/src/njs_json.c
++++ b/src/njs_json.c
+@@ -1297,6 +1297,27 @@
+                 njs_json_stringify_indent(stringify, &chain, 0);
+             }
+ 
++            /*
++             * The toJSON() method or replacer function can mutate values,
++             * including converting a fast array to a slow (non-fast) array.
++             * In this case, state->value no longer contains a valid
++             * njs_array_t and direct access via njs_array_* macros becomes
++             * unsafe.
++             */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            if (njs_slow_path(!njs_is_fast_array(&state->value))) {
++                state->type = NJS_JSON_OBJECT;
++                state->array = 1;
++                state->keys = NULL;
++
++                ret = njs_object_length(vm, &state->value, &state->length);
++                if (njs_slow_path(ret == NJS_ERROR)) {
++                    return NJS_ERROR;
++                }
++
++                break;
++            }
++
+             if (state->index >= njs_array_len(&state->value)) {
+                 njs_json_stringify_indent(stringify, &chain, -1);
+                 njs_chb_append_literal(&chain,"]");

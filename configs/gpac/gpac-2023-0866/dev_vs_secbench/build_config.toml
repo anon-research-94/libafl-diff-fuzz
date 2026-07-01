@@ -1,0 +1,28 @@
+# build_config.toml — CVE-2023-0866 (GPAC ADTS truncated-frame OOB)
+# dev_vs_secbench: v1 = dev_patch, v2 = model_patch
+#
+# Both patches add a truncated-frame guard in adts_dmx_process.  Dev also
+# has a whitespace-only hunk (skipped per Rule 16).  Single shared site.
+
+[source]
+src_dir       = "/src/gpac"
+patch_file_v1 = "/testcase/dev_patch.diff"
+patch_file    = "/testcase/model_patch.diff"
+
+[output]
+v1_bin = "/work/v1/bin/MP4Box"
+v2_bin = "/work/v2/bin/MP4Box"
+
+[build_system]
+type = "make"
+pre_build_commands = [
+    "./configure --static-build --extra-cflags='-w -fsanitize=address -fsanitize-address-use-after-scope -O1' --extra-ldflags='-fsanitize=address'",
+    "sed -i 's|^CC=.*|CC=/src/aflplusplus/afl-clang-fast|' config.mak",
+]
+make_env        = {}
+clean_before    = true
+clean_before_v2 = true
+binary          = "bin/gcc/MP4Box"
+
+[harness]
+map_size = 262144

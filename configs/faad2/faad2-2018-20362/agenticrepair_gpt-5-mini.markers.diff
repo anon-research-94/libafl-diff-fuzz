@@ -1,0 +1,12 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..62ed221 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -169,6 +169,7 @@
+     int16_t i;
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     const real_t *window_long = NULL;
+     const real_t *window_long_prev = NULL;
+     const real_t *window_short = NULL;

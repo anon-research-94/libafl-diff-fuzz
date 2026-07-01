@@ -1,0 +1,14 @@
+diff --git a/src/easyaccess.cpp b/src/easyaccess.cpp
+index 1eed30c..ab5d9d4 100644
+--- a/src/easyaccess.cpp
++++ b/src/easyaccess.cpp
+@@ -175,7 +175,8 @@
+                     md = md_st;
+                     break;
+                 }
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-                while (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) != 0 && idx < cnt) {}
++                while (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) != 0 && idx < sensKeys->count) {}
+             }
+             break;
+         }

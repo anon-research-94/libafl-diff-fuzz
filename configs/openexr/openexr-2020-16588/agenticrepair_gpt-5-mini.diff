@@ -1,0 +1,179 @@
+diff --git a/OpenEXR/IlmImf/ImfAttribute.cpp b/OpenEXR/IlmImf/ImfAttribute.cpp
+index 7ac146e..37cc2a8 100644
+--- a/OpenEXR/IlmImf/ImfAttribute.cpp
++++ b/OpenEXR/IlmImf/ImfAttribute.cpp
+@@ -36,7 +36,7 @@
+ 
+ //-----------------------------------------------------------------------------
+ //
+-//	class Attribute
++//      class Attribute
+ //
+ //-----------------------------------------------------------------------------
+ 
+@@ -63,12 +63,12 @@ Attribute::~Attribute () {}
+ 
+ namespace {
+ 
+-struct NameCompare: std::binary_function <const char *, const char *, bool>
++struct NameCompare
+ {
+     bool
+     operator () (const char *x, const char *y) const
+     {
+-	return strcmp (x, y) < 0;
++        return strcmp (x, y) < 0;
+     }
+ };
+ 
+@@ -99,7 +99,7 @@ typeMap ()
+     static LockedTypeMap* typeMap = 0;
+ 
+     if (typeMap == 0)
+-	typeMap = new LockedTypeMap ();
++        typeMap = new LockedTypeMap ();
+ 
+     return *typeMap;
+ #endif
+@@ -109,7 +109,7 @@ typeMap ()
+ } // namespace
+ 
+ 
+-bool		
++bool            
+ Attribute::knownType (const char typeName[])
+ {
+     LockedTypeMap& tMap = typeMap();
+@@ -119,17 +119,17 @@ Attribute::knownType (const char typeName[])
+ }
+ 
+ 
+-void	
++void    
+ Attribute::registerAttributeType (const char typeName[],
+-			          Attribute *(*newAttribute)())
++                                  Attribute *(*newAttribute)())
+ {
+     LockedTypeMap& tMap = typeMap();
+     Lock lock (tMap.mutex);
+ 
+     if (tMap.find (typeName) != tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
+-			    "type \"" << typeName << "\". "
+-			    "The type has already been registered.");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot register image file attribute "
++                            "type \"" << typeName << "\". "
++                            "The type has already been registered.");
+ 
+     tMap.insert (TypeMap::value_type (typeName, newAttribute));
+ }
+@@ -154,8 +154,8 @@ Attribute::newAttribute (const char typeName[])
+     TypeMap::const_iterator i = tMap.find (typeName);
+ 
+     if (i == tMap.end())
+-	THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
+-			    "unknown type \"" << typeName << "\".");
++        THROW (IEX_NAMESPACE::ArgExc, "Cannot create image file attribute of "
++                            "unknown type \"" << typeName << "\".");
+ 
+     return (i->second)();
+ }
+diff --git a/OpenEXR/exrmakepreview/makePreview.cpp b/OpenEXR/exrmakepreview/makePreview.cpp
+index ae0e99d..26d0e74 100644
+--- a/OpenEXR/exrmakepreview/makePreview.cpp
++++ b/OpenEXR/exrmakepreview/makePreview.cpp
+@@ -106,13 +106,81 @@ generatePreview (const char inFileName[],
+ 
+     Box2i dw = in.dataWindow();
+     float a = in.pixelAspectRatio();
++    if (a == 0.0f) a = 1.0f;
+     int w = dw.max.x - dw.min.x + 1;
+     int h = dw.max.y - dw.min.y + 1;
+ 
++    // Validate dataWindow dimensions to avoid invalid allocations or
++    // pointer arithmetic that can lead to null or out-of-bounds
++    // accesses when processing crafted/malformed EXR files.
++    if (w <= 0 || h <= 0)
++    {
++        // Create a tiny default preview and return early to avoid crashes.
++        previewHeight = 1;
++        int pw = (previewWidth > 0) ? previewWidth : 1;
++        previewPixels.resizeErase (previewHeight, pw);
++        // initialize to transparent/black
++        for (int yy = 0; yy < previewHeight; ++yy)
++            for (int xx = 0; xx < pw; ++xx)
++            {
++                previewPixels[yy][xx].r = 0;
++                previewPixels[yy][xx].g = 0;
++                previewPixels[yy][xx].b = 0;
++                previewPixels[yy][xx].a = 0;
++            }
++        return;
++    }
++
+     Array2D <Rgba> pixels (h, w);
+-    in.setFrameBuffer (ComputeBasePointer (&pixels[0][0], dw), 1, w);
++
++    // Compute base pointer for frame buffer. Use non-const overload so
++    // setFrameBuffer receives a mutable pointer as required by the API.
++    Rgba *base = ComputeBasePointer (&pixels[0][0], dw);
++
++    // Sanity checks: ensure that the computed base pointer together with the
++    // data window offsets will not cause reads outside the allocated pixel
++    // storage. A malformed EXR with extreme dataWindow values could cause
++    // pointer arithmetic to point outside the pixels array and crash.
++    {
++        Rgba *dataStart = &pixels[0][0];
++        int64_t total = int64_t(h) * int64_t(w);
++        // offsets corresponding to file coordinates when used with the
++        // frame buffer base pointer (base + x + y*w)
++        int64_t off_min = int64_t(dw.min.x) + int64_t(dw.min.y) * int64_t(w);
++        int64_t off_max = int64_t(dw.max.x) + int64_t(dw.max.y) * int64_t(w);
++        // index of base relative to dataStart
++        int64_t baseIndex = base - dataStart;
++
++        bool ok = true;
++        if (total <= 0)
++            ok = false;
++        else if (baseIndex + off_min < 0)
++            ok = false;
++        else if (baseIndex + off_max >= total)
++            ok = false;
++
++        if (!ok)
++        {
++            // Fallback: produce a minimal safe preview instead of reading pixels
++            previewHeight = 1;
++            int pw = (previewWidth > 0) ? previewWidth : 1;
++            previewPixels.resizeErase (previewHeight, pw);
++            for (int yy = 0; yy < previewHeight; ++yy)
++                for (int xx = 0; xx < pw; ++xx)
++                {
++                    previewPixels[yy][xx].r = 0;
++                    previewPixels[yy][xx].g = 0;
++                    previewPixels[yy][xx].b = 0;
++                    previewPixels[yy][xx].a = 0;
++                }
++            return;
++        }
++    }
++
++    in.setFrameBuffer (base, 1, w);
+     in.readPixels (dw.min.y, dw.max.y);
+ 
++
+     //
+     // Make a preview image
+     //
+@@ -120,8 +188,9 @@ generatePreview (const char inFileName[],
+     previewHeight = max (int (h / (w * a) * previewWidth + .5f), 1);
+     previewPixels.resizeErase (previewHeight, previewWidth);
+ 
+-    float fx = (previewWidth  > 0)? (float (w - 1) / (previewWidth  - 1)): 1;
+-    float fy = (previewHeight > 0)? (float (h - 1) / (previewHeight - 1)): 1;
++    // Avoid division by zero when preview width/height is 1.
++    float fx = (previewWidth  > 1)? (float (w - 1) / (previewWidth  - 1)): 0;
++    float fy = (previewHeight > 1)? (float (h - 1) / (previewHeight - 1)): 0;
+     float m  = Math<float>::pow (2.f, IMATH_NAMESPACE::clamp (exposure + 2.47393f, -20.f, 20.f));
+ 
+     for (int y = 0; y < previewHeight; ++y)

@@ -1,0 +1,12 @@
+diff --git a/src/singledocparser.cpp b/src/singledocparser.cpp
+index a27c1c3..44ae5d3 100644
+--- a/src/singledocparser.cpp
++++ b/src/singledocparser.cpp
+@@ -46,6 +47,7 @@
+ }
+ 
+ void SingleDocParser::HandleNode(EventHandler& eventHandler) {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   // an empty node *is* a possibility
+   if (m_scanner.empty()) {
+     eventHandler.OnNull(m_scanner.mark(), NullAnchor);

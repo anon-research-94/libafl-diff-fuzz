@@ -1,0 +1,27 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+index 24b3824..84495b7 100644
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -243,6 +243,7 @@
+     register ssize_t
+       x;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (status == MagickFalse)
+       continue;
+     Ar=GetCacheViewVirtualPixels(Ar_view,0,y,Cr_image->columns,1,exception);
+@@ -258,12 +266,14 @@
+         status=MagickFalse;
+         continue;
+       }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+     for (x=0; x < (ssize_t) Cr_image->columns; x++)
+     {
+       register ssize_t
+         i;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+       for (i=0; i < (ssize_t) GetPixelChannels(Cr_image); i++)
+       {
+         switch (op)
+         {

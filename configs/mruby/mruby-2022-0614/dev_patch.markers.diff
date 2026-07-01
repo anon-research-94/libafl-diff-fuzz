@@ -1,0 +1,13 @@
+diff --git a/src/vm.c b/src/vm.c
+index 6133cbc..9cb5084 100644
+--- a/src/vm.c
++++ b/src/vm.c
+@@ -2766,7 +2766,8 @@
+       int lim = a+b*2+1;
+ 
+       hash = regs[a];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+       mrb_assert(mrb_hash_p(hash));
+       for (i=a+1; i<lim; i+=2) {
+         mrb_hash_set(mrb, hash, regs[i], regs[i+1]);
+       }

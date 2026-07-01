@@ -1,0 +1,24 @@
+diff --git a/coders/tiff.c b/coders/tiff.c
+index 31839f6..74a0ddf 100644
+--- a/coders/tiff.c
++++ b/coders/tiff.c
+@@ -1943,6 +2012,9 @@
+                 p=strip_pixels;
+                 strip_id++;
+               }
++{
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++}
+             (void) ImportQuantumPixels(image,(CacheView *) NULL,
+               quantum_info,quantum_type,p,exception);
+             p+=stride;
+@@ -2049,6 +2128,9 @@
+                   exception);
+                 if (q == (Quantum *) NULL)
+                   break;
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++}
+                 (void) ImportQuantumPixels(image,(CacheView *) NULL,
+                   quantum_info,quantum_type,p,exception);
+                 p+=TIFFTileRowSize(tiff);

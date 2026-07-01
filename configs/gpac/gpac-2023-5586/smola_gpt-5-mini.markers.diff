@@ -1,0 +1,12 @@
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+index b093e8a..cbda967 100644
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -101,6 +101,7 @@
+ 
+ static GF_FilterPacket *gf_filter_pck_new_alloc_internal(GF_FilterPid *pid, u32 data_size, u8 **data)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	GF_FilterPacket *pck=NULL;
+ 	GF_FilterPacket *closest=NULL;
+ 	u32 count, max_reservoir_size;

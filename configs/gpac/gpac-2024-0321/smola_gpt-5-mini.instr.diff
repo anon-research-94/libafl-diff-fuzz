@@ -1,0 +1,24 @@
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+index 6373398..92a29d9 100644
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -378,7 +378,8 @@
+ 			j = GF_ARRAY_LENGTH(szLineConv) -1 ;
+ 		}
+ 		szLineConv[j] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-		strcpy(szLine, szLineConv);
++		gf_strlcpy(szLine, szLineConv, lineSize);
+ 		return sOK;
+ 	}
+ 
+@@ -402,7 +402,8 @@
+ 	i = gf_utf8_wcstombs(szLineConv, 2048, (const unsigned short **) &sptr);
+ 	if (i == GF_UTF8_FAIL) i = 0;
+ 	szLineConv[i] = 0;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-	strcpy(szLine, szLineConv);
++	gf_strlcpy(szLine, szLineConv, lineSize);
+ 	/*this is ugly indeed: since input is UTF16-LE, there are many chances the gf_fgets never reads the \0 after a \n*/
+ 	if (unicode_type==3) gf_fgetc(txt_in);
+ 	return sOK;

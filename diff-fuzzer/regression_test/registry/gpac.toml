@@ -1,0 +1,38 @@
+# Regression-test registry — gpac   (prebuilt-binary harness)
+# make_tests.sh drives the built MP4Box + gpac CLI (both symlinked below).
+#   --build fuzzer → build_harness (afl-clang-fast+ASAN, --static-build)
+#   --build native → ./configure --static-build + make
+# CAVEAT: -sync-media currently fetches no corpus, so media-dependent tests fail
+# (common-mode across vuln/patched). Per-test verdicts under testsuite/results.
+harness_type = "prebuilt"
+pre_test_commands = [
+    "ln -sf /src/gpac/bin/gcc/MP4Box /usr/local/bin/MP4Box",
+    "ln -sf /src/gpac/bin/gcc/gpac /usr/local/bin/gpac",
+    "apt-get install -y time",
+    "git submodule update --init",
+    "cd testsuite && ./make_tests.sh -sync-media -clean",
+]
+test_commands = ["cd testsuite && ./make_tests.sh"]
+# Only the verdict XML: copying the whole results/ dir (logs/temp) timed out docker cp.
+artifacts     = ["testsuite/results/all_results.xml"]
+# RAM-back the WHOLE testsuite dir so concurrent gpac cells don't saturate the disk (the
+# parallelism stall) with the suite's GBs of intermediate output. Must be testsuite/, NOT
+# testsuite/results: testsuite is an uninitialized submodule cloned in pre_test, and a
+# mount at results/ pre-creates a non-empty testsuite/ -> the clone fails. The runner adds
+# `exec` (Docker tmpfs defaults to noexec; make_tests.sh runs from the mount). Ephemeral:
+# all_results.xml is copied out before teardown. Measured peak ~242M for a full run; 8g is
+# ample headroom and bounds RAM (keep parallelism x tmpfs_size <= host RAM).
+tmpfs      = ["testsuite"]
+tmpfs_size = "8g"
+
+[build.native]
+# -j8 (not nproc): parallel regression cells each build, so high -j saturates disk I/O.
+# --disable-qjs(-libc): match the fuzzer build_config + official build, which skip
+# QuickJS; building it breaks valid patches that touch qjs-adjacent code (spurious
+# native setup_error while the same patch builds+passes under fuzzer).
+commands = [
+    "make distclean || true",
+    "./configure --static-build --disable-qjs --disable-qjs-libc",
+    "make -j8",
+]
+# [build.fuzzer] omitted → runner uses build_target.py (build_harness, make).

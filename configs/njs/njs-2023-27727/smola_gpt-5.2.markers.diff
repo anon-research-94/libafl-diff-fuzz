@@ -1,0 +1,13 @@
+diff --git a/src/njs_object_prop.c b/src/njs_object_prop.c
+index 6bf1c28..cb80f48 100644
+--- a/src/njs_object_prop.c
++++ b/src/njs_object_prop.c
+@@ -128,7 +128,8 @@
+         return NJS_OK;
+     }
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     if (njs_prop_getter(prop) == NULL) {
+         njs_set_undefined(retval);
+         return NJS_OK;
+     }

@@ -1,0 +1,68 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..cf665ab 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -8421,43 +8421,53 @@
+                                      opj_codestream_index_t *cstr_index, OPJ_UINT32 type, OPJ_OFF_T pos,
+                                      OPJ_UINT32 len)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     assert(cstr_index != 00);
+     assert(cstr_index->tile_index != 00);
+ 
+     /* expand the list? */
+     if ((cstr_index->tile_index[tileno].marknum + 1) >
+             cstr_index->tile_index[tileno].maxmarknum) {
+         opj_marker_info_t *new_marker;
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+         cstr_index->tile_index[tileno].maxmarknum = (OPJ_UINT32)(100 +
+                 (OPJ_FLOAT32) cstr_index->tile_index[tileno].maxmarknum);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+         new_marker = (opj_marker_info_t *) opj_realloc(
+                          cstr_index->tile_index[tileno].marker,
+                          cstr_index->tile_index[tileno].maxmarknum * sizeof(opj_marker_info_t));
+         if (! new_marker) {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+             opj_free(cstr_index->tile_index[tileno].marker);
+             cstr_index->tile_index[tileno].marker = NULL;
+             cstr_index->tile_index[tileno].maxmarknum = 0;
+             cstr_index->tile_index[tileno].marknum = 0;
+             /* opj_event_msg(p_manager, EVT_ERROR, "Not enough memory to add tl marker\n"); */
+             return OPJ_FALSE;
+         }
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+         cstr_index->tile_index[tileno].marker = new_marker;
+     }
+ 
+     /* add the marker */
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].type
+         = (OPJ_UINT16)type;
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].pos
+         = (OPJ_INT32)pos;
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     cstr_index->tile_index[tileno].marker[cstr_index->tile_index[tileno].marknum].len
+         = (OPJ_INT32)len;
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
+     cstr_index->tile_index[tileno].marknum++;
+ 
+     if (type == J2K_MS_SOT) {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
+         if (cstr_index->tile_index[tileno].tp_index) {
+             cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
+         }
+ 
+     }
+@@ -9780,8 +9824,9 @@
+ 
+             /* Check marker size (does not include marker ID but includes marker size) */
+             if (l_marker_size < 2) {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
+                 opj_event_msg(p_manager, EVT_ERROR, "Inconsistent marker size\n");
+                 return OPJ_FALSE;
+             }
+ 
+             /* cf. https://code.google.com/p/openjpeg/issues/detail?id=226 */

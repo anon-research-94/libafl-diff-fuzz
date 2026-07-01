@@ -1,0 +1,16 @@
+diff --git a/src/value.cpp b/src/value.cpp
+index d518926..1678756 100644
+--- a/src/value.cpp
++++ b/src/value.cpp
+@@ -246,6 +246,11 @@
+ 
+     long DataValue::toLong(long n) const
+     {
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++        if (n < 0 || n >= static_cast<long>(value_.size())) {
++            ok_ = false;
++            return 0; // or throw an exception if preferred
++        }
+         ok_ = true;
+         return value_[n];
+     }

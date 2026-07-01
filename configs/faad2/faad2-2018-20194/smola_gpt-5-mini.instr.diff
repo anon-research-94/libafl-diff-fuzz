@@ -1,0 +1,58 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..ff1a3a7 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -484,6 +484,17 @@
+             /* bounds of current limiter bands */
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
++            /* Clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
++            if (ml1 >= MAX_M) /* nothing to do in this limiter band */
++            {
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+@@ -948,6 +958,17 @@
+             /* bounds of current limiter bands */
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
++            /* Clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++            if (ml1 >= MAX_M) /* nothing to do in this limiter band */
++            {
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
+@@ -1192,6 +1212,17 @@
+ 
+             ml1 = sbr->f_table_lim[sbr->bs_limiter_bands][k];
+             ml2 = sbr->f_table_lim[sbr->bs_limiter_bands][k+1];
++            /* Clamp limiter band bounds to MAX_M to avoid out-of-bounds accesses */
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++            if (ml1 >= MAX_M) /* nothing to do in this limiter band */
++            {
++                continue;
++            }
++            if (ml2 > MAX_M)
++            {
++                ml2 = MAX_M;
++            }
++
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */

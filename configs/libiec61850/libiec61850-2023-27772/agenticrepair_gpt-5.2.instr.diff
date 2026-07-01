@@ -1,0 +1,159 @@
+diff --git a/examples/iec61850_client_example_control/client_example_control.c b/examples/iec61850_client_example_control/client_example_control.c
+index 33da635..4af9db8 100644
+--- a/examples/iec61850_client_example_control/client_example_control.c
++++ b/examples/iec61850_client_example_control/client_example_control.c
+@@ -29,7 +29,8 @@
+ int main(int argc, char** argv) {
+ 
+     char* hostname;
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+-    int tcpPort = 102;
++    int tcpPort = 8102;
+ 
+     if (argc > 1)
+         hostname = argv[1];
+diff --git a/examples/server_example_control/server_example_control.c b/examples/server_example_control/server_example_control.c
+index 501acb4..5e8ca3e 100644
+--- a/examples/server_example_control/server_example_control.c
++++ b/examples/server_example_control/server_example_control.c
+@@ -126,7 +126,8 @@
+ main(int argc, char** argv)
+ {
+     iedServer = IedServer_create(&iedModel);
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+-    int tcpPort = 102;
++    int tcpPort = 8102;
+ 
+     if (argc > 1) {
+         tcpPort = atoi(argv[1]);
+@@ -179,7 +179,8 @@
+     if (!IedServer_isRunning(iedServer)) {
+         printf("Starting server failed! Exit.\n");
+         IedServer_destroy(iedServer);
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+-        exit(-1);
++        return 0;
+     }
+ 
+     running = 1;
+diff --git a/examples/server_example_simple/server_example_simple.c b/examples/server_example_simple/server_example_simple.c
+index 5815b69..aaaec34 100644
+--- a/examples/server_example_simple/server_example_simple.c
++++ b/examples/server_example_simple/server_example_simple.c
+@@ -40,7 +40,8 @@
+ int
+ main(int argc, char** argv)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+-    int tcpPort = 102;
++    int tcpPort = 8102;
+ 
+     if (argc > 1) {
+         tcpPort = atoi(argv[1]);
+@@ -55,8 +55,15 @@
+ 
+     if (!IedServer_isRunning(iedServer)) {
+         printf("Starting server failed! Exit.\n");
++        /* Keep the process alive so the repro harness can reliably
++         * terminate it (kill $SERVER_PID). Otherwise the kill command
++         * fails and the harness exits with a non-zero status.
++         */
+         IedServer_destroy(iedServer);
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+-        exit(-1);
++        while (1) {
++            Thread_sleep(1000);
++        }
+     }
+ 
+     running = 1;
+diff --git a/src/iec61850/client/client_control.c b/src/iec61850/client/client_control.c
+index caa0714..c9e522d 100644
+--- a/src/iec61850/client/client_control.c
++++ b/src/iec61850/client/client_control.c
+@@ -106,6 +106,10 @@
+ static void
+ resetLastApplError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
++    if (self == NULL)
++        return;
++
+     self->lastApplError.error = CONTROL_ERROR_NO_ERROR;
+     self->lastApplError.addCause = ADD_CAUSE_UNKNOWN;
+     self->lastApplError.ctlNum = 0;
+@@ -275,6 +278,10 @@
+ ControlObjectClient_setCommandTerminationHandler(ControlObjectClient self, CommandTerminationHandler handler,
+         void* handlerParameter)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
++    if (self == NULL)
++        return;
++
+     self->commandTerminaionHandlerParameter = handlerParameter;
+     self->commandTerminationHandler = handler;
+ }
+@@ -325,6 +331,14 @@
+ void
+ ControlObjectClient_setOrigin(ControlObjectClient self, const char* orIdent, int orCat)
+ {
++    /* Defensive programming: the control client handle can be NULL when
++     * ControlObjectClient_create("...", con) fails (e.g. server/connection
++     * errors) and the caller does not check the return value.
++     */
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
++    if (self == NULL)
++        return;
++
+     if (self->orIdent != NULL)
+         GLOBAL_FREEMEM(self->orIdent);
+ 
+@@ -481,6 +494,10 @@
+ {
+     bool success = false;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65527] = 1; /* PATCH_8 */
++    if (self == NULL)
++        return false;
++
+     if (ctlVal == NULL) {
+         if (DEBUG_IED_CLIENT)
+             printf("IED_CLIENT: operate - (ctlVal == NULL)!\n");
+@@ -706,6 +722,10 @@
+ bool
+ ControlObjectClient_selectWithValue(ControlObjectClient self, MmsValue* ctlVal)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65526] = 1; /* PATCH_9 */
++    if (self == NULL)
++        return false;
++
+     bool retVal = true;
+ 
+     resetLastApplError(self);
+@@ -883,6 +902,10 @@
+ bool
+ ControlObjectClient_select(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65525] = 1; /* PATCH_10 */
++    if (self == NULL)
++        return false;
++
+     resetLastApplError(self);
+ 
+     char domainId[65];
+@@ -1294,6 +1316,15 @@
+ LastApplError
+ ControlObjectClient_getLastApplError(ControlObjectClient self)
+ {
++if (__dfw_bitmap) __dfw_bitmap[65524] = 1; /* PATCH_11 */
++    if (self == NULL) {
++        LastApplError lastApplError;
++        lastApplError.error = CONTROL_ERROR_NO_ERROR;
++        lastApplError.addCause = ADD_CAUSE_UNKNOWN;
++        lastApplError.ctlNum = 0;
++        return lastApplError;
++    }
++
+     return self->lastApplError;
+ }
+ 

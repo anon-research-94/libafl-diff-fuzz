@@ -1,0 +1,12 @@
+diff --git a/programs/sndfile-deinterleave.c b/programs/sndfile-deinterleave.c
+index e27593e..5cd52cc 100644
+--- a/programs/sndfile-deinterleave.c
++++ b/programs/sndfile-deinterleave.c
+@@ -89,6 +89,7 @@
+ 		exit (1) ;
+ 		} ;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 	state.channels = sfinfo.channels ;
+ 	sfinfo.channels = 1 ;
+ 

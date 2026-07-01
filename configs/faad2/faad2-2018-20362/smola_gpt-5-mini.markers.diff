@@ -1,0 +1,28 @@
+diff --git a/libfaad/filtbank.c b/libfaad/filtbank.c
+index 1b1464b..cb6cefa 100644
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -190,6 +190,7 @@
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];
+@@ -200,6 +203,7 @@
+     }
+ #endif
+ 
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+ #if 0
+     for (i = 0; i < 1024; i++)
+     {
+@@ -357,6 +367,7 @@
+     {
+         window_long       = fb->ld_window[window_shape];
+         window_long_prev  = fb->ld_window[window_shape_prev];
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
+     } else {
+ #endif
+         window_long       = fb->long_window[window_shape];

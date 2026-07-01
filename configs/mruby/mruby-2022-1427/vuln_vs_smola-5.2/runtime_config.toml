@@ -1,0 +1,49 @@
+# mruby-2022-1427 vuln_vs_smola-5.2: v1 vs v2 = vuln / smola-5.2
+# _foundation: per-variant output_dir / marker_count / rules set by create_variant.py.
+
+[target]
+forkserver = true
+v1_bin  = "/work/v1/bin/mruby"
+v2_bin  = "/work/v2/bin/mruby"
+v1_args = ["{input}"]
+v2_args = ["{input}"]
+asan_options     = "detect_leaks=0:abort_on_error=1"
+stderr_buf_bytes = 262144
+timeout_ms       = 5000
+
+[output]
+comparison     = "none"
+compare_stdout = true
+
+[gate]
+marker_count = 1
+mode    = "any"
+[dedup]
+strategy = "full_content"
+
+[divergence]
+
+[[divergence.rules]]
+id        = "cond1_v2_crash"
+condition = "v2_signal_killed"
+
+[[divergence.rules]]
+id        = "cond2_both_crash"
+condition = "both_signal_killed"
+
+[[divergence.rules]]
+id        = "cond3_exit_code"
+condition = "exit_codes_differ"
+
+[[divergence.rules]]
+id        = "cond4_output_diff"
+condition = "output_differs"
+
+[corpus]
+seeds_dir      = "/testcase/seeds"
+output_dir     = "/testcase/libafl-findings-vuln-smola-5.2"
+file_extension = "rb"
+
+[fuzzer]
+map_size    = 131072
+max_seconds = 3600

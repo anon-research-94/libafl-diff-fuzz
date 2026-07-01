@@ -1,0 +1,75 @@
+diff --git a/rdppm.c b/rdppm.c
+index 87bc330..fbfcd00 100644
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -322,8 +324,12 @@
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
+ 
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++{
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
++}
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+@@ -352,6 +394,9 @@
+ 
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
++{
++if (__dfw_bitmap) __dfw_bitmap[65533] = 1; /* PATCH_2 */
++}
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
+@@ -407,8 +461,9 @@
+ /* This version is for reading raw-byte-format PPM files with any maxval */
+ {
+   ppm_source_ptr source = (ppm_source_ptr)sinfo;
++if (__dfw_bitmap) __dfw_bitmap[65532] = 1; /* PATCH_3 */
+   register JSAMPROW ptr;
+   register U_CHAR *bufferptr;
+   register JSAMPLE *rescale = source->rescale;
+   JDIMENSION col;
+   unsigned int maxval = source->maxval;
+@@ -418,20 +472,23 @@
+   register int aindex = alpha_index[cinfo->in_color_space];
+   register int ps = rgb_pixelsize[cinfo->in_color_space];
+ 
++if (__dfw_bitmap) __dfw_bitmap[65531] = 1; /* PATCH_4 */
+   if (!ReadOK(source->pub.input_file, source->iobuffer, source->buffer_width))
+     ERREXIT(cinfo, JERR_INPUT_EOF);
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   if (maxval == MAXJSAMPLE) {
++if (__dfw_bitmap) __dfw_bitmap[65530] = 1; /* PATCH_5 */
+     if (aindex >= 0)
+       RGB_READ_LOOP(*bufferptr++, ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(*bufferptr++,)
+   } else {
++if (__dfw_bitmap) __dfw_bitmap[65529] = 1; /* PATCH_6 */
+     if (aindex >= 0)
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+     else
+       RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
+   }
+   return 1;
+ }
+@@ -687,12 +758,13 @@
+ 
+   /* Allocate space for I/O buffer: 1 or 3 bytes or words/pixel. */
+   if (need_iobuffer) {
++if (__dfw_bitmap) __dfw_bitmap[65528] = 1; /* PATCH_7 */
+     if (c == '6')
+       source->buffer_width = (size_t)w * 3 *
+         ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
+     else
+       source->buffer_width = (size_t)w *
+         ((maxval <= 255) ? sizeof(U_CHAR) : (2 * sizeof(U_CHAR)));
+     source->iobuffer = (U_CHAR *)
+       (*cinfo->mem->alloc_small) ((j_common_ptr)cinfo, JPOOL_IMAGE,
+                                   source->buffer_width);

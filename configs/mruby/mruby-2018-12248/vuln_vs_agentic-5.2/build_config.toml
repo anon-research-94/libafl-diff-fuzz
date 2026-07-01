@@ -1,0 +1,40 @@
+# build_config.toml — CVE-2018-12248 (mruby fiber stack overflow / UAF)
+#
+# Variant: vuln_vs_agentic-5.2
+# v1 = unpatched (vulnerable), v2 = agenticrepair_gpt-5.2.diff applied
+#
+# The agentic patch has one meaningful hunk in fiber_switch(): it replaces the
+# simple bounds check with an INT_MAX overflow guard plus a dynamic
+# mrb_stack_extend() block. Anchor fires inside the FIBER_CREATED branch,
+# after the patched section, at the line "b = c->stack+1;".
+
+[source]
+src_dir    = "/src/mruby"
+patch_file = "/testcase/agenticrepair_gpt-5.2.diff"
+
+[output]
+v1_bin = "/work/v1/bin/mruby"
+v2_bin = "/work/v2/bin/mruby"
+
+[build_system]
+type         = "rake"
+rake_config  = "afl-asan.rb"
+clean_before = true
+
+rake_config_content = """
+MRuby::Build.new do |conf|
+  conf.cc.command     = '/src/aflplusplus/afl-clang-fast'
+  conf.cc.flags       = ['-fPIC', '-w', '-fsanitize=address,undefined', '-O1']
+  conf.linker.command = '/src/aflplusplus/afl-clang-fast'
+  conf.linker.flags   = ['-fsanitize=address,undefined']
+  conf.gembox 'default'
+end
+"""
+
+binary = "bin/mruby"
+
+# Single agentic-5.2 hunk: stack bounds check + mrb_stack_extend() block
+# Anchor is on "b = c->stack+1;" which follows the patched block in both
+# unpatched and agentic-patched source (unique: 1 in each state).
+[harness]
+map_size = 65536

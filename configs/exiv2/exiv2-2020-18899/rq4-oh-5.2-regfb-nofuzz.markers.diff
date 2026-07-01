@@ -1,0 +1,20 @@
+diff --git a/src/jp2image.cpp b/src/jp2image.cpp
+index 07afef0..dda454a 100644
+--- a/src/jp2image.cpp
++++ b/src/jp2image.cpp
+@@ -502,13 +502,15 @@
+                             int address = io_->tell() - sizeof(subBox);
+                             subBox.length = getLong((byte*)&subBox.length, bigEndian);
+                             subBox.type   = getLong((byte*)&subBox.type, bigEndian);
++if (__dfw_bitmap) __dfw_bitmap[65535] = 1; /* PATCH_0 */
+ 
+                             // subBox.length makes no sense if it is larger than the rest of the file
+                             if (subBox.length > io_->size() - io_->tell()) {
+                                 throw Error(kerCorruptedMetadata);
+                             }
++if (__dfw_bitmap) __dfw_bitmap[65534] = 1; /* PATCH_1 */
+                             DataBuf data(subBox.length-sizeof(box));
+                             io_->read(data.pData_,data.size_);
+                             if ( bPrint ) {
+                                 out << Internal::stringFormat("%8ld | %8ld |  sub:",(size_t)address,(size_t)subBox.length)
+                                     << toAscii(subBox.type)
